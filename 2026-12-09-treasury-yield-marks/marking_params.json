@@ -1,0 +1,54 @@
+{
+  "policy": "Treasury yield marking policy: may a network treasury mark a position at the published dollar yield, mark it with a stated haircut, or must it reject the published figure? Fixed before the December 9, 2026 close; the script reads every threshold and every issuer term from this file.",
+  "close": "4:00 PM ET on the trading day; on-chain figures read at the last Ethereum block at or before it",
+  "trade_size_usd": {"primary": 100000, "columns": [10000, 100000, 1000000]},
+  "published_figure": {
+    "rule": "the last figure stamped at or before the close",
+    "pendle_primary": "Pendle API hourly record (time_frame=hour) stamped at the close, field impliedApy",
+    "pendle_second": "DefiLlama daily apyBase for the pool 'For buying PT', shown as a second column",
+    "lending_and_funds": "DefiLlama daily apyBase"
+  },
+  "chain_figure": {
+    "pendle": "implied APY = exp(lastLnImpliedRate / 1e18) - 1, from the market's _storage() at the close block",
+    "lending": "supply rate at the close block (Aave v3 liquidityRate; Compound v3 getSupplyRate(getUtilization())), compounded per second to an annual effective rate",
+    "funds": "7-day yield: BUIDL from the 7 daily accruals on its RedStone feed (standard share class, token 0x7712c34205737192402172409a8f7ccef8aa2aec); USYC, OUSG and USTB from the oracle price at the close block and at the close block 7 days earlier; compounded to an annual effective rate"
+  },
+  "gaps_bp": {
+    "marking_gap_g": "P converted to an annual effective rate with the publisher's own convention, minus the chain figure at the close. Two memo columns: staleness = g - m (the chain's move from P's timestamp to the close); convention = P effective - P as published (the error from reading the label at face value; not a part of g).",
+    "method_gap_m": "Lending and funds: P minus the DefiLlama adapter's own method (yield-server commit 7f54603858628482eb9a7872e17abfb17260defa) replicated from chain reads at the block of P's timestamp. Pendle: the adapter passes the Pendle API figure through, so m is P minus exp(lastLnImpliedRate / 1e18) - 1 at the block of P's timestamp."
+  },
+  "liquidity_floor": {
+    "pendle": "Pendle RouterStatic swapExactSyForPtStatic (buy) and swapExactPtForSyStatic (sell) for the trade size at the close block. A revert fails the floor. L = the worse of the two, in bp of yield to maturity against the chain implied APY.",
+    "lending": "the market's available cash at the close block must be at least the trade size (exit). L = the drop in the annual effective supply rate from depositing the trade size, from the protocol's own rate function at the close block.",
+    "funds": "the trade size must be redeemable at NAV within one business day, per a verbatim issuer quote in fund_exit_terms: pass on a stated limit at or above the trade size; 'pass on terms' (assumption, labelled) where the quote states a redemption path within one business day and no lower limit; fail with no such quote. Tests exit only, not the subscription minimum. L = the stated redemption fee, spread over a 1-year hold."
+  },
+  "L_horizon": "Pendle: bp of yield to maturity. Lending: bp of annual supply rate. Funds: a one-time redemption fee spread over a 1-year hold (judgment).",
+  "thresholds_bp": {"mark_if_haircut_at_most": 5, "reject_if_haircut_above": 25, "reject_if_method_gap_above": 25},
+  "haircut_formula": "h = ceil(max(0, g) + L), in whole bp; marked yield = P (annual effective) - h. ceil means any positive g + L, however small, is at least 1 bp.",
+  "asymmetry": "A published figure below the chain figure (g < 0) takes no haircut: marking at it understates the yield, which is conservative.",
+  "rules_in_order": [
+    "reject if no published figure is stamped at or before the close",
+    "reject if the liquidity floor fails at the trade size",
+    "reject if |m| > 25 bp: the published figure does not reproduce from the chain at its own time",
+    "reject if h > 25 bp",
+    "mark if h <= 5 bp",
+    "otherwise haircut by h"
+  ],
+  "on_reject": "The published figure is not used. If the liquidity floor passes, mark from the chain figure at the close less L; if the floor fails, there is no mark at that trade size.",
+  "threshold_anchors": "Judgment. 25 bp is the decision margin in the December 8, 2026 T-bill note (OUSG over Aave: 22.2 to 37.2 bp), so a haircut or an unexplained gap larger than that can flip the choice the mark feeds. 5 bp is a fifth of it. The 1-year hold for fund fees is also judgment.",
+  "fund_exit_terms": {
+    "retrieved_utc": "2026-12-09",
+    "BUIDL": {"limit_usd": null, "within_one_business_day": true, "redeem_fee_bp": 0,
+              "quote": "Requests for redemptions must be received in good order by the Transfer Agent between 8:00 AM and 3:00 PM ET on the applicable Redemption Date to achieve same-day settlement.",
+              "source": "https://securitize.io/blackrock/buidl"},
+    "USYC": {"limit_usd": null, "within_one_business_day": true, "redeem_fee_bp": 3,
+             "quote": "Redemption is available via USYC Teller with USDC 24/7/365 | Fees: Redemption Fee 3 bps",
+             "source": "https://usyc.docs.hashnote.com/llms-full.txt"},
+    "OUSG": {"limit_usd": 25000000, "within_one_business_day": true, "redeem_fee_bp": 0,
+             "quote": "Instant redemptions have a $50M Global Limit ... There is also an Individual Limit of $25M within 24 hours. | Instant Redemption, 0% Fee",
+             "source": "https://docs.ondo.finance/qualified-access-products/ousg/instant-limits and https://ondo.finance/ousg"},
+    "USTB": {"limit_usd": null, "within_one_business_day": true, "redeem_fee_bp": 0,
+             "quote": "Proceeds are delivered immediately (including non-business days, subject to available liquidity) for payout requests in USDC, or same-day for USD if received before 1pm ET.",
+             "source": "https://docs.superstate.com/investors/tokenized-funds/available-funds/invesco-ustb.md"}
+  }
+}
