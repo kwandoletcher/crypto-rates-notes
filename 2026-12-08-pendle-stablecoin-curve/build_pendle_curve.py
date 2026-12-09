@@ -1,15 +1,17 @@
 """Pendle stablecoin PT curve priced against Treasury bills and SOFR at the 4:00 PM ET close.
 
 Run:    python build_pendle_curve.py                    (December 8, 2026, the published snapshot)
+        python build_pendle_curve.py --bills treasury   (the same snapshot from public data only)
         python build_pendle_curve.py --date 2027-01-15  (any other US trading day)
 Needs:  Python 3.9+ and internet access; standard library only.
 Writes: pendle_curve_inputs_<date>.json (every fetched input with its URL)
         pendle_curve_<date>.csv (the curve table)
 and prints the Markdown tables and checks used in the note.
 
-Bills: for 2026-12-08 the script uses TradingView bill yields recorded at the close
-(TradingView has no public API). For any other date it uses Treasury's daily
-coupon-equivalent bill rates for that date, which are based on quotes near 3:30 PM ET.
+Bills: for 2026-12-08 the script reads the TradingView closes from the raw bars archived in
+tradingview_bills_2026-12-08.json (TradingView has no public API). With --bills treasury,
+or on any date without an archive, it uses Treasury's daily coupon-equivalent bill rates
+for that date, which are based on quotes near 3:30 PM ET.
 """
 import argparse
 import csv
@@ -56,18 +58,28 @@ BILL_TERMS = [("8-week", 56), ("13-week", 91), ("17-week", 119), ("26-week", 182
 TSY_COLUMNS = {name: f"{name.split('-')[0]} WEEKS COUPON EQUIVALENT" for name, _ in BILL_TERMS}
 
 # December 8, 2026: TradingView generic US bill yields (coupon-equivalent on the
-# on-the-run bills). Value = close of the last 1-hour bar ending at or before
-# 21:00 UTC (4:00 PM ET); "last_print_et" is when that bar closed. No later print
-# occurred before 4:00 PM ET.
-RECORDED_BILLS = {
-    "2026-12-08": {
-        "8-week": {"cey_pct": 4.250001, "symbol": "TVC:US02MY", "last_print_et": "4:00 PM"},
-        "13-week": {"cey_pct": 4.361001, "symbol": "TVC:US03MY", "last_print_et": "12:00 PM"},
-        "17-week": {"cey_pct": 4.438001, "symbol": "TVC:US04MY", "last_print_et": "3:00 PM"},
-        "26-week": {"cey_pct": 4.551999, "symbol": "TVC:US06MY", "last_print_et": "3:00 PM"},
-        "52-week": {"cey_pct": 4.703001, "symbol": "TVC:US01Y", "last_print_et": "4:00 PM"},
-    }
-}
+# on-the-run bills). TradingView has no public API, so the raw 1-hour bars we pulled
+# are archived next to this script in tradingview_bills_2026-12-08.json. Value = close
+# of the last bar ending at or before the 21:00 UTC (4:00 PM ET) close; "last_print_et"
+# is when that bar closed. Run with --bills treasury to use public data only.
+TV_SYMBOLS = {"8-week": "TVC:US02MY", "13-week": "TVC:US03MY", "17-week": "TVC:US04MY",
+              "26-week": "TVC:US06MY", "52-week": "TVC:US01Y"}
+TV_ARCHIVE = "tradingview_bills_{tag}.json"
+
+
+def tradingview_bills(tag, pin):
+    """Read the archived TradingView bars, if this date has an archive."""
+    try:
+        with open(TV_ARCHIVE.format(tag=tag), encoding="utf-8") as f:
+            bars = json.load(f)["bars"]
+    except FileNotFoundError:
+        return None
+    out = {}
+    for name, sym in TV_SYMBOLS.items():
+        last = [b for b in bars[sym] if b["t"] + 3600 <= pin.timestamp()][-1]
+        end_et = dt.datetime.fromtimestamp(last["t"] + 3600, dt.timezone.utc) - (pin - pin.replace(hour=16))
+        out[name] = {"cey_pct": last["c"], "symbol": sym, "last_print_et": end_et.strftime("%I:%M %p").lstrip("0")}
+    return out
 
 HEADERS = {"User-Agent": "Mozilla/5.0 (rates research script)"}
 
@@ -118,7 +130,10 @@ def screen_label(tvl):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--date", default="2026-12-08", help="US trading day, YYYY-MM-DD")
-    day = dt.date.fromisoformat(ap.parse_args().date)
+    ap.add_argument("--bills", choices=("tradingview", "treasury"), default="tradingview",
+                    help="bill source: the archived TradingView closes (where an archive exists) or Treasury's public rates")
+    args = ap.parse_args()
+    day = dt.date.fromisoformat(args.date)
     tag = day.isoformat()
     pin = close_utc(day)
     pin_iso = pin.strftime("%Y-%m-%dT%H:%M:%S.000Z")
@@ -164,7 +179,7 @@ def main():
     tsy = next((r for r in tsy_rows if r["Date"] == day.strftime("%m/%d/%Y")), None)
     if tsy is None:
         raise SystemExit(f"No Treasury bill rates for {tag}: not a US trading day, or not published yet.")
-    recorded = RECORDED_BILLS.get(tag)
+    recorded = tradingview_bills(tag, pin) if args.bills == "tradingview" else None
     bills = []
     for name, days in BILL_TERMS:
         tsy_cey = float(tsy[TSY_COLUMNS[name]])
@@ -202,7 +217,7 @@ def main():
         recomputed = (row["implied_apy_pct"] - row["bill_apy_pct"]) * 100
         checks.append((f"{m['label']} spread recomputes from the rounded table values (within 0.2 bp)", abs(recomputed - row["spread_bill_bp"]) <= 0.2))
 
-    with open(f"pendle_curve_inputs_{tag}.json", "w", encoding="utf-8") as f:
+    with open(f"pendle_curve_inputs_{tag}.json", "w", encoding="utf-8", newline="\r\n") as f:  # CRLF on every OS, as published
         json.dump(inputs, f, indent=2)
     with open(f"pendle_curve_{tag}.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(table[0].keys()))

@@ -32,12 +32,12 @@
 
 Check: these bill yields match Treasury's own December 8 coupon-equivalent bill rates within 1 bp at every term (-1.0, -0.9, -0.2, +0.2, +0.3 bp). Treasury's rates were published after the close, so they serve only as this check.
 
-## Sources (full URLs; the script fetches every one except the TradingView bills, which it records)
+## Sources (full URLs; the script fetches every one except the TradingView bills, which it reads from the archived raw bars)
 - Pendle hourly record, per pool: `https://api-v2.pendle.finance/core/v2/1/markets/<address>/historical-data?time_frame=hour&timestamp_start=2026-12-08T21:00:00.000Z&timestamp_end=2026-12-08T21:00:00.000Z&fields=impliedApy,underlyingApy,tvl`, for example https://api-v2.pendle.finance/core/v2/1/markets/0x643c3a3ba7af0151ad7e1ab5873a32aa197fd0a2/historical-data?time_frame=hour&timestamp_start=2026-12-08T21:00:00.000Z&timestamp_end=2026-12-08T21:00:00.000Z&fields=impliedApy,underlyingApy,tvl
 - Pendle market terms (expiry): `https://api-v2.pendle.finance/core/v1/1/markets/<address>`
 - SOFR: https://markets.newyorkfed.org/api/rates/secured/sofr/search.json?startDate=2026-11-28&endDate=2026-12-08
 - Treasury daily bill rates (check): https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_bill_rates&field_tdr_date_value=2026&page&_format=csv
-- Bill yields: TradingView symbols TVC:US02MY, TVC:US03MY, TVC:US04MY, TVC:US06MY, TVC:US01Y (1-hour bars; no public API, so the values are recorded in the script).
+- Bill yields: TradingView symbols TVC:US02MY, TVC:US03MY, TVC:US04MY, TVC:US06MY, TVC:US01Y. TradingView has no public API, so the raw 1-hour bars for Dec 8 are archived in `tradingview_bills_2026-12-08.json` and the script reads the closes from there.
 - Every URL actually requested is saved per input in `pendle_curve_inputs_2026-12-08.json`.
 
 ## Method and assumptions
@@ -72,6 +72,8 @@ The spread levels and TVLs above are measured. Splitting a spread into its cause
 - A stablecoin trading below $1 near an expiry reprices that PT directly.
 
 ## Reproduce
-`python build_pendle_curve.py` (Python 3.9+, standard library only) rebuilds every table above from the APIs listed and the recorded TradingView bill yields, and writes `pendle_curve_inputs_2026-12-08.json` (raw inputs with each URL) and `pendle_curve_2026-12-08.csv`. It prints 24 checks, all PASS: each Pendle record stamped 21:00 UTC; each TradingView bill within 3 bp of Treasury's coupon-equivalent rate; each maturity inside the bill range; each spread recomputing from the table; SOFR dated before the snapshot. `--date YYYY-MM-DD` runs any other trading day, taking bills from Treasury's daily coupon-equivalent rates (quotes near 3:30 PM ET) instead.
+`python build_pendle_curve.py` (Python 3.9+, standard library only) rebuilds every table above from the APIs listed and the archived TradingView bars, and writes `pendle_curve_inputs_2026-12-08.json` (raw inputs with each URL) and `pendle_curve_2026-12-08.csv`. It prints 24 checks, all PASS: each Pendle record stamped 21:00 UTC; each TradingView bill within 3 bp of Treasury's coupon-equivalent rate; each maturity inside the bill range; each spread recomputing from the table; SOFR dated before the snapshot. `--date YYYY-MM-DD` runs any other trading day, taking bills from Treasury's daily coupon-equivalent rates (quotes near 3:30 PM ET) instead.
+
+Update, Dec 9: `--bills treasury` reruns this snapshot from public data only, with Treasury's Dec 8 rates in place of the TradingView closes. It passes 19 checks, and every spread moves by 1.0 bp or less (PT-sUSDe goes from +0.3 to -0.7 bp; PT-sUSDS from -120.1 to -120.0 bp). The default run reads the archived bars and reproduces the files published on Dec 8 byte for byte.
 
 Built with AI assistance (data gathering and scripting), checked by hand. Not a trade recommendation.
