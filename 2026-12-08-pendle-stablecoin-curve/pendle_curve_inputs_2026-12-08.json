@@ -1,0 +1,121 @@
+{
+  "date": "2026-12-08",
+  "snapshot_utc": "2026-12-08T21:00:00.000Z",
+  "markets": [
+    {
+      "label": "PT-USDe Feb-2027",
+      "market": "0xf1f53912c156a8c06927746cb20ba11ecec526ce",
+      "expiry_utc": "2027-02-28T00:00:00.000Z",
+      "timestamp": "2026-12-08T21:00:00.000Z",
+      "implied_apy": 0.052507694221974655,
+      "underlying_apy": 0,
+      "tvl_usd": 34013.79049333706,
+      "days_to_expiry": 81.125,
+      "source_url": "https://api-v2.pendle.finance/core/v2/1/markets/0xf1f53912c156a8c06927746cb20ba11ecec526ce/historical-data?time_frame=hour&timestamp_start=2026-12-08T21:00:00.000Z&timestamp_end=2026-12-08T21:00:00.000Z&fields=impliedApy,underlyingApy,tvl",
+      "terms_url": "https://api-v2.pendle.finance/core/v1/1/markets/0xf1f53912c156a8c06927746cb20ba11ecec526ce"
+    },
+    {
+      "label": "PT-USDe May-2027",
+      "market": "0x00b0d4645233b74fd84f39ea3df52bd0202a1448",
+      "expiry_utc": "2027-05-31T00:00:00.000Z",
+      "timestamp": "2026-12-08T21:00:00.000Z",
+      "implied_apy": 0.055130947447984635,
+      "underlying_apy": 0,
+      "tvl_usd": 15237.790681803332,
+      "days_to_expiry": 173.125,
+      "source_url": "https://api-v2.pendle.finance/core/v2/1/markets/0x00b0d4645233b74fd84f39ea3df52bd0202a1448/historical-data?time_frame=hour&timestamp_start=2026-12-08T21:00:00.000Z&timestamp_end=2026-12-08T21:00:00.000Z&fields=impliedApy,underlyingApy,tvl",
+      "terms_url": "https://api-v2.pendle.finance/core/v1/1/markets/0x00b0d4645233b74fd84f39ea3df52bd0202a1448"
+    },
+    {
+      "label": "PT-USDe Aug-2027",
+      "market": "0x1abe622fb6876b98f3aa1cf2ed86a32af954b3f9",
+      "expiry_utc": "2027-08-31T00:00:00.000Z",
+      "timestamp": "2026-12-08T21:00:00.000Z",
+      "implied_apy": 0.05847568717806739,
+      "underlying_apy": 0,
+      "tvl_usd": 9883.851356702742,
+      "days_to_expiry": 265.125,
+      "source_url": "https://api-v2.pendle.finance/core/v2/1/markets/0x1abe622fb6876b98f3aa1cf2ed86a32af954b3f9/historical-data?time_frame=hour&timestamp_start=2026-12-08T21:00:00.000Z&timestamp_end=2026-12-08T21:00:00.000Z&fields=impliedApy,underlyingApy,tvl",
+      "terms_url": "https://api-v2.pendle.finance/core/v1/1/markets/0x1abe622fb6876b98f3aa1cf2ed86a32af954b3f9"
+    },
+    {
+      "label": "PT-USDe Nov-2027",
+      "market": "0x3f714e7623c33cd9bf1f30c6f1326a4ea933d45b",
+      "expiry_utc": "2027-11-30T00:00:00.000Z",
+      "timestamp": "2026-12-08T21:00:00.000Z",
+      "implied_apy": 0.060000228864728555,
+      "underlying_apy": 0,
+      "tvl_usd": 44021.68654460442,
+      "days_to_expiry": 356.125,
+      "source_url": "https://api-v2.pendle.finance/core/v2/1/markets/0x3f714e7623c33cd9bf1f30c6f1326a4ea933d45b/historical-data?time_frame=hour&timestamp_start=2026-12-08T21:00:00.000Z&timestamp_end=2026-12-08T21:00:00.000Z&fields=impliedApy,underlyingApy,tvl",
+      "terms_url": "https://api-v2.pendle.finance/core/v1/1/markets/0x3f714e7623c33cd9bf1f30c6f1326a4ea933d45b"
+    },
+    {
+      "label": "PT-sUSDe Feb-2027",
+      "market": "0x643c3a3ba7af0151ad7e1ab5873a32aa197fd0a2",
+      "expiry_utc": "2027-02-25T00:00:00.000Z",
+      "timestamp": "2026-12-08T21:00:00.000Z",
+      "implied_apy": 0.04397153408603138,
+      "underlying_apy": 0.052296278388328066,
+      "tvl_usd": 3743456.171615525,
+      "days_to_expiry": 78.125,
+      "source_url": "https://api-v2.pendle.finance/core/v2/1/markets/0x643c3a3ba7af0151ad7e1ab5873a32aa197fd0a2/historical-data?time_frame=hour&timestamp_start=2026-12-08T21:00:00.000Z&timestamp_end=2026-12-08T21:00:00.000Z&fields=impliedApy,underlyingApy,tvl",
+      "terms_url": "https://api-v2.pendle.finance/core/v1/1/markets/0x643c3a3ba7af0151ad7e1ab5873a32aa197fd0a2"
+    },
+    {
+      "label": "PT-sUSDS May-2027",
+      "market": "0x50d24456ed009a1461a159a2b4dcd12adfe6a60b",
+      "expiry_utc": "2027-05-27T00:00:00.000Z",
+      "timestamp": "2026-12-08T21:00:00.000Z",
+      "implied_apy": 0.03382867463115291,
+      "underlying_apy": 0.03799923188472909,
+      "tvl_usd": 499736.94864490966,
+      "days_to_expiry": 169.125,
+      "source_url": "https://api-v2.pendle.finance/core/v2/1/markets/0x50d24456ed009a1461a159a2b4dcd12adfe6a60b/historical-data?time_frame=hour&timestamp_start=2026-12-08T21:00:00.000Z&timestamp_end=2026-12-08T21:00:00.000Z&fields=impliedApy,underlyingApy,tvl",
+      "terms_url": "https://api-v2.pendle.finance/core/v1/1/markets/0x50d24456ed009a1461a159a2b4dcd12adfe6a60b"
+    }
+  ],
+  "sofr": {
+    "effective_date": "2026-12-07",
+    "rate_pct": 3.91,
+    "source_url": "https://markets.newyorkfed.org/api/rates/secured/sofr/search.json?startDate=2026-11-28&endDate=2026-12-08"
+  },
+  "bills": [
+    {
+      "bill": "8-week",
+      "days": 56,
+      "cey_pct": 4.250001,
+      "source": "TradingView TVC:US02MY",
+      "last_print_et": "4:00 PM"
+    },
+    {
+      "bill": "13-week",
+      "days": 91,
+      "cey_pct": 4.361001,
+      "source": "TradingView TVC:US03MY",
+      "last_print_et": "12:00 PM"
+    },
+    {
+      "bill": "17-week",
+      "days": 119,
+      "cey_pct": 4.438001,
+      "source": "TradingView TVC:US04MY",
+      "last_print_et": "3:00 PM"
+    },
+    {
+      "bill": "26-week",
+      "days": 182,
+      "cey_pct": 4.551999,
+      "source": "TradingView TVC:US06MY",
+      "last_print_et": "3:00 PM"
+    },
+    {
+      "bill": "52-week",
+      "days": 364,
+      "cey_pct": 4.703001,
+      "source": "TradingView TVC:US01Y",
+      "last_print_et": "4:00 PM"
+    }
+  ],
+  "treasury_bill_rates_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_bill_rates&field_tdr_date_value=2026&page&_format=csv"
+}

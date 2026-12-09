@@ -1,0 +1,7 @@
+market,expiry,days,implied_apy_pct,underlying_apy_pct,tvl_usd,trade_pct_of_tvl,bill_apy_pct,spread_bill_bp,sofr_apy_pct,spread_sofr_bp,fixed_minus_floating_bp,screen
+PT-USDe Feb-2027,2027-02-28,81.1,5.251,,34014,294.0,4.403,84.8,4.044,120.7,,excluded (indicative only)
+PT-USDe May-2027,2027-05-31,173.1,5.513,,15238,656.3,4.59,92.3,4.044,146.9,,excluded (indicative only)
+PT-USDe Aug-2027,2027-08-31,265.1,5.848,,9884,1011.8,4.674,117.3,4.044,180.4,,excluded (indicative only)
+PT-USDe Nov-2027,2027-11-30,356.1,6.0,,44022,227.2,4.752,124.8,4.044,195.6,,excluded (indicative only)
+PT-sUSDe Feb-2027,2027-02-25,78.1,4.397,5.23,3743456,2.7,4.394,0.3,4.044,35.3,-83.2,included
+PT-sUSDS May-2027,2027-05-27,169.1,3.383,3.8,499737,20.0,4.584,-120.1,4.044,-66.1,-41.7,included (secondary screen only)
