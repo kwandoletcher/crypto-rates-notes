@@ -1,0 +1,132 @@
+Close 2026-12-08 21:00 UTC (4:00 PM ET, 2026-12-08) | block 26588012 at 2026-12-08 20:59 UTC (20:59:59)
+3-month bill: Treasury 13-week coupon-equivalent 4.37% for 12/07/2026 (latest published before the close) = 4.442% annual effective; same-day 12/08/2026 rate (quoted ~3:30 PM ET, published after the close): 4.37%
+
+| Leg | Rate at close (annual effective) | Simple APR | 7-day realized | Spread to bill | Withdrawable now |
+|---|---|---|---|---|---|
+| stUSDS | 9.130% | 8.737% | 23.58% | +468.8 bp | $0 |
+| sUSDS | 3.800% | 3.730% | 3.80% | -64.2 bp | full balance (no gate) |
+| 3-month bill | 4.442% | | | 0 bp | sold for next-day settlement (assumption) |
+stUSDS pickup over sUSDS: +533.0 bp a year = 1.46 bp a day; it earns back a 44 bp exit discount in 30 days. Lockstake borrow rate (duty): 12.040%.
+
+| Withdrawal gate at the close | Reading | Effect |
+|---|---|---|
+| stUSDS total value (totalSupply x chi) | $90.46M | what holders own |
+| Lockstake LSEV2-SKY-A debt (Art x rate) | $90.46M | lent out; not withdrawable |
+| USDS in Lockstake auctions (clipper Due) | $0 | not withdrawable until the auction is paid |
+| Withdrawable USDS (contract maxWithdraw formula) | $0 | utilization 100.003%; debt exceeds value by $2,891 |
+| stUSDS max debt ceiling (line) | $0 | no new Lockstake borrowing |
+| vat LSEV2-SKY-A debt ceiling | $0 | no new Lockstake borrowing |
+| Supply cap / room for new deposits | $122.00M / $31.54M | new deposits become withdrawable cash one for one while the ceiling is 0 |
+| Debt minus value, change per day at close rates | $6,523 | debt accrues at 12.04%, value at 9.13% |
+| Curve USDS/stUSDS pool | $98,123 USDS and $1.22M stUSDS | the deepest stUSDS pool in Curve's list |
+| sUSDS exit | full balance | Pendle SY holder can withdraw $696,402; LitePSM pocket holds $3,095.58M USDC; LitePSM fee to take USDC out: 0.00 bp |
+Global vat debt ceiling (Line): $13,491.64M.
+
+Curve pools holding stUSDS (Curve's Ethereum pool list, balances read at the close block):
+- USDS/stUSDS 0x2C7C98A3b1582D83c43987202aEFf638312478aE: 98,123 USDS, 1,104,973 stUSDS
+- sUSDS/stUSDS 0xB0CEfaC820228827A3F40dEedBcA88D5De44bCa9: 12 sUSDS, 194 stUSDS
+
+| Sell stUSDS on Curve | USDS received at the close | Discount | Days of pickup to earn it back | USDS received at the 2026-12-07 close | Discount then |
+|---|---|---|---|---|---|
+| $10,000 | $9,508 | 492 bp | 337 | $10,001 | -1 bp |
+| $100,000 | $80,169 | 1983 bp | 1,358 | $99,975 | 2 bp |
+| $1.00M | $97,498 | 9025 bp | 6,180 | $822,929 | 1771 bp |
+
+| Close (21:00 UTC) | Block | stUSDS value | Lockstake debt | Withdrawable | Utilization | stUSDS rate | Borrow rate | Debt ceiling | sUSDS rate |
+|---|---|---|---|---|---|---|---|---|---|
+| 2026-11-30 | 26530644 | $108.99M | $89.86M | $19.12M | 82.45% | 50.00% | 50.00% | $108.99M | 3.80% |
+| 2026-12-01 | 26537810 | $211.99M | $89.96M | $122.03M | 42.44% | 45.00% | 48.19% | $0 | 3.80% |
+| 2026-12-02 | 26544984 | $212.06M | $90.06M | $122.00M | 42.47% | 40.00% | 47.03% | $0 | 3.80% |
+| 2026-12-03 | 26552166 | $190.25M | $90.15M | $100.10M | 47.38% | 30.00% | 44.15% | $0 | 3.80% |
+| 2026-12-04 | 26559341 | $182.03M | $90.24M | $91.80M | 49.57% | 25.00% | 41.67% | $0 | 3.80% |
+| 2026-12-05 | 26566527 | $142.19M | $90.31M | $51.88M | 63.52% | 19.04% | 32.04% | $0 | 3.80% |
+| 2026-12-06 | 26573709 | $141.55M | $90.38M | $51.17M | 63.85% | 18.17% | 27.04% | $0 | 3.80% |
+| 2026-12-07 | 26580892 | $138.93M | $90.42M | $48.50M | 65.09% | 12.26% | 17.04% | $0 | 3.80% |
+| 2026-12-08 | 26588012 | $90.46M | $90.46M | $0 | 100.00% | 9.13% | 12.04% | $0 | 3.80% |
+7-day window 2026-12-01 to 2026-12-08 closes: 190 withdrawals of $122.28M and 1 deposit of $7,384; on the last day 14 withdrawals of $48.51M and 1 deposit of $7,384. Value changed by -$121.54M, of which interest accrual $729,189. Loss write-downs (Cut events): 0.
+Gate shut: withdrawable cash first reached $0 at block 26584863 (2026-12-08 10:21 UTC); block 26584862 still had 0.75 USDS. From the 08:21 UTC rate change (block 26584268) to the shut, holders withdrew $48.06M in 120 minutes.
+To free X USDS at the close: X + $2,891 of Lockstake repayments or new deposits, plus $6,523 for each day at the close's rates.
+
+File events on 0x99cd4ec3f88a45940936f469e4bb72a2a701eeb9 in the window: 10 rate (str) changes, 10 line filings (largest $0), 10 cap filings.
+- 2026-12-02 06:37 UTC block 26540682: 40.00%
+- 2026-12-02 22:58 UTC block 26545577: 35.00%
+- 2026-12-03 15:02 UTC block 26550379: 30.00%
+- 2026-12-04 07:12 UTC block 26555217: 25.00%
+- 2026-12-04 23:49 UTC block 26560187: 20.00%
+- 2026-12-05 16:01 UTC block 26565037: 19.04%
+- 2026-12-06 08:04 UTC block 26569844: 18.17%
+- 2026-12-07 00:17 UTC block 26574699: 15.43%
+- 2026-12-07 16:18 UTC block 26579487: 12.26%
+- 2026-12-08 08:21 UTC block 26584268: 9.13%
+
+DefiLlama cross-check (daily prints vs the contract rate at each print's time):
+- sUSDS 2026-12-07T23:01: DefiLlama 3.8% | contract 3.800% at block 26581498
+- sUSDS 2026-12-08T23:01: DefiLlama 3.8% | contract 3.800% at block 26588616
+- stUSDS 2026-12-07T23:01: DefiLlama 12.26% | contract 12.260% at block 26581498
+- stUSDS 2026-12-08T23:01: DefiLlama 9.13% | contract 9.130% at block 26588616
+
+Checks
+- PASS: close block 26588012 is the last block at or before 21:00 UTC (mined 20:59:59; next block 21:00:11)
+- PASS: chainlog STUSDS = 0x99cd4ec3f88a45940936f469e4bb72a2a701eeb9 at the close block
+- PASS: chainlog SUSDS = 0xa3931d71877c0e7a3148cb7eb4463524fec27fbd at the close block
+- PASS: chainlog USDS = 0xdc035d45d973e3ec169d2276ddab16f1e407384f at the close block
+- PASS: chainlog MCD_VAT = 0x35d1b3f3d7966a1dfe207aa4514c12a259a0492b at the close block
+- PASS: chainlog MCD_JUG = 0x19c0976f590d67707e62397c87829d896dc0f1f1 at the close block
+- PASS: chainlog LOCKSTAKE_CLIP = 0x836f56750517b1528b5078cba4ac4b94fbe4a399 at the close block
+- PASS: chainlog STUSDS_RATE_SETTER = 0x30784615252b13e1dbe2bdf598627eac297bf4c5 at the close block
+- PASS: chainlog MCD_LITE_PSM_USDC_A = 0xf6e72db5454dd049d0788e411b06cfaf16853042 at the close block
+- PASS: chainlog MCD_LITE_PSM_USDC_A_POCKET = 0x37305b1cd40574e4c5ce33f8e8306be057fd7341 at the close block
+- PASS: stUSDS ilk() decodes to LSEV2-SKY-A
+- PASS: stUSDS vat() is the chainlog MCD_VAT
+- PASS: stUSDS jug() is the chainlog MCD_JUG
+- PASS: stUSDS clip() is the chainlog LOCKSTAKE_CLIP
+- PASS: 2026-11-30: totalAssets() equals totalSupply x chi grown at str to the block (exact)
+- PASS: 2026-11-30: maxWithdraw(Curve pool) equals min(its assets, free) from the contract formula (exact; balance binds)
+- PASS: 2026-11-30: maxDeposit equals cap minus assets (exact)
+- PASS: 2026-11-30: vat ilk line is at or under the stUSDS max debt ceiling
+- PASS: 2026-12-01: totalAssets() equals totalSupply x chi grown at str to the block (exact)
+- PASS: 2026-12-01: maxWithdraw(Curve pool) equals min(its assets, free) from the contract formula (exact; balance binds)
+- PASS: 2026-12-01: maxDeposit equals cap minus assets (exact)
+- PASS: 2026-12-01: vat ilk line is at or under the stUSDS max debt ceiling
+- PASS: 2026-12-02: totalAssets() equals totalSupply x chi grown at str to the block (exact)
+- PASS: 2026-12-02: maxWithdraw(Curve pool) equals min(its assets, free) from the contract formula (exact; balance binds)
+- PASS: 2026-12-02: maxDeposit equals cap minus assets (exact)
+- PASS: 2026-12-02: vat ilk line is at or under the stUSDS max debt ceiling
+- PASS: 2026-12-03: totalAssets() equals totalSupply x chi grown at str to the block (exact)
+- PASS: 2026-12-03: maxWithdraw(Curve pool) equals min(its assets, free) from the contract formula (exact; balance binds)
+- PASS: 2026-12-03: maxDeposit equals cap minus assets (exact)
+- PASS: 2026-12-03: vat ilk line is at or under the stUSDS max debt ceiling
+- PASS: 2026-12-04: totalAssets() equals totalSupply x chi grown at str to the block (exact)
+- PASS: 2026-12-04: maxWithdraw(Curve pool) equals min(its assets, free) from the contract formula (exact; balance binds)
+- PASS: 2026-12-04: maxDeposit equals cap minus assets (exact)
+- PASS: 2026-12-04: vat ilk line is at or under the stUSDS max debt ceiling
+- PASS: 2026-12-05: totalAssets() equals totalSupply x chi grown at str to the block (exact)
+- PASS: 2026-12-05: maxWithdraw(Curve pool) equals min(its assets, free) from the contract formula (exact; balance binds)
+- PASS: 2026-12-05: maxDeposit equals cap minus assets (exact)
+- PASS: 2026-12-05: vat ilk line is at or under the stUSDS max debt ceiling
+- PASS: 2026-12-06: totalAssets() equals totalSupply x chi grown at str to the block (exact)
+- PASS: 2026-12-06: maxWithdraw(Curve pool) equals min(its assets, free) from the contract formula (exact; balance binds)
+- PASS: 2026-12-06: maxDeposit equals cap minus assets (exact)
+- PASS: 2026-12-06: vat ilk line is at or under the stUSDS max debt ceiling
+- PASS: 2026-12-07: totalAssets() equals totalSupply x chi grown at str to the block (exact)
+- PASS: 2026-12-07: maxWithdraw(Curve pool) equals min(its assets, free) from the contract formula (exact; balance binds)
+- PASS: 2026-12-07: maxDeposit equals cap minus assets (exact)
+- PASS: 2026-12-07: vat ilk line is at or under the stUSDS max debt ceiling
+- PASS: 2026-12-08: totalAssets() equals totalSupply x chi grown at str to the block (exact)
+- PASS: 2026-12-08: maxWithdraw(Curve pool) equals min(its assets, free) from the contract formula (exact; free binds)
+- PASS: 2026-12-08: maxDeposit equals cap minus assets (exact)
+- PASS: 2026-12-08: vat ilk line is at or under the stUSDS max debt ceiling
+- PASS: jug base is 0, so the Lockstake borrow rate is the ilk duty alone
+- PASS: no stUSDS File event in the hour after the close (no backfill risk)
+- PASS: no stUSDS Cut (loss write-down) event in the window
+- PASS: value change over the window = deposits - withdrawals + accrual, with accrual between 0 and 7 days at the window's opening rate ($729,189)
+- PASS: block 26584862: maxWithdraw(Curve pool) equals the formula's withdrawable 0.745176 USDS to the wei, with the debt leg binding
+- PASS: the USDS/stUSDS pool used for exits is in Curve's pool list
+- PASS: Curve pool coins are USDS (0) and stUSDS (1)
+- PASS: Curve prices stUSDS at the contract's own share value (stored_rates[1] = convertToAssets(1e18))
+- PASS: sUSDS maxWithdraw(Pendle SY) equals its full balance ($696,402): no utilization gate
+- PASS: DefiLlama sUSDS 2026-12-07T23:01: 3.8% vs contract APY 3.800% at block 26581498 (within 1 bp)
+- PASS: DefiLlama sUSDS 2026-12-08T23:01: 3.8% vs contract APY 3.800% at block 26588616 (within 1 bp)
+- PASS: DefiLlama stUSDS 2026-12-07T23:01: 12.26% vs contract APY 12.260% at block 26581498 (within 1 bp)
+- PASS: DefiLlama stUSDS 2026-12-08T23:01: 9.13% vs contract APY 9.130% at block 26588616 (within 1 bp)
+63/63 checks pass
