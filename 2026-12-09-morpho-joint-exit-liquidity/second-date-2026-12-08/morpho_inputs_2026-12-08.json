@@ -1,0 +1,685 @@
+{
+ "close_utc": "2026-12-08 21:00:00",
+ "close_label": "4:00 PM ET, 2026-12-08",
+ "block": 26588012,
+ "block_time_utc": "2026-12-08 20:59:59",
+ "next_block_time_utc": "2026-12-08 21:00:11",
+ "rpc_nodes": [
+  "https://gateway.tenderly.co/public/mainnet",
+  "https://eth-mainnet.public.blastapi.io"
+ ],
+ "morpho": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+ "usdc": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+ "selection_file": "morpho_api_selection_2026-12-10.json",
+ "source": {
+  "0xbeef088055857739c12cd3765f20b7679def0f51": {
+   "kind": "vault",
+   "url": "https://sourcify.dev/server/v2/contract/1/0xbeef088055857739c12cd3765f20b7679def0f51?fields=sources,compilation",
+   "match": "match",
+   "file": "lib/vault-v2/src/VaultV2.sol",
+   "contract": "lib/vault-v2/src/VaultV2.sol:VaultV2",
+   "compiler": "0.8.28+commit.7893614a",
+   "sha256": "027839cf5246abd67db755454109a751fa0683aac70f49056d271068b79201f6",
+   "exit_logic": {
+    "exit": "1bc3a7f6b43ea473ea1fcd1fa0a9b7e9a4b7c4d2dd1a75459bf30307af126ea5",
+    "withdraw": "55f6754e3d8032349806378dd7ee081b6da789b95169680223e2ce70cf92dc8b",
+    "deallocateInternal": "bbf9ec41feb3682564efc04087b3362730a42de148e5d00458134ae25a7a6939",
+    "forceDeallocate": "c662d14b91ea47a14b017c695a8b19184f7f86eb779591ad48bb197e04df6ba2"
+   }
+  },
+  "0x2b9681015a1fa2225d1fc8ae40538d3d64c58290": {
+   "kind": "adapter",
+   "url": "https://sourcify.dev/server/v2/contract/1/0x2b9681015a1fa2225d1fc8ae40538d3d64c58290?fields=sources,compilation",
+   "match": "match",
+   "file": "lib/vault-v2/src/adapters/MorphoMarketV1AdapterV2.sol",
+   "contract": "lib/vault-v2/src/adapters/MorphoMarketV1AdapterV2.sol:MorphoMarketV1AdapterV2",
+   "compiler": "0.8.28+commit.7893614a",
+   "sha256": "88f359c57e7f06a13151591744901f5dcb740ad4652a6c7267cf01dba546edcf"
+  },
+  "0x8c106eedad96553e64287a5a6839c3cc78afa3d0": {
+   "kind": "vault",
+   "url": "https://sourcify.dev/server/v2/contract/1/0x8c106eedad96553e64287a5a6839c3cc78afa3d0?fields=sources,compilation",
+   "match": "match",
+   "file": "../lib/vault-v2/src/VaultV2.sol",
+   "contract": "../lib/vault-v2/src/VaultV2.sol:VaultV2",
+   "compiler": "0.8.28+commit.7893614a",
+   "sha256": "f2d728a1f236f774067cac174daa79ae70efdccc5d092a004e3f0339bcdab8ae",
+   "exit_logic": {
+    "exit": "1bc3a7f6b43ea473ea1fcd1fa0a9b7e9a4b7c4d2dd1a75459bf30307af126ea5",
+    "withdraw": "55f6754e3d8032349806378dd7ee081b6da789b95169680223e2ce70cf92dc8b",
+    "deallocateInternal": "bbf9ec41feb3682564efc04087b3362730a42de148e5d00458134ae25a7a6939",
+    "forceDeallocate": "c662d14b91ea47a14b017c695a8b19184f7f86eb779591ad48bb197e04df6ba2"
+   }
+  },
+  "0xdf62f57ea333a842db200d4892c90f98204fa22f": {
+   "kind": "adapter",
+   "url": "https://sourcify.dev/server/v2/contract/1/0xdf62f57ea333a842db200d4892c90f98204fa22f?fields=sources,compilation",
+   "match": "match",
+   "file": "lib/vault-v2/src/adapters/MorphoMarketV1AdapterV2.sol",
+   "contract": "lib/vault-v2/src/adapters/MorphoMarketV1AdapterV2.sol:MorphoMarketV1AdapterV2",
+   "compiler": "0.8.28+commit.7893614a",
+   "sha256": "88f359c57e7f06a13151591744901f5dcb740ad4652a6c7267cf01dba546edcf"
+  }
+ },
+ "fetched": [
+  "https://coins.llama.fi/block/ethereum/1796763600",
+  "https://sourcify.dev/server/v2/contract/1/0xbeef088055857739c12cd3765f20b7679def0f51?fields=sources,compilation",
+  "https://sourcify.dev/server/v2/contract/1/0x2b9681015a1fa2225d1fc8ae40538d3d64c58290?fields=sources,compilation",
+  "https://sourcify.dev/server/v2/contract/1/0x8c106eedad96553e64287a5a6839c3cc78afa3d0?fields=sources,compilation",
+  "https://sourcify.dev/server/v2/contract/1/0xdf62f57ea333a842db200d4892c90f98204fa22f?fields=sources,compilation"
+ ],
+ "vaults": [
+  {
+   "name": "Steakhouse Prime USDC",
+   "vault": "0xbeef088055857739c12cd3765f20b7679def0f51",
+   "holder": "0x087e2aac2e2457a5107700a58543e35ff63391b4",
+   "asset": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+   "total_assets": 99725366444498,
+   "total_supply": 95698434001366771472472328,
+   "idle": 0,
+   "adapters": [
+    "0x2b9681015a1fa2225d1fc8ae40538d3d64c58290"
+   ],
+   "liquidity_adapter": "0x2b9681015a1fa2225d1fc8ae40538d3d64c58290",
+   "liquidity_data": "000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48000000000000000000000000cbb7c0000ab88b473b1f5afd9ef808440eed33bf000000000000000000000000a6d6950c9f177f1de7f7757fb33539e3ec60182a000000000000000000000000870ac11d48b15db9a138cf899d20f13f79ba00bc0000000000000000000000000000000000000000000000000bef55718ad60000",
+   "penalty": {
+    "0x2b9681015a1fa2225d1fc8ae40538d3d64c58290": 10000000000000
+   },
+   "gates": {
+    "receiveSharesGate()": "0x0000000000000000000000000000000000000000",
+    "sendSharesGate()": "0x0000000000000000000000000000000000000000",
+    "receiveAssetsGate()": "0x0000000000000000000000000000000000000000",
+    "sendAssetsGate()": "0x0000000000000000000000000000000000000000"
+   },
+   "fees": {
+    "performanceFee()": 0,
+    "managementFee()": 0
+   },
+   "holder_shares": 25933924129543820796485224,
+   "real_assets": 99725366444498,
+   "liq_market": "64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64",
+   "markets": {
+    "0x85252bb8485c99bba46fe149c7dd2aad83672640f53c630890673cf1848ba16e": {
+     "adapter": "0x2b9681015a1fa2225d1fc8ae40538d3d64c58290",
+     "irm": "0x870ac11d48b15db9a138cf899d20f13f79ba00bc",
+     "adapter_shares": 3578063381867541765,
+     "expected": 3704204109816,
+     "stored": 3704192703982
+    },
+    "0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64": {
+     "adapter": "0x2b9681015a1fa2225d1fc8ae40538d3d64c58290",
+     "irm": "0x870ac11d48b15db9a138cf899d20f13f79ba00bc",
+     "adapter_shares": 55072752155853360048,
+     "expected": 60732785192388,
+     "stored": 60732768737306
+    },
+    "0x7e585a933ffe8443c371b4f8cfeb4430f5f6a14c2f32a898c26662c67a1cb8b8": {
+     "adapter": "0x2b9681015a1fa2225d1fc8ae40538d3d64c58290",
+     "irm": "0x870ac11d48b15db9a138cf899d20f13f79ba00bc",
+     "adapter_shares": 4018845192024061381,
+     "expected": 4123012768945,
+     "stored": 4123010300267
+    },
+    "0x09dc9e7eb5d8fc54b2bc41d1135fd4e99057a580f680321faeb90c7a21e631c1": {
+     "adapter": "0x2b9681015a1fa2225d1fc8ae40538d3d64c58290",
+     "irm": "0x870ac11d48b15db9a138cf899d20f13f79ba00bc",
+     "adapter_shares": 17155129812897993,
+     "expected": 17590346846,
+     "stored": 17590336175
+    },
+    "0x3a85e619751152991742810df6ec69ce473daef99e28a64ab2340d7b7ccfee49": {
+     "adapter": "0x2b9681015a1fa2225d1fc8ae40538d3d64c58290",
+     "irm": "0x870ac11d48b15db9a138cf899d20f13f79ba00bc",
+     "adapter_shares": 17874434873926320098,
+     "expected": 20628636630301,
+     "stored": 20628618932259
+    },
+    "0x94b823e6bd8ea533b4e33fbc307faea0b307301bc48763acc4d4aa4def7636cd": {
+     "adapter": "0x2b9681015a1fa2225d1fc8ae40538d3d64c58290",
+     "irm": "0x870ac11d48b15db9a138cf899d20f13f79ba00bc",
+     "adapter_shares": 2321719945540499490,
+     "expected": 2412422569147,
+     "stored": 2412421105587
+    },
+    "0xb323495f7e4148be5643a4ea4a8221eef163e4bccfdedc2a6f4696baacbc86cc": {
+     "adapter": "0x2b9681015a1fa2225d1fc8ae40538d3d64c58290",
+     "irm": "0x870ac11d48b15db9a138cf899d20f13f79ba00bc",
+     "adapter_shares": 3045986141191175018,
+     "expected": 3516739928522,
+     "stored": 3516737015633
+    },
+    "0xbc99de6a88904cd0e69042ad6f266e63182801f030c636507c3caf590ffd84fe": {
+     "adapter": "0x2b9681015a1fa2225d1fc8ae40538d3d64c58290",
+     "irm": "0x870ac11d48b15db9a138cf899d20f13f79ba00bc",
+     "adapter_shares": 4477257895184140765,
+     "expected": 4589155558818,
+     "stored": 4589152871280
+    },
+    "0x34377fc4f617c51818e92c79df31ff270c6a91bc94ad32e367fdf59b9f4ac5dd": {
+     "adapter": "0x2b9681015a1fa2225d1fc8ae40538d3d64c58290",
+     "irm": "0x870ac11d48b15db9a138cf899d20f13f79ba00bc",
+     "adapter_shares": 801289318207983,
+     "expected": 819339715,
+     "stored": 819339218
+    }
+   }
+  },
+  {
+   "name": "Gauntlet USDC Prime",
+   "vault": "0x8c106eedad96553e64287a5a6839c3cc78afa3d0",
+   "holder": "0xf014fef41ccb703975827c8569a3f0940cfd80a4",
+   "asset": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+   "total_assets": 72739536456463,
+   "total_supply": 69586109305963796832666543,
+   "idle": 0,
+   "adapters": [
+    "0xdf62f57ea333a842db200d4892c90f98204fa22f"
+   ],
+   "liquidity_adapter": "0xdf62f57ea333a842db200d4892c90f98204fa22f",
+   "liquidity_data": "000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48000000000000000000000000cbb7c0000ab88b473b1f5afd9ef808440eed33bf000000000000000000000000a6d6950c9f177f1de7f7757fb33539e3ec60182a000000000000000000000000870ac11d48b15db9a138cf899d20f13f79ba00bc0000000000000000000000000000000000000000000000000bef55718ad60000",
+   "penalty": {
+    "0xdf62f57ea333a842db200d4892c90f98204fa22f": 100000000000000
+   },
+   "gates": {
+    "receiveSharesGate()": "0x0000000000000000000000000000000000000000",
+    "sendSharesGate()": "0x0000000000000000000000000000000000000000",
+    "receiveAssetsGate()": "0x0000000000000000000000000000000000000000",
+    "sendAssetsGate()": "0x0000000000000000000000000000000000000000"
+   },
+   "fees": {
+    "performanceFee()": 0,
+    "managementFee()": 0
+   },
+   "holder_shares": 7604672832866195419246823,
+   "real_assets": 72739536456463,
+   "liq_market": "64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64",
+   "markets": {
+    "0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64": {
+     "adapter": "0xdf62f57ea333a842db200d4892c90f98204fa22f",
+     "irm": "0x870ac11d48b15db9a138cf899d20f13f79ba00bc",
+     "adapter_shares": 32416386685742073742,
+     "expected": 35747940174247,
+     "stored": 35747930488617
+    },
+    "0x3a85e619751152991742810df6ec69ce473daef99e28a64ab2340d7b7ccfee49": {
+     "adapter": "0xdf62f57ea333a842db200d4892c90f98204fa22f",
+     "irm": "0x870ac11d48b15db9a138cf899d20f13f79ba00bc",
+     "adapter_shares": 17775683746193479333,
+     "expected": 20514669327547,
+     "stored": 20514651727281
+    },
+    "0xb323495f7e4148be5643a4ea4a8221eef163e4bccfdedc2a6f4696baacbc86cc": {
+     "adapter": "0xdf62f57ea333a842db200d4892c90f98204fa22f",
+     "irm": "0x870ac11d48b15db9a138cf899d20f13f79ba00bc",
+     "adapter_shares": 7197360990098176287,
+     "expected": 8309705166278,
+     "stored": 8309698283411
+    },
+    "0xbc99de6a88904cd0e69042ad6f266e63182801f030c636507c3caf590ffd84fe": {
+     "adapter": "0xdf62f57ea333a842db200d4892c90f98204fa22f",
+     "irm": "0x870ac11d48b15db9a138cf899d20f13f79ba00bc",
+     "adapter_shares": 1927176832160613214,
+     "expected": 1975341711195,
+     "stored": 1975340554379
+    },
+    "0x09dc9e7eb5d8fc54b2bc41d1135fd4e99057a580f680321faeb90c7a21e631c1": {
+     "adapter": "0xdf62f57ea333a842db200d4892c90f98204fa22f",
+     "irm": "0x870ac11d48b15db9a138cf899d20f13f79ba00bc",
+     "adapter_shares": 137211598179708394,
+     "expected": 140692587562,
+     "stored": 140692502215
+    },
+    "0x7e585a933ffe8443c371b4f8cfeb4430f5f6a14c2f32a898c26662c67a1cb8b8": {
+     "adapter": "0xdf62f57ea333a842db200d4892c90f98204fa22f",
+     "irm": "0x870ac11d48b15db9a138cf899d20f13f79ba00bc",
+     "adapter_shares": 3576684838315245367,
+     "expected": 3669391716837,
+     "stored": 3669389519768
+    },
+    "0x94b823e6bd8ea533b4e33fbc307faea0b307301bc48763acc4d4aa4def7636cd": {
+     "adapter": "0xdf62f57ea333a842db200d4892c90f98204fa22f",
+     "irm": "0x870ac11d48b15db9a138cf899d20f13f79ba00bc",
+     "adapter_shares": 2292244660048108621,
+     "expected": 2381795772797,
+     "stored": 2381794327818
+    }
+   }
+  }
+ ],
+ "per_vault": [
+  {
+   "vault": "Steakhouse Prime USDC",
+   "total_assets": 99725366444498,
+   "idle": 0,
+   "liquidity_market": "64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64",
+   "plain_withdraw": 40314707315702,
+   "forced_gross": 61504046502199,
+   "penalty_wad": 10000000000000,
+   "penalty_pct": 0.001,
+   "penalty_usd": 211893396,
+   "forced_net": 61503834608803,
+   "simulated_total": 61504046502199,
+   "forced_by_market": {
+    "0x85252bb8485c99bba46fe149c7dd2aad83672640f53c630890673cf1848ba16e": 889246035487,
+    "0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64": 40314707315702,
+    "0x7e585a933ffe8443c371b4f8cfeb4430f5f6a14c2f32a898c26662c67a1cb8b8": 1432754749980,
+    "0x09dc9e7eb5d8fc54b2bc41d1135fd4e99057a580f680321faeb90c7a21e631c1": 17590346846,
+    "0x3a85e619751152991742810df6ec69ce473daef99e28a64ab2340d7b7ccfee49": 12556172386817,
+    "0x94b823e6bd8ea533b4e33fbc307faea0b307301bc48763acc4d4aa4def7636cd": 1476039935202,
+    "0xb323495f7e4148be5643a4ea4a8221eef163e4bccfdedc2a6f4696baacbc86cc": 3516739928522,
+    "0xbc99de6a88904cd0e69042ad6f266e63182801f030c636507c3caf590ffd84fe": 1300483504435,
+    "0x34377fc4f617c51818e92c79df31ff270c6a91bc94ad32e367fdf59b9f4ac5dd": 312299208
+   }
+  },
+  {
+   "vault": "Gauntlet USDC Prime",
+   "total_assets": 72739536456463,
+   "idle": 0,
+   "liquidity_market": "64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64",
+   "plain_withdraw": 35747940174247,
+   "forced_gross": 56613890033537,
+   "penalty_wad": 100000000000000,
+   "penalty_pct": 0.01,
+   "penalty_usd": 2086594988,
+   "forced_net": 56611803438549,
+   "simulated_total": 56613890033537,
+   "forced_by_market": {
+    "0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64": 35747940174247,
+    "0x3a85e619751152991742810df6ec69ce473daef99e28a64ab2340d7b7ccfee49": 12556172386817,
+    "0xb323495f7e4148be5643a4ea4a8221eef163e4bccfdedc2a6f4696baacbc86cc": 4004566947208,
+    "0xbc99de6a88904cd0e69042ad6f266e63182801f030c636507c3caf590ffd84fe": 1300483504435,
+    "0x09dc9e7eb5d8fc54b2bc41d1135fd4e99057a580f680321faeb90c7a21e631c1": 95932335648,
+    "0x7e585a933ffe8443c371b4f8cfeb4430f5f6a14c2f32a898c26662c67a1cb8b8": 1432754749980,
+    "0x94b823e6bd8ea533b4e33fbc307faea0b307301bc48763acc4d4aa4def7636cd": 1476039935202
+   }
+  }
+ ],
+ "joint": {
+  "combined_assets": 172464902900961,
+  "standalone_plain_sum": 76062647489949,
+  "standalone_forced_sum": 118117936535736,
+  "plain_ceiling": 40314707315702,
+  "plain_floor": 0,
+  "forced_ceiling": 62070215509687,
+  "forced_floor": 0,
+  "shared_liquidity_market": true,
+  "double_count": 56047721026049
+ },
+ "markets": [
+  {
+   "market_id": "0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64",
+   "collateral": "cbBTC",
+   "collateral_token": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+   "oracle": "0xa6d6950c9f177f1de7f7757fb33539e3ec60182a",
+   "lltv": 0.86,
+   "supply": 249288003904510,
+   "borrow": 208973296588808,
+   "free": 40314707315702,
+   "utilization": 0.8382805964014836,
+   "last_update_utc": "2026-12-08 20:54:59",
+   "Steakhouse Prime USDC supply": 60732785192388,
+   "Gauntlet USDC Prime supply": 35747940174247,
+   "others_supply": 152807304678587,
+   "vaults_share_of_supply": 0.3870250381678214,
+   "joint_ceiling": 40314707315702,
+   "joint_floor": 0,
+   "liquidity_market_of": [
+    "Steakhouse Prime USDC",
+    "Gauntlet USDC Prime"
+   ]
+  },
+  {
+   "market_id": "0x3a85e619751152991742810df6ec69ce473daef99e28a64ab2340d7b7ccfee49",
+   "collateral": "WBTC",
+   "collateral_token": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+   "oracle": "0xdddd770badd886df3864029e4b377b5f6a2b6b83",
+   "lltv": 0.86,
+   "supply": 78703436717750,
+   "borrow": 66147264330933,
+   "free": 12556172386817,
+   "utilization": 0.8404622096510659,
+   "last_update_utc": "2026-12-08 20:44:11",
+   "Steakhouse Prime USDC supply": 20628636630301,
+   "Gauntlet USDC Prime supply": 20514669327547,
+   "others_supply": 37560166058210,
+   "vaults_share_of_supply": 0.5227633299812554,
+   "joint_ceiling": 12556172386817,
+   "joint_floor": 0,
+   "liquidity_market_of": []
+  },
+  {
+   "market_id": "0xb323495f7e4148be5643a4ea4a8221eef163e4bccfdedc2a6f4696baacbc86cc",
+   "collateral": "wstETH",
+   "collateral_token": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0",
+   "oracle": "0x48f7e36eb6b826b2df4b2e630b62cd25e89e40e2",
+   "lltv": 0.86,
+   "supply": 26287329998703,
+   "borrow": 22282763051495,
+   "free": 4004566947208,
+   "utilization": 0.8476617082295698,
+   "last_update_utc": "2026-12-08 20:44:47",
+   "Steakhouse Prime USDC supply": 3516739928522,
+   "Gauntlet USDC Prime supply": 8309705166278,
+   "others_supply": 14460894699659,
+   "vaults_share_of_supply": 0.44989108059386435,
+   "joint_ceiling": 4004566947208,
+   "joint_floor": 0,
+   "liquidity_market_of": []
+  },
+  {
+   "market_id": "0x7e585a933ffe8443c371b4f8cfeb4430f5f6a14c2f32a898c26662c67a1cb8b8",
+   "collateral": "wstETH",
+   "collateral_token": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0",
+   "oracle": "0xe087ad7fe989cf63f8383579d160a20ee7e69f9f",
+   "lltv": 0.86,
+   "supply": 9784113880683,
+   "borrow": 8351359130703,
+   "free": 1432754749980,
+   "utilization": 0.8535631568221298,
+   "last_update_utc": "2026-12-08 20:49:11",
+   "Steakhouse Prime USDC supply": 4123012768945,
+   "Gauntlet USDC Prime supply": 3669391716837,
+   "others_supply": 1991714060648,
+   "vaults_share_of_supply": 0.7964338840556336,
+   "joint_ceiling": 1432754749980,
+   "joint_floor": 0,
+   "liquidity_market_of": []
+  },
+  {
+   "market_id": "0xbc99de6a88904cd0e69042ad6f266e63182801f030c636507c3caf590ffd84fe",
+   "collateral": "cbBTC",
+   "collateral_token": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+   "oracle": "0x9f983115741d0f7f2eae07831415057ad3de34d2",
+   "lltv": 0.86,
+   "supply": 8695329079759,
+   "borrow": 7394845575324,
+   "free": 1300483504435,
+   "utilization": 0.8504388399212782,
+   "last_update_utc": "2026-12-08 20:49:11",
+   "Steakhouse Prime USDC supply": 4589155558818,
+   "Gauntlet USDC Prime supply": 1975341711195,
+   "others_supply": 2130835654100,
+   "vaults_share_of_supply": 0.7549447945495056,
+   "joint_ceiling": 1300483504435,
+   "joint_floor": 0,
+   "liquidity_market_of": []
+  },
+  {
+   "market_id": "0x94b823e6bd8ea533b4e33fbc307faea0b307301bc48763acc4d4aa4def7636cd",
+   "collateral": "WETH",
+   "collateral_token": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+   "oracle": "0x0f948cba8231db7898ef36a4212581ad7b1b4580",
+   "lltv": 0.86,
+   "supply": 10574413745134,
+   "borrow": 9098373809932,
+   "free": 1476039935202,
+   "utilization": 0.8604140171949272,
+   "last_update_utc": "2026-12-08 20:49:11",
+   "Steakhouse Prime USDC supply": 2412422569147,
+   "Gauntlet USDC Prime supply": 2381795772797,
+   "others_supply": 5780198311729,
+   "vaults_share_of_supply": 0.4533788396175761,
+   "joint_ceiling": 1476039935202,
+   "joint_floor": 0,
+   "liquidity_market_of": []
+  },
+  {
+   "market_id": "0x85252bb8485c99bba46fe149c7dd2aad83672640f53c630890673cf1848ba16e",
+   "collateral": "weETH",
+   "collateral_token": "0xcd5fe23c85820f7b72d0926fc9b05b43e359b7ee",
+   "oracle": "0xa3a7a3cefee206f9d7fe00ec3c83324ed4228411",
+   "lltv": 0.86,
+   "supply": 5349106388672,
+   "borrow": 4459860353185,
+   "free": 889246035487,
+   "utilization": 0.8337580203358473,
+   "last_update_utc": "2026-12-08 20:03:11",
+   "Steakhouse Prime USDC supply": 3704204109816,
+   "Gauntlet USDC Prime supply": 0,
+   "others_supply": 1644913684690,
+   "vaults_share_of_supply": 0.6924881344342871,
+   "joint_ceiling": 889246035487,
+   "joint_floor": 0,
+   "liquidity_market_of": []
+  },
+  {
+   "market_id": "0x09dc9e7eb5d8fc54b2bc41d1135fd4e99057a580f680321faeb90c7a21e631c1",
+   "collateral": "WBTC",
+   "collateral_token": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+   "oracle": "0xf1561bc4b3d1ba49053986fb9ee88d4fe22d0cf4",
+   "lltv": 0.86,
+   "supply": 669613887100,
+   "borrow": 573681551452,
+   "free": 95932335648,
+   "utilization": 0.8567348475052258,
+   "last_update_utc": "2026-12-08 20:49:11",
+   "Steakhouse Prime USDC supply": 17590346846,
+   "Gauntlet USDC Prime supply": 140692587562,
+   "others_supply": 511331048710,
+   "vaults_share_of_supply": 0.23637926488576852,
+   "joint_ceiling": 95932335648,
+   "joint_floor": 0,
+   "liquidity_market_of": []
+  },
+  {
+   "market_id": "0x34377fc4f617c51818e92c79df31ff270c6a91bc94ad32e367fdf59b9f4ac5dd",
+   "collateral": "weETH",
+   "collateral_token": "0xcd5fe23c85820f7b72d0926fc9b05b43e359b7ee",
+   "oracle": "0xa3a7a3cefee206f9d7fe00ec3c83324ed4228411",
+   "lltv": 0.77,
+   "supply": 3206947542,
+   "borrow": 2894648334,
+   "free": 312299208,
+   "utilization": 0.9026179243938502,
+   "last_update_utc": "2026-12-08 20:49:11",
+   "Steakhouse Prime USDC supply": 819339715,
+   "Gauntlet USDC Prime supply": 0,
+   "others_supply": 2387608324,
+   "vaults_share_of_supply": 0.25548881210854557,
+   "joint_ceiling": 312299208,
+   "joint_floor": 0,
+   "liquidity_market_of": []
+  }
+ ],
+ "selection_reread": {
+  "Steakhouse USDC": 52915259250371,
+  "Gauntlet USDC Prime": 14872272883719,
+  "Smokehouse USDC": 9785386584760,
+  "Hakutora USDC": 10905985389541,
+  "Vault Bridge USDC": 10334746042093,
+  "Steakhouse High Yield USDC": 38232757713673,
+  "Wintermute USDC Select": 32000236655695,
+  "RockawayX USDC Yield": 31478460410779,
+  "Gauntlet USDC Frontier": 21640092217984,
+  "KPK USDC Yield": 19581876522468,
+  "KPK USDC Prime": 20580660657028,
+  "Steakhouse Confidential Prime USDC": 18046552488635,
+  "Pendle Ecosystem USDC": 16794215628950,
+  "3F x Steakhouse USDC": 15862145737832,
+  "Huma USDC Main": 12518893039841,
+  "RockawayX Confidential RWA USDC": 12325476498952,
+  "Waterline Reservoir USDC": 11039795180209
+ },
+ "checks": [
+  {
+   "check": "close block 26588012 is the last at or before 21:00 UTC (mined 20:59:59, next block 21:00:11)",
+   "pass": true
+  },
+  {
+   "check": "Steakhouse Prime USDC: adapter 0x2b9681015a1fa2225d1fc8ae40538d3d64c58290 reports parentVault = the vault and morpho = Morpho Market V1",
+   "pass": true
+  },
+  {
+   "check": "Gauntlet USDC Prime: adapter 0xdf62f57ea333a842db200d4892c90f98204fa22f reports parentVault = the vault and morpho = Morpho Market V1",
+   "pass": true
+  },
+  {
+   "check": "Steakhouse Prime USDC: asset() is USDC",
+   "pass": true
+  },
+  {
+   "check": "Steakhouse Prime USDC: all four gates read address(0), so no gate can block a withdraw",
+   "pass": true
+  },
+  {
+   "check": "Steakhouse Prime USDC: every market supplied lends USDC through the adapter's IRM",
+   "pass": true
+  },
+  {
+   "check": "Steakhouse Prime USDC: adapter supplyShares equal Morpho's own position ledger in all 9 markets",
+   "pass": true
+  },
+  {
+   "check": "Steakhouse Prime USDC: sum of expectedSupplyAssets equals adapter realAssets()",
+   "pass": true
+  },
+  {
+   "check": "Steakhouse Prime USDC: totalAssets() is within 0.01% of idle + realAssets (0.00 ppm)",
+   "pass": true
+  },
+  {
+   "check": "Steakhouse Prime USDC: supply on stored market totals is within 1 bp of expectedSupplyAssets (max 3.08 ppm)",
+   "pass": true
+  },
+  {
+   "check": "Steakhouse Prime USDC: liquidityData() decodes to exactly one of its markets (64d65c9a)",
+   "pass": true
+  },
+  {
+   "check": "Gauntlet USDC Prime: asset() is USDC",
+   "pass": true
+  },
+  {
+   "check": "Gauntlet USDC Prime: all four gates read address(0), so no gate can block a withdraw",
+   "pass": true
+  },
+  {
+   "check": "Gauntlet USDC Prime: every market supplied lends USDC through the adapter's IRM",
+   "pass": true
+  },
+  {
+   "check": "Gauntlet USDC Prime: adapter supplyShares equal Morpho's own position ledger in all 7 markets",
+   "pass": true
+  },
+  {
+   "check": "Gauntlet USDC Prime: sum of expectedSupplyAssets equals adapter realAssets()",
+   "pass": true
+  },
+  {
+   "check": "Gauntlet USDC Prime: totalAssets() is within 0.01% of idle + realAssets (0.00 ppm)",
+   "pass": true
+  },
+  {
+   "check": "Gauntlet USDC Prime: supply on stored market totals is within 1 bp of expectedSupplyAssets (max 0.86 ppm)",
+   "pass": true
+  },
+  {
+   "check": "Gauntlet USDC Prime: liquidityData() decodes to exactly one of its markets (64d65c9a)",
+   "pass": true
+  },
+  {
+   "check": "Steakhouse Prime USDC: Sourcify match match; exit() deallocates only from liquidityAdapter/liquidityData, forceDeallocate has no role check and charges assets x penalty",
+   "pass": true
+  },
+  {
+   "check": "Steakhouse Prime USDC: adapter Sourcify match match",
+   "pass": true
+  },
+  {
+   "check": "Gauntlet USDC Prime: Sourcify match match; exit() deallocates only from liquidityAdapter/liquidityData, forceDeallocate has no role check and charges assets x penalty",
+   "pass": true
+  },
+  {
+   "check": "Gauntlet USDC Prime: adapter Sourcify match match",
+   "pass": true
+  },
+  {
+   "check": "both vaults' exit(), withdraw(), deallocateInternal() and forceDeallocate() are identical code (comments and whitespace stripped), and both adapters were compiled from the same source file",
+   "pass": true
+  },
+  {
+   "check": "Steakhouse Prime USDC: forceDeallocate in weETH 85252bb8 succeeds at 889,246.035487 USDC and reverts 1 unit above (execution reverted: insufficient liquidi)",
+   "pass": true
+  },
+  {
+   "check": "Steakhouse Prime USDC: forceDeallocate in cbBTC 64d65c9a succeeds at 40,314,707.315702 USDC and reverts 1 unit above (execution reverted: insufficient liquidi)",
+   "pass": true
+  },
+  {
+   "check": "Steakhouse Prime USDC: forceDeallocate in wstETH 7e585a93 succeeds at 1,432,754.749980 USDC and reverts 1 unit above (execution reverted: insufficient liquidi)",
+   "pass": true
+  },
+  {
+   "check": "Steakhouse Prime USDC: forceDeallocate in WBTC 09dc9e7e succeeds at 17,590.346846 USDC and reverts 1 unit above (execution reverted: panic: arithmetic un)",
+   "pass": true
+  },
+  {
+   "check": "Steakhouse Prime USDC: forceDeallocate in WBTC 3a85e619 succeeds at 12,556,172.386817 USDC and reverts 1 unit above (execution reverted: insufficient liquidi)",
+   "pass": true
+  },
+  {
+   "check": "Steakhouse Prime USDC: forceDeallocate in WETH 94b823e6 succeeds at 1,476,039.935202 USDC and reverts 1 unit above (execution reverted: insufficient liquidi)",
+   "pass": true
+  },
+  {
+   "check": "Steakhouse Prime USDC: forceDeallocate in wstETH b323495f succeeds at 3,516,739.928522 USDC and reverts 1 unit above (execution reverted: panic: arithmetic un)",
+   "pass": true
+  },
+  {
+   "check": "Steakhouse Prime USDC: forceDeallocate in cbBTC bc99de6a succeeds at 1,300,483.504435 USDC and reverts 1 unit above (execution reverted: insufficient liquidi)",
+   "pass": true
+  },
+  {
+   "check": "Steakhouse Prime USDC: forceDeallocate in weETH 34377fc4 succeeds at 312.299208 USDC and reverts 1 unit above (execution reverted: insufficient liquidi)",
+   "pass": true
+  },
+  {
+   "check": "Steakhouse Prime USDC: simulated amounts sum to the forced-exit figure $61.50M",
+   "pass": true
+  },
+  {
+   "check": "Gauntlet USDC Prime: forceDeallocate in cbBTC 64d65c9a succeeds at 35,747,940.174247 USDC and reverts 1 unit above (execution reverted: panic: arithmetic un)",
+   "pass": true
+  },
+  {
+   "check": "Gauntlet USDC Prime: forceDeallocate in WBTC 3a85e619 succeeds at 12,556,172.386817 USDC and reverts 1 unit above (execution reverted: insufficient liquidi)",
+   "pass": true
+  },
+  {
+   "check": "Gauntlet USDC Prime: forceDeallocate in wstETH b323495f succeeds at 4,004,566.947208 USDC and reverts 1 unit above (execution reverted: insufficient liquidi)",
+   "pass": true
+  },
+  {
+   "check": "Gauntlet USDC Prime: forceDeallocate in cbBTC bc99de6a succeeds at 1,300,483.504435 USDC and reverts 1 unit above (execution reverted: insufficient liquidi)",
+   "pass": true
+  },
+  {
+   "check": "Gauntlet USDC Prime: forceDeallocate in WBTC 09dc9e7e succeeds at 95,932.335648 USDC and reverts 1 unit above (execution reverted: insufficient liquidi)",
+   "pass": true
+  },
+  {
+   "check": "Gauntlet USDC Prime: forceDeallocate in wstETH 7e585a93 succeeds at 1,432,754.749980 USDC and reverts 1 unit above (execution reverted: insufficient liquidi)",
+   "pass": true
+  },
+  {
+   "check": "Gauntlet USDC Prime: forceDeallocate in WETH 94b823e6 succeeds at 1,476,039.935202 USDC and reverts 1 unit above (execution reverted: insufficient liquidi)",
+   "pass": true
+  },
+  {
+   "check": "Gauntlet USDC Prime: simulated amounts sum to the forced-exit figure $56.61M",
+   "pass": true
+  },
+  {
+   "check": "selection: both vaults hold more than every other listed USDC vault in the API pull at the block (next: Steakhouse USDC $52.92M, 17 re-read)",
+   "pass": true
+  },
+  {
+   "check": "table: joint ceiling = idle + sum of per-market ceilings, on the rounded figures (within $0.01M per row)",
+   "pass": true
+  },
+  {
+   "check": "table: double count = standalone sum minus joint ceiling",
+   "pass": true
+  }
+ ]
+}

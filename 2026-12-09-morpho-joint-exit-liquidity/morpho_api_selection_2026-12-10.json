@@ -1,0 +1,1314 @@
+{
+ "source": "https://api.morpho.org/graphql",
+ "note": "live API state at pull time; selection and simulation holders only, no figure uses it",
+ "pulls": {
+  "v1_usdc_vaults": {
+   "query": "{ vaults(first: 40, orderBy: TotalAssetsUsd, orderDirection: Desc, where: { chainId_in: [1], assetSymbol_in: [\"USDC\"] }) { items { address name listed state { totalAssetsUsd } } } }",
+   "pulled_utc": "2026-12-10 02:10:38",
+   "response": {
+    "data": {
+     "vaults": {
+      "items": [
+       {
+        "address": "0x55555815a5595991C3A0Ff119B59AEF6C8B55555",
+        "name": "Adpend USDC",
+        "listed": false,
+        "state": {
+         "totalAssetsUsd": 1858227431.3679407
+        }
+       },
+       {
+        "address": "0x94643e86aa5E38DDAc6c7791C1297f4E40cD96c1",
+        "name": "1337 USDC",
+        "listed": false,
+        "state": {
+         "totalAssetsUsd": 991335163.9238875
+        }
+       },
+       {
+        "address": "0xBEEF01735c132Ada46AA9aA4c54623cAA92A64CB",
+        "name": "Steakhouse USDC",
+        "listed": true,
+        "state": {
+         "totalAssetsUsd": 52579531.37055475
+        }
+       },
+       {
+        "address": "0xdd0f28e19C1780eb6396170735D45153D261490d",
+        "name": "Gauntlet USDC Prime",
+        "listed": true,
+        "state": {
+         "totalAssetsUsd": 14884243.306779096
+        }
+       },
+       {
+        "address": "0xBEeFFF209270748ddd194831b3fa287a5386f5bC",
+        "name": "Smokehouse USDC",
+        "listed": true,
+        "state": {
+         "totalAssetsUsd": 11052716.000867497
+        }
+       },
+       {
+        "address": "0x974c8FBf4fd795F66B85B73ebC988A51F1A040a9",
+        "name": "Hakutora USDC",
+        "listed": true,
+        "state": {
+         "totalAssetsUsd": 10905670.092298487
+        }
+       },
+       {
+        "address": "0xBEefb9f61CC44895d8AEc381373555a64191A9c4",
+        "name": "Vault Bridge USDC",
+        "listed": true,
+        "state": {
+         "totalAssetsUsd": 10610762.005186787
+        }
+       },
+       {
+        "address": "0x0B6C8ef0DE1Be5ed1B59E6e7a67fB9442FB9E49C",
+        "name": "Duplicated Key",
+        "listed": false,
+        "state": {
+         "totalAssetsUsd": 8394856.1725021
+        }
+       },
+       {
+        "address": "0xA8875aaeBc4f830524e35d57F9772FfAcbdD6C45",
+        "name": "Gauntlet USDC RWA",
+        "listed": true,
+        "state": {
+         "totalAssetsUsd": 6267877.525828741
+        }
+       },
+       {
+        "address": "0x4Ff4186188f8406917293A9e01A1ca16d3cf9E59",
+        "name": "SwissBorg Morpho USDC",
+        "listed": true,
+        "state": {
+         "totalAssetsUsd": 6009512.952097724
+        }
+       },
+       {
+        "address": "0x1265a81d42d513Df40d0031f8f2e1346954d665a",
+        "name": "MEV Capital Elixir USDC",
+        "listed": false,
+        "state": {
+         "totalAssetsUsd": 5058852.298417119
+        }
+       },
+       {
+        "address": "0x214B47C50057eFaa7adc1B1C2608C3751Cd77D78",
+        "name": "Apostro Resolv USDC",
+        "listed": false,
+        "state": {
+         "totalAssetsUsd": 3925851.1272413726
+        }
+       },
+       {
+        "address": "0x8eB67A509616cd6A7c1B3c8C21D48FF57df3d458",
+        "name": "Gauntlet USDC Core",
+        "listed": true,
+        "state": {
+         "totalAssetsUsd": 3532127.0929930313
+        }
+       },
+       {
+        "address": "0x9B5E92fd227876b4C07a8c02367E2CB23c639DfA",
+        "name": "Clearstar Yield USDC",
+        "listed": false,
+        "state": {
+         "totalAssetsUsd": 3103820.4024652513
+        }
+       },
+       {
+        "address": "0xc582F04d8a82795aa2Ff9c8bb4c1c889fe7b754e",
+        "name": "Gauntlet USDC Frontier",
+        "listed": false,
+        "state": {
+         "totalAssetsUsd": 1911443.7719652874
+        }
+       },
+       {
+        "address": "0xF9bdDd4A9b3A45f980e11fDDE96e16364dDBEc49",
+        "name": "Yearn OG USDC",
+        "listed": true,
+        "state": {
+         "totalAssetsUsd": 1896127.2018618062
+        }
+       },
+       {
+        "address": "0xd63070114470f685b75B74D60EEc7c1113d33a3D",
+        "name": " Usual Boosted USDC",
+        "listed": true,
+        "state": {
+         "totalAssetsUsd": 1764743.4200115434
+        }
+       },
+       {
+        "address": "0xbEeFCe6c76C7D7A8066562Fe9FF0e343a52dD92F",
+        "name": "Safe x Steakhouse USDC",
+        "listed": false,
+        "state": {
+         "totalAssetsUsd": 1628278.7128835015
+        }
+       },
+       {
+        "address": "0xbEEf390D2e65d6E43A67875106d4A48f700F2832",
+        "name": "Safe x Smokehouse USDC",
+        "listed": false,
+        "state": {
+         "totalAssetsUsd": 1396037.1835985088
+        }
+       },
+       {
+        "address": "0x62fE596d59fB077c2Df736dF212E0AFfb522dC78",
+        "name": "Clearstar USDC Reactor",
+        "listed": true,
+        "state": {
+         "totalAssetsUsd": 1111713.3660030498
+        }
+       },
+       {
+        "address": "0xbeEf96B330ef1Fe7Ebe41eCe0Bd4a41A94Bc03DC",
+        "name": "Cronos USDC",
+        "listed": true,
+        "state": {
+         "totalAssetsUsd": 1096998.0775601862
+        }
+       },
+       {
+        "address": "0x132E6C9C33A62D7727cd359b1f51e5B566E485Eb",
+        "name": "Resolv USDC",
+        "listed": false,
+        "state": {
+         "totalAssetsUsd": 1030826.6845516101
+        }
+       },
+       {
+        "address": "0x5B8b9FA8e4145eE06025F642cAdB1B47e5F39F04",
+        "name": "OUSD Vault V1",
+        "listed": false,
+        "state": {
+         "totalAssetsUsd": 836191.8744503865
+        }
+       },
+       {
+        "address": "0xca7c196f00e04A5e1c71B91476d0d58f82499734",
+        "name": "Tanken USDC",
+        "listed": false,
+        "state": {
+         "totalAssetsUsd": 781338.6482141169
+        }
+       },
+       {
+        "address": "0x62578B2C9676E951c476d77406f8914e5446b661",
+        "name": "Hybrid Tandem Propulsion USDC",
+        "listed": false,
+        "state": {
+         "totalAssetsUsd": 614996.0886351569
+        }
+       },
+       {
+        "address": "0x777791C4d6DC2CE140D00D2828a7C93503c67777",
+        "name": "Hyperithm USDC Apex",
+        "listed": true,
+        "state": {
+         "totalAssetsUsd": 478897.6272535949
+        }
+       },
+       {
+        "address": "0xbeEF346d7099865208Ff331e4f648f4154DDAa05",
+        "name": "Waterline Reservoir USDC",
+        "listed": true,
+        "state": {
+         "totalAssetsUsd": 414780.5616595221
+        }
+       },
+       {
+        "address": "0x5b56F90340dBAa6a8693DADb141D620f0e154fE6",
+        "name": "Avantgarde USDC Core",
+        "listed": false,
+        "state": {
+         "totalAssetsUsd": 343126.8384491912
+        }
+       },
+       {
+        "address": "0x4F2ba48FaF0bA42c4E4b7871d3861418c83aE568",
+        "name": "SovaBase USDC",
+        "listed": false,
+        "state": {
+         "totalAssetsUsd": 292981.25289510377
+        }
+       },
+       {
+        "address": "0xf29ce940178C8794802fB48a6c1B2EdDdAC96431",
+        "name": "Lulo USDC",
+        "listed": false,
+        "state": {
+         "totalAssetsUsd": 283698.86740792915
+        }
+       },
+       {
+        "address": "0x68Aea7b82Df6CcdF76235D46445Ed83f85F845A3",
+        "name": "Yearn USDC",
+        "listed": true,
+        "state": {
+         "totalAssetsUsd": 229526.03533953312
+        }
+       },
+       {
+        "address": "0xb0f05E4De970A1aaf77f8C2F823953a367504BA9",
+        "name": "Hawkwood",
+        "listed": false,
+        "state": {
+         "totalAssetsUsd": 188305.36152850656
+        }
+       },
+       {
+        "address": "0xef0B6b77E014A9EB897b56466ea53175E14B9F34",
+        "name": "YLV USDC",
+        "listed": false,
+        "state": {
+         "totalAssetsUsd": 141986.766081264
+        }
+       },
+       {
+        "address": "0x6C26793c7F1e2785c09b460676e797b716f0Bc8E",
+        "name": "Keyrock USDC",
+        "listed": false,
+        "state": {
+         "totalAssetsUsd": 62424.808758836414
+        }
+       },
+       {
+        "address": "0xBEeF1f5Bd88285E5B239B6AAcb991d38ccA23Ac9",
+        "name": "Waterline infiniFi USDC",
+        "listed": true,
+        "state": {
+         "totalAssetsUsd": 57450.31875440162
+        }
+       },
+       {
+        "address": "0x1E2aAaDcF528b9cC08F43d4fd7db488cE89F5741",
+        "name": "9Summits USDC",
+        "listed": false,
+        "state": {
+         "totalAssetsUsd": 54438.46638382634
+        }
+       },
+       {
+        "address": "0x7204B7Dbf9412567835633B6F00C3Edc3a8D6330",
+        "name": "Coinshift USDC",
+        "listed": false,
+        "state": {
+         "totalAssetsUsd": 43605.67725601495
+        }
+       },
+       {
+        "address": "0xe108fbc04852B5df72f9E44d7C29F47e7A993aDd",
+        "name": " kpk USDC Prime",
+        "listed": false,
+        "state": {
+         "totalAssetsUsd": 31559.03620208539
+        }
+       },
+       {
+        "address": "0xcB82e29930835A937429D4BCAD0a6fa6636755D7",
+        "name": "Adpend",
+        "listed": false,
+        "state": {
+         "totalAssetsUsd": 28733.79323541573
+        }
+       },
+       {
+        "address": "0xf2e50b4b4254Db03683d2773bC784c546F0a25d9",
+        "name": "Zircuit Finance USDC on Etheruem",
+        "listed": false,
+        "state": {
+         "totalAssetsUsd": 25539.72225194698
+        }
+       }
+      ]
+     }
+    },
+    "extensions": {
+     "complexity": 2600,
+     "maximumComplexity": 1000000,
+     "warnings": [
+      {
+       "type": "DEPRECATED_FIELD",
+       "field": "Query.vaults",
+       "path": "vaults",
+       "message": "GraphQL API retirement",
+       "replacement": "N/A",
+       "deprecatedAt": "2026-11-19",
+       "removalAt": "2027-01-31"
+      },
+      {
+       "type": "DEPRECATED_FIELD",
+       "field": "PaginatedMetaMorphos.items",
+       "path": "vaults.items",
+       "message": "GraphQL API retirement",
+       "replacement": "N/A",
+       "deprecatedAt": "2026-11-19",
+       "removalAt": "2027-01-31"
+      },
+      {
+       "type": "DEPRECATED_FIELD",
+       "field": "Vault.address",
+       "path": "vaults.items.address",
+       "message": "GraphQL API retirement",
+       "replacement": "GET /v0/vaults-v1/{vault-selector}",
+       "deprecatedAt": "2026-11-19",
+       "removalAt": "2027-01-31"
+      },
+      {
+       "type": "DEPRECATED_FIELD",
+       "field": "Vault.name",
+       "path": "vaults.items.name",
+       "message": "GraphQL API retirement",
+       "replacement": "GET /v0/vaults-v1/{vault-selector}",
+       "deprecatedAt": "2026-11-19",
+       "removalAt": "2027-01-31"
+      },
+      {
+       "type": "DEPRECATED_FIELD",
+       "field": "Vault.listed",
+       "path": "vaults.items.listed",
+       "message": "GraphQL API retirement",
+       "replacement": "N/A",
+       "deprecatedAt": "2026-11-19",
+       "removalAt": "2027-01-31"
+      },
+      {
+       "type": "DEPRECATED_FIELD",
+       "field": "Vault.state",
+       "path": "vaults.items.state",
+       "message": "GraphQL API retirement",
+       "replacement": "GET /v0/vaults-v1/{vault-selector}/state",
+       "deprecatedAt": "2026-11-19",
+       "removalAt": "2027-01-31"
+      },
+      {
+       "type": "DEPRECATED_FIELD",
+       "field": "VaultState.totalAssetsUsd",
+       "path": "vaults.items.state.totalAssetsUsd",
+       "message": "GraphQL API retirement",
+       "replacement": "N/A",
+       "deprecatedAt": "2026-11-19",
+       "removalAt": "2027-01-31"
+      }
+     ]
+    }
+   }
+  },
+  "v2_vaults": {
+   "query": "{ vaultV2s(first: 60, orderBy: TotalAssetsUsd, orderDirection: Desc, where: { chainId_in: [1] }) { items { address name listed totalAssetsUsd asset { symbol address } } } }",
+   "pulled_utc": "2026-12-10 02:10:39",
+   "response": {
+    "data": {
+     "vaultV2s": {
+      "items": [
+       {
+        "address": "0xFC8C624B6080a0a780583799f2A862DE936F6E22",
+        "name": "Sentora x Spark RLUSD",
+        "listed": true,
+        "totalAssetsUsd": 500009944.8192702,
+        "asset": {
+         "symbol": "RLUSD",
+         "address": "0x8292Bb45bf1Ee4d140127049757C2E0fF06317eD"
+        }
+       },
+       {
+        "address": "0xb576765fB15505433aF24FEe2c0325895C559FB2",
+        "name": "Paypal USD Main",
+        "listed": true,
+        "totalAssetsUsd": 319677148.86761373,
+        "asset": {
+         "symbol": "PYUSD",
+         "address": "0x6c3ea9036406852006290770BEdFcAbA0e23A0e8"
+        }
+       },
+       {
+        "address": "0x6dC58a0FdfC8D694e571DC59B9A52EEEa780E6bf",
+        "name": "Sentora RLUSD Main",
+        "listed": true,
+        "totalAssetsUsd": 246271622.84342852,
+        "asset": {
+         "symbol": "RLUSD",
+         "address": "0x8292Bb45bf1Ee4d140127049757C2E0fF06317eD"
+        }
+       },
+       {
+        "address": "0xbeef0C075Da5D01112AE5cF34d257074fB5DDB2f",
+        "name": "Steakhouse Prime EURCV",
+        "listed": true,
+        "totalAssetsUsd": 162733262.35609016,
+        "asset": {
+         "symbol": "EURCV",
+         "address": "0x5F7827FDeb7c20b443265Fc2F40845B715385Ff2"
+        }
+       },
+       {
+        "address": "0xbeef088055857739C12CD3765F20b7679Def0f51",
+        "name": "Steakhouse Prime USDC",
+        "listed": true,
+        "totalAssetsUsd": 102549168.66858593,
+        "asset": {
+         "symbol": "USDC",
+         "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        }
+       },
+       {
+        "address": "0xC21b08C16458202593D4D9B26b9984Ee67b38BbD",
+        "name": "Sentora PRIME Main",
+        "listed": true,
+        "totalAssetsUsd": 97882299.11779928,
+        "asset": {
+         "symbol": "PYUSD",
+         "address": "0x6c3ea9036406852006290770BEdFcAbA0e23A0e8"
+        }
+       },
+       {
+        "address": "0x8381a156958711E230f325428B5eb4b6555C75D9",
+        "name": "Sentora Huma PST Main",
+        "listed": true,
+        "totalAssetsUsd": 77255569.80466522,
+        "asset": {
+         "symbol": "PYUSD",
+         "address": "0x6c3ea9036406852006290770BEdFcAbA0e23A0e8"
+        }
+       },
+       {
+        "address": "0x8c106EEDAd96553e64287A5A6839c3Cc78afA3D0",
+        "name": "Gauntlet USDC Prime",
+        "listed": true,
+        "totalAssetsUsd": 72842866.68865524,
+        "asset": {
+         "symbol": "USDC",
+         "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        }
+       },
+       {
+        "address": "0xbeef003C68896c7D2c3c60d363e8d71a49Ab2bf9",
+        "name": "Steakhouse Prime USDT",
+        "listed": true,
+        "totalAssetsUsd": 54944454.06166154,
+        "asset": {
+         "symbol": "USDT",
+         "address": "0xdAC17F958D2ee523a2206206994597C13D831ec7"
+        }
+       },
+       {
+        "address": "0xbeeff2C5bF38f90e3482a8b19F12E5a6D2FCa757",
+        "name": "Steakhouse High Yield USDC",
+        "listed": true,
+        "totalAssetsUsd": 38025303.362019,
+        "asset": {
+         "symbol": "USDC",
+         "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        }
+       },
+       {
+        "address": "0xA2EAaD0D586cF9FD73bb2c09cF6A7E3e187D68cd",
+        "name": "Wintermute USDC Select",
+        "listed": true,
+        "totalAssetsUsd": 32203950.850103926,
+        "asset": {
+         "symbol": "USDC",
+         "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        }
+       },
+       {
+        "address": "0xE0181090c22579B6A217f1522cbf8c9f1F0C1965",
+        "name": "RockawayX USDC Yield",
+        "listed": true,
+        "totalAssetsUsd": 31289464.34970773,
+        "asset": {
+         "symbol": "USDC",
+         "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        }
+       },
+       {
+        "address": "0xde6c23E561F3e55846207EC45A91b777e0F7C889",
+        "name": "Trezor Steakhouse USDC Prime",
+        "listed": false,
+        "totalAssetsUsd": 27036024.76618496,
+        "asset": {
+         "symbol": "USDC",
+         "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        }
+       },
+       {
+        "address": "0xbeef0046fcab1dE47E41fB75BB3dC4Dfc94108E3",
+        "name": "Steakhouse Prime ETH",
+        "listed": true,
+        "totalAssetsUsd": 21580922.529187407,
+        "asset": {
+         "symbol": "WETH",
+         "address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+        }
+       },
+       {
+        "address": "0x23f5E9c35820f4baB695Ac1F19c203cC3f8e1e11",
+        "name": "sky.money USDT Savings",
+        "listed": true,
+        "totalAssetsUsd": 21461207.78376569,
+        "asset": {
+         "symbol": "USDT",
+         "address": "0xdAC17F958D2ee523a2206206994597C13D831ec7"
+        }
+       },
+       {
+        "address": "0x9a1D6bd5b8642C41F25e0958129B85f8E1176F3e",
+        "name": "Gauntlet USDC Frontier",
+        "listed": true,
+        "totalAssetsUsd": 20682998.41757357,
+        "asset": {
+         "symbol": "USDC",
+         "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        }
+       },
+       {
+        "address": "0xD5cCe260E7a755DDf0Fb9cdF06443d593AaeaA13",
+        "name": "KPK USDC Yield",
+        "listed": true,
+        "totalAssetsUsd": 20214490.037199695,
+        "asset": {
+         "symbol": "USDC",
+         "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        }
+       },
+       {
+        "address": "0x4Ef53d2cAa51C447fdFEEedee8F07FD1962C9ee6",
+        "name": "KPK USDC Prime",
+        "listed": true,
+        "totalAssetsUsd": 19595163.93917014,
+        "asset": {
+         "symbol": "USDC",
+         "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        }
+       },
+       {
+        "address": "0xbEEF00A59B577423653A1526c7009bdE103F542B",
+        "name": "Steakhouse Confidential Prime USDC",
+        "listed": true,
+        "totalAssetsUsd": 17968944.3661211,
+        "asset": {
+         "symbol": "USDC",
+         "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        }
+       },
+       {
+        "address": "0xE15fcC81118895b67b6647BBd393182dF44E11E0",
+        "name": "sky.money USDS Flagship",
+        "listed": true,
+        "totalAssetsUsd": 16738703.422443189,
+        "asset": {
+         "symbol": "USDS",
+         "address": "0xdC035D45d973E3EC169d2276DDab16f1e407384F"
+        }
+       },
+       {
+        "address": "0x55C1B6e461a6334B567bAF0FEb5D728715446f05",
+        "name": "Pendle Ecosystem USDC",
+        "listed": true,
+        "totalAssetsUsd": 16577676.69311508,
+        "asset": {
+         "symbol": "USDC",
+         "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        }
+       },
+       {
+        "address": "0xBEEf3f3A04e28895f3D5163d910474901981183D",
+        "name": "3F x Steakhouse USDC",
+        "listed": true,
+        "totalAssetsUsd": 15862621.027922895,
+        "asset": {
+         "symbol": "USDC",
+         "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        }
+       },
+       {
+        "address": "0xE4DB1c5A1B709CE4d2adA6985D9D506e58F73829",
+        "name": "Trezor Steakhouse USDT Prime",
+        "listed": false,
+        "totalAssetsUsd": 15814905.23500098,
+        "asset": {
+         "symbol": "USDT",
+         "address": "0xdAC17F958D2ee523a2206206994597C13D831ec7"
+        }
+       },
+       {
+        "address": "0x43fCd85E8D9D003D515f886891B7C742AC9f92da",
+        "name": "Gauntlet WETH Prime",
+        "listed": true,
+        "totalAssetsUsd": 13185375.011890305,
+        "asset": {
+         "symbol": "WETH",
+         "address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+        }
+       },
+       {
+        "address": "0x8aC91877b93330f52b2979a31a4879506021475c",
+        "name": "Huma USDC Main",
+        "listed": true,
+        "totalAssetsUsd": 12519587.54117636,
+        "asset": {
+         "symbol": "USDC",
+         "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        }
+       },
+       {
+        "address": "0xb48C056C5608bA2Ee4cD94AF2bF4b1F25295Bd7e",
+        "name": "Flowdesk Confidential High Yield USDT",
+        "listed": true,
+        "totalAssetsUsd": 12250505.771375582,
+        "asset": {
+         "symbol": "USDT",
+         "address": "0xdAC17F958D2ee523a2206206994597C13D831ec7"
+        }
+       },
+       {
+        "address": "0xc207d3f66537D7F66456808379A0E560cF20Da36",
+        "name": "RockawayX Confidential RWA USDC",
+        "listed": true,
+        "totalAssetsUsd": 12189786.292028623,
+        "asset": {
+         "symbol": "USDC",
+         "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        }
+       },
+       {
+        "address": "0x62F01b1Cc2fe558FEc938378e6BcC42677221674",
+        "name": "msETH Vault",
+        "listed": false,
+        "totalAssetsUsd": 11761540.800876267,
+        "asset": {
+         "symbol": "msETH",
+         "address": "0x64351fC9810aDAd17A690E4e1717Df5e7e085160"
+        }
+       },
+       {
+        "address": "0xBEeFF047C03714965a54b671A37C18beF6b96210",
+        "name": "Waterline Reservoir USDC",
+        "listed": true,
+        "totalAssetsUsd": 10708590.972014964,
+        "asset": {
+         "symbol": "USDC",
+         "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        }
+       },
+       {
+        "address": "0x5dbf760b4fd0cDdDe0366b33aEb338b2A6d77725",
+        "name": "KPK ETH Yield",
+        "listed": true,
+        "totalAssetsUsd": 9384225.484295791,
+        "asset": {
+         "symbol": "WETH",
+         "address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+        }
+       },
+       {
+        "address": "0x500aE64100D7DbDb640531085C2F5d40cDC8930D",
+        "name": "Wintermute USDT Select",
+        "listed": true,
+        "totalAssetsUsd": 9162133.112268243,
+        "asset": {
+         "symbol": "USDT",
+         "address": "0xdAC17F958D2ee523a2206206994597C13D831ec7"
+        }
+       },
+       {
+        "address": "0x71ffB6a81786eC285D429d531Cf655107B9D878d",
+        "name": "Galaxy USDT Quality",
+        "listed": true,
+        "totalAssetsUsd": 8872300.634556215,
+        "asset": {
+         "symbol": "USDT",
+         "address": "0xdAC17F958D2ee523a2206206994597C13D831ec7"
+        }
+       },
+       {
+        "address": "0x91600E31fBeDc72433d4a57F16639cfe661Be7d8",
+        "name": "Galaxy USDC Quality",
+        "listed": true,
+        "totalAssetsUsd": 8870154.889180321,
+        "asset": {
+         "symbol": "USDC",
+         "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        }
+       },
+       {
+        "address": "0xAb5955EB671d150527f8E61A42B703832F86616C",
+        "name": "M1 USDC",
+        "listed": true,
+        "totalAssetsUsd": 8711989.93190991,
+        "asset": {
+         "symbol": "USDC",
+         "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        }
+       },
+       {
+        "address": "0xd95fE7adF5075fad9D6Bf853E0f9Fe53369E8D96",
+        "name": "Galaxy USDC Enhanced",
+        "listed": true,
+        "totalAssetsUsd": 8667602.536787733,
+        "asset": {
+         "symbol": "USDC",
+         "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        }
+       },
+       {
+        "address": "0x5B453493D2328E7F747eb2e66446eFe707728be7",
+        "name": "Uniswap USDC",
+        "listed": true,
+        "totalAssetsUsd": 8185656.859674497,
+        "asset": {
+         "symbol": "USDC",
+         "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        }
+       },
+       {
+        "address": "0xE48fc1A3fD6C3Da483FB587d6C24151E402BE02c",
+        "name": "Utorg USD Yield",
+        "listed": false,
+        "totalAssetsUsd": 7519799.762122678,
+        "asset": {
+         "symbol": "USDC",
+         "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        }
+       },
+       {
+        "address": "0x181E5738D593CE29CcDC91bC562D45da3c480796",
+        "name": "Re7 Confidential Ondo USDC",
+        "listed": true,
+        "totalAssetsUsd": 7339329.611849076,
+        "asset": {
+         "symbol": "USDC",
+         "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        }
+       },
+       {
+        "address": "0x3BD9AdAE6643dDcddD02746b8B60075E56DF9478",
+        "name": "RockawayX Tori Ecosystem",
+        "listed": true,
+        "totalAssetsUsd": 7268788.323058715,
+        "asset": {
+         "symbol": "USDC",
+         "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        }
+       },
+       {
+        "address": "0x04422053aDDbc9bB2759b248B574e3FCA76Bc145",
+        "name": "Keyrock USDC",
+        "listed": true,
+        "totalAssetsUsd": 7258404.765415142,
+        "asset": {
+         "symbol": "USDC",
+         "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        }
+       },
+       {
+        "address": "0xD1E9242e075Db4bdd3f3c721D7d5fd4180A94A7e",
+        "name": "Re Ecosystem Vault",
+        "listed": true,
+        "totalAssetsUsd": 6887217.767897236,
+        "asset": {
+         "symbol": "USDC",
+         "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        }
+       },
+       {
+        "address": "0xe05faDf242331808f504661BEA65972594869826",
+        "name": "3Jane Ecosystem Vault",
+        "listed": true,
+        "totalAssetsUsd": 6743279.65710539,
+        "asset": {
+         "symbol": "USDC",
+         "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        }
+       },
+       {
+        "address": "0x355A1c6A3f1946d4DbD7cE932492925AB9F261a7",
+        "name": "YO Ecosystem Vault",
+        "listed": true,
+        "totalAssetsUsd": 6359615.512316597,
+        "asset": {
+         "symbol": "USDC",
+         "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        }
+       },
+       {
+        "address": "0x7F876BF31089A8D13ccF8F1158Ef7bFecA2dDF94",
+        "name": "Saturn Confidential Tokenized Equity Vault",
+        "listed": true,
+        "totalAssetsUsd": 6188067.688011227,
+        "asset": {
+         "symbol": "USDC",
+         "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        }
+       },
+       {
+        "address": "0x2cA22cb25558fa2018ecb1CE4eD8AF92Ee7ea423",
+        "name": "RockawayX f(x) Protocol Ecosystem USDC",
+        "listed": true,
+        "totalAssetsUsd": 6092203.137066844,
+        "asset": {
+         "symbol": "USDC",
+         "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        }
+       },
+       {
+        "address": "0xcf609F8327E68b42AF54F9D529b9f65d68038435",
+        "name": "Pendle Ecosystem High Yield USDC",
+        "listed": true,
+        "totalAssetsUsd": 5976990.31751523,
+        "asset": {
+         "symbol": "USDC",
+         "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        }
+       },
+       {
+        "address": "0xb5ce3CA2C774b72955C25875022FdD91f7a7B938",
+        "name": "KPK wARS Yield",
+        "listed": true,
+        "totalAssetsUsd": 5962602.344892364,
+        "asset": {
+         "symbol": "wARS",
+         "address": "0x0DC4F92879B7670e5f4e4e6e3c801D229129D90D"
+        }
+       },
+       {
+        "address": "0x5c9D6e4573FDC5262D1F398911Ca59D7e7D9886E",
+        "name": "Metronome msUSD",
+        "listed": false,
+        "totalAssetsUsd": 5931318.003784322,
+        "asset": {
+         "symbol": "msUSD",
+         "address": "0xab5eB14c09D416F0aC63661E57EDB7AEcDb9BEfA"
+        }
+       },
+       {
+        "address": "0x195B3a57dd0480534c84A5607a52a92304fA81f2",
+        "name": "RockawayX USPC ecosystem vault",
+        "listed": true,
+        "totalAssetsUsd": 5820688.539629109,
+        "asset": {
+         "symbol": "USDC",
+         "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        }
+       },
+       {
+        "address": "0x18E862E34938Db06C9244966A93939E7892F5119",
+        "name": "Gauntlet USDC RWA",
+        "listed": true,
+        "totalAssetsUsd": 5329111.0688169,
+        "asset": {
+         "symbol": "USDC",
+         "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        }
+       },
+       {
+        "address": "0xbeeffABcd0dB09589Dd21854aa760C52aB4bf04F",
+        "name": "Steakhouse tGBP",
+        "listed": true,
+        "totalAssetsUsd": 5047555.392920639,
+        "asset": {
+         "symbol": "tGBP",
+         "address": "0x27f6c8289550fCE67f6B50BeD1F519966aFE5287"
+        }
+       },
+       {
+        "address": "0xD6d4b804014EF27836dBe9f8f6Bf6c71251548Ec",
+        "name": "Belem RWA EURCV",
+        "listed": true,
+        "totalAssetsUsd": 5005200.93285521,
+        "asset": {
+         "symbol": "EURCV",
+         "address": "0x5F7827FDeb7c20b443265Fc2F40845B715385Ff2"
+        }
+       },
+       {
+        "address": "0x56bfa6f53669B836D1E0Dfa5e99706b12c373ecf",
+        "name": "sky.money USDC Risk Capital",
+        "listed": true,
+        "totalAssetsUsd": 4931301.270265435,
+        "asset": {
+         "symbol": "USDC",
+         "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        }
+       },
+       {
+        "address": "0x3a618E9D4159dff94E90bd6239161dE4dd7C0082",
+        "name": "Apyx apxUSD",
+        "listed": true,
+        "totalAssetsUsd": 4860333.949553041,
+        "asset": {
+         "symbol": "apxUSD",
+         "address": "0x98A878b1Cd98131B271883B390f68D2c90674665"
+        }
+       },
+       {
+        "address": "0x3d5EcCb62974178236A768A7ef14D3ce468Fbe91",
+        "name": "Wintermute Confidential WBTC",
+        "listed": true,
+        "totalAssetsUsd": 4666397.095506977,
+        "asset": {
+         "symbol": "WBTC",
+         "address": "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599"
+        }
+       },
+       {
+        "address": "0x5E2339BCb89B42782CEE454B46C7C6f88c0E4f83",
+        "name": "Aerie x Plume USDC Core",
+        "listed": false,
+        "totalAssetsUsd": 4379309.927969251,
+        "asset": {
+         "symbol": "USDC",
+         "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        }
+       },
+       {
+        "address": "0x704cFb08969048a8DFf298B214F959791d8Da509",
+        "name": "Trezor Steakhouse ETH Prime",
+        "listed": false,
+        "totalAssetsUsd": 4294349.052585629,
+        "asset": {
+         "symbol": "WETH",
+         "address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+        }
+       },
+       {
+        "address": "0x6Bb9d07BE70d5C2c80C30B469759be92F6405C6b",
+        "name": "Fee Wrapper 1 USDCq",
+        "listed": false,
+        "totalAssetsUsd": 4080328.4104489004,
+        "asset": {
+         "symbol": "USDC",
+         "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        }
+       },
+       {
+        "address": "0x36cfe1568461E499391ef0A555300F1ae2da2439",
+        "name": "Api3 dCOMP USDC",
+        "listed": true,
+        "totalAssetsUsd": 3593747.8965883353,
+        "asset": {
+         "symbol": "USDC",
+         "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        }
+       },
+       {
+        "address": "0x093272C07700d3cA5301C3Bf9B3A392624179E2F",
+        "name": "Hyperithm USDC Apex",
+        "listed": true,
+        "totalAssetsUsd": 2980707.807724758,
+        "asset": {
+         "symbol": "USDC",
+         "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        }
+       }
+      ]
+     }
+    },
+    "extensions": {
+     "complexity": 7500,
+     "maximumComplexity": 1000000,
+     "warnings": [
+      {
+       "type": "DEPRECATED_FIELD",
+       "field": "Query.vaultV2s",
+       "path": "vaultV2s",
+       "message": "GraphQL API retirement",
+       "replacement": "N/A",
+       "deprecatedAt": "2026-11-19",
+       "removalAt": "2027-01-31"
+      },
+      {
+       "type": "DEPRECATED_FIELD",
+       "field": "PaginatedVaultV2s.items",
+       "path": "vaultV2s.items",
+       "message": "GraphQL API retirement",
+       "replacement": "N/A",
+       "deprecatedAt": "2026-11-19",
+       "removalAt": "2027-01-31"
+      },
+      {
+       "type": "DEPRECATED_FIELD",
+       "field": "VaultV2.address",
+       "path": "vaultV2s.items.address",
+       "message": "GraphQL API retirement",
+       "replacement": "N/A",
+       "deprecatedAt": "2026-11-19",
+       "removalAt": "2027-01-31"
+      },
+      {
+       "type": "DEPRECATED_FIELD",
+       "field": "VaultV2.name",
+       "path": "vaultV2s.items.name",
+       "message": "GraphQL API retirement",
+       "replacement": "N/A",
+       "deprecatedAt": "2026-11-19",
+       "removalAt": "2027-01-31"
+      },
+      {
+       "type": "DEPRECATED_FIELD",
+       "field": "VaultV2.listed",
+       "path": "vaultV2s.items.listed",
+       "message": "GraphQL API retirement",
+       "replacement": "N/A",
+       "deprecatedAt": "2026-11-19",
+       "removalAt": "2027-01-31"
+      },
+      {
+       "type": "DEPRECATED_FIELD",
+       "field": "VaultV2.totalAssetsUsd",
+       "path": "vaultV2s.items.totalAssetsUsd",
+       "message": "GraphQL API retirement",
+       "replacement": "N/A",
+       "deprecatedAt": "2026-11-19",
+       "removalAt": "2027-01-31"
+      },
+      {
+       "type": "DEPRECATED_FIELD",
+       "field": "VaultV2.asset",
+       "path": "vaultV2s.items.asset",
+       "message": "GraphQL API retirement",
+       "replacement": "GET /v0/tokens/{token-selector}",
+       "deprecatedAt": "2026-11-19",
+       "removalAt": "2027-01-31"
+      },
+      {
+       "type": "DEPRECATED_FIELD",
+       "field": "Asset.symbol",
+       "path": "vaultV2s.items.asset.symbol",
+       "message": "GraphQL API retirement",
+       "replacement": "GET /v0/tokens/{token-selector}",
+       "deprecatedAt": "2026-11-19",
+       "removalAt": "2027-01-31"
+      },
+      {
+       "type": "DEPRECATED_FIELD",
+       "field": "Asset.address",
+       "path": "vaultV2s.items.asset.address",
+       "message": "GraphQL API retirement",
+       "replacement": "GET /v0/tokens/{token-selector}",
+       "deprecatedAt": "2026-11-19",
+       "removalAt": "2027-01-31"
+      }
+     ]
+    }
+   }
+  },
+  "holders_steakhouse_prime_usdc": {
+   "query": "{ vaultV2ByAddress(address: \"0xbeef088055857739C12CD3765F20b7679Def0f51\", chainId: 1) { positions(first: 3) { items { user { address } assets shares } } } }",
+   "pulled_utc": "2026-12-10 02:10:39",
+   "response": {
+    "data": {
+     "vaultV2ByAddress": {
+      "positions": {
+       "items": [
+        {
+         "user": {
+          "address": "0x087e2aac2E2457A5107700a58543e35FF63391B4"
+         },
+         "assets": 27039828548509,
+         "shares": "25945069849373563034060142"
+        },
+        {
+         "user": {
+          "address": "0x08c6F91e2B681FaF5e17227F2a44C307b3C1364C"
+         },
+         "assets": 10168309538853,
+         "shares": "9756626258273428284601494"
+        },
+        {
+         "user": {
+          "address": "0xAF177c57e369bBD30F47745DbAAF1D225f4B74D0"
+         },
+         "assets": 8036529616078,
+         "shares": "7711155485384809260336640"
+        }
+       ]
+      }
+     }
+    },
+    "extensions": {
+     "complexity": 190,
+     "maximumComplexity": 1000000,
+     "warnings": [
+      {
+       "type": "DEPRECATED_FIELD",
+       "field": "Query.vaultV2ByAddress",
+       "path": "vaultV2ByAddress",
+       "message": "GraphQL API retirement",
+       "replacement": "N/A",
+       "deprecatedAt": "2026-11-19",
+       "removalAt": "2027-01-31"
+      },
+      {
+       "type": "DEPRECATED_FIELD",
+       "field": "VaultV2.positions",
+       "path": "vaultV2ByAddress.positions",
+       "message": "GraphQL API retirement",
+       "replacement": "N/A",
+       "deprecatedAt": "2026-11-19",
+       "removalAt": "2027-01-31"
+      },
+      {
+       "type": "DEPRECATED_FIELD",
+       "field": "PaginatedVaultV2Positions.items",
+       "path": "vaultV2ByAddress.positions.items",
+       "message": "GraphQL API retirement",
+       "replacement": "N/A",
+       "deprecatedAt": "2026-11-19",
+       "removalAt": "2027-01-31"
+      },
+      {
+       "type": "DEPRECATED_FIELD",
+       "field": "VaultV2Position.user",
+       "path": "vaultV2ByAddress.positions.items.user",
+       "message": "GraphQL API retirement",
+       "replacement": "N/A",
+       "deprecatedAt": "2026-11-19",
+       "removalAt": "2027-01-31"
+      },
+      {
+       "type": "DEPRECATED_FIELD",
+       "field": "VaultV2Position.assets",
+       "path": "vaultV2ByAddress.positions.items.assets",
+       "message": "GraphQL API retirement",
+       "replacement": "N/A",
+       "deprecatedAt": "2026-11-19",
+       "removalAt": "2027-01-31"
+      },
+      {
+       "type": "DEPRECATED_FIELD",
+       "field": "VaultV2Position.shares",
+       "path": "vaultV2ByAddress.positions.items.shares",
+       "message": "GraphQL API retirement",
+       "replacement": "N/A",
+       "deprecatedAt": "2026-11-19",
+       "removalAt": "2027-01-31"
+      },
+      {
+       "type": "DEPRECATED_FIELD",
+       "field": "User.address",
+       "path": "vaultV2ByAddress.positions.items.user.address",
+       "message": "GraphQL API retirement",
+       "replacement": "N/A",
+       "deprecatedAt": "2026-11-19",
+       "removalAt": "2027-01-31"
+      }
+     ]
+    }
+   }
+  },
+  "holders_gauntlet_usdc_prime": {
+   "query": "{ vaultV2ByAddress(address: \"0x8c106EEDAd96553e64287A5A6839c3Cc78afA3D0\", chainId: 1) { positions(first: 3) { items { user { address } assets shares } } } }",
+   "pulled_utc": "2026-12-10 02:10:40",
+   "response": {
+    "data": {
+     "vaultV2ByAddress": {
+      "positions": {
+       "items": [
+        {
+         "user": {
+          "address": "0xF014FEF41cCB703975827C8569a3f0940cFD80A4"
+         },
+         "assets": 7909530752114,
+         "shares": "7565790684129874527360055"
+        },
+        {
+         "user": {
+          "address": "0xD8b444aC665b0DE3a9135aD7BE1A45f88ac97b3c"
+         },
+         "assets": 7120204052460,
+         "shares": "6810767310665441003189653"
+        },
+        {
+         "user": {
+          "address": "0xf67DB74DEc758fE7C3fB521aB0dB77E8Df9c8178"
+         },
+         "assets": 3806655869175,
+         "shares": "3641222521955255376362870"
+        }
+       ]
+      }
+     }
+    },
+    "extensions": {
+     "complexity": 190,
+     "maximumComplexity": 1000000,
+     "warnings": [
+      {
+       "type": "DEPRECATED_FIELD",
+       "field": "Query.vaultV2ByAddress",
+       "path": "vaultV2ByAddress",
+       "message": "GraphQL API retirement",
+       "replacement": "N/A",
+       "deprecatedAt": "2026-11-19",
+       "removalAt": "2027-01-31"
+      },
+      {
+       "type": "DEPRECATED_FIELD",
+       "field": "VaultV2.positions",
+       "path": "vaultV2ByAddress.positions",
+       "message": "GraphQL API retirement",
+       "replacement": "N/A",
+       "deprecatedAt": "2026-11-19",
+       "removalAt": "2027-01-31"
+      },
+      {
+       "type": "DEPRECATED_FIELD",
+       "field": "PaginatedVaultV2Positions.items",
+       "path": "vaultV2ByAddress.positions.items",
+       "message": "GraphQL API retirement",
+       "replacement": "N/A",
+       "deprecatedAt": "2026-11-19",
+       "removalAt": "2027-01-31"
+      },
+      {
+       "type": "DEPRECATED_FIELD",
+       "field": "VaultV2Position.user",
+       "path": "vaultV2ByAddress.positions.items.user",
+       "message": "GraphQL API retirement",
+       "replacement": "N/A",
+       "deprecatedAt": "2026-11-19",
+       "removalAt": "2027-01-31"
+      },
+      {
+       "type": "DEPRECATED_FIELD",
+       "field": "VaultV2Position.assets",
+       "path": "vaultV2ByAddress.positions.items.assets",
+       "message": "GraphQL API retirement",
+       "replacement": "N/A",
+       "deprecatedAt": "2026-11-19",
+       "removalAt": "2027-01-31"
+      },
+      {
+       "type": "DEPRECATED_FIELD",
+       "field": "VaultV2Position.shares",
+       "path": "vaultV2ByAddress.positions.items.shares",
+       "message": "GraphQL API retirement",
+       "replacement": "N/A",
+       "deprecatedAt": "2026-11-19",
+       "removalAt": "2027-01-31"
+      },
+      {
+       "type": "DEPRECATED_FIELD",
+       "field": "User.address",
+       "path": "vaultV2ByAddress.positions.items.user.address",
+       "message": "GraphQL API retirement",
+       "replacement": "N/A",
+       "deprecatedAt": "2026-11-19",
+       "removalAt": "2027-01-31"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

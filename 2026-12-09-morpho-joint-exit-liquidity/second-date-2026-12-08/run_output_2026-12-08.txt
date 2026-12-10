@@ -1,0 +1,79 @@
+Close 2026-12-08 21:00:00 UTC (4:00 PM ET, 2026-12-08) | block 26588012 mined 20:59:59 UTC | Morpho Market V1 0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb
+
+| Vault | Total assets | Idle USDC | Plain withdraw reaches | Forced exit (gross) | forceDeallocate penalty | Penalty in $ | Forced exit (net) |
+|---|---|---|---|---|---|---|---|
+| Steakhouse Prime USDC | $99.73M | $0.00M | $40.31M | $61.50M | 0.001% | $212 | $61.50M |
+| Gauntlet USDC Prime | $72.74M | $0.00M | $35.75M | $56.61M | 0.010% | $2,087 | $56.61M |
+
+| Joint, both vaults | Ceiling (vaults exit first) | Floor (other suppliers exit first) | Sum of standalone figures | Combined assets |
+|---|---|---|---|---|
+| Plain withdraw | $40.31M | $0.00M | $76.06M | $172.46M |
+| With forceDeallocate | $62.07M | $0.00M | $118.12M | $172.46M |
+
+Joint ceiling, plain withdraw = 23.4% of combined assets; with forceDeallocate = 36.0%; the standalone sum double-counts $56.05M.
+
+| Market | Collateral | LLTV | Supplied | Borrowed | Free cash | Utilization | Steakhouse Prime USDC | Gauntlet USDC Prime | Other suppliers | Vaults' share | Joint ceiling | Joint floor |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0x64d65c9a (liquidity market) | cbBTC | 86.0% | $249.29M | $208.97M | $40.31M | 83.8% | $60.73M | $35.75M | $152.81M | 38.7% | $40.31M | $0.00M |
+| 0x3a85e619 | WBTC | 86.0% | $78.70M | $66.15M | $12.56M | 84.0% | $20.63M | $20.51M | $37.56M | 52.3% | $12.56M | $0.00M |
+| 0xb323495f | wstETH | 86.0% | $26.29M | $22.28M | $4.00M | 84.8% | $3.52M | $8.31M | $14.46M | 45.0% | $4.00M | $0.00M |
+| 0x7e585a93 | wstETH | 86.0% | $9.78M | $8.35M | $1.43M | 85.4% | $4.12M | $3.67M | $1.99M | 79.6% | $1.43M | $0.00M |
+| 0xbc99de6a | cbBTC | 86.0% | $8.70M | $7.39M | $1.30M | 85.0% | $4.59M | $1.98M | $2.13M | 75.5% | $1.30M | $0.00M |
+| 0x94b823e6 | WETH | 86.0% | $10.57M | $9.10M | $1.48M | 86.0% | $2.41M | $2.38M | $5.78M | 45.3% | $1.48M | $0.00M |
+| 0x85252bb8 | weETH | 86.0% | $5.35M | $4.46M | $0.89M | 83.4% | $3.70M | $0.00M | $1.64M | 69.2% | $0.89M | $0.00M |
+| 0x09dc9e7e | WBTC | 86.0% | $0.67M | $0.57M | $0.10M | 85.7% | $0.02M | $0.14M | $0.51M | 23.6% | $0.10M | $0.00M |
+| 0x34377fc4 | weETH | 77.0% | $0.00M | $0.00M | $0.00M | 90.3% | $0.00M | $0.00M | $0.00M | 25.5% | $0.00M | $0.00M |
+
+| Vault | Collateral mix (share of supplied USDC) |
+|---|---|
+| Steakhouse Prime USDC | cbBTC 65.5%, WBTC 20.7%, wstETH 7.7%, weETH 3.7%, WETH 2.4% |
+| Gauntlet USDC Prime | cbBTC 51.9%, WBTC 28.4%, wstETH 16.5%, WETH 3.3% |
+
+Checks
+- PASS close block 26588012 is the last at or before 21:00 UTC (mined 20:59:59, next block 21:00:11)
+- PASS Steakhouse Prime USDC: adapter 0x2b9681015a1fa2225d1fc8ae40538d3d64c58290 reports parentVault = the vault and morpho = Morpho Market V1
+- PASS Gauntlet USDC Prime: adapter 0xdf62f57ea333a842db200d4892c90f98204fa22f reports parentVault = the vault and morpho = Morpho Market V1
+- PASS Steakhouse Prime USDC: asset() is USDC
+- PASS Steakhouse Prime USDC: all four gates read address(0), so no gate can block a withdraw
+- PASS Steakhouse Prime USDC: every market supplied lends USDC through the adapter's IRM
+- PASS Steakhouse Prime USDC: adapter supplyShares equal Morpho's own position ledger in all 9 markets
+- PASS Steakhouse Prime USDC: sum of expectedSupplyAssets equals adapter realAssets()
+- PASS Steakhouse Prime USDC: totalAssets() is within 0.01% of idle + realAssets (0.00 ppm)
+- PASS Steakhouse Prime USDC: supply on stored market totals is within 1 bp of expectedSupplyAssets (max 3.08 ppm)
+- PASS Steakhouse Prime USDC: liquidityData() decodes to exactly one of its markets (64d65c9a)
+- PASS Gauntlet USDC Prime: asset() is USDC
+- PASS Gauntlet USDC Prime: all four gates read address(0), so no gate can block a withdraw
+- PASS Gauntlet USDC Prime: every market supplied lends USDC through the adapter's IRM
+- PASS Gauntlet USDC Prime: adapter supplyShares equal Morpho's own position ledger in all 7 markets
+- PASS Gauntlet USDC Prime: sum of expectedSupplyAssets equals adapter realAssets()
+- PASS Gauntlet USDC Prime: totalAssets() is within 0.01% of idle + realAssets (0.00 ppm)
+- PASS Gauntlet USDC Prime: supply on stored market totals is within 1 bp of expectedSupplyAssets (max 0.86 ppm)
+- PASS Gauntlet USDC Prime: liquidityData() decodes to exactly one of its markets (64d65c9a)
+- PASS Steakhouse Prime USDC: Sourcify match match; exit() deallocates only from liquidityAdapter/liquidityData, forceDeallocate has no role check and charges assets x penalty
+- PASS Steakhouse Prime USDC: adapter Sourcify match match
+- PASS Gauntlet USDC Prime: Sourcify match match; exit() deallocates only from liquidityAdapter/liquidityData, forceDeallocate has no role check and charges assets x penalty
+- PASS Gauntlet USDC Prime: adapter Sourcify match match
+- PASS both vaults' exit(), withdraw(), deallocateInternal() and forceDeallocate() are identical code (comments and whitespace stripped), and both adapters were compiled from the same source file
+- PASS Steakhouse Prime USDC: forceDeallocate in weETH 85252bb8 succeeds at 889,246.035487 USDC and reverts 1 unit above (execution reverted: insufficient liquidi)
+- PASS Steakhouse Prime USDC: forceDeallocate in cbBTC 64d65c9a succeeds at 40,314,707.315702 USDC and reverts 1 unit above (execution reverted: insufficient liquidi)
+- PASS Steakhouse Prime USDC: forceDeallocate in wstETH 7e585a93 succeeds at 1,432,754.749980 USDC and reverts 1 unit above (execution reverted: insufficient liquidi)
+- PASS Steakhouse Prime USDC: forceDeallocate in WBTC 09dc9e7e succeeds at 17,590.346846 USDC and reverts 1 unit above (execution reverted: panic: arithmetic un)
+- PASS Steakhouse Prime USDC: forceDeallocate in WBTC 3a85e619 succeeds at 12,556,172.386817 USDC and reverts 1 unit above (execution reverted: insufficient liquidi)
+- PASS Steakhouse Prime USDC: forceDeallocate in WETH 94b823e6 succeeds at 1,476,039.935202 USDC and reverts 1 unit above (execution reverted: insufficient liquidi)
+- PASS Steakhouse Prime USDC: forceDeallocate in wstETH b323495f succeeds at 3,516,739.928522 USDC and reverts 1 unit above (execution reverted: panic: arithmetic un)
+- PASS Steakhouse Prime USDC: forceDeallocate in cbBTC bc99de6a succeeds at 1,300,483.504435 USDC and reverts 1 unit above (execution reverted: insufficient liquidi)
+- PASS Steakhouse Prime USDC: forceDeallocate in weETH 34377fc4 succeeds at 312.299208 USDC and reverts 1 unit above (execution reverted: insufficient liquidi)
+- PASS Steakhouse Prime USDC: simulated amounts sum to the forced-exit figure $61.50M
+- PASS Gauntlet USDC Prime: forceDeallocate in cbBTC 64d65c9a succeeds at 35,747,940.174247 USDC and reverts 1 unit above (execution reverted: panic: arithmetic un)
+- PASS Gauntlet USDC Prime: forceDeallocate in WBTC 3a85e619 succeeds at 12,556,172.386817 USDC and reverts 1 unit above (execution reverted: insufficient liquidi)
+- PASS Gauntlet USDC Prime: forceDeallocate in wstETH b323495f succeeds at 4,004,566.947208 USDC and reverts 1 unit above (execution reverted: insufficient liquidi)
+- PASS Gauntlet USDC Prime: forceDeallocate in cbBTC bc99de6a succeeds at 1,300,483.504435 USDC and reverts 1 unit above (execution reverted: insufficient liquidi)
+- PASS Gauntlet USDC Prime: forceDeallocate in WBTC 09dc9e7e succeeds at 95,932.335648 USDC and reverts 1 unit above (execution reverted: insufficient liquidi)
+- PASS Gauntlet USDC Prime: forceDeallocate in wstETH 7e585a93 succeeds at 1,432,754.749980 USDC and reverts 1 unit above (execution reverted: insufficient liquidi)
+- PASS Gauntlet USDC Prime: forceDeallocate in WETH 94b823e6 succeeds at 1,476,039.935202 USDC and reverts 1 unit above (execution reverted: insufficient liquidi)
+- PASS Gauntlet USDC Prime: simulated amounts sum to the forced-exit figure $56.61M
+- PASS selection: both vaults hold more than every other listed USDC vault in the API pull at the block (next: Steakhouse USDC $52.92M, 17 re-read)
+- PASS table: joint ceiling = idle + sum of per-market ceilings, on the rounded figures (within $0.01M per row)
+- PASS table: double count = standalone sum minus joint ceiling
+45/45 checks pass
+Wrote RAW_PROOF.md (5,021 characters)
