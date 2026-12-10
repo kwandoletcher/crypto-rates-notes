@@ -1,0 +1,44 @@
+Checks
+- PASS Protocol Cover T&C (product type 0): refetched PDF sha256 9d831f51fc158b38... matches the build
+- PASS Aave v3 annex (product 97): refetched PDF sha256 6ccc3d6fb8ec09ca... matches the build
+- PASS Crypto Cover T&C (product type 21): refetched PDF sha256 c255285b84dde07d... matches the build
+- PASS Sky USDS Depeg annex (product 261): refetched PDF sha256 2f57db439d28e7bb... matches the build
+- PASS P-2.1 (Protocol Cover T&C (product type 0)) appears word for word
+- PASS P-2.2 (Protocol Cover T&C (product type 0)) appears word for word
+- PASS P-2.4 (Protocol Cover T&C (product type 0)) appears word for word
+- PASS P-def-Material-Loss (Protocol Cover T&C (product type 0)) appears word for word
+- PASS P-10.2 (Protocol Cover T&C (product type 0)) appears word for word
+- PASS P-10.11 (Protocol Cover T&C (product type 0)) appears word for word
+- PASS P-7.1 (Protocol Cover T&C (product type 0)) appears word for word
+- PASS P-def-Cover (Protocol Cover T&C (product type 0)) appears word for word
+- PASS P-def-Deductible (Protocol Cover T&C (product type 0)) appears word for word
+- PASS A-terms (Aave v3 annex (product 97)) appears word for word
+- PASS C-A-1b (Crypto Cover T&C (product type 21)) appears word for word
+- PASS C-C-8a (Crypto Cover T&C (product type 21)) appears word for word
+- PASS C-C-12a (Crypto Cover T&C (product type 21)) appears word for word
+- PASS C-def-Deductible (Crypto Cover T&C (product type 21)) appears word for word
+- PASS C-def-Unit-of-Claim (Crypto Cover T&C (product type 21)) appears word for word
+- PASS S-PartA (Sky USDS Depeg annex (product 261)) appears word for word
+- PASS S-Depeg-Time (Sky USDS Depeg annex (product 261)) appears word for word
+- PASS S-Depeg-Percentage (Sky USDS Depeg annex (product 261)) appears word for word
+- PASS S-Unit-of-Claim (Sky USDS Depeg annex (product 261)) appears word for word
+- PASS S-sUSDS (Sky USDS Depeg annex (product 261)) appears word for word
+
+Search /freez\w*|paus\w*|suspen\w*|withdraw\w*/ (case-insensitive), every hit:
+Protocol Cover T&C (product type 0): 2 hits
+  ...ignated Protocol Team Member uses any administrative controls in the Designated Protocol, including but not limited to pausing any Designated protocol functions, that leads to loss of User funds. 10.12. a Claim under this Cover purchased by a t...
+  ...mbers. "Rug Pull" means a type of exit scam in which the Owners or Controllers of a Designated Protocol intentionally withdraw, misappropriate, or otherwise confiscate user funds by exercising permissions granted to them under the protocol’s gove...
+Aave v3 annex (product 97): 0 hits
+Crypto Cover T&C (product type 21): 9 hits
+  ...or more of their current holdings, unless it is otherwise stated in the Annex. b. Extended Withdrawal Restriction Loss: i. The Designated Custodian imposes a complete restriction on User withdrawals witho...
+  ...xtended Withdrawal Restriction Loss: i. The Designated Custodian imposes a complete restriction on User withdrawals without prior notice; and ii. This restriction remains in effect continuously for 100 days or more...
+  ...e" means that Users of the Designated Custodian are not given any warning or opportunity to withdraw funds before the withdrawal restrictions are enforced. 2. API requirements for CEX a. Read-Only A...
+  ...Designated Custodian are not given any warning or opportunity to withdraw funds before the withdrawal restrictions are enforced. 2. API requirements for CEX a. Read-Only API Key Provision: To facilitat...
+  ...not by the total account balance immediately before the loss is imposed. c. For an Extended Withdrawal Restriction Loss i. The Loss shall be the Market Value of the Covered Member's or relevant User's cr...
+  ...relevant User's cryptocurrency assets held with the Designated Custodian immediately before the withdrawal restriction that remain inaccessible and unrecovered when the restriction has continued for 1...
+  ...This Cover does not apply to any loss, damage, cost or expense arising from or relating to: a. Withdrawals halted specifically for the Covered Member rather than a widespread halt affecting all users. b. A C...
+  ...ber uses any administrative controls in the Designated Protocol, including but not limited to pausing any Designated protocol functions, that leads to loss of User funds. xii. a Claim under this...
+  ...means a type of exit scam in which the Owners or Controllers of a Designated Protocol intentionally withdraw, misappropriate, or otherwise confiscate user funds by exercising permissions granted to them...
+Sky USDS Depeg annex (product 261): 0 hits
+
+24/24 checks pass

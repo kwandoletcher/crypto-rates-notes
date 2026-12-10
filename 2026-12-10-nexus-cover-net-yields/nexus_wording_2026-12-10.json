@@ -1,0 +1,191 @@
+{
+ "documents": {
+  "Protocol Cover T&C (product type 0)": {
+   "url": "https://api.nexusmutual.io/ipfs/QmQQ88vaZkgEY9qXKPtq7Se6caSjB2RTqF1GAnBLW1k8EY",
+   "sha256": "9d831f51fc158b385d0daaa8aa4ae0294990a8e68f60aa8884611dc39e62003b",
+   "sha256_matches_build": true,
+   "text_file": "wording_text/protocol_cover_t_c_product_type_0.txt",
+   "search": "freez\\w*|paus\\w*|suspen\\w*|withdraw\\w*",
+   "hits": [
+    "ignated Protocol Team Member uses any administrative controls in the Designated Protocol, including but not limited to pausing any Designated protocol functions, that leads to loss of User funds. 10.12. a Claim under this Cover purchased by a t",
+    "mbers. \"Rug Pull\" means a type of exit scam in which the Owners or Controllers of a Designated Protocol intentionally withdraw, misappropriate, or otherwise confiscate user funds by exercising permissions granted to them under the protocol\u2019s gove"
+   ]
+  },
+  "Aave v3 annex (product 97)": {
+   "url": "https://api.nexusmutual.io/ipfs/QmWAdgxbaPGj6umcoZJk5xwc8K5rxZRSFx5DSyMxNfSkuJ",
+   "sha256": "6ccc3d6fb8ec09ca0ef1a06402150bcd310f57bb5409141dfcabaffbd79cf7a4",
+   "sha256_matches_build": true,
+   "text_file": "wording_text/aave_v3_annex_product_97.txt",
+   "search": "freez\\w*|paus\\w*|suspen\\w*|withdraw\\w*",
+   "hits": []
+  },
+  "Crypto Cover T&C (product type 21)": {
+   "url": "https://api.nexusmutual.io/ipfs/QmPczDAzeBtV3r5b1YEbxod7ukCTk4YBt1DHN2uXNJ58SJ",
+   "sha256": "c255285b84dde07d34efc17d5f9a10ae0c2a418e7a4b528f7fb04184c0bbc4ff",
+   "sha256_matches_build": true,
+   "text_file": "wording_text/crypto_cover_t_c_product_type_21.txt",
+   "search": "freez\\w*|paus\\w*|suspen\\w*|withdraw\\w*",
+   "hits": [
+    "or more of their current holdings, unless it is otherwise stated in the Annex. b. Extended Withdrawal Restriction Loss: i. The Designated Custodian imposes a complete restriction on User withdrawals witho",
+    "xtended Withdrawal Restriction Loss: i. The Designated Custodian imposes a complete restriction on User withdrawals without prior notice; and ii. This restriction remains in effect continuously for 100 days or more",
+    "e\" means that Users of the Designated Custodian are not given any warning or opportunity to withdraw funds before the withdrawal restrictions are enforced. 2. API requirements for CEX a. Read-Only A",
+    "Designated Custodian are not given any warning or opportunity to withdraw funds before the withdrawal restrictions are enforced. 2. API requirements for CEX a. Read-Only API Key Provision: To facilitat",
+    "not by the total account balance immediately before the loss is imposed. c. For an Extended Withdrawal Restriction Loss i. The Loss shall be the Market Value of the Covered Member's or relevant User's cr",
+    "relevant User's cryptocurrency assets held with the Designated Custodian immediately before the withdrawal restriction that remain inaccessible and unrecovered when the restriction has continued for 1",
+    "This Cover does not apply to any loss, damage, cost or expense arising from or relating to: a. Withdrawals halted specifically for the Covered Member rather than a widespread halt affecting all users. b. A C",
+    "ber uses any administrative controls in the Designated Protocol, including but not limited to pausing any Designated protocol functions, that leads to loss of User funds. xii. a Claim under this",
+    "means a type of exit scam in which the Owners or Controllers of a Designated Protocol intentionally withdraw, misappropriate, or otherwise confiscate user funds by exercising permissions granted to them"
+   ]
+  },
+  "Sky USDS Depeg annex (product 261)": {
+   "url": "https://api.nexusmutual.io/ipfs/QmT5B6YuUD4hL4tEKUtcqnuzkrJKrFRfXpexCyyGrNm9QN",
+   "sha256": "2f57db439d28e7bba105da348b768da9162e2472c8cae2c1e616f8761e1acead",
+   "sha256_matches_build": true,
+   "text_file": "wording_text/sky_usds_depeg_annex_product_261.txt",
+   "search": "freez\\w*|paus\\w*|suspen\\w*|withdraw\\w*",
+   "hits": []
+  }
+ },
+ "clauses": [
+  {
+   "id": "P-2.1",
+   "document": "Protocol Cover T&C (product type 0)",
+   "applies_to": "97, 115",
+   "text": "2.1. a smart contract code bug or error resulting in the Designated Protocol being used in an unintended way; or",
+   "found": true
+  },
+  {
+   "id": "P-2.2",
+   "document": "Protocol Cover T&C (product type 0)",
+   "applies_to": "97, 115",
+   "text": "2.2. A sudden and widespread economic event that is clearly outside the normal or intended operation of the Designated Protocol and affects multiple users where the Loss is caused by: 2.2.1. Oracle Failure; or 2.2.2. Oracle Manipulation; or 2.2.3. Liquidation Failure; or 2.2.4. Governance Takeovers.",
+   "found": true
+  },
+  {
+   "id": "P-2.4",
+   "document": "Protocol Cover T&C (product type 0)",
+   "applies_to": "97, 115",
+   "text": "2.4. the Impacted Account has suffered a Material Loss.",
+   "found": true
+  },
+  {
+   "id": "P-def-Material-Loss",
+   "document": "Protocol Cover T&C (product type 0)",
+   "applies_to": "97, 115",
+   "text": "\"Material Loss\" means a loss of funds where the Claim Amount after subtracting the Deductible, exceeds gas related costs involved in operating the contract.",
+   "found": true
+  },
+  {
+   "id": "P-10.2",
+   "document": "Protocol Cover T&C (product type 0)",
+   "applies_to": "97, 115",
+   "text": "10.2. any losses due to phishing, private key security breaches, malware, miner behaviour or any other activity where the Designated Protocol continues to act as intended.",
+   "found": true
+  },
+  {
+   "id": "P-10.11",
+   "document": "Protocol Cover T&C (product type 0)",
+   "applies_to": "97, 115",
+   "text": "10.11. any losses where the Designated Protocol Team Member uses any administrative controls in the Designated Protocol, including but not limited to pausing any Designated protocol functions, that leads to loss of User funds.",
+   "found": true
+  },
+  {
+   "id": "P-7.1",
+   "document": "Protocol Cover T&C (product type 0)",
+   "applies_to": "97, 115",
+   "text": "7.1. Nexus Mutual may pay the Claim Amount subject to the following conditions: 7.1.1. compliance with these Cover Terms; and 7.1.2. Claim Assessors vote; and",
+   "found": true
+  },
+  {
+   "id": "P-def-Cover",
+   "document": "Protocol Cover T&C (product type 0)",
+   "applies_to": "97, 115",
+   "text": "\"Cover\" means collectively the matters which are the subject of the discretionary cover provided by the Mutual as set out in the Member Smart Contract Data and these Cover Terms.",
+   "found": true
+  },
+  {
+   "id": "P-def-Deductible",
+   "document": "Protocol Cover T&C (product type 0)",
+   "applies_to": "97, 115",
+   "text": "For the purpose of this Cover, Deductible is five percent (5%) of the Cover Amount unless stated otherwise in the Annex.",
+   "found": true
+  },
+  {
+   "id": "A-terms",
+   "document": "Aave v3 annex (product 97)",
+   "applies_to": "97",
+   "text": "The Aave v3 Single Protocol Cover exclusively applies to deposits of crypto assets made into the Designated Markets noted below.",
+   "found": true
+  },
+  {
+   "id": "C-A-1b",
+   "document": "Crypto Cover T&C (product type 21)",
+   "applies_to": "Part A only",
+   "text": "b. Extended Withdrawal Restriction Loss: i. The Designated Custodian imposes a complete restriction on User withdrawals without prior notice; and ii. This restriction remains in effect continuously for 100 days or more if the restriction initially commenced during the Cover Period.",
+   "found": true
+  },
+  {
+   "id": "C-C-8a",
+   "document": "Crypto Cover T&C (product type 21)",
+   "applies_to": "261",
+   "text": "a. the Market Value of the Covered Token is below the Reference Value by more than the Depeg Percentage for a continuous period of at least the Depeg Time; or",
+   "found": true
+  },
+  {
+   "id": "C-C-12a",
+   "document": "Crypto Cover T&C (product type 21)",
+   "applies_to": "261",
+   "text": "a. Any smart contract or other technical issue related to the Covered Token or any Approved Covered Token Derivative unless that specifically results in a Covered Event as per clause 8 (Part C Covered Event).",
+   "found": true
+  },
+  {
+   "id": "C-def-Deductible",
+   "document": "Crypto Cover T&C (product type 21)",
+   "applies_to": "261",
+   "text": "For the purpose of this Cover, Deductible is five percent (5%) of the Cover Amount unless stated otherwise in the Annex.",
+   "found": true
+  },
+  {
+   "id": "C-def-Unit-of-Claim",
+   "document": "Crypto Cover T&C (product type 21)",
+   "applies_to": "261",
+   "text": "\"Unit of Claim\" means the exchange rate inclusive of the Deductible specified in the Annex for each Covered Token, representing the value received when one Covered Token is swapped.",
+   "found": true
+  },
+  {
+   "id": "S-PartA",
+   "document": "Sky USDS Depeg annex (product 261)",
+   "applies_to": "261",
+   "text": "Part A Not applicable for Sky USDS",
+   "found": true
+  },
+  {
+   "id": "S-Depeg-Time",
+   "document": "Sky USDS Depeg annex (product 261)",
+   "applies_to": "261",
+   "text": "Depeg Time Seven (7) consecutive days",
+   "found": true
+  },
+  {
+   "id": "S-Depeg-Percentage",
+   "document": "Sky USDS Depeg annex (product 261)",
+   "applies_to": "261",
+   "text": "Depeg Percentage 10% of the Reference Value",
+   "found": true
+  },
+  {
+   "id": "S-Unit-of-Claim",
+   "document": "Sky USDS Depeg annex (product 261)",
+   "applies_to": "261",
+   "text": "For Sky USDS, the Unit of Claim is set at 97.5% of the Reference Value for every one (1) Covered Token",
+   "found": true
+  },
+  {
+   "id": "S-sUSDS",
+   "document": "Sky USDS Depeg annex (product 261)",
+   "applies_to": "261",
+   "text": "Sky Savings Rate (sUSDS)",
+   "found": true
+  }
+ ]
+}

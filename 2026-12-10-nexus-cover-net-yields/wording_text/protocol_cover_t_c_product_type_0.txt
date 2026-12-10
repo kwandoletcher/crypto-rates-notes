@@ -1,0 +1,380 @@
+ 
+Nexus Mutual Protocol Cover Terms and 
+Conditions (the "Cover Terms") 
+These Cover Terms, including any Annexes, govern the use of the Nexus Mutual Protocol Cover. 
+The Annexes shall be deemed incorporated into and shall have the same force and eﬀect as if 
+set forth in full in the body of these Cover Terms. Accordingly, any reference to these Cover 
+Terms shall include the Annex. In the event of any inconsistency or conﬂict between the 
+provisions of these Cover Terms, and the Annex, the provisions of the Annex shall prevail. 
+CLAIMS SUBMISSION. 
+To be eligible to submit a Claim under these Cover Terms, the individual or entity making the 
+Claim must: 
+a. Be a Member of Nexus Mutual at the time the Claim is submitted, having satisﬁed 
+all membership requirements set forth in the Nexus Mutual Member Agreement 
+https://app.nexusmutual.io/assets/Nexus-Mutual-DAO-Member-Agreement-FIN.pdf
+; 
+b. Have successfully completed the Know Y our Customer process; 
+c. Have paid the required membership fee (the “Membership Fee”) in full, as 
+speciﬁed at: https://docs.nexusmutual.io/overview/membership; and 
+d. Not reside in, or otherwise be located in, a country or jurisdiction that is subject to 
+sanctions or other legal restrictions that prohibit participation in Nexus Mutual or 
+the submission of a Claim as detailed in the: 
+https://docs.nexusmutual.io/overview/membership. 
+PART A: Native Protocol Cover Speciﬁc Terms  
+- The Terms in Part A apply to the Designated Protocol Team Member (DPTM) purchasing 
+the Cover on behalf of the Designated Protocol Users. Cover is valid only when 
+purchased by the DPTM itself, any attempt to claim under Part A of this Cover by third 
+parties other than DPTM shall render this Cover immediately invalid and unenforceable. 
+- For the purpose of submitting the Claim under Part A of this Cover, clause 2.3 does not 
+apply, however the DPTM must submit a detailed post mortem and technical analysis of 
+the Covered Event resulting in a Loss under this Cover. This must include:  
+- A technical breakdown demonstrating the cause of the Loss;  
+- Evidence of the extraction of funds from the Designated Protocol;  
+- References to relevant blockchain transactions substantiating the scope of Loss.  
+1 
+
+ 
+PART B: Single and Multiple Protocol Cover Speciﬁc Terms  
+These terms apply to the Covered Member being the User purchasing the Cover for their 
+individual exposure, or a third party, but not DPTM, purchasing on behalf of the Users.  
+For the purpose of submitting the Claim under Part B of this Cover, clause 2.1 applies in full. 
+TERMS AND CONDITIONS APPLICABLE TO PART A and PART B 
+COVERED EVENTS. 
+1. Subject to clause 10 (Exclusions) and these Cover Terms, Nexus Mutual may approve a 
+Claim made under these Cover Terms if during the Cover Period the Covered 
+Member/User of the Designated Protocol suﬀers a Material Loss as a direct result of the 
+occurrence of one or more of the Covered Events set out below, provided that such 
+Covered Event is not listed as excluded in the Annex. For the purposes of these Cover 
+Terms, the Member may elect to exclude one or more Covered Events from the scope of 
+cover, and any such excluded Covered Events shall be speciﬁed in the Annex. 
+2. The Covered Events:  
+2.1. a smart contract code bug or error resulting in the Designated Protocol being 
+used in an unintended way; or 
+2.2. A sudden and widespread economic event that is clearly outside the normal or 
+intended operation of the Designated Protocol and aﬀects multiple users where 
+the Loss is caused by: 
+2.2.1. Oracle Failure; or 
+2.2.2. Oracle Manipulation; or 
+2.2.3. Liquidation Failure; or 
+2.2.4. Governance Takeovers. 
+and 
+2.3. the Covered Member provides Cryptographic Evidence: 
+2.3.1. Linking ownership of the Impacted Account to the account of the Covered 
+Member submitting the Claim; and 
+2.3.2. Should the Cover NFT be transferred to another address post Covered 
+Event: 
+2.3.2.1. the transfer of the NFT is made directly to a Covered Member 
+Address; and 
+2.3.2.2. the sending and receiving addresses are both controlled by the 
+same person or entity. 
+and 
+2.4. the Impacted Account has suﬀered a Material Loss. 
+2 
+
+ 
+CLAIM AMOUNT. 
+3. For a Claim resulting from clause 2.1, the Claim Amount should reﬂect the loss actually 
+incurred by the member. 
+4. For a Claim resulting from clause 2.2, the Claim Amount should reﬂect the loss actually 
+incurred by the Covered Member in any two (2) hour period. 
+5. Loss amounts shall be calculated: 
+5.1. at the time the loss occurred, as speciﬁed in clause 3 and 4 respectively; and 
+5.2. after subtracting any Reimbursements; and 
+5.3. using exchange rates from coingecko.com, or if unavailable, any other reputable 
+crypto pricing data site. 
+6. Claim Amount shall be determined as the lesser of:  
+6.1. Loss as calculated in accordance with clause 5 minus the Deductible; and 
+6.2. The remaining Cover Amount. 
+7. Claim Essentials:  
+7.1. Nexus Mutual may pay the Claim Amount subject to the following conditions: 
+7.1.1. compliance with these Cover Terms; and 
+7.1.2. Claim Assessors vote; and 
+7.1.3. The Claim Amount not exceeding the remaining Cover Amount; and  
+7.1.4. the Covered Member submitting a Claim only after the Cool Down Period 
+has ended; and 
+7.1.5. the Covered Member submitting a Claim during the Cover Period or within 
+the Grace Period. 
+7.2. Cover ends when: 
+7.2.1. the full Cover Amount has been redeemed in Claims; or 
+7.2.2. the Cover Period speciﬁed at purchase has ended; 
+whichever is earlier. 
+8. Redeeming: Subject to an approval of a Claim as described in these Cover Terms, the 
+Covered Member may redeem the Claim Amount within thirty (30) days from the Claim 
+approval date. 
+9. Cover limits: Claims Amount in the aggregate shall be limited to the Cover Amount 
+inclusive of the Sublimit, as speciﬁed in the Annex, regardless of the number of Covered 
+Events that may take place. 
+EXCLUSIONS. 
+10. Covered Member will not be able to submit a Claim under these Cover Terms for any of 
+the following: 
+10.1. any losses where the vulnerability in a deployment of the Designated Protocol 
+originates on a non–Ethereum Virtual Machine compatible chain, unless: 
+10.1.1. Part A of this Cover is in force; or 
+3 
+
+ 
+10.1.2. It is otherwise speciﬁed in the Annex. 
+10.2. any losses due to phishing, private key security breaches, malware, miner 
+behaviour or any other activity where the Designated Protocol continues to act as 
+intended. 
+10.3. any losses where the Designated Protocol was deployed primarily for the purpose 
+of submitting a Claim under this Protocol Cover and not for real usage by the User. 
+In such circumstances, this Cover shall be deemed void and unenforceable. 
+10.4. any losses occurring during the Cover Period if: 
+10.4.1. the event occurred before the Cover Period began; or 
+10.4.2. a public bug disclosure or warnings related to the event were made for the 
+Designated Protocol before the Cover Period began; or 
+10.4.3. where a public bug disclosure or warnings related to the event were made 
+for the parent protocol before the Cover Period began, and the 
+Designated Protocol is a fork of that parent protocol. 
+10.5. any losses resulting from movements in the market price of assets used in, or 
+relied upon, by the Designated Protocol except for any losses caused by asset 
+price movements where the price movement meets the deﬁnition of Oracle Failure 
+under clause 2.2.1. or Oracle Manipulation under clause 2.2.2. 
+10.6. any losses resulting from the de-peg of any asset that the Designated Protocol 
+generates. 
+10.7. any losses resulting from the Owners or Controllers of the Designated Protocol 
+conﬁscating or stealing funds from Users in line with the permissions of the 
+Designated Protocol irrespective of the individual or entity that has access to the 
+private keys of the Owner or Controller accounts, Rug Pull exclusion. 
+10.8. any losses due to the user interface or website errors where the Designated 
+Protocol continues to act as intended. 
+10.9. any losses due to the failure of any components of the Designated Protocol that 
+are used to bridge assets from one blockchain to another. 
+10.10. any losses that occur prior to the Cover NFT being transferred to another address 
+unless it meets the criteria listed in clause 2.3. 
+10.11. any losses where the Designated Protocol Team Member uses any administrative 
+controls in the Designated Protocol, including but not limited to pausing any 
+Designated protocol functions, that leads to loss of User funds. 
+10.12. a Claim under this Cover purchased by a third party without the knowledge and 
+consent of the User, or where the recovery under this Cover is not intended to be 
+transferred to the User. In such circumstances, this Cover shall be deemed void 
+and unenforceable. 
+4 
+
+ 
+REIMBURSEMENTS. 
+11. The Covered Member shall take all reasonable steps to preserve any rights to 
+Reimbursement or other recovery from any third party in connection with any Claim for 
+any loss, and preserve Nexus Mutual’s Reimbursement rights with respect thereto. 
+12. Upon approval and redemption of a Claim Amount, the Covered Member agrees and 
+warrants to: 
+12.1. Promptly, and in any event no later than within 20 days, assign all rights over any 
+Reimbursements, or rights to any Reimbursements to the Foundation; and 
+12.2. If assignment is not possible, allow the Foundation to pursue recovery on their 
+behalf. 
+13. If the Covered Member receives any Reimbursement or other compensation (including 
+from a third party, insurance, legal proceeding or settlement) after a Claim Amount has 
+been paid, the Covered Member shall:  
+13.1. Promptly notify Nexus Mutual of the Reimbursement amount received; and 
+13.2. Promptly, and in any event no later than within ﬁve (5) days of receipt, repay to the 
+Foundation 
+13.2.1. The amount received as Reimbursement; or  
+13.2.2. The Claim Amount previously paid by Nexus Mutual under these Cover 
+Terms.  
+14. In no event shall the Covered Member waive any rights that could adversely aﬀect Nexus 
+Mutual’s or the Foundation's ability to recover Reimbursement or exercise its assignment 
+rights. Any amounts recovered by the Covered Member or by Nexus Mutual and/or the 
+Foundation in connection with the exercise of its Reimbursement or assignment rights 
+shall be applied as follows:  
+14.1. First, to reimburse Nexus Mutual for the Claim Amount paid by Nexus Mutual 
+under this Cover and for any costs or expenses incurred in connection with such 
+recovery; and 
+14.2. Second, any remaining recovered amounts shall be paid to the Covered Member.  
+15. The Covered Member shall not retain any compensation that results in double recovery 
+for the same loss. In the event that the total amount recovered from all sources (including 
+the Claim Amount, Reimbursements, or other recoveries) exceeds the Covered Member’s 
+actual loss, the Covered Member must return the excess to Nexus Mutual and/or the 
+Entity. 
+16. OFFSETTING RECOVERIES. Any Claims under this Cover shall be reduced by any 
+recoveries (including recoveries from any contractors, subcontractors, suppliers or any 
+insurance policies or indemnities) actually paid to the Covered Member. 
+17. MATERIAL CHANGE IN RISK DISCLAIMER. Nexus Mutual reserves the right to deny a 
+Claim made by the Covered Member in the circumstances where the Covered Member 
+made an alteration in the Covered Member’s business activities and terms and conditions 
+5 
+
+ 
+that are within the control of the Covered Member and that would result in a material 
+change in the risk assumed by this Cover, or aﬀect the risk proﬁle of the Covered Events.  
+18. SEVERABILITY. If any provision or provisions of this Cover shall be held to be invalid, 
+illegal, or unenforceable for any reason whatsoever, then the validity, legality and 
+enforceability of the remaining provisions of these Cover Terms (including, without 
+limitation, all portions of any paragraphs of this Cover containing any such provision held 
+to be invalid, illegal, or unenforceable that are not themselves invalid, illegal, or 
+unenforceable) shall not in any way be aﬀected or impaired. 
+19. NO BENEFIT TO THIRD PARTIES. Except as expressly set forth in these Cover Terms, 
+none of the provisions in this Cover shall be for the beneﬁt of or be enforceable by any 
+person other than the Covered Member. 
+ENTIRE AGREEMENT. 
+20. These Cover Terms and any applicable Schedules, and Annexes constitute the entire 
+agreement between the parties and no Member, or Nexus Mutual as a whole, shall be 
+liable or bound to any other Member in any manner by any warranties, representations or 
+covenants outside these Cover Terms, whether or not in writing, in relation to the subject 
+matter of this Covers. 
+DEFINITIONS 
+Covered Event speciﬁc deﬁnitions:  
+For ease of reference, the following deﬁnitions assist in the interpretation of the term Covered 
+Event, as deﬁned in clause 2. 
+“Covered Event” shall have the meaning given to it in clause 2. 
+For the purposes of interpreting clause 2.2 speciﬁcally, the following deﬁned terms apply: 
+"Oracle Failure" means an event in which incorrect price feed data is used by the Designated 
+Protocol's smart contracts, where 
+● for stablecoin-related oracles, the error exceeds 1%; or 
+● for all other assets, the error exceeds 2.5% 
+and such incorrect data arises as a result of any of the following:  
+● a faulty oracle conﬁguration; or 
+● a lack of proper safeguards to prevent an unauthorized party from providing pricing 
+updates; or 
+● a ﬁxed-rate oracle that is manually updated where the data is updated incorrectly; or 
+● an oracle's deﬁned trigger parameters to provide updates to its price feed are met but the 
+price feed fails to update a Designated Protocol's smart contracts. 
+"Oracle Manipulation" means an event where price feed data is deliberately corrupted and leads 
+to a loss of funds in a Designated Protocol. 
+6 
+
+ 
+"Governance Takeovers" means an event where a malicious actor forces through a malicious 
+upgrade to a Designated Protocol smart contract. 
+"Liquidation Failure" means an event where: 
+● Keepers are unable to liquidate collateral backing unhealthy borrow positions, resulting in 
+bad debt that is subsequently socialized and passed on to all lenders within the aﬀected 
+market; or 
+● Keepers liquidate collateral backing unhealthy borrow positions for an amount less than 
+80% of the fair realisable market value of the collateral, taking account of the prevailing 
+market conditions. 
+General Deﬁnitions: 
+"Annex" means a supplementary document attached to the Members Smart Contract Data and 
+forming part of the Cover, providing additional conditions, deﬁnitions, and further details relevant 
+to the Cover. 
+"Claim" means a request by a Covered Member in accordance with these Cover Terms for 
+reimbursement of a loss resulting from a Covered Event, subject to the Cover Amount and these 
+Cover Terms. 
+"Claim Amount" means the amount requested by the Covered Member in respect of a Claim 
+under these Cover Terms, and subject to the calculation methodology set out in clause 6 and 
+capped at the remaining Cover Amount. 
+"Claim Assessor" means a Member who assesses a Covered Member’s Claim under these Cover 
+Terms. 
+"Cool Down Period" means a period of fourteen (14) days following the occurrence of the 
+Covered Event, during which no Claims may be made. The duration of the Cool Down Period may 
+be adjusted as speciﬁed in the Annex for individual agreements. 
+"Cover" means collectively the matters which are the subject of the discretionary cover provided 
+by the Mutual as set out in the Member Smart Contract Data and these Cover Terms. 
+"Cover Amount" means the amount of Cover speciﬁed by the Covered Member at the time of 
+purchase of the Cover, as recorded in the Member Smart Contract Data. 
+"Cover NFT" means the NFT token generated by the Nexus Mutual protocol that represents the 
+Cover. 
+"Cover Period" means the duration of protection under this Cover, as speciﬁed by the Covered 
+Member at the time of purchase of the Cover, as recorded in the Member Smart Contract Data. 
+"Covered Member" means a Member who has Cover and, where the context requires, a former 
+Covered Member. For the purpose of these Cover Terms, the Covered Member can be the User, 
+a third party acting on behalf of the User (with the User’s knowledge and for their beneﬁt), or the 
+Designated Protocol Team Member, as speciﬁed in the Annex. 
+7 
+
+ 
+"Cryptographic Evidence" means cryptographic evidence the Covered Member is required to 
+provide in the following circumstances: 
+● When the Cover NFT has been transferred after the Covered Event, consisting of 
+suﬃcient cryptographic proof linking the sender and the receiver; or 
+● Providing Designated Wallet Addresses at the time of the Cover NFT purchase; or 
+● Providing a cryptographically signed message by signing a transaction or signing a 
+zero-value transaction, from the sender referencing the receiver’s address or other 
+equivalent cryptographically signed evidence at the time of ﬁling a Claim. 
+"Deductible" means the portion of the Cover Amount (e.g., 5%) that is excluded from payout. For 
+the purpose of this Cover, Deductible is ﬁve percent (5%) of the Cover Amount unless stated 
+otherwise in the Annex. See the Explanatory Note 1 for more information. 
+"Designated Protocol/s" means open source smart contract code marketed under one brand, 
+running on one or more public blockchain networks including any directly linked layer two 
+components but excluding the underlying blockchain network or networks and the related mining 
+or consensus activities. Designated Protocol speciﬁcally excludes any user interfaces, including 
+websites or any other interface that is used to interact with the Designated Protocol. 
+“Designated Wallet Addresses” means the wallet addresses chosen by the Covered Member at 
+the time of Cover purchase held in the Member Smart Contract Data. 
+"Designated Protocol Team Member" or “DPTM” means a person who is an active contributor to 
+the development of the Designated Protocol. 
+"Foundation" means Terrapin International Foundation. 
+"Grace Period" means the period during the Cover Period or within thirty ﬁve (35) days following 
+Cover Period ending during which the Covered Member may submit a Claim. 
+"Impacted Account" means an account which directly suﬀered a loss of funds as a result of the 
+Covered Event. 
+“Keeper" means a decentralised network participant or automated agent (including but not 
+limited to externally owned accounts, or bots) that monitors and executes predeﬁned operational 
+tasks or jobs on one or more smart contracts on the Designated Protocol. 
+“Loss” means the amount of loss suﬀered by the Covered Member as calculated in accordance 
+with clause 5. 
+"Material Loss" means a loss of funds where the Claim Amount after subtracting the Deductible, 
+exceeds gas related costs involved in operating the contract. 
+"Member" means an individual or entity who has paid their Membership Fee and is entered in the 
+Mutual’s register of members and, where the context requires, a former member. 
+"Member Address" means the designated Ethereum blockchain address that is associated with 
+the Covered Member, where the membership is active. 
+8 
+
+ 
+"Member Smart Contract Data" means data held on the Ethereum Network in relation to a 
+speciﬁc Member. 
+"Oracle Failure" means an event in which incorrect price feed data is used by the Designated 
+Protocol's smart contracts, where 
+● for stablecoin-related oracles, the error exceeds 1%; or 
+● for all other assets, the error exceeds 2.5% 
+and such incorrect data arises as a result of any of the following:  
+● a faulty oracle conﬁguration; or 
+● a lack of proper safeguards to prevent an unauthorized party from providing pricing 
+updates; or 
+● a ﬁxed-rate oracle that is manually updated where the data is updated incorrectly; or 
+● an oracle's deﬁned trigger parameters to provide updates to its price feed are met but the 
+price feed fails to update a Designated Protocol's smart contracts. 
+"Oracle manipulation" means an event where price feed data is deliberately corrupted and leads 
+to a loss of funds in a Designated Protocol. 
+"Owner or Controller" means the blockchain address or addresses which have permission to 
+upgrade, change or alter the Designated Protocol either in part or in full. 
+"Reimbursement" means any current, past, or future indemniﬁcation, reimbursement or recovery 
+or right to indemniﬁcation, reimbursement or recovery of an approved and redeemed Claim 
+made under the Cover, or promised to be made, or made available to Covered Members. 
+"Rug Pull" means a type of exit scam in which the Owners or Controllers of a Designated 
+Protocol intentionally withdraw, misappropriate, or otherwise conﬁscate user funds by exercising 
+permissions granted to them under the protocol’s governance or technical design, resulting in the 
+collapse of asset value and substantial User losses. 
+Rug Pulls may occur where: 
+● The Owners or Controllers retain centralised control over protocol assets (such as 
+liquidity pools or treasury wallets); 
+● Smart contracts contain backdoors, privileged functions, or exploitable 
+permissions; 
+● A project is abandoned or shut down without notice. 
+“Sub-limit” means the portion of the overall Cover Amount that is speciﬁcally allocated to a 
+particular Covered Event under this Cover. The Sub-limit represents the maximum amount 
+payable by Nexus Mutual for Claims arising from that speciﬁc Covered Event, and is subject to 
+the overall Cover Amount and all other Cover Terms. 
+"User" means the end-user of the Designated Protocol.  
+9 
+
+ 
+Explanatory Note 1 
+The Deductible shall be calculated using the following formula 
+● Claim Amount = min[Loss Amount - (Deductible x Cover Amount), Cover Amount] 
+See the examples below for further explanation. 
+Example 1 
+● Cover Amount: 1,000 USDC 
+● Loss Amount: 800 USDC 
+● Deductible: 5% 
+● Deductible Value: 50 USDC 
+● Claim Amount: 750 USDC 
+In this scenario, the Covered Member suﬀered a loss of 800 USDC. The Covered Member's 
+Deductible is 50 USDC. The Claim Amount shall be calculated as follows: 
+● Claim Amount = min[800 USDC - (5% x 1,000 USDC), 1,000 USDC] = 750 USDC 
+Accordingly, the maximum the Covered Member may claim for in this scenario would be 750 
+USDC, after applying the deductible and subject to the remaining amount of the Cover Amount. 
+Example 2 
+● Cover Amount: 1,000 USDC 
+● Loss Amount: 1,100 USDC 
+● Deductible: 5% 
+● Deductible Value: 50 USDC 
+● Claim Amount: 1,000 USDC 
+In this scenario, the Covered Member suﬀered a loss of 1,100 USDC. The Covered Member's 
+Deductible is 50 USDC. The Claim Amount shall be calculated as follows: 
+● Claim Amount = min[1,100 USDC - (5% x 1,000 USDC), 1,000 USDC] = 1,000 USDC 
+Accordingly, the maximum the Covered Member may claim for in this scenario would be 1,000 
+USDC, after applying the deductible and subject to the remaining amount of the Cover Amount. 
+10 
+

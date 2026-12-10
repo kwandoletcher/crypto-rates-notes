@@ -1,0 +1,192 @@
+Pin 2026-12-10 21:00:00 UTC (4:00 PM ET close) | block 26602351 at 2026-12-10 20:59:59 UTC
+Bill: 13-week 4.36% coupon-equivalent (12/10/2026) = 4.432% annual effective
+Rates at the close block: Aave v3 USDC 3.353% APY (3.298% APR); Spark Lend USDC 4.271% APY (4.182% APR); sUSDS 3.800% APY
+Uninsured, before any cover: Aave v3 USDC 3.353% = -107.9 bp vs bill; Spark Lend USDC 4.271% = -16.1 bp vs bill; Sky sUSDS 3.800% = -63.2 bp vs bill
+Depth at the close block, Aave v3 USDC: supplied $3,024.22M, borrowed $2,510.87M (83.0% utilized), cash $513.37M, supply cap field 5,000,000,000 USDC; supply APY 3.353% with no deposit, 3.351% after +$1M, 3.343% after +$5M
+Depth at the close block, Spark Lend USDC: supplied $23.15M, borrowed $22.69M (98.0% utilized), cash $0.46M, supply cap field 68,719,476,735 USDC; supply APY 4.271% with no deposit, 3.908% after +$1M
+Pool prices behind the 56 accepted quotes (158 pool legs): 3 at decaying bumped price, 155 at target; the close-block reads of the same 14 pool/product pairs give the same prices; quotes priced at block 26602351 x9, 26602352 x25, 26602353 x22
+Commission listed by the API (product types 0 and 21): {'0': 1000, '21': 1000} bp; buyCover adds it on top: premium x 10000/(10000 - ratio)
+Cover cost is a simple annual rate. Compounded to an annual effective rate it would be at most 0.47 bp higher (90-day terms; 0 at 365 days)
+Sky Protocol (product 45) coverAssets bitmap 0x81: USDC not offered
+
+| Leg (cover) | Term | Quotes | Sizes | Cover cost | vs bill, direct | vs bill, 10% commission | vs bill, after deposit | Largest accepted | First refused |
+|---|---|---|---|---|---|---|---|---|---|
+| Aave v3 USDC (97) | 90d | 10 | $100,000 to $5,985,000 | 0.880% to 1.022% | -210.1 bp to -195.9 bp | -221.4 bp to -205.7 bp | -211.3 bp to -196.0 bp | $5,985,000 | $5,995,000 |
+| Aave v3 USDC (97) | 365d | 10 | $100,000 to $1,492,000 | 0.900% to 0.933% | -201.2 bp to -197.9 bp | -211.5 bp to -207.9 bp | -201.5 bp to -198.0 bp | $1,492,000 | $1,500,000 |
+| Spark Lend USDC (115) | 90d | 10 | $100,000 to $4,132,000 | 1.110% | -127.1 bp | -139.4 bp | -249.3 bp to -131.9 bp | $4,132,000 | $4,138,000 |
+| Spark Lend USDC (115) | 365d | 8 | $100,000 to $1,335,000 | 1.110% | -127.1 bp | -139.4 bp | -174.2 bp to -131.9 bp | $1,335,000 | $1,343,000 |
+| Sky sUSDS (261) | 90d | 11 | $100,000 to $4,911,000 | 0.450% to 0.583% | -121.5 bp to -108.2 bp | -128.0 bp to -113.2 bp | -121.5 bp to -108.2 bp | $4,911,000 | $4,917,000 |
+| Sky sUSDS (261) | 365d | 7 | $100,000 to $1,273,000 | 0.639% to 0.649% | -128.1 bp to -127.1 bp | -135.3 bp to -134.2 bp | -128.1 bp to -127.1 bp | $1,273,000 | $1,281,000 |
+
+| Leg | Cover | Term | Size | Cover cost | Net (direct) | vs bill | Net (10% commission) | vs bill | Yield after deposit | Net after deposit | vs bill |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Aave v3 USDC 3.353% | 97 | 90d | $100,000 | 0.880% | 2.473% | -195.9 bp | 2.375% | -205.7 bp | 3.352% | 2.472% | -196.0 bp |
+| Aave v3 USDC 3.353% | 97 | 90d | $250,000 | 0.880% | 2.473% | -195.9 bp | 2.375% | -205.7 bp | 3.352% | 2.472% | -196.0 bp |
+| Aave v3 USDC 3.353% | 97 | 90d | $500,000 | 0.880% | 2.473% | -195.9 bp | 2.375% | -205.7 bp | 3.352% | 2.472% | -196.0 bp |
+| Aave v3 USDC 3.353% | 97 | 90d | $1,000,000 | 0.880% | 2.473% | -195.9 bp | 2.375% | -205.7 bp | 3.351% | 2.471% | -196.1 bp |
+| Aave v3 USDC 3.353% | 97 | 90d | $2,000,000 | 0.888% | 2.465% | -196.7 bp | 2.367% | -206.5 bp | 3.349% | 2.461% | -197.1 bp |
+| Aave v3 USDC 3.353% | 97 | 90d | $5,000,000 | 0.976% | 2.377% | -205.5 bp | 2.268% | -216.4 bp | 3.343% | 2.367% | -206.5 bp |
+| Aave v3 USDC 3.353% | 97 | 90d | $5,625,000 | 0.990% | 2.363% | -206.9 bp | 2.253% | -217.9 bp | 3.341% | 2.351% | -208.1 bp |
+| Aave v3 USDC 3.353% | 97 | 90d | $5,937,000 | 1.016% | 2.337% | -209.5 bp | 2.224% | -220.8 bp | 3.341% | 2.325% | -210.7 bp |
+| Aave v3 USDC 3.353% | 97 | 90d | $5,976,000 | 1.020% | 2.333% | -209.9 bp | 2.219% | -221.3 bp | 3.341% | 2.321% | -211.1 bp |
+| Aave v3 USDC 3.353% | 97 | 90d | $5,985,000 | 1.022% | 2.331% | -210.1 bp | 2.218% | -221.4 bp | 3.341% | 2.319% | -211.3 bp |
+| Aave v3 USDC 3.353% | 97 | 365d | $100,000 | 0.900% | 2.453% | -197.9 bp | 2.353% | -207.9 bp | 3.352% | 2.452% | -198.0 bp |
+| Aave v3 USDC 3.353% | 97 | 365d | $250,000 | 0.900% | 2.453% | -197.9 bp | 2.353% | -207.9 bp | 3.352% | 2.452% | -198.0 bp |
+| Aave v3 USDC 3.353% | 97 | 365d | $500,000 | 0.900% | 2.453% | -197.9 bp | 2.353% | -207.9 bp | 3.352% | 2.452% | -198.0 bp |
+| Aave v3 USDC 3.353% | 97 | 365d | $1,000,000 | 0.900% | 2.453% | -197.9 bp | 2.353% | -207.9 bp | 3.351% | 2.451% | -198.1 bp |
+| Aave v3 USDC 3.353% | 97 | 365d | $1,250,000 | 0.900% | 2.453% | -197.9 bp | 2.353% | -207.9 bp | 3.350% | 2.450% | -198.2 bp |
+| Aave v3 USDC 3.353% | 97 | 365d | $1,375,000 | 0.918% | 2.435% | -199.7 bp | 2.333% | -209.9 bp | 3.350% | 2.432% | -200.0 bp |
+| Aave v3 USDC 3.353% | 97 | 365d | $1,437,000 | 0.926% | 2.427% | -200.5 bp | 2.324% | -210.8 bp | 3.350% | 2.424% | -200.8 bp |
+| Aave v3 USDC 3.353% | 97 | 365d | $1,468,000 | 0.930% | 2.423% | -200.9 bp | 2.320% | -211.2 bp | 3.350% | 2.420% | -201.2 bp |
+| Aave v3 USDC 3.353% | 97 | 365d | $1,484,000 | 0.932% | 2.421% | -201.1 bp | 2.318% | -211.4 bp | 3.350% | 2.418% | -201.4 bp |
+| Aave v3 USDC 3.353% | 97 | 365d | $1,492,000 | 0.933% | 2.420% | -201.2 bp | 2.317% | -211.5 bp | 3.350% | 2.417% | -201.5 bp |
+| Spark Lend USDC 4.271% | 115 | 90d | $100,000 | 1.110% | 3.161% | -127.1 bp | 3.038% | -139.4 bp | 4.223% | 3.113% | -131.9 bp |
+| Spark Lend USDC 4.271% | 115 | 90d | $250,000 | 1.110% | 3.161% | -127.1 bp | 3.038% | -139.4 bp | 4.167% | 3.057% | -137.5 bp |
+| Spark Lend USDC 4.271% | 115 | 90d | $500,000 | 1.110% | 3.161% | -127.1 bp | 3.038% | -139.4 bp | 4.078% | 2.968% | -146.4 bp |
+| Spark Lend USDC 4.271% | 115 | 90d | $1,000,000 | 1.110% | 3.161% | -127.1 bp | 3.038% | -139.4 bp | 3.908% | 2.798% | -163.4 bp |
+| Spark Lend USDC 4.271% | 115 | 90d | $2,000,000 | 1.110% | 3.161% | -127.1 bp | 3.038% | -139.4 bp | 3.598% | 2.488% | -194.4 bp |
+| Spark Lend USDC 4.271% | 115 | 90d | $3,500,000 | 1.110% | 3.161% | -127.1 bp | 3.038% | -139.4 bp | 3.198% | 2.088% | -234.4 bp |
+| Spark Lend USDC 4.271% | 115 | 90d | $3,875,000 | 1.110% | 3.161% | -127.1 bp | 3.038% | -139.4 bp | 3.108% | 1.998% | -243.4 bp |
+| Spark Lend USDC 4.271% | 115 | 90d | $4,062,000 | 1.110% | 3.161% | -127.1 bp | 3.038% | -139.4 bp | 3.065% | 1.955% | -247.7 bp |
+| Spark Lend USDC 4.271% | 115 | 90d | $4,109,000 | 1.110% | 3.161% | -127.1 bp | 3.038% | -139.4 bp | 3.054% | 1.944% | -248.8 bp |
+| Spark Lend USDC 4.271% | 115 | 90d | $4,132,000 | 1.110% | 3.161% | -127.1 bp | 3.038% | -139.4 bp | 3.049% | 1.939% | -249.3 bp |
+| Spark Lend USDC 4.271% | 115 | 365d | $100,000 | 1.110% | 3.161% | -127.1 bp | 3.038% | -139.4 bp | 4.223% | 3.113% | -131.9 bp |
+| Spark Lend USDC 4.271% | 115 | 365d | $250,000 | 1.110% | 3.161% | -127.1 bp | 3.038% | -139.4 bp | 4.167% | 3.057% | -137.5 bp |
+| Spark Lend USDC 4.271% | 115 | 365d | $500,000 | 1.110% | 3.161% | -127.1 bp | 3.038% | -139.4 bp | 4.078% | 2.968% | -146.4 bp |
+| Spark Lend USDC 4.271% | 115 | 365d | $1,000,000 | 1.110% | 3.161% | -127.1 bp | 3.038% | -139.4 bp | 3.908% | 2.798% | -163.4 bp |
+| Spark Lend USDC 4.271% | 115 | 365d | $1,250,000 | 1.110% | 3.161% | -127.1 bp | 3.038% | -139.4 bp | 3.827% | 2.717% | -171.5 bp |
+| Spark Lend USDC 4.271% | 115 | 365d | $1,312,000 | 1.110% | 3.161% | -127.1 bp | 3.038% | -139.4 bp | 3.807% | 2.697% | -173.5 bp |
+| Spark Lend USDC 4.271% | 115 | 365d | $1,327,000 | 1.110% | 3.161% | -127.1 bp | 3.038% | -139.4 bp | 3.802% | 2.692% | -174.0 bp |
+| Spark Lend USDC 4.271% | 115 | 365d | $1,335,000 | 1.110% | 3.161% | -127.1 bp | 3.038% | -139.4 bp | 3.800% | 2.690% | -174.2 bp |
+| Sky sUSDS 3.800% | 261 | 90d | $100,000 | 0.450% | 3.350% | -108.2 bp | 3.300% | -113.2 bp | 3.800% | 3.350% | -108.2 bp |
+| Sky sUSDS 3.800% | 261 | 90d | $250,000 | 0.450% | 3.350% | -108.2 bp | 3.300% | -113.2 bp | 3.800% | 3.350% | -108.2 bp |
+| Sky sUSDS 3.800% | 261 | 90d | $500,000 | 0.463% | 3.337% | -109.5 bp | 3.286% | -114.6 bp | 3.800% | 3.337% | -109.5 bp |
+| Sky sUSDS 3.800% | 261 | 90d | $1,000,000 | 0.490% | 3.310% | -112.2 bp | 3.255% | -117.7 bp | 3.800% | 3.310% | -112.2 bp |
+| Sky sUSDS 3.800% | 261 | 90d | $2,000,000 | 0.520% | 3.280% | -115.2 bp | 3.222% | -121.0 bp | 3.800% | 3.280% | -115.2 bp |
+| Sky sUSDS 3.800% | 261 | 90d | $3,500,000 | 0.552% | 3.248% | -118.4 bp | 3.187% | -124.5 bp | 3.800% | 3.248% | -118.4 bp |
+| Sky sUSDS 3.800% | 261 | 90d | $4,250,000 | 0.569% | 3.231% | -120.1 bp | 3.168% | -126.4 bp | 3.800% | 3.231% | -120.1 bp |
+| Sky sUSDS 3.800% | 261 | 90d | $4,625,000 | 0.576% | 3.224% | -120.8 bp | 3.160% | -127.2 bp | 3.800% | 3.224% | -120.8 bp |
+| Sky sUSDS 3.800% | 261 | 90d | $4,812,000 | 0.581% | 3.219% | -121.3 bp | 3.155% | -127.7 bp | 3.800% | 3.219% | -121.3 bp |
+| Sky sUSDS 3.800% | 261 | 90d | $4,906,000 | 0.583% | 3.217% | -121.5 bp | 3.152% | -128.0 bp | 3.800% | 3.217% | -121.5 bp |
+| Sky sUSDS 3.800% | 261 | 90d | $4,911,000 | 0.583% | 3.217% | -121.5 bp | 3.152% | -128.0 bp | 3.800% | 3.217% | -121.5 bp |
+| Sky sUSDS 3.800% | 261 | 365d | $100,000 | 0.639% | 3.161% | -127.1 bp | 3.090% | -134.2 bp | 3.800% | 3.161% | -127.1 bp |
+| Sky sUSDS 3.800% | 261 | 365d | $250,000 | 0.646% | 3.154% | -127.8 bp | 3.083% | -134.9 bp | 3.800% | 3.154% | -127.8 bp |
+| Sky sUSDS 3.800% | 261 | 365d | $500,000 | 0.648% | 3.152% | -128.0 bp | 3.080% | -135.2 bp | 3.800% | 3.152% | -128.0 bp |
+| Sky sUSDS 3.800% | 261 | 365d | $1,000,000 | 0.649% | 3.151% | -128.1 bp | 3.079% | -135.3 bp | 3.800% | 3.151% | -128.1 bp |
+| Sky sUSDS 3.800% | 261 | 365d | $1,250,000 | 0.649% | 3.151% | -128.1 bp | 3.079% | -135.3 bp | 3.800% | 3.151% | -128.1 bp |
+| Sky sUSDS 3.800% | 261 | 365d | $1,265,000 | 0.649% | 3.151% | -128.1 bp | 3.079% | -135.3 bp | 3.800% | 3.151% | -128.1 bp |
+| Sky sUSDS 3.800% | 261 | 365d | $1,273,000 | 0.649% | 3.151% | -128.1 bp | 3.079% | -135.3 bp | 3.800% | 3.151% | -128.1 bp |
+
+| Cover | Term | Largest accepted | First refused | /v2/capacity USDC | Refusal message |
+|---|---|---|---|---|---|
+| 97 | 90d | $5,985,000 | $5,995,000 | $5,991,899 | Not enough capacity for the cover amount |
+| 97 | 365d | $1,492,000 | $1,500,000 | $1,493,373 | Not enough capacity for the cover amount |
+| 115 | 90d | $4,132,000 | $4,138,000 | $4,134,239 | Not enough capacity for the cover amount |
+| 115 | 365d | $1,335,000 | $1,343,000 | $1,336,943 | Not enough capacity for the cover amount |
+| 261 | 90d | $4,911,000 | $4,917,000 | $4,915,078 | Not enough capacity for the cover amount |
+| 261 | 365d | $1,273,000 | $1,281,000 | $1,273,055 | Not enough capacity for the cover amount |
+
+| Cover | Term | Size | Quoted premium | Recomputed | Gap | Pools (price bp) |
+|---|---|---|---|---|---|---|
+| 97 | 90d | $100,000 | $216.99 | $216.99 | +0.0000 | 23: $100,000 @ 88 |
+| 97 | 90d | $250,000 | $542.47 | $542.47 | +0.0000 | 23: $250,000 @ 88 |
+| 97 | 90d | $500,000 | $1,084.93 | $1,084.93 | +0.0000 | 23: $500,000 @ 88 |
+| 97 | 90d | $1,000,000 | $2,169.86 | $2,169.86 | +0.0000 | 23: $958,931 @ 88, 22: $41,069 @ 88 |
+| 97 | 90d | $2,000,000 | $4,377.64 | $4,377.64 | +0.0000 | 23: $958,931 @ 88, 22: $272,242 @ 88, 5: $768,827 @ 90 |
+| 97 | 90d | $5,000,000 | $12,033.75 | $12,033.75 | +0.0000 | 23: $958,931 @ 88, 22: $272,242 @ 88, 5: $1,743,939 @ 90, 2: $1,939,550 @ 110, 1: $85,338 @ 110 |
+| 97 | 90d | $5,625,000 | $13,728.96 | $13,728.96 | +0.0000 | 23: $958,931 @ 88, 22: $272,242 @ 88, 5: $1,743,939 @ 90, 2: $1,939,550 @ 110, 1: $710,338 @ 110 |
+| 97 | 90d | $5,937,000 | $14,869.81 | $14,869.81 | +0.0000 | 23: $958,931 @ 88, 22: $272,242 @ 88, 5: $1,743,939 @ 90, 2: $1,939,550 @ 110, 1: $835,651 @ 110, 8: $186,687 @ 174 |
+| 97 | 90d | $5,976,000 | $15,037.14 | $15,037.14 | +0.0000 | 23: $958,931 @ 88, 22: $272,242 @ 88, 5: $1,743,939 @ 90, 2: $1,939,550 @ 110, 1: $835,651 @ 110, 8: $225,687 @ 174 |
+| 97 | 90d | $5,985,000 | $15,075.75 | $15,075.75 | +0.0000 | 23: $958,931 @ 88, 22: $272,242 @ 88, 5: $1,743,939 @ 90, 2: $1,939,550 @ 110, 1: $835,651 @ 110, 8: $234,688 @ 174 |
+| 97 | 365d | $100,000 | $899.70 | $899.70 | +0.0000 | 22: $1,514 @ 88, 5: $98,486 @ 90 |
+| 97 | 365d | $250,000 | $2,249.70 | $2,249.70 | +0.0000 | 22: $1,514 @ 88, 5: $248,486 @ 90 |
+| 97 | 365d | $500,000 | $4,499.70 | $4,499.70 | +0.0000 | 22: $1,514 @ 88, 5: $498,486 @ 90 |
+| 97 | 365d | $1,000,000 | $8,999.70 | $8,999.70 | +0.0000 | 22: $1,514 @ 88, 5: $998,486 @ 90 |
+| 97 | 365d | $1,250,000 | $11,253.07 | $11,253.07 | +0.0000 | 22: $1,514 @ 88, 5: $1,246,799 @ 90, 2: $1,686 @ 110 |
+| 97 | 365d | $1,375,000 | $12,628.07 | $12,628.07 | +0.0000 | 22: $1,514 @ 88, 5: $1,246,799 @ 90, 2: $126,686 @ 110 |
+| 97 | 365d | $1,437,000 | $13,310.07 | $13,310.07 | +0.0000 | 22: $1,514 @ 88, 5: $1,246,799 @ 90, 2: $188,686 @ 110 |
+| 97 | 365d | $1,468,000 | $13,651.07 | $13,651.07 | +0.0000 | 22: $1,514 @ 88, 5: $1,246,799 @ 90, 2: $219,686 @ 110 |
+| 97 | 365d | $1,484,000 | $13,827.07 | $13,827.07 | +0.0000 | 22: $1,514 @ 88, 5: $1,246,799 @ 90, 2: $235,686 @ 110 |
+| 97 | 365d | $1,492,000 | $13,915.07 | $13,915.07 | +0.0000 | 22: $1,514 @ 88, 5: $1,246,799 @ 90, 2: $243,686 @ 110 |
+| 115 | 90d | $100,000 | $273.70 | $273.70 | +0.0000 | 22: $100,000 @ 111 |
+| 115 | 90d | $250,000 | $684.25 | $684.25 | +0.0000 | 22: $250,000 @ 111 |
+| 115 | 90d | $500,000 | $1,368.49 | $1,368.49 | +0.0000 | 22: $500,000 @ 111 |
+| 115 | 90d | $1,000,000 | $2,736.99 | $2,736.99 | +0.0000 | 22: $1,000,000 @ 111 |
+| 115 | 90d | $2,000,000 | $5,473.97 | $5,473.97 | +0.0000 | 22: $1,022,503 @ 111, 2: $977,497 @ 111 |
+| 115 | 90d | $3,500,000 | $9,579.45 | $9,579.45 | +0.0000 | 22: $1,022,503 @ 111, 2: $2,465,469 @ 111, 1: $12,028 @ 111 |
+| 115 | 90d | $3,875,000 | $10,605.82 | $10,605.82 | +0.0000 | 22: $1,022,503 @ 111, 2: $2,465,469 @ 111, 1: $387,028 @ 111 |
+| 115 | 90d | $4,062,000 | $11,117.64 | $11,117.64 | +0.0000 | 22: $1,022,503 @ 111, 2: $2,465,469 @ 111, 1: $574,028 @ 111 |
+| 115 | 90d | $4,109,000 | $11,246.28 | $11,246.28 | +0.0000 | 22: $1,022,503 @ 111, 2: $2,465,469 @ 111, 1: $621,028 @ 111 |
+| 115 | 90d | $4,132,000 | $11,309.23 | $11,309.23 | +0.0000 | 22: $1,022,503 @ 111, 2: $2,465,469 @ 111, 1: $644,028 @ 111 |
+| 115 | 365d | $100,000 | $1,110.00 | $1,110.00 | +0.0000 | 22: $1,135 @ 111, 2: $98,866 @ 111 |
+| 115 | 365d | $250,000 | $2,775.00 | $2,775.00 | +0.0000 | 22: $1,135 @ 111, 2: $248,866 @ 111 |
+| 115 | 365d | $500,000 | $5,550.00 | $5,550.00 | +0.0000 | 22: $1,135 @ 111, 2: $498,866 @ 111 |
+| 115 | 365d | $1,000,000 | $11,100.00 | $11,100.00 | +0.0000 | 22: $1,135 @ 111, 2: $998,866 @ 111 |
+| 115 | 365d | $1,250,000 | $13,875.00 | $13,875.00 | +0.0000 | 22: $1,135 @ 111, 2: $1,248,865 @ 111 |
+| 115 | 365d | $1,312,000 | $14,563.20 | $14,563.20 | +0.0000 | 22: $1,135 @ 111, 2: $1,310,866 @ 111 |
+| 115 | 365d | $1,327,000 | $14,729.70 | $14,729.70 | +0.0000 | 22: $1,135 @ 111, 2: $1,325,866 @ 111 |
+| 115 | 365d | $1,335,000 | $14,818.50 | $14,818.50 | +0.0000 | 22: $1,135 @ 111, 2: $1,333,866 @ 111 |
+| 261 | 90d | $100,000 | $110.96 | $110.96 | +0.0000 | 22: $100,000 @ 45 |
+| 261 | 90d | $250,000 | $277.40 | $277.40 | +0.0000 | 22: $250,000 @ 45 |
+| 261 | 90d | $500,000 | $570.87 | $570.87 | +0.0000 | 22: $369,586 @ 45, 1: $130,415 @ 50 |
+| 261 | 90d | $1,000,000 | $1,208.47 | $1,208.47 | +0.0000 | 22: $369,586 @ 45, 1: $458,836 @ 50, 2: $171,579 @ 55 |
+| 261 | 90d | $2,000,000 | $2,564.63 | $2,564.63 | +0.0000 | 22: $369,586 @ 45, 1: $458,836 @ 50, 2: $1,171,578 @ 55 |
+| 261 | 90d | $3,500,000 | $4,761.65 | $4,761.65 | +0.0000 | 22: $369,586 @ 45, 1: $458,836 @ 50, 2: $2,011,447 @ 55, 5: $660,132 @ 65 |
+| 261 | 90d | $4,250,000 | $5,963.70 | $5,963.70 | +0.0000 | 22: $369,586 @ 45, 1: $458,836 @ 50, 2: $2,011,447 @ 55, 5: $1,410,132 @ 65 |
+| 261 | 90d | $4,625,000 | $6,568.22 | $6,568.22 | +0.0000 | 22: $369,586 @ 45, 1: $458,836 @ 50, 2: $2,011,447 @ 55, 5: $1,756,817 @ 65, 23: $28,315 @ 70 |
+| 261 | 90d | $4,812,000 | $6,890.99 | $6,890.99 | +0.0000 | 22: $369,586 @ 45, 1: $458,836 @ 50, 2: $2,011,447 @ 55, 5: $1,756,817 @ 65, 23: $215,315 @ 70 |
+| 261 | 90d | $4,906,000 | $7,053.23 | $7,053.23 | +0.0000 | 22: $369,586 @ 45, 1: $458,836 @ 50, 2: $2,011,447 @ 55, 5: $1,756,817 @ 65, 23: $309,315 @ 70 |
+| 261 | 90d | $4,911,000 | $7,061.87 | $7,061.87 | +0.0000 | 22: $369,586 @ 45, 1: $458,836 @ 50, 2: $2,011,447 @ 55, 5: $1,756,817 @ 65, 23: $314,315 @ 70 |
+| 261 | 365d | $100,000 | $638.99 | $638.99 | +0.0000 | 22: $755 @ 45, 2: $9,505 @ 55, 5: $89,740 @ 65 |
+| 261 | 365d | $250,000 | $1,613.99 | $1,613.99 | +0.0000 | 22: $755 @ 45, 2: $9,505 @ 55, 5: $239,740 @ 65 |
+| 261 | 365d | $500,000 | $3,238.99 | $3,238.99 | +0.0000 | 22: $755 @ 45, 2: $9,505 @ 55, 5: $489,740 @ 65 |
+| 261 | 365d | $1,000,000 | $6,488.99 | $6,488.99 | +0.0000 | 22: $755 @ 45, 2: $9,505 @ 55, 5: $989,740 @ 65 |
+| 261 | 365d | $1,250,000 | $8,113.99 | $8,113.99 | +0.0000 | 22: $755 @ 45, 2: $9,505 @ 55, 5: $1,239,740 @ 65 |
+| 261 | 365d | $1,265,000 | $8,211.49 | $8,211.49 | +0.0000 | 22: $755 @ 45, 2: $9,505 @ 55, 5: $1,254,740 @ 65 |
+| 261 | 365d | $1,273,000 | $8,263.49 | $8,263.49 | +0.0000 | 22: $755 @ 45, 2: $9,505 @ 55, 5: $1,262,740 @ 65 |
+
+Wording: Protocol Cover T&C (product type 0): https://api.nexusmutual.io/ipfs/QmQQ88vaZkgEY9qXKPtq7Se6caSjB2RTqF1GAnBLW1k8EY (191,771 bytes, sha256 9d831f51fc158b38...)
+Wording: Aave v3 annex (product 97): https://api.nexusmutual.io/ipfs/QmWAdgxbaPGj6umcoZJk5xwc8K5rxZRSFx5DSyMxNfSkuJ (332,575 bytes, sha256 6ccc3d6fb8ec09ca...)
+Wording: Crypto Cover T&C (product type 21): https://api.nexusmutual.io/ipfs/QmPczDAzeBtV3r5b1YEbxod7ukCTk4YBt1DHN2uXNJ58SJ (675,242 bytes, sha256 c255285b84dde07d...)
+Wording: Sky USDS Depeg annex (product 261): https://api.nexusmutual.io/ipfs/QmT5B6YuUD4hL4tEKUtcqnuzkrJKrFRfXpexCyyGrNm9QN (376,396 bytes, sha256 2f57db439d28e7bb...)
+
+Checks
+- PASS Close block is the last block at or before the pin
+- PASS Aave v3 getReserveData(USDC) decodes to the aUSDC token
+- PASS Spark Lend getReserveData(USDC) decodes to the spUSDC token
+- PASS Product 97 sells USDC cover on-chain (coverAssets bit 6) and is not deprecated
+- PASS Product 97 on-chain coverAssets matches /v2/products
+- PASS Product 115 sells USDC cover on-chain (coverAssets bit 6) and is not deprecated
+- PASS Product 115 on-chain coverAssets matches /v2/products
+- PASS Product 261 sells USDC cover on-chain (coverAssets bit 6) and is not deprecated
+- PASS Product 261 on-chain coverAssets matches /v2/products
+- PASS Product 45 (Sky Protocol) offers no USDC cover asset on-chain
+- PASS Every quote was fetched within 15 minutes after the pin (last at +35 s)
+- PASS Product 97 90d: largest accepted $5,985,000 below first refused $5,995,000, within $10,000
+- PASS Product 97 365d: largest accepted $1,492,000 below first refused $1,500,000, within $10,000
+- PASS Product 115 90d: largest accepted $4,132,000 below first refused $4,138,000, within $10,000
+- PASS Product 115 365d: largest accepted $1,335,000 below first refused $1,343,000, within $10,000
+- PASS Product 261 90d: largest accepted $4,911,000 below first refused $4,917,000, within $10,000
+- PASS Product 261 365d: largest accepted $1,273,000 below first refused $1,281,000, within $10,000
+- PASS Product 97 90d: /v2/capacity USDC $5,991,899 lies between the largest accepted and first refused size
+- PASS Product 97 365d: /v2/capacity USDC $1,493,373 lies between the largest accepted and first refused size
+- PASS Product 115 90d: /v2/capacity USDC $4,134,239 lies between the largest accepted and first refused size
+- PASS Product 115 365d: /v2/capacity USDC $1,336,943 lies between the largest accepted and first refused size
+- PASS Product 261 90d: /v2/capacity USDC $4,915,078 lies between the largest accepted and first refused size
+- PASS Product 261 365d: /v2/capacity USDC $1,273,055 lies between the largest accepted and first refused size
+- PASS The capture recorded no unresolved errors
+- PASS The API's own Date header is within 5 s of the local fetch clock on all 91 responses (max 1 s), and the first is at or after the pin
+- PASS Every quoted premium recomputes from on-chain pool prices (56 quotes; worst gap 0.0 ppm)
+- PASS Pool prices read at the close block equal those at each quote's block (14 pool/product pairs, 158 quote legs)
+- PASS Aave v3 USDC: the rate strategy with no deposit reproduces the stored supply rate (3.297681% vs 3.297681% APR, gap +0.0000 bp)
+- PASS Aave v3 USDC: reserve active, not frozen, not paused at the close block
+- PASS Aave v3 USDC: the supply rate falls (or holds) as the deposit grows
+- PASS Spark Lend USDC: the rate strategy with no deposit reproduces the stored supply rate (4.181926% vs 4.181836% APR, gap +0.0090 bp)
+- PASS Spark Lend USDC: reserve active, not frozen, not paused at the close block
+- PASS Spark Lend USDC: the supply rate falls (or holds) as the deposit grows
+- PASS Every wording file is a PDF
+- PASS Every printed row adds up exactly: net = yield - cost and spread = net - bill (4.432%), on the printed figures
+- PASS Rounding moves no printed spread more than 0.2 bp from unrounded arithmetic (max 0.088 bp)
+
+36/36 checks pass
+Wrote RAW_PROOF.md (4,902 characters)
