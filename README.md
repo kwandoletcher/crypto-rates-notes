@@ -9,5 +9,6 @@ Each folder is one dated snapshot at a stated close. It holds the note (`README.
 | 2026-12-08 | [Pendle stablecoin fixed-rate curve vs Treasury bills and SOFR](2026-12-08-pendle-stablecoin-curve/) |
 | 2026-12-08 | [Tokenized T-bill funds vs Aave and Compound dollar lending, net of fees, with a treasury decision](2026-12-08-tbill-funds-vs-lending/) |
 | 2026-12-08 | [Sky stUSDS withdrawal gate: stUSDS and sUSDS vs the 3-month bill, and what frees stUSDS cash](2026-12-08-sky-stusds-withdrawal-gate/) |
+| 2026-12-09 | [Which published dollar yields a network treasury can mark from: marks, haircuts and rejects for 14 instruments](2026-12-09-treasury-yield-marks/) |
 
 Built with AI assistance and checked by hand. Not trade recommendations.

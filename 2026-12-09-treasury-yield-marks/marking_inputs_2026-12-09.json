@@ -1,0 +1,1258 @@
+{
+ "date": "2026-12-09",
+ "close_utc": "2026-12-09 21:00:00",
+ "close_block": 26595172,
+ "close_block_time_utc": "2026-12-09 20:59:59",
+ "block_7d_earlier": 26544984,
+ "daily_close_blocks": [
+  26595172,
+  26588012,
+  26580892,
+  26573709,
+  26566527,
+  26559341,
+  26552166
+ ],
+ "params_file_sha256": "57d0cb3eeea4bbaa37628263d1328ced64fd45bc9a208fd13811c895813faef4",
+ "defillama_adapters": "https://github.com/DefiLlama/yield-server/tree/7f54603858628482eb9a7872e17abfb17260defa/src/adaptors",
+ "chain": {
+  "PT-sUSDe Feb-2027": {
+   "C": 0.044180164142358036,
+   "ln_implied_rate": 43232045589366138,
+   "total_pt": 906381.8255781314,
+   "total_sy": 2256275.187022508,
+   "sy": "0xbf98480425a29197e5d99d003017f63a1e595d02",
+   "pt": "0x425c0ba61271e6b7a538a4c34a77ed825a81017c",
+   "sy_rate": 1.262575641617789,
+   "expiry": 1803513600,
+   "years": 0.2113014015728057,
+   "floor": {
+    "10000": {
+     "buy_bp": 19.675775100718162,
+     "sell_bp": 15.254032352018942,
+     "pass": true,
+     "L": 19.675775100718162,
+     "why": "buy and sell quotes fill"
+    },
+    "100000": {
+     "buy_bp": 34.07829318980093,
+     "sell_bp": 32.48959580990807,
+     "pass": true,
+     "L": 34.07829318980093,
+     "why": "buy and sell quotes fill"
+    },
+    "1000000": {
+     "buy_revert": "execution reverted: Slippage: APPROX_EXHAUSTED",
+     "sell_bp": 175.01131589747308,
+     "pass": false,
+     "L": null,
+     "why": "no fill: buy quote reverts"
+    }
+   }
+  },
+  "PT-sUSDS May-2027": {
+   "C": 0.033828607911378095,
+   "ln_implied_rate": 33269005975156982,
+   "total_pt": 64354.88525301248,
+   "total_sy": 389850.45335353154,
+   "sy": "0x5e4cecc6676ef448f20822d2449bc1bde1432eb4",
+   "pt": "0x49080d5e26227b5c98e0662a7498a9dd60c56b06",
+   "sy_rate": 1.1192071972701256,
+   "expiry": 1811376000,
+   "years": 0.46061647006595635,
+   "floor": {
+    "10000": {
+     "buy_bp": 38.37519173265136,
+     "sell_bp": 33.21094589571416,
+     "pass": true,
+     "L": 38.37519173265136,
+     "why": "buy and sell quotes fill"
+    },
+    "100000": {
+     "buy_revert": "execution reverted: Slippage: APPROX_EXHAUSTED",
+     "sell_bp": 174.85226765128647,
+     "pass": false,
+     "L": null,
+     "why": "no fill: buy quote reverts"
+    },
+    "1000000": {
+     "buy_revert": "execution reverted: Slippage: APPROX_EXHAUSTED",
+     "sell_revert": "execution reverted",
+     "pass": false,
+     "L": null,
+     "why": "no fill: buy and sell quote reverts"
+    }
+   }
+  },
+  "PT-USDe Feb-2027": {
+   "C": 0.052918312770956266,
+   "ln_implied_rate": 51565654426596150,
+   "total_pt": 10525.962666077348,
+   "total_sy": 23618.641432730154,
+   "sy": "0x31853542da976400fb66278be7a09636aad332fc",
+   "pt": "0x65bc0a0cf38ecdfc95e553de01af01a56da225ce",
+   "sy_rate": 1.0,
+   "expiry": 1803772800,
+   "years": 0.21952057965499747,
+   "floor": {
+    "10000": {
+     "buy_revert": "execution reverted: Slippage: APPROX_EXHAUSTED",
+     "sell_bp": 393.62520084942344,
+     "pass": false,
+     "L": null,
+     "why": "no fill: buy quote reverts"
+    },
+    "100000": {
+     "buy_revert": "execution reverted: Slippage: APPROX_EXHAUSTED",
+     "sell_revert": "execution reverted",
+     "pass": false,
+     "L": null,
+     "why": "no fill: buy and sell quote reverts"
+    },
+    "1000000": {
+     "buy_revert": "execution reverted: Slippage: APPROX_EXHAUSTED",
+     "sell_revert": "execution reverted",
+     "pass": false,
+     "L": null,
+     "why": "no fill: buy and sell quote reverts"
+    }
+   }
+  },
+  "PT-USDe May-2027": {
+   "C": 0.05728313210925329,
+   "ln_implied_rate": 55702534887714986,
+   "total_pt": 5150.814629718237,
+   "total_sy": 10221.56426121619,
+   "sy": "0xa57854210b569aabf55f8f99ad16705053e563b8",
+   "pt": "0x2757eea99c54dcb9e319ae00f08fe841e4574450",
+   "sy_rate": 1.0,
+   "expiry": 1811721600,
+   "years": 0.4715753741755454,
+   "floor": {
+    "10000": {
+     "buy_revert": "execution reverted: Slippage: APPROX_EXHAUSTED",
+     "sell_revert": "execution reverted",
+     "pass": false,
+     "L": null,
+     "why": "no fill: buy and sell quote reverts"
+    },
+    "100000": {
+     "buy_revert": "execution reverted: Slippage: APPROX_EXHAUSTED",
+     "sell_revert": "execution reverted",
+     "pass": false,
+     "L": null,
+     "why": "no fill: buy and sell quote reverts"
+    },
+    "1000000": {
+     "buy_revert": "execution reverted: Slippage: APPROX_EXHAUSTED",
+     "sell_revert": "execution reverted",
+     "pass": false,
+     "L": null,
+     "why": "no fill: buy and sell quote reverts"
+    }
+   }
+  },
+  "PT-USDe Aug-2027": {
+   "C": 0.06471943072236974,
+   "ln_implied_rate": 62711319122463100,
+   "total_pt": 3868.2684727078135,
+   "total_sy": 6175.262386149747,
+   "sy": "0xc994861c0041d88addf99fd136fe94fdd9b634bf",
+   "pt": "0x9327c9743d06efce3f784049f1aeed3d63a05be6",
+   "sy_rate": 1.0,
+   "expiry": 1819670400,
+   "years": 0.7236301686960933,
+   "floor": {
+    "10000": {
+     "buy_revert": "execution reverted: Slippage: APPROX_EXHAUSTED",
+     "sell_revert": "execution reverted",
+     "pass": false,
+     "L": null,
+     "why": "no fill: buy and sell quote reverts"
+    },
+    "100000": {
+     "buy_revert": "execution reverted: Slippage: APPROX_EXHAUSTED",
+     "sell_revert": "execution reverted",
+     "pass": false,
+     "L": null,
+     "why": "no fill: buy and sell quote reverts"
+    },
+    "1000000": {
+     "buy_revert": "execution reverted: Slippage: APPROX_EXHAUSTED",
+     "sell_revert": "execution reverted",
+     "pass": false,
+     "L": null,
+     "why": "no fill: buy and sell quote reverts"
+    }
+   }
+  },
+  "PT-USDe Nov-2027": {
+   "C": 0.05948953413713931,
+   "ln_implied_rate": 57787220562410736,
+   "total_pt": 15417.209734828086,
+   "total_sy": 29471.205361791348,
+   "sy": "0x1593d2b64365bed60caf54ecb7448171214e33c1",
+   "pt": "0x247934a535e4a37b95c13feb7efef778e39dc7e5",
+   "sy_rate": 1.0,
+   "expiry": 1827532800,
+   "years": 0.9729452371892441,
+   "floor": {
+    "10000": {
+     "buy_bp": 439.3280600388505,
+     "sell_bp": 310.28865057467493,
+     "pass": true,
+     "L": 439.3280600388505,
+     "why": "buy and sell quotes fill"
+    },
+    "100000": {
+     "buy_revert": "execution reverted: Slippage: APPROX_EXHAUSTED",
+     "sell_revert": "execution reverted",
+     "pass": false,
+     "L": null,
+     "why": "no fill: buy and sell quote reverts"
+    },
+    "1000000": {
+     "buy_revert": "execution reverted: Slippage: APPROX_EXHAUSTED",
+     "sell_revert": "execution reverted",
+     "pass": false,
+     "L": null,
+     "why": "no fill: buy and sell quote reverts"
+    }
+   }
+  },
+  "Aave v3 USDC": {
+   "C": 0.033562662963814605,
+   "apr": 0.03301172731106483,
+   "aToken_ok": true,
+   "cash_usd": 512114585.853676,
+   "strategy": "0x9ec6f08190dea04a54f8afc53db96134e5e3fdfb",
+   "reserve_factor_bp": 1000,
+   "recomputed_apr_0": 0.0330117274985293,
+   "floor": {
+    "10000": {
+     "pass": true,
+     "L": 0.0020264767863764632,
+     "why": "$512.1M cash"
+    },
+    "100000": {
+     "pass": true,
+     "L": 0.02004762786222969,
+     "why": "$512.1M cash"
+    },
+    "1000000": {
+     "pass": true,
+     "L": 0.1998955465642993,
+     "why": "$512.1M cash"
+    }
+   }
+  },
+  "Aave v3 USDT": {
+   "C": 0.03007841291269009,
+   "apr": 0.029634931029820812,
+   "aToken_ok": true,
+   "cash_usd": 521423645.715653,
+   "strategy": "0x9ec6f08190dea04a54f8afc53db96134e5e3fdfb",
+   "reserve_factor_bp": 1000,
+   "recomputed_apr_0": 0.02963493104150676,
+   "floor": {
+    "10000": {
+     "pass": true,
+     "L": 0.002236035860914143,
+     "why": "$521.4M cash"
+    },
+    "100000": {
+     "pass": true,
+     "L": 0.022504596857153558,
+     "why": "$521.4M cash"
+    },
+    "1000000": {
+     "pass": true,
+     "L": 0.2252601419350242,
+     "why": "$521.4M cash"
+    }
+   }
+  },
+  "Compound v3 USDC": {
+   "C": 0.022535323693570364,
+   "apr": 0.022285151487648,
+   "base_ok": true,
+   "util": 619031986801036122,
+   "util_from_totals": 619032000807438308,
+   "cash_usd": 137107509.467641,
+   "floor": {
+    "10000": {
+     "pass": true,
+     "L": 0.00694539161738561,
+     "why": "$137.1M cash"
+    },
+    "100000": {
+     "pass": true,
+     "L": 0.06895249328620068,
+     "why": "$137.1M cash"
+    },
+    "1000000": {
+     "pass": true,
+     "L": 0.6870697056382546,
+     "why": "$137.1M cash"
+    }
+   },
+   "rate_at_0_ok": true
+  },
+  "Compound v3 USDT": {
+   "C": 0.025278560989345333,
+   "apr": 0.024964339734720002,
+   "base_ok": true,
+   "util": 693453882204760590,
+   "util_from_totals": 693454161913396951,
+   "cash_usd": 48004676.970437,
+   "floor": {
+    "10000": {
+     "pass": true,
+     "L": 0.01737415558311639,
+     "why": "$48.0M cash"
+    },
+    "100000": {
+     "pass": true,
+     "L": 0.17316588793780952,
+     "why": "$48.0M cash"
+    },
+    "1000000": {
+     "pass": true,
+     "L": 1.7206881905740268,
+     "why": "$48.0M cash"
+    }
+   },
+   "rate_at_0_ok": true
+  },
+  "BUIDL": {
+   "C": 0.03580951524041032,
+   "published": 1796808011,
+   "accruals": [
+    [
+     26595172,
+     9.597e-05,
+     1796808011
+    ],
+    [
+     26588012,
+     9.608e-05,
+     1796686283
+    ],
+    [
+     26580892,
+     9.614e-05,
+     1796650679
+    ],
+    [
+     26573709,
+     9.614e-05,
+     1796513939
+    ],
+    [
+     26566527,
+     9.614e-05,
+     1796427527
+    ],
+    [
+     26559341,
+     9.67e-05,
+     1796389187
+    ],
+    [
+     26552166,
+     9.761e-05,
+     1796308247
+    ]
+   ],
+   "start_published": null,
+   "floor": {
+    "10000": {
+     "pass": true,
+     "L": 0,
+     "why": "pass on terms (assumption): issuer states redemption within one business day, no size"
+    },
+    "100000": {
+     "pass": true,
+     "L": 0,
+     "why": "pass on terms (assumption): issuer states redemption within one business day, no size"
+    },
+    "1000000": {
+     "pass": true,
+     "L": 0,
+     "why": "pass on terms (assumption): issuer states redemption within one business day, no size"
+    }
+   }
+  },
+  "USYC": {
+   "C": 0.03586634295885571,
+   "price": 1.1463916805079888,
+   "start_price": 1.1456172111710055,
+   "published": 1796824019,
+   "start_published": 1796218535,
+   "floor": {
+    "10000": {
+     "pass": true,
+     "L": 3,
+     "why": "pass on terms (assumption): issuer states redemption within one business day, no size"
+    },
+    "100000": {
+     "pass": true,
+     "L": 3,
+     "why": "pass on terms (assumption): issuer states redemption within one business day, no size"
+    },
+    "1000000": {
+     "pass": true,
+     "L": 3,
+     "why": "pass on terms (assumption): issuer states redemption within one business day, no size"
+    }
+   }
+  },
+  "USTB": {
+   "C": 0.03778984979290745,
+   "price": 11.307427,
+   "start_price": 11.299386,
+   "published": 1796825687,
+   "start_published": 1796220899,
+   "floor": {
+    "10000": {
+     "pass": true,
+     "L": 0,
+     "why": "pass on terms (assumption): issuer states redemption within one business day, no size"
+    },
+    "100000": {
+     "pass": true,
+     "L": 0,
+     "why": "pass on terms (assumption): issuer states redemption within one business day, no size"
+    },
+    "1000000": {
+     "pass": true,
+     "L": 0,
+     "why": "pass on terms (assumption): issuer states redemption within one business day, no size"
+    }
+   }
+  },
+  "OUSG": {
+   "C": 0.03763080167081112,
+   "price": 117.549258,
+   "start_price": 117.46601100000001,
+   "published": 1796765039,
+   "start_published": 1796161103,
+   "floor": {
+    "10000": {
+     "pass": true,
+     "L": 0,
+     "why": "issuer limit $25M per 24 h"
+    },
+    "100000": {
+     "pass": true,
+     "L": 0,
+     "why": "issuer limit $25M per 24 h"
+    },
+    "1000000": {
+     "pass": true,
+     "L": 0,
+     "why": "issuer limit $25M per 24 h"
+    }
+   }
+  }
+ },
+ "published_records": {
+  "pendle_hour 0x643c3a3ba7af0151ad7e1ab5873a32aa197fd0a2": {
+   "timestamp": "2026-12-09T21:00:00.000Z",
+   "impliedApy": 0.044180252255082264,
+   "tvl": 3744497.2654064023
+  },
+  "defillama 6b67be3e-ca2b-5e99-8266-b1826c107286": {
+   "used": {
+    "timestamp": "2026-12-08T23:19:30.819Z",
+    "tvlUsd": 3743456,
+    "apy": 4.39715,
+    "apyBase": 4.39715,
+    "apyReward": null,
+    "il7d": null,
+    "apyBase7d": null,
+    "pricePerShare": null
+   },
+   "next_after_close": {
+    "timestamp": "2026-12-09T23:14:30.761Z",
+    "tvlUsd": 3744716,
+    "apy": 4.41802,
+    "apyBase": 4.41802,
+    "apyReward": null,
+    "il7d": null,
+    "apyBase7d": null,
+    "pricePerShare": null
+   }
+  },
+  "pendle_hour 0x50d24456ed009a1461a159a2b4dcd12adfe6a60b": {
+   "timestamp": "2026-12-09T21:00:00.000Z",
+   "impliedApy": 0.03382863869958297,
+   "tvl": 499694.2354643866
+  },
+  "defillama 822bc01d-32f1-5328-ae2d-6a41c1fe2d8a": {
+   "used": {
+    "timestamp": "2026-12-08T23:19:30.819Z",
+    "tvlUsd": 499723,
+    "apy": 3.38287,
+    "apyBase": 3.38287,
+    "apyReward": null,
+    "il7d": null,
+    "apyBase7d": null,
+    "pricePerShare": null
+   },
+   "next_after_close": {
+    "timestamp": "2026-12-09T23:14:30.761Z",
+    "tvlUsd": 499669,
+    "apy": 3.38286,
+    "apyBase": 3.38286,
+    "apyReward": null,
+    "il7d": null,
+    "apyBase7d": null,
+    "pricePerShare": null
+   }
+  },
+  "pendle_hour 0xf1f53912c156a8c06927746cb20ba11ecec526ce": {
+   "timestamp": "2026-12-09T21:00:00.000Z",
+   "impliedApy": 0.05250257693673732,
+   "tvl": 34027.49572775569
+  },
+  "defillama 2e99173d-0b3e-5887-8ef7-a45dbd649825": {
+   "used": {
+    "timestamp": "2026-12-08T23:19:30.819Z",
+    "tvlUsd": 34015,
+    "apy": 5.25338,
+    "apyBase": 5.25338,
+    "apyReward": null,
+    "il7d": null,
+    "apyBase7d": null,
+    "pricePerShare": null
+   },
+   "next_after_close": {
+    "timestamp": "2026-12-09T23:14:30.761Z",
+    "tvlUsd": 34029,
+    "apy": 5.25028,
+    "apyBase": 5.25028,
+    "apyReward": null,
+    "il7d": null,
+    "apyBase7d": null,
+    "pricePerShare": null
+   }
+  },
+  "pendle_hour 0x00b0d4645233b74fd84f39ea3df52bd0202a1448": {
+   "timestamp": "2026-12-09T21:00:00.000Z",
+   "impliedApy": 0.055128341344198084,
+   "tvl": 15244.077220677336
+  },
+  "defillama b91c189c-e646-5aa7-b9bb-9c49f3eab651": {
+   "used": {
+    "timestamp": "2026-12-08T23:19:30.819Z",
+    "tvlUsd": 15238,
+    "apy": 5.51311,
+    "apyBase": 5.51311,
+    "apyReward": null,
+    "il7d": null,
+    "apyBase7d": null,
+    "pricePerShare": null
+   },
+   "next_after_close": {
+    "timestamp": "2026-12-09T23:14:30.761Z",
+    "tvlUsd": 15245,
+    "apy": 5.51186,
+    "apyBase": 5.51186,
+    "apyReward": null,
+    "il7d": null,
+    "apyBase7d": null,
+    "pricePerShare": null
+   }
+  },
+  "pendle_hour 0x1abe622fb6876b98f3aa1cf2ed86a32af954b3f9": {
+   "timestamp": "2026-12-09T21:00:00.000Z",
+   "impliedApy": 0.058481705092817915,
+   "tvl": 9887.806735833292
+  },
+  "pendle_hour 0x3f714e7623c33cd9bf1f30c6f1326a4ea933d45b": {
+   "timestamp": "2026-12-09T21:00:00.000Z",
+   "impliedApy": 0.060000233535740355,
+   "tvl": 44039.88554506633
+  },
+  "defillama 37abb0b2-68fe-5213-a90d-338d878eb7cf": {
+   "used": {
+    "timestamp": "2026-12-08T23:19:30.819Z",
+    "tvlUsd": 44021,
+    "apy": 6.00003,
+    "apyBase": 6.00003,
+    "apyReward": null,
+    "il7d": null,
+    "apyBase7d": null,
+    "pricePerShare": null
+   },
+   "next_after_close": {
+    "timestamp": "2026-12-09T23:14:30.761Z",
+    "tvlUsd": 44042,
+    "apy": 6.00001,
+    "apyBase": 6.00001,
+    "apyReward": null,
+    "il7d": null,
+    "apyBase7d": null,
+    "pricePerShare": null
+   }
+  },
+  "defillama b2b1d98f-cac1-4e7b-8cd8-d67b576fd259": {
+   "used": {
+    "timestamp": "2026-12-08T23:01:02.168Z",
+    "tvlUsd": 166693062,
+    "apy": 3.56896,
+    "apyBase": 3.56896,
+    "apyReward": null,
+    "il7d": null,
+    "apyBase7d": null,
+    "pricePerShare": null
+   },
+   "next_after_close": {
+    "timestamp": "2026-12-09T23:01:01.911Z",
+    "tvlUsd": 166709035,
+    "apy": 3.56481,
+    "apyBase": 3.56481,
+    "apyReward": null,
+    "il7d": null,
+    "apyBase7d": null,
+    "pricePerShare": null
+   }
+  },
+  "defillama 448a64ff-06fd-4e56-b63c-03662ac39010": {
+   "used": {
+    "timestamp": "2026-12-08T23:00:57.990Z",
+    "tvlUsd": 31727302,
+    "apy": 3.67303,
+    "apyBase": 3.67303,
+    "apyReward": null,
+    "il7d": null,
+    "apyBase7d": 3.64586,
+    "pricePerShare": null
+   },
+   "next_after_close": {
+    "timestamp": "2026-12-09T23:00:56.805Z",
+    "tvlUsd": 17748503,
+    "apy": 3.51218,
+    "apyBase": 3.51218,
+    "apyReward": null,
+    "il7d": null,
+    "apyBase7d": 3.525,
+    "pricePerShare": null
+   }
+  },
+  "defillama 7436db9b-2872-46c8-81a2-da6baff902b7": {
+   "used": {
+    "timestamp": "2026-12-08T23:01:13.844Z",
+    "tvlUsd": 122164633,
+    "apy": 3.92,
+    "apyBase": 3.92,
+    "apyReward": null,
+    "il7d": null,
+    "apyBase7d": 3.76,
+    "pricePerShare": null
+   },
+   "next_after_close": {
+    "timestamp": "2026-12-09T23:01:12.916Z",
+    "tvlUsd": 122367557,
+    "apy": 3.68,
+    "apyBase": 3.68,
+    "apyReward": null,
+    "il7d": null,
+    "apyBase7d": 3.75,
+    "pricePerShare": null
+   }
+  },
+  "defillama 1910847a-f8b5-40ce-a1ab-1dafdded5fbb": {
+   "used": {
+    "timestamp": "2026-12-08T23:01:08.758Z",
+    "tvlUsd": 595940836,
+    "apy": 3.92826,
+    "apyBase": 3.92826,
+    "apyReward": null,
+    "il7d": null,
+    "apyBase7d": 3.68518,
+    "pricePerShare": 11.30622
+   },
+   "next_after_close": {
+    "timestamp": "2026-12-09T23:01:03.535Z",
+    "tvlUsd": 589043074,
+    "apy": 3.93196,
+    "apyBase": 3.93196,
+    "apyReward": null,
+    "il7d": null,
+    "apyBase7d": 3.71065,
+    "pricePerShare": 11.30743
+   }
+  },
+  "defillama aa70268e-4b52-42bf-a116-608b370f9501": {
+   "used": {
+    "timestamp": "2026-12-08T23:01:33.195Z",
+    "tvlUsd": 609829277,
+    "apy": 3.12336,
+    "apyBase": 3.12336,
+    "apyReward": null,
+    "il7d": null,
+    "apyBase7d": null,
+    "pricePerShare": null
+   },
+   "next_after_close": {
+    "timestamp": "2026-12-09T23:01:03.829Z",
+    "tvlUsd": 513461869,
+    "apy": 3.29932,
+    "apyBase": 3.29932,
+    "apyReward": null,
+    "il7d": null,
+    "apyBase7d": null,
+    "pricePerShare": null
+   }
+  },
+  "defillama f981a304-bb6c-45b8-b0c5-fd2f515ad23a": {
+   "used": {
+    "timestamp": "2026-12-08T23:01:33.195Z",
+    "tvlUsd": 595190664,
+    "apy": 2.76329,
+    "apyBase": 2.76329,
+    "apyReward": null,
+    "il7d": null,
+    "apyBase7d": null,
+    "pricePerShare": null
+   },
+   "next_after_close": {
+    "timestamp": "2026-12-09T23:01:03.829Z",
+    "tvlUsd": 520722672,
+    "apy": 2.96503,
+    "apyBase": 2.96503,
+    "apyReward": null,
+    "il7d": null,
+    "apyBase7d": null,
+    "pricePerShare": null
+   }
+  },
+  "defillama 7da72d09-56ca-4ec5-a45f-59114353e487": {
+   "used": {
+    "timestamp": "2026-12-08T23:01:01.276Z",
+    "tvlUsd": 123486532,
+    "apy": 2.24033,
+    "apyBase": 2.24033,
+    "apyReward": 0,
+    "il7d": null,
+    "apyBase7d": null,
+    "pricePerShare": null
+   },
+   "next_after_close": {
+    "timestamp": "2026-12-09T23:01:10.675Z",
+    "tvlUsd": 128980383,
+    "apy": 2.20842,
+    "apyBase": 2.20842,
+    "apyReward": 0,
+    "il7d": null,
+    "apyBase7d": null,
+    "pricePerShare": null
+   }
+  },
+  "defillama f4d5b566-e815-4ca2-bb07-7bcd8bc797f1": {
+   "used": {
+    "timestamp": "2026-12-08T23:01:01.276Z",
+    "tvlUsd": 45691247,
+    "apy": 2.48725,
+    "apyBase": 2.48725,
+    "apyReward": 0,
+    "il7d": null,
+    "apyBase7d": null,
+    "pricePerShare": null
+   },
+   "next_after_close": {
+    "timestamp": "2026-12-09T23:01:10.675Z",
+    "tvlUsd": 45276174,
+    "apy": 2.49644,
+    "apyBase": 2.49644,
+    "apyReward": 0,
+    "il7d": null,
+    "apyBase7d": null,
+    "pricePerShare": null
+   }
+  }
+ },
+ "urls_fetched": [
+  "https://api-v2.pendle.finance/core/v2/1/markets/0x00b0d4645233b74fd84f39ea3df52bd0202a1448/historical-data?time_frame=hour&timestamp_start=2026-12-09T21:00:00.000Z&timestamp_end=2026-12-09T21:00:00.000Z&fields=impliedApy,tvl",
+  "https://api-v2.pendle.finance/core/v2/1/markets/0x1abe622fb6876b98f3aa1cf2ed86a32af954b3f9/historical-data?time_frame=hour&timestamp_start=2026-12-09T21:00:00.000Z&timestamp_end=2026-12-09T21:00:00.000Z&fields=impliedApy,tvl",
+  "https://api-v2.pendle.finance/core/v2/1/markets/0x3f714e7623c33cd9bf1f30c6f1326a4ea933d45b/historical-data?time_frame=hour&timestamp_start=2026-12-09T21:00:00.000Z&timestamp_end=2026-12-09T21:00:00.000Z&fields=impliedApy,tvl",
+  "https://api-v2.pendle.finance/core/v2/1/markets/0x50d24456ed009a1461a159a2b4dcd12adfe6a60b/historical-data?time_frame=hour&timestamp_start=2026-12-09T21:00:00.000Z&timestamp_end=2026-12-09T21:00:00.000Z&fields=impliedApy,tvl",
+  "https://api-v2.pendle.finance/core/v2/1/markets/0x643c3a3ba7af0151ad7e1ab5873a32aa197fd0a2/historical-data?time_frame=hour&timestamp_start=2026-12-09T21:00:00.000Z&timestamp_end=2026-12-09T21:00:00.000Z&fields=impliedApy,tvl",
+  "https://api-v2.pendle.finance/core/v2/1/markets/0xf1f53912c156a8c06927746cb20ba11ecec526ce/historical-data?time_frame=hour&timestamp_start=2026-12-09T21:00:00.000Z&timestamp_end=2026-12-09T21:00:00.000Z&fields=impliedApy,tvl",
+  "https://coins.llama.fi/block/ethereum/1794178857",
+  "https://coins.llama.fi/block/ethereum/1794178868",
+  "https://coins.llama.fi/block/ethereum/1794178873",
+  "https://coins.llama.fi/block/ethereum/1796245200",
+  "https://coins.llama.fi/block/ethereum/1796331600",
+  "https://coins.llama.fi/block/ethereum/1796418000",
+  "https://coins.llama.fi/block/ethereum/1796504400",
+  "https://coins.llama.fi/block/ethereum/1796590800",
+  "https://coins.llama.fi/block/ethereum/1796677200",
+  "https://coins.llama.fi/block/ethereum/1796763600",
+  "https://coins.llama.fi/block/ethereum/1796770857",
+  "https://coins.llama.fi/block/ethereum/1796770861",
+  "https://coins.llama.fi/block/ethereum/1796770862",
+  "https://coins.llama.fi/block/ethereum/1796770868",
+  "https://coins.llama.fi/block/ethereum/1796770873",
+  "https://coins.llama.fi/block/ethereum/1796770893",
+  "https://coins.llama.fi/block/ethereum/1796771970",
+  "https://coins.llama.fi/block/ethereum/1796850000",
+  "https://yields.llama.fi/chart/1910847a-f8b5-40ce-a1ab-1dafdded5fbb",
+  "https://yields.llama.fi/chart/2e99173d-0b3e-5887-8ef7-a45dbd649825",
+  "https://yields.llama.fi/chart/37abb0b2-68fe-5213-a90d-338d878eb7cf",
+  "https://yields.llama.fi/chart/448a64ff-06fd-4e56-b63c-03662ac39010",
+  "https://yields.llama.fi/chart/6b67be3e-ca2b-5e99-8266-b1826c107286",
+  "https://yields.llama.fi/chart/7436db9b-2872-46c8-81a2-da6baff902b7",
+  "https://yields.llama.fi/chart/7da72d09-56ca-4ec5-a45f-59114353e487",
+  "https://yields.llama.fi/chart/822bc01d-32f1-5328-ae2d-6a41c1fe2d8a",
+  "https://yields.llama.fi/chart/aa70268e-4b52-42bf-a116-608b370f9501",
+  "https://yields.llama.fi/chart/b2b1d98f-cac1-4e7b-8cd8-d67b576fd259",
+  "https://yields.llama.fi/chart/b91c189c-e646-5aa7-b9bb-9c49f3eab651",
+  "https://yields.llama.fi/chart/f4d5b566-e815-4ca2-bb07-7bcd8bc797f1",
+  "https://yields.llama.fi/chart/f981a304-bb6c-45b8-b0c5-fd2f515ad23a"
+ ],
+ "other_reads": [
+  {
+   "label": "BUIDL RedStone accrual",
+   "block": 26588012,
+   "block_time_utc": "2026-12-08 20:59:59",
+   "contract": "0x9c303927dC4939692CC60641D6ceABa9185d687a",
+   "calldata": "0xfeaf968c",
+   "raw": "0x00000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000002588000000000000000000000000000000000000000000000000000000006b1741cb000000000000000000000000000000000000000000000000000000006b1741cb0000000000000000000000000000000000000000000000000000000000000001"
+  },
+  {
+   "label": "BUIDL RedStone accrual",
+   "block": 26580892,
+   "block_time_utc": "2026-12-07 20:59:59",
+   "contract": "0x9c303927dC4939692CC60641D6ceABa9185d687a",
+   "calldata": "0xfeaf968c",
+   "raw": "0x0000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000258e000000000000000000000000000000000000000000000000000000006b16b6b7000000000000000000000000000000000000000000000000000000006b16b6b70000000000000000000000000000000000000000000000000000000000000001"
+  },
+  {
+   "label": "BUIDL RedStone accrual",
+   "block": 26573709,
+   "block_time_utc": "2026-12-06 20:59:59",
+   "contract": "0x9c303927dC4939692CC60641D6ceABa9185d687a",
+   "calldata": "0xfeaf968c",
+   "raw": "0x0000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000258e000000000000000000000000000000000000000000000000000000006b14a093000000000000000000000000000000000000000000000000000000006b14a0930000000000000000000000000000000000000000000000000000000000000001"
+  },
+  {
+   "label": "BUIDL RedStone accrual",
+   "block": 26566527,
+   "block_time_utc": "2026-12-05 20:59:59",
+   "contract": "0x9c303927dC4939692CC60641D6ceABa9185d687a",
+   "calldata": "0xfeaf968c",
+   "raw": "0x0000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000258e000000000000000000000000000000000000000000000000000000006b134f07000000000000000000000000000000000000000000000000000000006b134f070000000000000000000000000000000000000000000000000000000000000001"
+  },
+  {
+   "label": "BUIDL RedStone accrual",
+   "block": 26559341,
+   "block_time_utc": "2026-12-04 20:59:59",
+   "contract": "0x9c303927dC4939692CC60641D6ceABa9185d687a",
+   "calldata": "0xfeaf968c",
+   "raw": "0x000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000025c6000000000000000000000000000000000000000000000000000000006b12b943000000000000000000000000000000000000000000000000000000006b12b9430000000000000000000000000000000000000000000000000000000000000001"
+  },
+  {
+   "label": "BUIDL RedStone accrual",
+   "block": 26552166,
+   "block_time_utc": "2026-12-03 20:59:59",
+   "contract": "0x9c303927dC4939692CC60641D6ceABa9185d687a",
+   "calldata": "0xfeaf968c",
+   "raw": "0x00000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000002621000000000000000000000000000000000000000000000000000000006b117d17000000000000000000000000000000000000000000000000000000006b117d170000000000000000000000000000000000000000000000000000000000000001"
+  },
+  {
+   "label": "USYC oracle",
+   "block": 26544984,
+   "block_time_utc": "2026-12-02 20:59:59",
+   "contract": "0x74f2199AEb743f68f05943e5715A33EaF2b61f53",
+   "calldata": "0xfeaf968c",
+   "raw": "0x00000000000000000000000000000000000000000000000000000000000002350000000000000000000000000000000000000000000000000fe60cc8a86be43a000000000000000000000000000000000000000000000000000000006b101ea7000000000000000000000000000000000000000000000000000000006b101ea70000000000000000000000000000000000000000000000000000000000000235"
+  },
+  {
+   "label": "USTB oracle",
+   "block": 26544984,
+   "block_time_utc": "2026-12-02 20:59:59",
+   "contract": "0x289B5036cd942e619E1Ee48670F98d214E745AAC",
+   "calldata": "0xfeaf968c",
+   "raw": "0x00000000000000000000000000000000000000000000000200000000000003700000000000000000000000000000000000000000000000000000000000ac6a3a000000000000000000000000000000000000000000000000000000006b1027d0000000000000000000000000000000000000000000000000000000006b1027e30000000000000000000000000000000000000000000000020000000000000370"
+  },
+  {
+   "label": "OUSG getAssetPrice",
+   "block": 26587972,
+   "block_time_utc": "2026-12-08 20:51:35",
+   "contract": "0x9Cad45a8BF0Ed41Ff33074449B357C7a1fAb4094",
+   "calldata": "0xb3596f070000000000000000000000001b19c19393e2d034d8ff31ff34c81252fcbbee92",
+   "raw": "0x0000000000000000000000000000000000000000000000065f2b421ed2140000"
+  },
+  {
+   "label": "OUSG getAssetPrice",
+   "block": 26591572,
+   "block_time_utc": "2026-12-09 08:55:23",
+   "contract": "0x9Cad45a8BF0Ed41Ff33074449B357C7a1fAb4094",
+   "calldata": "0xb3596f070000000000000000000000001b19c19393e2d034d8ff31ff34c81252fcbbee92",
+   "raw": "0x0000000000000000000000000000000000000000000000065f52db592cbea000"
+  },
+  {
+   "label": "OUSG getAssetPrice",
+   "block": 26589772,
+   "block_time_utc": "2026-12-09 02:53:47",
+   "contract": "0x9Cad45a8BF0Ed41Ff33074449B357C7a1fAb4094",
+   "calldata": "0xb3596f070000000000000000000000001b19c19393e2d034d8ff31ff34c81252fcbbee92",
+   "raw": "0x0000000000000000000000000000000000000000000000065f52db592cbea000"
+  },
+  {
+   "label": "OUSG getAssetPrice",
+   "block": 26588872,
+   "block_time_utc": "2026-12-08 23:52:35",
+   "contract": "0x9Cad45a8BF0Ed41Ff33074449B357C7a1fAb4094",
+   "calldata": "0xb3596f070000000000000000000000001b19c19393e2d034d8ff31ff34c81252fcbbee92",
+   "raw": "0x0000000000000000000000000000000000000000000000065f52db592cbea000"
+  },
+  {
+   "label": "OUSG getAssetPrice",
+   "block": 26588422,
+   "block_time_utc": "2026-12-08 22:22:23",
+   "contract": "0x9Cad45a8BF0Ed41Ff33074449B357C7a1fAb4094",
+   "calldata": "0xb3596f070000000000000000000000001b19c19393e2d034d8ff31ff34c81252fcbbee92",
+   "raw": "0x0000000000000000000000000000000000000000000000065f52db592cbea000"
+  },
+  {
+   "label": "OUSG getAssetPrice",
+   "block": 26588197,
+   "block_time_utc": "2026-12-08 21:36:59",
+   "contract": "0x9Cad45a8BF0Ed41Ff33074449B357C7a1fAb4094",
+   "calldata": "0xb3596f070000000000000000000000001b19c19393e2d034d8ff31ff34c81252fcbbee92",
+   "raw": "0x0000000000000000000000000000000000000000000000065f52db592cbea000"
+  },
+  {
+   "label": "OUSG getAssetPrice",
+   "block": 26588084,
+   "block_time_utc": "2026-12-08 21:14:23",
+   "contract": "0x9Cad45a8BF0Ed41Ff33074449B357C7a1fAb4094",
+   "calldata": "0xb3596f070000000000000000000000001b19c19393e2d034d8ff31ff34c81252fcbbee92",
+   "raw": "0x0000000000000000000000000000000000000000000000065f2b421ed2140000"
+  },
+  {
+   "label": "OUSG getAssetPrice",
+   "block": 26588140,
+   "block_time_utc": "2026-12-08 21:25:35",
+   "contract": "0x9Cad45a8BF0Ed41Ff33074449B357C7a1fAb4094",
+   "calldata": "0xb3596f070000000000000000000000001b19c19393e2d034d8ff31ff34c81252fcbbee92",
+   "raw": "0x0000000000000000000000000000000000000000000000065f52db592cbea000"
+  },
+  {
+   "label": "OUSG getAssetPrice",
+   "block": 26588112,
+   "block_time_utc": "2026-12-08 21:19:59",
+   "contract": "0x9Cad45a8BF0Ed41Ff33074449B357C7a1fAb4094",
+   "calldata": "0xb3596f070000000000000000000000001b19c19393e2d034d8ff31ff34c81252fcbbee92",
+   "raw": "0x0000000000000000000000000000000000000000000000065f2b421ed2140000"
+  },
+  {
+   "label": "OUSG getAssetPrice",
+   "block": 26588126,
+   "block_time_utc": "2026-12-08 21:22:47",
+   "contract": "0x9Cad45a8BF0Ed41Ff33074449B357C7a1fAb4094",
+   "calldata": "0xb3596f070000000000000000000000001b19c19393e2d034d8ff31ff34c81252fcbbee92",
+   "raw": "0x0000000000000000000000000000000000000000000000065f2b421ed2140000"
+  },
+  {
+   "label": "OUSG getAssetPrice",
+   "block": 26588133,
+   "block_time_utc": "2026-12-08 21:24:11",
+   "contract": "0x9Cad45a8BF0Ed41Ff33074449B357C7a1fAb4094",
+   "calldata": "0xb3596f070000000000000000000000001b19c19393e2d034d8ff31ff34c81252fcbbee92",
+   "raw": "0x0000000000000000000000000000000000000000000000065f52db592cbea000"
+  },
+  {
+   "label": "OUSG getAssetPrice",
+   "block": 26588129,
+   "block_time_utc": "2026-12-08 21:23:23",
+   "contract": "0x9Cad45a8BF0Ed41Ff33074449B357C7a1fAb4094",
+   "calldata": "0xb3596f070000000000000000000000001b19c19393e2d034d8ff31ff34c81252fcbbee92",
+   "raw": "0x0000000000000000000000000000000000000000000000065f2b421ed2140000"
+  },
+  {
+   "label": "OUSG getAssetPrice",
+   "block": 26588131,
+   "block_time_utc": "2026-12-08 21:23:47",
+   "contract": "0x9Cad45a8BF0Ed41Ff33074449B357C7a1fAb4094",
+   "calldata": "0xb3596f070000000000000000000000001b19c19393e2d034d8ff31ff34c81252fcbbee92",
+   "raw": "0x0000000000000000000000000000000000000000000000065f2b421ed2140000"
+  },
+  {
+   "label": "OUSG getAssetPrice",
+   "block": 26588132,
+   "block_time_utc": "2026-12-08 21:23:59",
+   "contract": "0x9Cad45a8BF0Ed41Ff33074449B357C7a1fAb4094",
+   "calldata": "0xb3596f070000000000000000000000001b19c19393e2d034d8ff31ff34c81252fcbbee92",
+   "raw": "0x0000000000000000000000000000000000000000000000065f52db592cbea000"
+  },
+  {
+   "label": "OUSG getAssetPrice",
+   "block": 26544984,
+   "block_time_utc": "2026-12-02 20:59:59",
+   "contract": "0x9Cad45a8BF0Ed41Ff33074449B357C7a1fAb4094",
+   "calldata": "0xb3596f070000000000000000000000001b19c19393e2d034d8ff31ff34c81252fcbbee92",
+   "raw": "0x0000000000000000000000000000000000000000000000065e2b1aa49520b000"
+  },
+  {
+   "label": "OUSG getAssetPrice",
+   "block": 26537784,
+   "block_time_utc": "2026-12-01 20:54:47",
+   "contract": "0x9Cad45a8BF0Ed41Ff33074449B357C7a1fAb4094",
+   "calldata": "0xb3596f070000000000000000000000001b19c19393e2d034d8ff31ff34c81252fcbbee92",
+   "raw": "0x0000000000000000000000000000000000000000000000065e0322d3d7679000"
+  },
+  {
+   "label": "OUSG getAssetPrice",
+   "block": 26541384,
+   "block_time_utc": "2026-12-02 08:57:59",
+   "contract": "0x9Cad45a8BF0Ed41Ff33074449B357C7a1fAb4094",
+   "calldata": "0xb3596f070000000000000000000000001b19c19393e2d034d8ff31ff34c81252fcbbee92",
+   "raw": "0x0000000000000000000000000000000000000000000000065e2b1aa49520b000"
+  },
+  {
+   "label": "OUSG getAssetPrice",
+   "block": 26539584,
+   "block_time_utc": "2026-12-02 02:56:23",
+   "contract": "0x9Cad45a8BF0Ed41Ff33074449B357C7a1fAb4094",
+   "calldata": "0xb3596f070000000000000000000000001b19c19393e2d034d8ff31ff34c81252fcbbee92",
+   "raw": "0x0000000000000000000000000000000000000000000000065e2b1aa49520b000"
+  },
+  {
+   "label": "OUSG getAssetPrice",
+   "block": 26538684,
+   "block_time_utc": "2026-12-01 23:55:23",
+   "contract": "0x9Cad45a8BF0Ed41Ff33074449B357C7a1fAb4094",
+   "calldata": "0xb3596f070000000000000000000000001b19c19393e2d034d8ff31ff34c81252fcbbee92",
+   "raw": "0x0000000000000000000000000000000000000000000000065e2b1aa49520b000"
+  },
+  {
+   "label": "OUSG getAssetPrice",
+   "block": 26538234,
+   "block_time_utc": "2026-12-01 22:25:11",
+   "contract": "0x9Cad45a8BF0Ed41Ff33074449B357C7a1fAb4094",
+   "calldata": "0xb3596f070000000000000000000000001b19c19393e2d034d8ff31ff34c81252fcbbee92",
+   "raw": "0x0000000000000000000000000000000000000000000000065e2b1aa49520b000"
+  },
+  {
+   "label": "OUSG getAssetPrice",
+   "block": 26538009,
+   "block_time_utc": "2026-12-01 21:39:47",
+   "contract": "0x9Cad45a8BF0Ed41Ff33074449B357C7a1fAb4094",
+   "calldata": "0xb3596f070000000000000000000000001b19c19393e2d034d8ff31ff34c81252fcbbee92",
+   "raw": "0x0000000000000000000000000000000000000000000000065e2b1aa49520b000"
+  },
+  {
+   "label": "OUSG getAssetPrice",
+   "block": 26537896,
+   "block_time_utc": "2026-12-01 21:17:11",
+   "contract": "0x9Cad45a8BF0Ed41Ff33074449B357C7a1fAb4094",
+   "calldata": "0xb3596f070000000000000000000000001b19c19393e2d034d8ff31ff34c81252fcbbee92",
+   "raw": "0x0000000000000000000000000000000000000000000000065e0322d3d7679000"
+  },
+  {
+   "label": "OUSG getAssetPrice",
+   "block": 26537952,
+   "block_time_utc": "2026-12-01 21:28:23",
+   "contract": "0x9Cad45a8BF0Ed41Ff33074449B357C7a1fAb4094",
+   "calldata": "0xb3596f070000000000000000000000001b19c19393e2d034d8ff31ff34c81252fcbbee92",
+   "raw": "0x0000000000000000000000000000000000000000000000065e0322d3d7679000"
+  },
+  {
+   "label": "OUSG getAssetPrice",
+   "block": 26537980,
+   "block_time_utc": "2026-12-01 21:33:59",
+   "contract": "0x9Cad45a8BF0Ed41Ff33074449B357C7a1fAb4094",
+   "calldata": "0xb3596f070000000000000000000000001b19c19393e2d034d8ff31ff34c81252fcbbee92",
+   "raw": "0x0000000000000000000000000000000000000000000000065e0322d3d7679000"
+  },
+  {
+   "label": "OUSG getAssetPrice",
+   "block": 26537994,
+   "block_time_utc": "2026-12-01 21:36:47",
+   "contract": "0x9Cad45a8BF0Ed41Ff33074449B357C7a1fAb4094",
+   "calldata": "0xb3596f070000000000000000000000001b19c19393e2d034d8ff31ff34c81252fcbbee92",
+   "raw": "0x0000000000000000000000000000000000000000000000065e0322d3d7679000"
+  },
+  {
+   "label": "OUSG getAssetPrice",
+   "block": 26538001,
+   "block_time_utc": "2026-12-01 21:38:11",
+   "contract": "0x9Cad45a8BF0Ed41Ff33074449B357C7a1fAb4094",
+   "calldata": "0xb3596f070000000000000000000000001b19c19393e2d034d8ff31ff34c81252fcbbee92",
+   "raw": "0x0000000000000000000000000000000000000000000000065e0322d3d7679000"
+  },
+  {
+   "label": "OUSG getAssetPrice",
+   "block": 26538005,
+   "block_time_utc": "2026-12-01 21:38:59",
+   "contract": "0x9Cad45a8BF0Ed41Ff33074449B357C7a1fAb4094",
+   "calldata": "0xb3596f070000000000000000000000001b19c19393e2d034d8ff31ff34c81252fcbbee92",
+   "raw": "0x0000000000000000000000000000000000000000000000065e2b1aa49520b000"
+  },
+  {
+   "label": "OUSG getAssetPrice",
+   "block": 26538003,
+   "block_time_utc": "2026-12-01 21:38:35",
+   "contract": "0x9Cad45a8BF0Ed41Ff33074449B357C7a1fAb4094",
+   "calldata": "0xb3596f070000000000000000000000001b19c19393e2d034d8ff31ff34c81252fcbbee92",
+   "raw": "0x0000000000000000000000000000000000000000000000065e2b1aa49520b000"
+  },
+  {
+   "label": "OUSG getAssetPrice",
+   "block": 26538002,
+   "block_time_utc": "2026-12-01 21:38:23",
+   "contract": "0x9Cad45a8BF0Ed41Ff33074449B357C7a1fAb4094",
+   "calldata": "0xb3596f070000000000000000000000001b19c19393e2d034d8ff31ff34c81252fcbbee92",
+   "raw": "0x0000000000000000000000000000000000000000000000065e2b1aa49520b000"
+  },
+  {
+   "label": "PT-sUSDe Feb-2027 _storage",
+   "block": 26588707,
+   "block_time_utc": "2026-12-08 23:19:23",
+   "contract": "0x643c3a3ba7af0151ad7e1ab5873a32aa197fd0a2",
+   "calldata": "0xc3fb90d6",
+   "raw": "0x00000000000000000000000000000000000000000000bdb17d64c70df383b41d00000000000000000000000000000000000000000001df8b0f1d26cfef2878330000000000000000000000000000000000000000000000000098e180d8c4fbe9000000000000000000000000000000000000000000000000000000000000003e00000000000000000000000000000000000000000000000000000000000000a500000000000000000000000000000000000000000000000000000000000000a5"
+  },
+  {
+   "label": "PT-sUSDS May-2027 _storage",
+   "block": 26588707,
+   "block_time_utc": "2026-12-08 23:19:23",
+   "contract": "0x50d24456ed009a1461a159a2b4dcd12adfe6a60b",
+   "calldata": "0xc3fb90d6",
+   "raw": "0x000000000000000000000000000000000000000000000da165530e300c8de49700000000000000000000000000000000000000000000529215389ed7271e6e33000000000000000000000000000000000000000000000000007632043548d28a000000000000000000000000000000000000000000000000000000000000000e00000000000000000000000000000000000000000000000000000000000000a500000000000000000000000000000000000000000000000000000000000000a5"
+  },
+  {
+   "label": "PT-USDe Feb-2027 _storage",
+   "block": 26588707,
+   "block_time_utc": "2026-12-08 23:19:23",
+   "contract": "0xf1f53912c156a8c06927746cb20ba11ecec526ce",
+   "calldata": "0xc3fb90d6",
+   "raw": "0x0000000000000000000000000000000000000000000002403a93d15419db70e30000000000000000000000000000000000000000000004fad156886d7571007200000000000000000000000000000000000000000000000000b8b3106c7cea65000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000001"
+  },
+  {
+   "label": "PT-USDe May-2027 _storage",
+   "block": 26588707,
+   "block_time_utc": "2026-12-08 23:19:23",
+   "contract": "0x00b0d4645233b74fd84f39ea3df52bd0202a1448",
+   "calldata": "0xc3fb90d6",
+   "raw": "0x00000000000000000000000000000000000000000000011739e9978b10ad0bbe00000000000000000000000000000000000000000000022a1cb32b685b24313d00000000000000000000000000000000000000000000000000c5e5290d1230aa000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000001"
+  },
+  {
+   "label": "PT-USDe Nov-2027 _storage",
+   "block": 26588707,
+   "block_time_utc": "2026-12-08 23:19:23",
+   "contract": "0x3f714e7623c33cd9bf1f30c6f1326a4ea933d45b",
+   "calldata": "0xc3fb90d6",
+   "raw": "0x000000000000000000000000000000000000000000000343c4c3e9f2ba5cb32e00000000000000000000000000000000000000000000063da3226b6940b125aa00000000000000000000000000000000000000000000000000cd4d2bc22dfcf0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000001"
+  },
+  {
+   "label": "BUIDL RedStone accrual",
+   "block": 26588615,
+   "block_time_utc": "2026-12-08 23:00:59",
+   "contract": "0x9c303927dC4939692CC60641D6ceABa9185d687a",
+   "calldata": "0xfeaf968c",
+   "raw": "0x00000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000002588000000000000000000000000000000000000000000000000000000006b1741cb000000000000000000000000000000000000000000000000000000006b1741cb0000000000000000000000000000000000000000000000000000000000000001"
+  },
+  {
+   "label": "USYC oracle",
+   "block": 26588614,
+   "block_time_utc": "2026-12-08 23:00:47",
+   "contract": "0x74f2199AEb743f68f05943e5715A33EaF2b61f53",
+   "calldata": "0xfeaf968c",
+   "raw": "0x00000000000000000000000000000000000000000000000000000000000002390000000000000000000000000000000000000000000000000fe868b561948f83000000000000000000000000000000000000000000000000000000006b180843000000000000000000000000000000000000000000000000000000006b1808430000000000000000000000000000000000000000000000000000000000000239"
+  },
+  {
+   "label": "USYC oracle",
+   "block": 26373308,
+   "block_time_utc": "2026-11-08 23:00:47",
+   "contract": "0x74f2199AEb743f68f05943e5715A33EaF2b61f53",
+   "calldata": "0xfeaf968c",
+   "raw": "0x00000000000000000000000000000000000000000000000000000000000002250000000000000000000000000000000000000000000000000fdc26d69007ab3d000000000000000000000000000000000000000000000000000000006aedde07000000000000000000000000000000000000000000000000000000006aedde070000000000000000000000000000000000000000000000000000000000000225"
+  },
+  {
+   "label": "OUSG getAssetPrice",
+   "block": 26588616,
+   "block_time_utc": "2026-12-08 23:01:11",
+   "contract": "0x9Cad45a8BF0Ed41Ff33074449B357C7a1fAb4094",
+   "calldata": "0xb3596f070000000000000000000000001b19c19393e2d034d8ff31ff34c81252fcbbee92",
+   "raw": "0x0000000000000000000000000000000000000000000000065f52db592cbea000"
+  },
+  {
+   "label": "OUSG getAssetPrice",
+   "block": 26373310,
+   "block_time_utc": "2026-11-08 23:01:11",
+   "contract": "0x9Cad45a8BF0Ed41Ff33074449B357C7a1fAb4094",
+   "calldata": "0xb3596f070000000000000000000000001b19c19393e2d034d8ff31ff34c81252fcbbee92",
+   "raw": "0x0000000000000000000000000000000000000000000000065a2c4baa6d844000"
+  },
+  {
+   "label": "USTB latestAnswer",
+   "block": 26588615,
+   "block_time_utc": "2026-12-08 23:00:59",
+   "contract": "0x289B5036cd942e619E1Ee48670F98d214E745AAC",
+   "calldata": "0x50d25bcd",
+   "raw": "0x0000000000000000000000000000000000000000000000000000000000ac84ea"
+  },
+  {
+   "label": "USTB latestAnswer",
+   "block": 26373309,
+   "block_time_utc": "2026-11-08 23:00:59",
+   "contract": "0x289B5036cd942e619E1Ee48670F98d214E745AAC",
+   "calldata": "0x50d25bcd",
+   "raw": "0x0000000000000000000000000000000000000000000000000000000000abf6c7"
+  },
+  {
+   "label": "Aave v3 USDC getReserveData",
+   "block": 26588617,
+   "block_time_utc": "2026-12-08 23:01:23",
+   "contract": "0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2",
+   "calldata": "0x35ea6a75000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+   "raw": "0x100000000000000000000007d012a05f2000acda7d0003e8850628d21e780000000000000000000000000000000000000000000003ddce4ea0b99c185c25216400000000000000000000000000000000000000000019d5f74825e75b41df129d00000000000000000000000000000000000000000414a99e47d6c6a1cf02225400000000000000000000000000000000000000000023a714ff65e3dead5a53780000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006b188c13000000000000000000000000000000000000000000000000000000000000000300000000000000000000000098c23e9d8f34fefb1b7bd6a91b7ff122f4e16f5c000000000000000000000000102633152313c81cd80419b6ecf66d14ad68949a00000000000000000000000072e95b8931767c79ba4eee721354d6e99a61d0040000000000000000000000009ec6f08190dea04a54f8afc53db96134e5e3fdfb00000000000000000000000000000000000000000000000000000004366ea90500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "label": "Aave v3 USDT getReserveData",
+   "block": 26588617,
+   "block_time_utc": "2026-12-08 23:01:23",
+   "contract": "0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2",
+   "calldata": "0x35ea6a75000000000000000000000000dac17f958d2ee523a2206206994597c13d831ec7",
+   "raw": "0x100000000000000000000003e80cf6c960007d2b750003e8850628d21e780000000000000000000000000000000000000000000003d48f6304fe05c41c6a36e700000000000000000000000000000000000000000016db7bd8a6145c34f357f7000000000000000000000000000000000000000004103232d87e86a56c24ab2100000000000000000000000000000000000000000021d048b763ead91c9a71030000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006b188c1f000000000000000000000000000000000000000000000000000000000000000800000000000000000000000023878914efe38d27c4d67ab83ed1b93a74d4086a000000000000000000000000102633152313c81cd80419b6ecf66d14ad68949a0000000000000000000000006df1c1e379bc5a00a7b4c6e67a203333772f45a80000000000000000000000009ec6f08190dea04a54f8afc53db96134e5e3fdfb00000000000000000000000000000000000000000000000000000002d448db5600000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "label": "Compound v3 USDC getUtilization",
+   "block": 26588615,
+   "block_time_utc": "2026-12-08 23:00:59",
+   "contract": "0xc3d688B66703497DAA19211EEdff47f25384cdc3",
+   "calldata": "0x7eb71131",
+   "raw": "0x00000000000000000000000000000000000000000000000008a2e7e8fc25f96c"
+  },
+  {
+   "label": "Compound v3 USDC getSupplyRate",
+   "block": 26588615,
+   "block_time_utc": "2026-12-08 23:00:59",
+   "contract": "0xc3d688B66703497DAA19211EEdff47f25384cdc3",
+   "calldata": "0xd955759d00000000000000000000000000000000000000000000000008a2e7e8fc25f96c",
+   "raw": "0x000000000000000000000000000000000000000000000000000000002a57eb1c"
+  },
+  {
+   "label": "Compound v3 USDT getUtilization",
+   "block": 26588615,
+   "block_time_utc": "2026-12-08 23:00:59",
+   "contract": "0x3Afdc9BCA9213A35503b077a6072F3D0d5AB0840",
+   "calldata": "0x7eb71131",
+   "raw": "0x00000000000000000000000000000000000000000000000009969495254ae056"
+  },
+  {
+   "label": "Compound v3 USDT getSupplyRate",
+   "block": 26588615,
+   "block_time_utc": "2026-12-08 23:00:59",
+   "contract": "0x3Afdc9BCA9213A35503b077a6072F3D0d5AB0840",
+   "calldata": "0xd955759d00000000000000000000000000000000000000000000000009969495254ae056",
+   "raw": "0x000000000000000000000000000000000000000000000000000000002f02a33a"
+  }
+ ]
+}

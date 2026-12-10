@@ -1,0 +1,122 @@
+Close 2026-12-08 21:00 UTC (4:00 PM ET, 2026-12-08) | block 26588012 mined 2026-12-08 20:59:59 UTC | 98 reads at the close block | parameters marking_params.json sha256 57d0cb3eeea4bbaa37628263d1328ced64fd45bc9a208fd13811c895813faef4
+
+Policy table at $100,000 (primary trade size). Rates are annual effective; g and m in bp.
+| Instrument | Close block | Chain at close | Published (source, stamp UTC) | Published, effective | g | m | Staleness (g - m) | Convention (not in g) | Floor | L | Haircut | Call | Reason | Marked yield (basis) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| PT-sUSDe Feb-2027 | 26588012 | 4.397% | 4.397% (Pendle API hour, 12-08 21:00) | 4.397% | +0.0 | +0.0 | +0.0 | +0.0 | pass: buy and sell quotes fill | 36.7 | 37 | **reject** | haircut 37 bp exceeds 25 bp | 4.030% (chain less L) |
+| PT-sUSDS May-2027 | 26588012 | 3.383% | 3.383% (Pendle API hour, 12-08 21:00) | 3.383% | +0.0 | +0.0 | +0.0 | +0.0 | fail: no fill: buy quote reverts |  |  | **reject** | liquidity floor fails (no fill: buy quote reverts) | no mark |
+| PT-USDe Feb-2027 | 26588012 | 5.336% | 5.251% (Pendle API hour, 12-08 21:00) | 5.251% | -8.6 | -8.6 | +0.0 | +0.0 | fail: no fill: buy and sell quote reverts |  |  | **reject** | liquidity floor fails (no fill: buy and sell quote reverts) | no mark |
+| PT-USDe May-2027 | 26588012 | 5.728% | 5.513% (Pendle API hour, 12-08 21:00) | 5.513% | -21.5 | -21.5 | +0.0 | +0.0 | fail: no fill: buy and sell quote reverts |  |  | **reject** | liquidity floor fails (no fill: buy and sell quote reverts) | no mark |
+| PT-USDe Aug-2027 | 26588012 | 6.472% | 5.848% (Pendle API hour, 12-08 21:00) | 5.848% | -62.4 | -62.4 | +0.0 | +0.0 | fail: no fill: buy and sell quote reverts |  |  | **reject** | liquidity floor fails (no fill: buy and sell quote reverts) | no mark |
+| PT-USDe Nov-2027 | 26588012 | 5.841% | 6.000% (Pendle API hour, 12-08 21:00) | 6.000% | +15.9 | +15.9 | +0.0 | +0.0 | fail: no fill: buy and sell quote reverts |  |  | **reject** | liquidity floor fails (no fill: buy and sell quote reverts) | no mark |
+| BUIDL | 26588012 | 3.592% | 3.571% (DefiLlama, 12-07 23:01) | 3.571% | -2.1 | +0.0 | -2.1 | +0.0 | pass: pass on terms (assumption): issuer states redemption within one business day, no size | 0.0 | 0 | **mark** | haircut 0 bp within 5 bp | 3.571% (published) |
+| USYC | 26588012 | 3.712% | 3.559% (DefiLlama, 12-07 23:01) | 3.618% | -9.4 | +0.0 | -9.4 | +5.9 | pass: pass on terms (assumption): issuer states redemption within one business day, no size | 3.0 | 3 | **mark** | haircut 3 bp within 5 bp | 3.588% (published) |
+| OUSG | 26588012 | 3.768% | 3.800% (DefiLlama, 12-07 23:01) | 3.800% | +3.2 | +0.0 | +3.2 | +0.0 | pass: issuer limit $25M per 24 h | 0.0 | 4 | **mark** | haircut 4 bp within 5 bp | 3.760% (published) |
+| USTB | 26588012 | 3.753% | 3.568% (DefiLlama, 12-07 23:01) | 3.627% | -12.5 | +0.0 | -12.5 | +5.9 | pass: pass on terms (assumption): issuer states redemption within one business day, no size | 0.0 | 0 | **mark** | haircut 0 bp within 5 bp | 3.627% (published) |
+| Aave v3 USDC | 26588012 | 3.232% | 3.237% (DefiLlama, 12-07 23:01) | 3.290% | +5.8 | +0.0 | +5.8 | +5.3 | pass: $583.4M cash | 0.0 | 6 | **haircut** | g +5.8 bp, L 0.0 bp | 3.230% (published) |
+| Aave v3 USDT | 26588012 | 2.805% | 2.996% (DefiLlama, 12-07 23:01) | 3.041% | +23.7 | +0.0 | +23.7 | +4.5 | pass: $594.9M cash | 0.0 | 24 | **haircut** | g +23.7 bp, L 0.0 bp | 2.801% (published) |
+| Compound v3 USDC | 26588012 | 2.266% | 2.219% (DefiLlama, 12-07 23:01) | 2.243% | -2.2 | +0.0 | -2.2 | +2.5 | pass: $134.6M cash | 0.1 | 1 | **mark** | haircut 1 bp within 5 bp | 2.233% (published) |
+| Compound v3 USDT | 26588012 | 2.518% | 2.469% (DefiLlama, 12-07 23:01) | 2.500% | -1.8 | +0.0 | -1.8 | +3.1 | pass: $48.4M cash | 0.2 | 1 | **mark** | haircut 1 bp within 5 bp | 2.490% (published) |
+
+Call by trade size
+| Instrument | $10,000 | $100,000 | $1,000,000 |
+|---|---|---|---|
+| PT-sUSDe Feb-2027 | haircut (18 bp) | reject | reject |
+| PT-sUSDS May-2027 | reject | reject | reject |
+| PT-USDe Feb-2027 | reject | reject | reject |
+| PT-USDe May-2027 | reject | reject | reject |
+| PT-USDe Aug-2027 | reject | reject | reject |
+| PT-USDe Nov-2027 | reject | reject | reject |
+| BUIDL | mark (0 bp) | mark (0 bp) | mark (0 bp) |
+| USYC | mark (3 bp) | mark (3 bp) | mark (3 bp) |
+| OUSG | mark (4 bp) | mark (4 bp) | mark (4 bp) |
+| USTB | mark (0 bp) | mark (0 bp) | mark (0 bp) |
+| Aave v3 USDC | haircut (6 bp) | haircut (6 bp) | haircut (7 bp) |
+| Aave v3 USDT | haircut (24 bp) | haircut (24 bp) | haircut (24 bp) |
+| Compound v3 USDC | mark (1 bp) | mark (1 bp) | mark (1 bp) |
+| Compound v3 USDT | mark (1 bp) | mark (1 bp) | mark (2 bp) |
+
+Pendle second source (DefiLlama), not used for the call
+- PT-sUSDe Feb-2027: 4.399% stamped 12-07 23:10, g +0.2 bp, m +0.0 bp
+- PT-sUSDS May-2027: 3.383% stamped 12-07 23:10, g +0.0 bp, m +0.0 bp
+- PT-USDe Feb-2027: 5.700% stamped 12-07 23:10, g +36.4 bp, m -44.2 bp
+- PT-USDe May-2027: 5.553% stamped 12-07 23:10, g -17.5 bp, m -39.8 bp
+- PT-USDe Aug-2027: no DefiLlama pool
+- PT-USDe Nov-2027: 6.000% stamped 12-07 23:10, g +15.9 bp, m +11.5 bp
+
+Pendle quotes at the close block (bp of yield to maturity; 'revert' = no fill)
+- PT-sUSDe Feb-2027 (SY 2,264,579, PT 895,801): $10,000 buy +17.2 sell +15.3; $100,000 buy +36.7 sell +32.6; $1,000,000 buy revert sell +175.6
+- PT-sUSDS May-2027 (SY 389,929, PT 64,368): $10,000 buy +37.3 sell +33.2; $100,000 buy revert sell +174.8; $1,000,000 buy revert sell revert
+- PT-USDe Feb-2027 (SY 23,516, PT 10,630): $10,000 buy revert sell +393.3; $100,000 buy revert sell revert; $1,000,000 buy revert sell revert
+- PT-USDe May-2027 (SY 10,222, PT 5,151): $10,000 buy revert sell revert; $100,000 buy revert sell revert; $1,000,000 buy revert sell revert
+- PT-USDe Aug-2027 (SY 6,175, PT 3,868): $10,000 buy revert sell revert; $100,000 buy revert sell revert; $1,000,000 buy revert sell revert
+- PT-USDe Nov-2027 (SY 29,799, PT 15,070): $10,000 buy +451.4 sell +311.0; $100,000 buy revert sell revert; $1,000,000 buy revert sell revert
+
+RAW_PROOF.md: 5,483 characters
+
+Checks
+- PASS: marking_params.json is byte-identical to the pre-registered file, line endings as LF (https://github.com/kwandoletcher/crypto-rates-notes/commit/caa71e6b21ee380626a8e6ff67eb26145df7ccf8): sha256 57d0cb3eeea4bbaa
+- PASS: close block 26588012 is the last block at or before 21:00 UTC (mined 20:59:59; next block 21:00:11)
+- PASS: PT-sUSDe Feb-2027: Pendle API hourly record stamped at the close exists
+- PASS: PT-sUSDe Feb-2027: DefiLlama point stamped 12-07 23:10 is before the close (21.8 h old), from an earlier UTC day, shows no reward yield; the close day's own point is already stamped after the close (12-08T23:19), so the choice is final
+- PASS: PT-sUSDS May-2027: Pendle API hourly record stamped at the close exists
+- PASS: PT-sUSDS May-2027: DefiLlama point stamped 12-07 23:10 is before the close (21.8 h old), from an earlier UTC day, shows no reward yield; the close day's own point is already stamped after the close (12-08T23:19), so the choice is final
+- PASS: PT-USDe Feb-2027: Pendle API hourly record stamped at the close exists
+- PASS: PT-USDe Feb-2027: DefiLlama point stamped 12-07 23:10 is before the close (21.8 h old), from an earlier UTC day, shows no reward yield; the close day's own point is already stamped after the close (12-08T23:19), so the choice is final
+- PASS: PT-USDe May-2027: Pendle API hourly record stamped at the close exists
+- PASS: PT-USDe May-2027: DefiLlama point stamped 12-07 23:10 is before the close (21.8 h old), from an earlier UTC day, shows no reward yield; the close day's own point is already stamped after the close (12-08T23:19), so the choice is final
+- PASS: PT-USDe Aug-2027: Pendle API hourly record stamped at the close exists
+- PASS: PT-USDe Nov-2027: Pendle API hourly record stamped at the close exists
+- PASS: PT-USDe Nov-2027: DefiLlama point stamped 12-07 23:10 is before the close (21.8 h old), from an earlier UTC day, shows no reward yield; the close day's own point is already stamped after the close (12-08T23:19), so the choice is final
+- PASS: BUIDL: DefiLlama point stamped 12-07 23:01 is before the close (22.0 h old), from an earlier UTC day, shows no reward yield; the close day's own point is already stamped after the close (12-08T23:01), so the choice is final
+- PASS: USYC: DefiLlama point stamped 12-07 23:01 is before the close (22.0 h old), from an earlier UTC day, shows no reward yield; the close day's own point is already stamped after the close (12-08T23:00), so the choice is final
+- PASS: OUSG: DefiLlama point stamped 12-07 23:01 is before the close (22.0 h old), from an earlier UTC day, shows no reward yield; the close day's own point is already stamped after the close (12-08T23:01), so the choice is final
+- PASS: USTB: DefiLlama point stamped 12-07 23:01 is before the close (22.0 h old), from an earlier UTC day, shows no reward yield; the close day's own point is already stamped after the close (12-08T23:01), so the choice is final
+- PASS: Aave v3 USDC: DefiLlama point stamped 12-07 23:01 is before the close (22.0 h old), from an earlier UTC day, shows no reward yield; the close day's own point is already stamped after the close (12-08T23:01), so the choice is final
+- PASS: Aave v3 USDT: DefiLlama point stamped 12-07 23:01 is before the close (22.0 h old), from an earlier UTC day, shows no reward yield; the close day's own point is already stamped after the close (12-08T23:01), so the choice is final
+- PASS: Compound v3 USDC: DefiLlama point stamped 12-07 23:01 is before the close (22.0 h old), from an earlier UTC day, shows no reward yield; the close day's own point is already stamped after the close (12-08T23:01), so the choice is final
+- PASS: Compound v3 USDT: DefiLlama point stamped 12-07 23:01 is before the close (22.0 h old), from an earlier UTC day, shows no reward yield; the close day's own point is already stamped after the close (12-08T23:01), so the choice is final
+- PASS: PT-sUSDe Feb-2027: market not expired at the close (78 days left)
+- PASS: PT-sUSDS May-2027: market not expired at the close (169 days left)
+- PASS: PT-USDe Feb-2027: market not expired at the close (81 days left)
+- PASS: PT-USDe May-2027: market not expired at the close (173 days left)
+- PASS: PT-USDe Aug-2027: market not expired at the close (265 days left)
+- PASS: PT-USDe Nov-2027: market not expired at the close (356 days left)
+- PASS: Aave v3 USDC: reserve's aToken matches; rate strategy at +$0 reproduces liquidityRate (3.180634% vs 3.180634%)
+- PASS: Aave v3 USDT: reserve's aToken matches; rate strategy at +$0 reproduces liquidityRate (2.766115% vs 2.766115%)
+- PASS: Compound v3 USDC: base token matches; totalBorrow / totalSupply is within 1e-6 of getUtilization (2.5e-07, accrued vs stored indices); getSupplyRate at the scaled utilization for +$0 is the close rate exactly
+- PASS: Compound v3 USDT: base token matches; totalBorrow / totalSupply is within 1e-6 of getUtilization (6.7e-08, accrued vs stored indices); getSupplyRate at the scaled utilization for +$0 is the close rate exactly
+- PASS: USYC: price in force published before the close (7.4 h old); the two prices are 7 days apart within 6 h (0.0 h off)
+- PASS: USTB: price in force published before the close (6.6 h old); the two prices are 7 days apart within 6 h (0.1 h off)
+- PASS: OUSG: price in force published before the close (22.9 h old); the two prices are 7 days apart within 6 h (0.4 h off)
+- PASS: BUIDL: each of the 7 accruals was pushed before its own close
+- PASS: PT-sUSDe Feb-2027 $10,000: marked yield = published (effective) - haircut
+- PASS: PT-sUSDe Feb-2027 $100,000: rejected, so marked at chain less L
+- PASS: PT-sUSDS May-2027 $10,000: rejected, so marked at chain less L
+- PASS: PT-USDe Nov-2027 $10,000: rejected, so marked at chain less L
+- PASS: BUIDL $10,000: marked yield = published (effective) - haircut
+- PASS: BUIDL $100,000: marked yield = published (effective) - haircut
+- PASS: BUIDL $1,000,000: marked yield = published (effective) - haircut
+- PASS: USYC $10,000: marked yield = published (effective) - haircut
+- PASS: USYC $100,000: marked yield = published (effective) - haircut
+- PASS: USYC $1,000,000: marked yield = published (effective) - haircut
+- PASS: OUSG $10,000: marked yield = published (effective) - haircut
+- PASS: OUSG $100,000: marked yield = published (effective) - haircut
+- PASS: OUSG $1,000,000: marked yield = published (effective) - haircut
+- PASS: USTB $10,000: marked yield = published (effective) - haircut
+- PASS: USTB $100,000: marked yield = published (effective) - haircut
+- PASS: USTB $1,000,000: marked yield = published (effective) - haircut
+- PASS: Aave v3 USDC $10,000: marked yield = published (effective) - haircut
+- PASS: Aave v3 USDC $100,000: marked yield = published (effective) - haircut
+- PASS: Aave v3 USDC $1,000,000: marked yield = published (effective) - haircut
+- PASS: Aave v3 USDT $10,000: marked yield = published (effective) - haircut
+- PASS: Aave v3 USDT $100,000: marked yield = published (effective) - haircut
+- PASS: Aave v3 USDT $1,000,000: marked yield = published (effective) - haircut
+- PASS: Compound v3 USDC $10,000: marked yield = published (effective) - haircut
+- PASS: Compound v3 USDC $100,000: marked yield = published (effective) - haircut
+- PASS: Compound v3 USDC $1,000,000: marked yield = published (effective) - haircut
+- PASS: Compound v3 USDT $10,000: marked yield = published (effective) - haircut
+- PASS: Compound v3 USDT $100,000: marked yield = published (effective) - haircut
+- PASS: Compound v3 USDT $1,000,000: marked yield = published (effective) - haircut
+- PASS: every instrument has a call at every trade size (42 rows)
+64/64 checks pass
