@@ -1,0 +1,90 @@
+section,metric,coin,value,unit,source
+carry,"30-day mean funding, annualized",xyz:BMNR,16.95,%/yr,capture history.xyz:BMNR_funding_pages
+carry,"30-day median funding, annualized",xyz:BMNR,20.41,%/yr,capture history.xyz:BMNR_funding_pages
+carry,30-day share of hours with negative funding,xyz:BMNR,15.4,%,capture history.xyz:BMNR_funding_pages
+carry,"90-day mean funding, annualized",xyz:BMNR,22.28,%/yr,capture history.xyz:BMNR_funding_pages
+carry,"90-day median funding, annualized",xyz:BMNR,23.22,%/yr,capture history.xyz:BMNR_funding_pages
+carry,90-day share of hours with negative funding,xyz:BMNR,12.8,%,capture history.xyz:BMNR_funding_pages
+carry,"30-day mean funding, annualized",xyz:MSTR,1.34,%/yr,capture history.xyz:MSTR_funding_pages
+carry,"30-day median funding, annualized",xyz:MSTR,5.47,%/yr,capture history.xyz:MSTR_funding_pages
+carry,30-day share of hours with negative funding,xyz:MSTR,22.8,%,capture history.xyz:MSTR_funding_pages
+carry,"90-day mean funding, annualized",xyz:MSTR,8.46,%/yr,capture history.xyz:MSTR_funding_pages
+carry,"90-day median funding, annualized",xyz:MSTR,6.32,%/yr,capture history.xyz:MSTR_funding_pages
+carry,90-day share of hours with negative funding,xyz:MSTR,14.3,%,capture history.xyz:MSTR_funding_pages
+carry,"30-day mean funding, annualized",xyz:COIN,5.74,%/yr,capture history.xyz:COIN_funding_pages
+carry,"30-day median funding, annualized",xyz:COIN,5.47,%/yr,capture history.xyz:COIN_funding_pages
+carry,30-day share of hours with negative funding,xyz:COIN,14.3,%,capture history.xyz:COIN_funding_pages
+carry,"90-day mean funding, annualized",xyz:COIN,7.61,%/yr,capture history.xyz:COIN_funding_pages
+carry,"90-day median funding, annualized",xyz:COIN,5.47,%/yr,capture history.xyz:COIN_funding_pages
+carry,90-day share of hours with negative funding,xyz:COIN,10.7,%,capture history.xyz:COIN_funding_pages
+carry,interest-rate baseline (interest rate x xyz multiplier; funding equals it when the premium is small),xyz:BMNR,5.475,%/yr,funding.md + perpDexs assetToFundingMultiplier
+depth,close -10 min: resting bid notional within 10 bp of mid,xyz:BMNR,29816.31,USD,capture live.close_-600s.xyz:BMNR_book_sffull
+depth,close -10 min: resting ask notional within 10 bp of mid,xyz:BMNR,2999.95,USD,capture live.close_-600s.xyz:BMNR_book_sffull
+depth,close -10 min: resting bid notional within 25 bp of mid,xyz:BMNR,49751.61,USD,capture live.close_-600s.xyz:BMNR_book_sffull
+depth,close -10 min: resting ask notional within 25 bp of mid,xyz:BMNR,40540.2,USD,capture live.close_-600s.xyz:BMNR_book_sffull
+depth,close -10 min: resting bid notional within 50 bp of mid,xyz:BMNR,166020.12,USD,capture live.close_-600s.xyz:BMNR_book_sffull
+depth,close -10 min: resting ask notional within 50 bp of mid,xyz:BMNR,156965.12,USD,capture live.close_-600s.xyz:BMNR_book_sffull
+depth,close +2 s: resting bid notional within 10 bp of mid,xyz:BMNR,1000.01,USD,capture live.close_+2s.xyz:BMNR_book_sffull
+depth,close +2 s: resting ask notional within 10 bp of mid,xyz:BMNR,4999.95,USD,capture live.close_+2s.xyz:BMNR_book_sffull
+depth,close +2 s: resting bid notional within 25 bp of mid,xyz:BMNR,7999.93,USD,capture live.close_+2s.xyz:BMNR_book_sffull
+depth,close +2 s: resting ask notional within 25 bp of mid,xyz:BMNR,36078.31,USD,capture live.close_+2s.xyz:BMNR_book_sffull
+depth,close +2 s: resting bid notional within 50 bp of mid,xyz:BMNR,29298.82,USD,capture live.close_+2s.xyz:BMNR_book_sffull
+depth,close +2 s: resting ask notional within 50 bp of mid,xyz:BMNR,37078.24,USD,capture live.close_+2s.xyz:BMNR_book_sffull
+depth,close +10 min: resting bid notional within 10 bp of mid,xyz:BMNR,11999.96,USD,capture live.close_+600s.xyz:BMNR_book_sffull
+depth,close +10 min: resting ask notional within 10 bp of mid,xyz:BMNR,15999.91,USD,capture live.close_+600s.xyz:BMNR_book_sffull
+depth,close +10 min: resting bid notional within 25 bp of mid,xyz:BMNR,33945.63,USD,capture live.close_+600s.xyz:BMNR_book_sffull
+depth,close +10 min: resting ask notional within 25 bp of mid,xyz:BMNR,38550.55,USD,capture live.close_+600s.xyz:BMNR_book_sffull
+depth,close +10 min: resting bid notional within 50 bp of mid,xyz:BMNR,49962.56,USD,capture live.close_+600s.xyz:BMNR_book_sffull
+depth,close +10 min: resting ask notional within 50 bp of mid,xyz:BMNR,55965.89,USD,capture live.close_+600s.xyz:BMNR_book_sffull
+depth,close +30 min: resting bid notional within 10 bp of mid,xyz:BMNR,29982.23,USD,capture live.close_+1800s.xyz:BMNR_book_sffull
+depth,close +30 min: resting ask notional within 10 bp of mid,xyz:BMNR,4946.11,USD,capture live.close_+1800s.xyz:BMNR_book_sffull
+depth,close +30 min: resting bid notional within 25 bp of mid,xyz:BMNR,49521.72,USD,capture live.close_+1800s.xyz:BMNR_book_sffull
+depth,close +30 min: resting ask notional within 25 bp of mid,xyz:BMNR,29246.4,USD,capture live.close_+1800s.xyz:BMNR_book_sffull
+depth,close +30 min: resting bid notional within 50 bp of mid,xyz:BMNR,66938.79,USD,capture live.close_+1800s.xyz:BMNR_book_sffull
+depth,close +30 min: resting ask notional within 50 bp of mid,xyz:BMNR,48960.06,USD,capture live.close_+1800s.xyz:BMNR_book_sffull
+depth,open interest at close +2 s,xyz:BMNR,2206575.0,USD,capture live.close_+2s.meta_and_ctxs
+depth,open interest at close +2 s,xyz:MSTR,21106286.0,USD,capture live.close_+2s.meta_and_ctxs
+depth,open interest at close +2 s,xyz:COIN,8337451.0,USD,capture live.close_+2s.meta_and_ctxs
+depth,xyz OI cap as published (coinToOiCap),xyz:BMNR,25000000.0,as published,venue perpDexLimits_xyz
+depth,post's $10M order / bid depth within 50 bp,xyz:BMNR,341.3,x,derived
+depth,post's $10M order / open interest,xyz:BMNR,4.53,x,derived
+basis gate,mark vs Nasdaq quote record close,xyz:BMNR,0.0,bp,capture close +2 s; Nasdaq archive
+basis gate,oracle vs Nasdaq quote record close,xyz:BMNR,0.0,bp,capture close +2 s; Nasdaq archive
+basis gate,book mid vs Nasdaq quote record close,xyz:BMNR,2.2,bp,capture close +2 s; Nasdaq archive
+basis gate,result across references,xyz:BMNR,PASS,,derived
+pool,position range low,wBMNRC/USDC,0.989061,USDC per wBMNRC,ModifyLiquidity tick -110
+pool,position range high,wBMNRC/USDC,1.01005,USDC per wBMNRC,ModifyLiquidity tick 100
+pool,price,wBMNRC/USDC,1.0018,USDC per wBMNRC,eth_call at block 26609525
+pool,liquidity,wBMNRC/USDC,72931092354,L,eth_call at block 26609525
+pool,wBMNRC in position,wBMNRC/USDC,298.169261,wBMNRC,eth_call at block 26609525
+pool,USDC in position,wBMNRC/USDC,465.616922,USDC,eth_call at block 26609525
+pool,position value at the pool price (not NAV),wBMNRC/USDC,764.32,USD,eth_call at block 26609525
+pool,swap fee,wBMNRC/USDC,0.0625,%,eth_call at block 26609525
+exposure,"30-min |move| p95, 24 h of 1-min candles",xyz:BMNR,162.8,bp,capture 1m
+exposure,1-h |move| p95 since listing,xyz:BMNR,197.7,bp,capture 1h
+exposure,realized close +2 s to +30 min (mark),xyz:BMNR,53.1,bp,capture live
+exposure,hourly premium change p95,xyz:BMNR,33.35,bp,capture funding
+keeper,"xyz:BMNR taker fee, tier 0 (base x HIP-3 scale)",xyz:BMNR,0.09,%,fees.md + market list
+keeper,"xyz:BMNR taker fee, tier 6 (base x HIP-3 scale)",xyz:BMNR,0.048,%,fees.md + market list
+keeper,gas per Ethereum pool swap (base fee x median swap gas x ETH-USD; tip excluded),wBMNRC/USDC,0.0226,USD,block 26609525 + swap receipts + Coinbase
+keeper,headline ticket (bid depth within 25 bp),xyz:BMNR,7999.93,USD,derived from close +2 s book
+keeper,"headline entry, average bp from mid",xyz:BMNR,19.3,bp,derived from close +2 s book
+keeper,"headline exit, average bp from mid",xyz:BMNR,9.8,bp,derived from close +2 s book
+keeper,headline perp round trip,xyz:BMNR,47.2,bp,derived from close +2 s book
+keeper,headline days of 30-day carry,xyz:BMNR,10.2,days,derived from close +2 s book
+keeper,headline days of 90-day carry,xyz:BMNR,7.7,days,derived from close +2 s book
+keeper,"ticket $10,000: perp round trip (2 x tier-0 taker + average entry and exit slippage)",xyz:BMNR,48.7,bp,derived
+keeper,"ticket $10,000: days of 30-day carry to repay the perp round trip",xyz:BMNR,10.5,days,derived
+keeper,"ticket $10,000: days of 90-day carry to repay the perp round trip",xyz:BMNR,8.0,days,derived
+keeper,"ticket $25,000: perp round trip (2 x tier-0 taker + average entry and exit slippage)",xyz:BMNR,56.4,bp,derived
+keeper,"ticket $25,000: days of 30-day carry to repay the perp round trip",xyz:BMNR,12.2,days,derived
+keeper,"ticket $25,000: days of 90-day carry to repay the perp round trip",xyz:BMNR,9.2,days,derived
+keeper,"ticket $50,000: perp round trip (2 x tier-0 taker + average entry and exit slippage)",xyz:BMNR,183.2,bp,derived
+keeper,"ticket $50,000: days of 30-day carry to repay the perp round trip",xyz:BMNR,39.5,days,derived
+keeper,"ticket $50,000: days of 90-day carry to repay the perp round trip",xyz:BMNR,30.0,days,derived
+keeper,"ticket $100,000: round trip",xyz:BMNR,exceeds displayed book,,derived
+keeper,"ticket $250,000: round trip",xyz:BMNR,exceeds displayed book,,derived
+keeper,"ticket $1,000,000: round trip",xyz:BMNR,exceeds displayed book,,derived
+keeper,"ticket $10,000,000: round trip",xyz:BMNR,exceeds displayed book,,derived
+keeper,bridge-proof cost,BMNRC,unsourced,,"not found in post, docs or repo"
+keeper,Felix stock-leg cost,BMNRC,unsourced,,"not found in post, docs or repo"

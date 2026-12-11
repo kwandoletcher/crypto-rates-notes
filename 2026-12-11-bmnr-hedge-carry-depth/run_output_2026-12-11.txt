@@ -1,0 +1,73 @@
+BMNRC hedge leg at the December 11, 2026 04:00 PM ET close (2026-12-11 21:00:00 UTC)
+capture: bmnr_capture_2026-12-11.json sha256 452439de30bf33400abb615ed6e42b04153b1f2d5b3a751aee6e8ebd1859f05c
+
+1. Funding carry to a short (simple: mean hourly rate x 8,760); positive = shorts are paid
+   perp        30d mean  30d med 30d neg h  90d mean  90d med 90d neg h
+   xyz:BMNR      16.95%   20.41%     15.4%    22.28%   23.22%     12.8%
+   xyz:MSTR       1.34%    5.47%     22.8%     8.46%    6.32%     14.3%
+   xyz:COIN       5.74%    5.47%     14.3%     7.61%    5.47%     10.7%
+   interest-rate baseline (funding equals it when the premium is small; not a floor): 0.00125%/h x xyz funding multiplier 0.5 x 8,760 = 5.475%/yr
+
+2. Displayed depth, xyz:BMNR, full-precision book (20 levels a side)
+   close -10 min  book time 2026-12-11 20:49:59 UTC  mid 11.3145  spread 2.7 bp  <= 10 bp bid $29,816 / ask $3,000  <= 25 bp bid $49,752 / ask $40,540  <= 50 bp bid $166,020 / ask $156,965  total bid $183,657 / ask $177,641
+   close +2 s     book time 2026-12-11 21:00:02 UTC  mid 11.3075  spread 18.6 bp  <= 10 bp bid $1,000 / ask $5,000  <= 25 bp bid $8,000 / ask $36,078  <= 50 bp bid $29,299 / ask $37,078  total bid $53,022 / ask $55,868
+   close +10 min  book time 2026-12-11 21:09:59 UTC  mid 11.3750  spread 8.8 bp  <= 10 bp bid $12,000 / ask $16,000  <= 25 bp bid $33,946 / ask $38,551  <= 50 bp bid $49,963 / ask $55,966  total bid $80,071 / ask $76,981
+   close +30 min  book time 2026-12-11 21:29:59 UTC  mid 11.3585  spread 7.9 bp  <= 10 bp bid $29,982 / ask $4,946  <= 25 bp bid $49,522 / ask $29,246  <= 50 bp bid $66,939 / ask $48,960  total bid $185,151 / ask $159,999
+   close +2 s, 4-sig-fig book: total bid $151,483 to 456 bp, ask $154,958 to 402 bp
+   open interest xyz:BMNR: $2,206,575 (openInterest x oraclePx); xyz OI cap (coinToOiCap, read as dollars by assumption) 25,000,000
+   open interest xyz:MSTR: $21,106,286 (openInterest x oraclePx); xyz OI cap (coinToOiCap, read as dollars by assumption) 150,000,000
+   open interest xyz:COIN: $8,337,451 (openInterest x oraclePx); xyz OI cap (coinToOiCap, read as dollars by assumption) 50,000,000
+   the post's $10,000,000 order = 341x bid depth within 50 bp, 189x the displayed bid book, 4.5x open interest
+
+3. Basis gate (15 bp, from postfiatorg/postfiatl1v2@5d522dc0f3a201e432d5efbc834754764f28c070); the handoff gives no price definition, so each perp price is tested against each Nasdaq close figure. One cent = 8.8 bp.
+   mark     11.3050 vs Nasdaq quote record close 11.3050: +0.0 bp -> PASS
+   oracle   11.3050 vs Nasdaq quote record close 11.3050: +0.0 bp -> PASS
+   book mid 11.3075 vs Nasdaq quote record close 11.3050: +2.2 bp -> PASS
+   gate result: PASS
+
+4. wBMNRC/USDC Uniswap v4 pool at the close block
+   block 26609525 (2026-12-11 20:59:59 UTC); poolId 0x47d8e921dbf0e4d6072005085d00c40d709bf1d2b1e9367dd955ea0b33675a04
+   price 1.001800 USDC per wBMNRC (tick 17); liquidity 72,931,092,354; position ticks -110..100 = 0.9891..1.0100; fee 500 pips, tickSpacing 10, hooks 0x0
+   position holds 298.169261 wBMNRC + 465.616922 USDC = $764 at the pool price (not NAV); wBMNRC supply 565.585238
+   swap fee 0.0625% (lpFee 500 + protocolFee 125 pips); last wBMNRC move in or out of the PoolManager: block 26107816 (5 moves since the mint)
+
+5. Keeper round trip, public parts only (bridge-proof and Felix stock-leg costs are unsourced and excluded from every total)
+   xyz:BMNR taker fee: base 0.045% (tier 0) .. 0.024% (tier 6) x HIP-3 scale 2 (deployerFeeScale 1.0, growthMode None) = 0.090% .. 0.048%
+   gas: base fee 0.055 gwei x median pool-swap gas 287,232 x ETH $1,435.64 = $0.02 per Ethereum swap (tip excluded)
+   30-min exposure: BMNR perp |30-min move| over the 24 h of 1-min candles p50 37 bp, p95 163 bp, max 488 bp; hourly since listing p95 198 bp (x sqrt(1/2) = 140 bp, scaling assumption); realized close +2 s to +30 min +53 bp; hedged basis risk: hourly premium change p95 33.3 bp
+   headline: selling the whole bid depth within 25 bp ($8,000) averages 19.3 bp from mid; buying the same dollar amount back averages 9.8 bp; round trip with 2 x 0.090% taker = 47.2 bp = 10.2 days of 30-day carry, 7.7 days of 90-day carry
+         ticket  entry bp  exit bp  perp round trip  days of 30d carry  days of 90d carry   (bp = average fill vs mid)
+        $10,000      20.6     10.1          48.7 bp            10.5 d             8.0 d
+        $25,000      25.2     13.2          56.4 bp            12.2 d             9.2 d
+        $50,000     107.2     58.0         183.2 bp            39.5 d            30.0 d
+       $100,000 exceeds the displayed close book (bid $53,022, ask $55,868)
+       $250,000 exceeds the displayed close book (bid $53,022, ask $55,868)
+     $1,000,000 exceeds the displayed close book (bid $53,022, ask $55,868)
+    $10,000,000 exceeds the displayed close book (bid $53,022, ask $55,868)
+   pool leg: swap fee 0.0625% and $0.02 gas per swap; the pool holds $764, so no listed ticket fits through it
+
+6. Sizing: largest listed ticket whose short entry averages within 25 bp of mid on the close book: $10,000; funding pays the short
+
+Checks
+   PASS  capture: every Hyperliquid response HTTP 200, problems list empty  [67 responses]
+   PASS  capture: close +2 s, +10 min and +30 min reads present  [skipped: []]
+   PASS  close +2 s book: Hyperliquid's own book time within 0-60 s after the close  [book time 2026-12-11 21:00:02 UTC, 2.6 s after the close; server Date Fri, 11 Dec 2026 21:00:02 GMT]
+   PASS  venue settings identical in every venue read (fee scale, growth mode, funding multiplier, OI cap, BMNR listings and delisted flags)  [bmnr_venue_post_2026-12-11.json 2026-12-11T21:34:00.599Z, bmnr_venue_pre_2026-12-11.json 2026-12-11T20:30:00.724Z]
+   PASS  xyz:BMNR is the only BMNR perpetual with open interest across every dex in perpDexs, in every venue read  [xyz:BMNR OI 195203.32; km:BMNR OI 0.0; mkts:BMNR OI 0.0]
+   PASS  fee and funding docs carry the quoted rules  [fees.md tier table + feeRates(); funding.md interest rate]
+   PASS  xyz:BMNR funding: exactly 720 hourly rows in the 30-day window and 2,160 in the 90-day window  [30 d 720, 90 d 2160, first row 2026-09-04 20:00:00]
+   PASS  xyz:MSTR funding: exactly 720 hourly rows in the 30-day window and 2,160 in the 90-day window  [30 d 720, 90 d 2160, first row 2026-08-13 21:00:00]
+   PASS  xyz:COIN funding: exactly 720 hourly rows in the 30-day window and 2,160 in the 90-day window  [30 d 720, 90 d 2160, first row 2026-08-13 21:00:00]
+   PASS  close +2 s full book reaches beyond 50 bp of mid on both sides  [bid 271 bp, ask 251 bp (20 levels a side)]
+   PASS  banded notional recomputes from the raw levels  [bid within 25 bp $8,000]
+   PASS  Nasdaq close for the day archived (daily history Close/Last, or the quote record's 'Closed at' sale)  [history row not posted; quote record bmnr_nasdaq_r1_2026-12-11.json $11.305 Closed at Dec 11, 2026 4:00 PM ET]
+   PASS  1-minute candles cover the 24 h before the close  [1440 candles]
+   PASS  close block: timestamp <= close < next block's timestamp  [block 26609525 at 2026-12-11 20:59:59 UTC; 26609526 at 2026-12-11 21:00:11 UTC]
+   PASS  exactly one Initialize log for the poolId, currency0 wBMNRC, currency1 USDC  [block 26107272, tx 0xda63cb0d1e..]
+   PASS  the Initialize tx holds exactly one ModifyLiquidity for the poolId  [1 found]
+   PASS  pool liquidity at the close block equals the single minted position's liquidityDelta  [getLiquidity 72,931,092,354; ModifyLiquidity ticks -110..100, liquidityDelta 72,931,092,354]
+   PASS  PoolManager's wBMNRC balance = position's wBMNRC (from L and range) + swap fees on wBMNRC swapped in  [298.226601 = 298.169261 + 91.739376 x 0.0625% (0.057331)]
+   PASS  Coinbase ETH-USD candle is the hour ending at the close  [start 2026-12-11 20:00:00 UTC, close $1,435.64]
+   19/19 pass
+RAW_PROOF.md: 4,960 characters
+README.md written

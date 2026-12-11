@@ -1,0 +1,72 @@
+{
+ "label": "r2",
+ "close_date": "2026-12-11",
+ "user_agent": "Mozilla/5.0 (rates research script)",
+ "started_utc": "2026-12-11T21:30:00.831Z",
+ "info": {
+  "BMNR": {
+   "url": "https://api.nasdaq.com/api/quote/BMNR/info?assetclass=stocks",
+   "status": 200,
+   "server_date": "Fri, 11 Dec 2026 21:30:02 GMT",
+   "fetched_utc": "2026-12-11T21:30:00.831Z",
+   "client": "curl",
+   "sha256": "fb1ab1d1317834078103595ad1e9f46b40dc6807353bb51153b45634f9f8a45f",
+   "bytes": 1086,
+   "body": "{\"data\":{\"symbol\":\"BMNR\",\"companyName\":\"BitMine Immersion Technologies, Inc. Common Stock\",\"stockType\":\"Common Stock\",\"exchange\":\"NYSE\",\"isNasdaqListed\":false,\"isNasdaq100\":false,\"isHeld\":false,\"primaryData\":{\"lastSalePrice\":\"$11.37\",\"netChange\":\"+0.065\",\"percentageChange\":\"+0.57%\",\"deltaIndicator\":\"up\",\"lastTradeTimestamp\":\"Dec 11, 2026 4:30 PM ET\",\"isRealTime\":true,\"bidPrice\":\"$11.33\",\"askPrice\":\"$11.38\",\"bidSize\":\"1\",\"askSize\":\"2880\",\"volume\":\"31,770,863.034164\",\"currency\":null},\"secondaryData\":{\"lastSalePrice\":\"$11.305\",\"netChange\":\"-0.345\",\"percentageChange\":\"-2.96%\",\"deltaIndicator\":\"down\",\"lastTradeTimestamp\":\"Closed at Dec 11, 2026 4:00 PM ET\",\"isRealTime\":false,\"bidPrice\":\"\",\"askPrice\":\"\",\"bidSize\":\"\",\"askSize\":\"\",\"volume\":\"\",\"currency\":null},\"marketStatus\":\"Global Trading Session\",\"assetClass\":\"STOCKS\",\"keyStats\":{\"fiftyTwoWeekHighLow\":{\"label\":\"52 Week Range:\",\"value\":\"11.03 - 39.47\"},\"dayrange\":{\"label\":\"High/Low:\",\"value\":\"11.05 - 11.77\"}},\"notifications\":[],\"gtEnabled\":true},\"message\":null,\"status\":{\"rCode\":200,\"bCodeMessage\":null,\"developerMessage\":null}}"
+  },
+  "MSTR": {
+   "url": "https://api.nasdaq.com/api/quote/MSTR/info?assetclass=stocks",
+   "status": 200,
+   "server_date": "Fri, 11 Dec 2026 21:30:06 GMT",
+   "fetched_utc": "2026-12-11T21:30:04.735Z",
+   "client": "curl",
+   "sha256": "4071e2c54a9b81e69720fb29031926b592412117a9c642e2f7543ad727dd5be2",
+   "bytes": 1082,
+   "body": "{\"data\":{\"symbol\":\"MSTR\",\"companyName\":\"Strategy Inc Common Stock Class A\",\"stockType\":\"Class A Common Stock\",\"exchange\":\"NASDAQ-GS\",\"isNasdaqListed\":true,\"isNasdaq100\":true,\"isHeld\":false,\"primaryData\":{\"lastSalePrice\":\"$60.8496\",\"netChange\":\"+0.6796\",\"percentageChange\":\"+1.13%\",\"deltaIndicator\":\"up\",\"lastTradeTimestamp\":\"Dec 11, 2026 4:30 PM ET\",\"isRealTime\":true,\"bidPrice\":\"$60.79\",\"askPrice\":\"$60.89\",\"bidSize\":\"16\",\"askSize\":\"60\",\"volume\":\"28,785,848.459737\",\"currency\":null},\"secondaryData\":{\"lastSalePrice\":\"$60.17\",\"netChange\":\"-4.16\",\"percentageChange\":\"-6.47%\",\"deltaIndicator\":\"down\",\"lastTradeTimestamp\":\"Closed at Dec 11, 2026 4:00 PM ET\",\"isRealTime\":false,\"bidPrice\":\"\",\"askPrice\":\"\",\"bidSize\":\"\",\"askSize\":\"\",\"volume\":\"\",\"currency\":null},\"marketStatus\":\"Global Trading Session\",\"assetClass\":\"STOCKS\",\"keyStats\":{\"fiftyTwoWeekHighLow\":{\"label\":\"52 Week Range:\",\"value\":\"60.95 - 197.00\"},\"dayrange\":{\"label\":\"High/Low:\",\"value\":\"60.13 - 64.94\"}},\"notifications\":[],\"gtEnabled\":true},\"message\":null,\"status\":{\"rCode\":200,\"bCodeMessage\":null,\"developerMessage\":null}}"
+  },
+  "COIN": {
+   "url": "https://api.nasdaq.com/api/quote/COIN/info?assetclass=stocks",
+   "status": 200,
+   "server_date": "Fri, 11 Dec 2026 21:30:10 GMT",
+   "fetched_utc": "2026-12-11T21:30:09.204Z",
+   "client": "curl",
+   "sha256": "f9214d3b454f9c15d2136f433713510eb0639154b4f1e19f5171de50ea1b2050",
+   "bytes": 1088,
+   "body": "{\"data\":{\"symbol\":\"COIN\",\"companyName\":\"Coinbase Global, Inc. Class A Common Stock\",\"stockType\":\"Class A Common Stock\",\"exchange\":\"NASDAQ-GS\",\"isNasdaqListed\":true,\"isNasdaq100\":false,\"isHeld\":false,\"primaryData\":{\"lastSalePrice\":\"$98.13\",\"netChange\":\"+0.60\",\"percentageChange\":\"+0.62%\",\"deltaIndicator\":\"up\",\"lastTradeTimestamp\":\"Dec 11, 2026 4:30 PM ET\",\"isRealTime\":true,\"bidPrice\":\"$98.02\",\"askPrice\":\"$98.24\",\"bidSize\":\"19\",\"askSize\":\"25\",\"volume\":\"6,215,485.653211\",\"currency\":null},\"secondaryData\":{\"lastSalePrice\":\"$97.53\",\"netChange\":\"-3.06\",\"percentageChange\":\"-3.04%\",\"deltaIndicator\":\"down\",\"lastTradeTimestamp\":\"Closed at Dec 11, 2026 4:00 PM ET\",\"isRealTime\":false,\"bidPrice\":\"\",\"askPrice\":\"\",\"bidSize\":\"\",\"askSize\":\"\",\"volume\":\"\",\"currency\":null},\"marketStatus\":\"Global Trading Session\",\"assetClass\":\"STOCKS\",\"keyStats\":{\"fiftyTwoWeekHighLow\":{\"label\":\"52 Week Range:\",\"value\":\"90.32 - 278.20\"},\"dayrange\":{\"label\":\"High/Low:\",\"value\":\"97.05 - 100.59\"}},\"notifications\":[],\"gtEnabled\":true},\"message\":null,\"status\":{\"rCode\":200,\"bCodeMessage\":null,\"developerMessage\":null}}"
+  }
+ },
+ "history": {
+  "BMNR": {
+   "url": "https://api.nasdaq.com/api/quote/BMNR/historical?assetclass=stocks&fromdate=2026-12-07&todate=2026-12-11&limit=10",
+   "status": 200,
+   "server_date": "Fri, 11 Dec 2026 21:30:03 GMT",
+   "fetched_utc": "2026-12-11T21:30:03.507Z",
+   "client": "curl",
+   "sha256": "4a4494c14978bc1fe01f8c5c42c9067adfbef651f881e786f621ca1f650673f3",
+   "bytes": 702,
+   "body": "{\"data\":{\"symbol\":\"BMNR\",\"totalRecords\":4,\"tradesTable\":{\"asOf\":null,\"headers\":{\"date\":\"Date\",\"close\":\"Close/Last\",\"volume\":\"Volume\",\"open\":\"Open\",\"high\":\"High\",\"low\":\"Low\"},\"rows\":[{\"date\":\"12/10/2026\",\"close\":\"$11.65\",\"volume\":\"44,031,820\",\"open\":\"$12.11\",\"high\":\"$12.35\",\"low\":\"$11.5214\"},{\"date\":\"12/09/2026\",\"close\":\"$12.50\",\"volume\":\"55,121,060\",\"open\":\"$12.09\",\"high\":\"$12.71\",\"low\":\"$12.00\"},{\"date\":\"12/08/2026\",\"close\":\"$11.65\",\"volume\":\"45,049,460\",\"open\":\"$11.80\",\"high\":\"$11.915\",\"low\":\"$11.03\"},{\"date\":\"12/07/2026\",\"close\":\"$11.84\",\"volume\":\"41,081,810\",\"open\":\"$12.11\",\"high\":\"$12.52\",\"low\":\"$11.80\"}]}},\"message\":null,\"status\":{\"rCode\":200,\"bCodeMessage\":null,\"developerMessage\":null}}"
+  },
+  "MSTR": {
+   "url": "https://api.nasdaq.com/api/quote/MSTR/historical?assetclass=stocks&fromdate=2026-12-07&todate=2026-12-11&limit=10",
+   "status": 200,
+   "server_date": "Fri, 11 Dec 2026 21:30:08 GMT",
+   "fetched_utc": "2026-12-11T21:30:06.980Z",
+   "client": "curl",
+   "sha256": "be7372e9580f4809225c7eeefcb8d8379b2e104377504f6b834993621757e38b",
+   "bytes": 702,
+   "body": "{\"data\":{\"symbol\":\"MSTR\",\"totalRecords\":4,\"tradesTable\":{\"asOf\":null,\"headers\":{\"date\":\"Date\",\"close\":\"Close/Last\",\"volume\":\"Volume\",\"open\":\"Open\",\"high\":\"High\",\"low\":\"Low\"},\"rows\":[{\"date\":\"12/10/2026\",\"close\":\"$64.33\",\"volume\":\"35,001,700\",\"open\":\"$67.70\",\"high\":\"$69.13\",\"low\":\"$63.4719\"},{\"date\":\"12/09/2026\",\"close\":\"$70.10\",\"volume\":\"46,502,540\",\"open\":\"$67.63\",\"high\":\"$71.10\",\"low\":\"$67.62\"},{\"date\":\"12/08/2026\",\"close\":\"$64.40\",\"volume\":\"34,623,570\",\"open\":\"$64.96\",\"high\":\"$66.06\",\"low\":\"$60.95\"},{\"date\":\"12/07/2026\",\"close\":\"$65.07\",\"volume\":\"44,825,220\",\"open\":\"$63.875\",\"high\":\"$66.09\",\"low\":\"$62.32\"}]}},\"message\":null,\"status\":{\"rCode\":200,\"bCodeMessage\":null,\"developerMessage\":null}}"
+  },
+  "COIN": {
+   "url": "https://api.nasdaq.com/api/quote/COIN/historical?assetclass=stocks&fromdate=2026-12-07&todate=2026-12-11&limit=10",
+   "status": 200,
+   "server_date": "Fri, 11 Dec 2026 21:30:13 GMT",
+   "fetched_utc": "2026-12-11T21:30:11.518Z",
+   "client": "curl",
+   "sha256": "22edb646148b013a976eabe48873c4e8df18e37a91ccac923ace2e18bbd5a8c8",
+   "bytes": 708,
+   "body": "{\"data\":{\"symbol\":\"COIN\",\"totalRecords\":4,\"tradesTable\":{\"asOf\":null,\"headers\":{\"date\":\"Date\",\"close\":\"Close/Last\",\"volume\":\"Volume\",\"open\":\"Open\",\"high\":\"High\",\"low\":\"Low\"},\"rows\":[{\"date\":\"12/10/2026\",\"close\":\"$100.59\",\"volume\":\"9,686,816\",\"open\":\"$104.735\",\"high\":\"$106.9599\",\"low\":\"$98.90\"},{\"date\":\"12/09/2026\",\"close\":\"$107.39\",\"volume\":\"14,884,580\",\"open\":\"$103.37\",\"high\":\"$111.72\",\"low\":\"$103.37\"},{\"date\":\"12/08/2026\",\"close\":\"$98.67\",\"volume\":\"8,406,760\",\"open\":\"$98.50\",\"high\":\"$99.715\",\"low\":\"$94.82\"},{\"date\":\"12/07/2026\",\"close\":\"$98.55\",\"volume\":\"15,379,310\",\"open\":\"$90.75\",\"high\":\"$99.35\",\"low\":\"$90.32\"}]}},\"message\":null,\"status\":{\"rCode\":200,\"bCodeMessage\":null,\"developerMessage\":null}}"
+  }
+ },
+ "problems": [],
+ "finished_utc": "2026-12-11T21:30:14.658Z"
+}
