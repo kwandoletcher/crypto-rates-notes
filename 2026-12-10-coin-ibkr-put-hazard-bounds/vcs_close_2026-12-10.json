@@ -1,0 +1,22 @@
+{
+ "date": "2026-12-10",
+ "note": "Nasdaq daily history; Close/Last is the official close",
+ "responses": {
+  "COIN": {
+   "url": "https://api.nasdaq.com/api/quote/COIN/historical?assetclass=stocks&fromdate=2026-12-07&todate=2026-12-10&limit=10",
+   "status": 200,
+   "server_date": "Fri, 11 Dec 2026 03:25:44 GMT",
+   "fetched_utc": "2026-12-11 03:25:42",
+   "client": "curl",
+   "body": "{\"data\":{\"symbol\":\"COIN\",\"totalRecords\":4,\"tradesTable\":{\"asOf\":null,\"headers\":{\"date\":\"Date\",\"close\":\"Close/Last\",\"volume\":\"Volume\",\"open\":\"Open\",\"high\":\"High\",\"low\":\"Low\"},\"rows\":[{\"date\":\"12/10/2026\",\"close\":\"$100.59\",\"volume\":\"9,686,816\",\"open\":\"$104.735\",\"high\":\"$106.9599\",\"low\":\"$98.90\"},{\"date\":\"12/09/2026\",\"close\":\"$107.39\",\"volume\":\"14,884,580\",\"open\":\"$103.37\",\"high\":\"$111.72\",\"low\":\"$103.37\"},{\"date\":\"12/08/2026\",\"close\":\"$98.67\",\"volume\":\"8,406,760\",\"open\":\"$98.50\",\"high\":\"$99.715\",\"low\":\"$94.82\"},{\"date\":\"12/07/2026\",\"close\":\"$98.55\",\"volume\":\"15,379,310\",\"open\":\"$90.75\",\"high\":\"$99.35\",\"low\":\"$90.32\"}]}},\"message\":null,\"status\":{\"rCode\":200,\"bCodeMessage\":null,\"developerMessage\":null}}"
+  },
+  "IBKR": {
+   "url": "https://api.nasdaq.com/api/quote/IBKR/historical?assetclass=stocks&fromdate=2026-12-07&todate=2026-12-10&limit=10",
+   "status": 200,
+   "server_date": "Fri, 11 Dec 2026 03:25:45 GMT",
+   "fetched_utc": "2026-12-11 03:25:44",
+   "client": "curl",
+   "body": "{\"data\":{\"symbol\":\"IBKR\",\"totalRecords\":4,\"tradesTable\":{\"asOf\":null,\"headers\":{\"date\":\"Date\",\"close\":\"Close/Last\",\"volume\":\"Volume\",\"open\":\"Open\",\"high\":\"High\",\"low\":\"Low\"},\"rows\":[{\"date\":\"12/10/2026\",\"close\":\"$77.33\",\"volume\":\"5,699,088\",\"open\":\"$78.67\",\"high\":\"$80.275\",\"low\":\"$76.86\"},{\"date\":\"12/09/2026\",\"close\":\"$79.73\",\"volume\":\"4,709,433\",\"open\":\"$79.098\",\"high\":\"$81.2855\",\"low\":\"$78.42\"},{\"date\":\"12/08/2026\",\"close\":\"$77.98\",\"volume\":\"4,107,602\",\"open\":\"$76.85\",\"high\":\"$78.29\",\"low\":\"$76.0101\"},{\"date\":\"12/07/2026\",\"close\":\"$75.76\",\"volume\":\"3,738,851\",\"open\":\"$73.90\",\"high\":\"$76.235\",\"low\":\"$73.50\"}]}},\"message\":null,\"status\":{\"rCode\":200,\"bCodeMessage\":null,\"developerMessage\":null}}"
+  }
+ }
+}

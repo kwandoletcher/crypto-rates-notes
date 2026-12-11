@@ -1,0 +1,169 @@
+RAW_PROOF.md: 5,590 chars
+Close 2026-12-10 4:00 PM ET (21:00 UTC). Archive vcs_quotes_2026-12-10.json sha256 c80e72997b327721a049772e5a3ebaac3fbb7dcba358077dec56ba48d31f8180
+Closes (Nasdaq daily history): COIN $100.59 (prior $107.39), IBKR $77.33 (prior $79.73)
+Deribit index at the close: BTC $47,333.11, ETH $1,463.82
+COIN 52-week range (quote record): $90.32-$279.44; low is 68% under high; barriers 30/40/50% of the close: $30.18, $40.24, $50.30
+IBKR 52-week range (quote record): $62.10-$98.75; low is 37% under high; barriers 30/40/50% of the close: $23.20, $30.93, $38.66
+Bill: 13-week 4.36% coupon-equivalent (12/10/2026) = 4.432% annual effective; DF(90d) = 0.989364
+Gates (main cell): OI >= $500,000 strike notional, width <= 50% of mid; pair rule: the two highest listed strikes at or below the barrier, per expiry; beta 1
+
+| Name | Barrier | Estimator | Tenor | Strikes | Main gate | Cells of 9 | Hazard %/yr, low-high | Post mid | Idio vs BTC | Idio vs ETH |
+|---|---|---|---|---|---|---|---|---|---|---|
+| COIN | 30% ($30.18) | spread | 2027-02-19 | 25 (25%)/30 (30%) | fails gates (K25: OI 1 = $2,500 < $500,000, no bid; K30: OI 1 = $3,000 < $500,000, no bid) | 0 | 0.00-62.78 |  |  |  |
+| COIN | 30% ($30.18) | spread | 2027-03-19 | 25 (25%)/30 (30%) | fails gates (K25: OI 123 = $307,500 < $500,000, no bid; K30: OI 15 = $45,000 < $500,000, no bid) | 0 | 0.00-32.76 |  |  |  |
+| COIN | 30% ($30.18) | spread | 90d | Feb 19 25 (25%)/30 (30%); Mar 19 25 (25%)/30 (30%) | quotes only: Feb 19 K25: OI 1 = $2,500 < $500,000, no bid, K30: OI 1 = $3,000 < $500,000, no bid; Mar 19 K25: OI 123 = $307,500 < $500,000, no bid, K30: OI 15 = $45,000 < $500,000, no bid | 0 | 0.00-40.35 |  | undefined: no 90-day BTC spread at 30% | undefined: no 90-day ETH spread at 30% |
+| COIN | 30% ($30.18) | single | 2027-02-19 | 30 (30%) | fails gates (K30: OI 1 = $3,000 < $500,000, no bid) | 0 | 0.00-9.95 |  |  |  |
+| COIN | 30% ($30.18) | single | 2027-03-19 | 30 (30%) | fails gates (K30: OI 15 = $45,000 < $500,000, no bid) | 0 | 0.00-5.26 |  |  |  |
+| COIN | 30% ($30.18) | single | 90d | Feb 19 30 (30%); Mar 19 30 (30%) | quotes only: Feb 19 K30: OI 1 = $3,000 < $500,000, no bid; Mar 19 K30: OI 15 = $45,000 < $500,000, no bid | 0 | 0.00-6.45 |  | undefined: no 90-day BTC single at 30% | undefined: no 90-day ETH single at 30% |
+| COIN | 40% ($40.24) | spread | 2027-02-19 | 35 (35%)/40 (40%) | fails gates (K35: OI 119 = $416,500 < $500,000, no bid; K40: OI 83 = $332,000 < $500,000, no bid) | 0 | 0.00-62.78 |  |  |  |
+| COIN | 40% ($40.24) | spread | 2027-03-19 | 35 (35%)/40 (40%) | fails gates (K35: OI 103 = $360,500 < $500,000, width 184% > 50%; K40: width 133% > 50%) | 0 | 0.00-75.99 | 14.46 |  |  |
+| COIN | 40% ($40.24) | spread | 90d | Feb 19 35 (35%)/40 (40%); Mar 19 35 (35%)/40 (40%) | quotes only: Feb 19 K35: OI 119 = $416,500 < $500,000, no bid, K40: OI 83 = $332,000 < $500,000, no bid; Mar 19 K35: OI 103 = $360,500 < $500,000, width 184% > 50%, K40: width 133% > 50% | 0 | 0.00-72.65 |  | undefined: no 90-day BTC spread at 40% | undefined: no 90-day ETH spread at 40% |
+| COIN | 40% ($40.24) | single | 2027-02-19 | 40 (40%) | fails gates (K40: OI 83 = $332,000 < $500,000, no bid) | 0 | 0.00-7.44 |  |  |  |
+| COIN | 40% ($40.24) | single | 2027-03-19 | 40 (40%) | fails gates (K40: width 133% > 50%) | 0 | 1.78-8.97 | 5.36 |  |  |
+| COIN | 40% ($40.24) | single | 90d | Feb 19 40 (40%); Mar 19 40 (40%) | quotes only: Feb 19 K40: OI 83 = $332,000 < $500,000, no bid; Mar 19 K40: width 133% > 50% | 0 | 1.33-8.58 |  | 0.00-5.12 (BTC legs Feb 26 2000 (4%); Mar 26 15000 (32%)) | undefined: no 90-day ETH single at 40% |
+| COIN | 50% ($50.30) | spread | 2027-02-19 | 45 (45%)/50 (50%) | fails gates (K45: OI 60 = $270,000 < $500,000, width 106% > 50%; K50: width 75% > 50%) | 0 | 0.00-92.94 | 27.69 |  |  |
+| COIN | 50% ($50.30) | spread | 2027-03-19 | 45 (45%)/50 (50%) | fails gates (K45: OI 29 = $130,500 < $500,000, width 84% > 50%) | 1 | 0.00-69.62 | 26.29 |  |  |
+| COIN | 50% ($50.30) | spread | 90d | Feb 19 45 (45%)/50 (50%); Mar 19 45 (45%)/50 (50%) | quotes only: Feb 19 K45: OI 60 = $270,000 < $500,000, width 106% > 50%, K50: width 75% > 50%; Mar 19 K45: OI 29 = $130,500 < $500,000, width 84% > 50% | 0 | 0.00-75.52 | 26.65 | 0.00-65.24 (BTC legs Feb 26 2000 (4%)/20000 (42%); Mar 26 15000 (32%)/20000 (42%)) | undefined: no 90-day ETH spread at 50% |
+| COIN | 50% ($50.30) | single | 2027-02-19 | 50 (50%) | fails gates (K50: width 75% > 50%) | 2 | 5.00-11.11 | 8.05 |  |  |
+| COIN | 50% ($50.30) | single | 2027-03-19 | 50 (50%) | qualifies | 6 | 7.92-10.22 | 9.07 |  |  |
+| COIN | 50% ($50.30) | single | 90d | Feb 19 50 (50%); Mar 19 50 (50%) | quotes only: Feb 19 K50: width 75% > 50% | 2 | 7.18-10.44 | 8.81 | 0.00-2.48 (BTC legs Feb 26 20000 (42%); Mar 26 20000 (42%)) | 0.00-4.12 (ETH legs Feb 26 600 (41%); Mar 26 500 (34%)) |
+| IBKR | 30% ($23.20) | spread | 2027-02-19 |  | no pair: no strike at or below B | 0 |  |  |  |  |
+| IBKR | 30% ($23.20) | spread | 2027-03-19 |  | no pair: no strike at or below B | 0 |  |  |  |  |
+| IBKR | 30% ($23.20) | spread | 90d |  | no 90-day figure (Feb 19: no pair: no strike at or below B; Mar 19: no pair: no strike at or below B) | 0 |  |  | undefined: no 90-day venue figure | undefined: no 90-day venue figure |
+| IBKR | 30% ($23.20) | single | 2027-02-19 |  | no strike at or below B | 0 |  |  |  |  |
+| IBKR | 30% ($23.20) | single | 2027-03-19 |  | no strike at or below B | 0 |  |  |  |  |
+| IBKR | 30% ($23.20) | single | 90d |  | no 90-day figure (Feb 19: no strike at or below B; Mar 19: no strike at or below B) | 0 |  |  | undefined: no 90-day venue figure | undefined: no 90-day venue figure |
+| IBKR | 40% ($30.93) | spread | 2027-02-19 |  | no pair: no strike at or below B | 0 |  |  |  |  |
+| IBKR | 40% ($30.93) | spread | 2027-03-19 |  | no pair: no strike at or below B | 0 |  |  |  |  |
+| IBKR | 40% ($30.93) | spread | 90d |  | no 90-day figure (Feb 19: no pair: no strike at or below B; Mar 19: no pair: no strike at or below B) | 0 |  |  | undefined: no 90-day venue figure | undefined: no 90-day venue figure |
+| IBKR | 40% ($30.93) | single | 2027-02-19 |  | no strike at or below B | 0 |  |  |  |  |
+| IBKR | 40% ($30.93) | single | 2027-03-19 |  | no strike at or below B | 0 |  |  |  |  |
+| IBKR | 40% ($30.93) | single | 90d |  | no 90-day figure (Feb 19: no strike at or below B; Mar 19: no strike at or below B) | 0 |  |  | undefined: no 90-day venue figure | undefined: no 90-day venue figure |
+| IBKR | 50% ($38.66) | spread | 2027-02-19 |  | no pair: no strike at or below B | 0 |  |  |  |  |
+| IBKR | 50% ($38.66) | spread | 2027-03-19 |  | no pair: one strike at or below B | 0 |  |  |  |  |
+| IBKR | 50% ($38.66) | spread | 90d |  | no 90-day figure (Feb 19: no pair: no strike at or below B; Mar 19: no pair: one strike at or below B) | 0 |  |  | undefined: no 90-day venue figure | undefined: no 90-day venue figure |
+| IBKR | 50% ($38.66) | single | 2027-02-19 |  | no strike at or below B | 0 |  |  |  |  |
+| IBKR | 50% ($38.66) | single | 2027-03-19 | 35 (45%) | fails gates (K35: OI 25 = $87,500 < $500,000, no bid) | 0 | 0.00-5.37 |  |  |  |
+| IBKR | 50% ($38.66) | single | 90d |  | no 90-day figure (Feb 19: no strike at or below B) | 0 |  |  | undefined: no 90-day venue figure | undefined: no 90-day venue figure |
+| BTC | 30% ($14,199.93) | spread | 2027-02-26 |  | no pair: one strike at or below B | 0 |  |  |  |  |
+| BTC | 30% ($14,199.93) | spread | 2027-03-26 |  | no pair: no strike at or below B | 0 |  |  |  |  |
+| BTC | 30% ($14,199.93) | spread | 90d |  | no 90-day figure (Feb 26: no pair: one strike at or below B; Mar 26: no pair: no strike at or below B) | 0 |  |  |  |  |
+| BTC | 30% ($14,199.93) | single | 2027-02-26 | 2000 (4%) | fails gates (K2000: OI 11.9 = $23,800 < $500,000, width 67% > 50%) | 1 | 1.13-2.26 | 1.69 |  |  |
+| BTC | 30% ($14,199.93) | single | 2027-03-26 |  | no strike at or below B | 0 |  |  |  |  |
+| BTC | 30% ($14,199.93) | single | 90d |  | no 90-day figure (Mar 26: no strike at or below B) | 0 |  |  |  |  |
+| BTC | 40% ($18,933.24) | spread | 2027-02-26 |  | no pair: one strike at or below B | 0 |  |  |  |  |
+| BTC | 40% ($18,933.24) | spread | 2027-03-26 |  | no pair: one strike at or below B | 0 |  |  |  |  |
+| BTC | 40% ($18,933.24) | spread | 90d |  | no 90-day figure (Feb 26: no pair: one strike at or below B; Mar 26: no pair: one strike at or below B) | 0 |  |  |  |  |
+| BTC | 40% ($18,933.24) | single | 2027-02-26 | 2000 (4%) | fails gates (K2000: OI 11.9 = $23,800 < $500,000, width 67% > 50%) | 1 | 1.13-2.26 | 1.69 |  |  |
+| BTC | 40% ($18,933.24) | single | 2027-03-26 | 15000 (32%) | qualifies | 9 | 5.57-6.70 | 6.14 |  |  |
+| BTC | 40% ($18,933.24) | single | 90d | Feb 26 2000 (4%); Mar 26 15000 (32%) | quotes only: Feb 26 K2000: OI 11.9 = $23,800 < $500,000, width 67% > 50% | 1 | 3.46-4.59 | 4.02 |  |  |
+| BTC | 50% ($23,666.56) | spread | 2027-02-26 | 2000 (4%)/20000 (42%) | fails gates (K2000: OI 11.9 = $23,800 < $500,000, width 67% > 50%) | 1 | 8.58-9.35 | 8.96 |  |  |
+| BTC | 50% ($23,666.56) | spread | 2027-03-26 | 15000 (32%)/20000 (42%) | qualifies | 9 | 11.81-18.75 | 15.26 |  |  |
+| BTC | 50% ($23,666.56) | spread | 90d | Feb 26 2000 (4%)/20000 (42%); Mar 26 15000 (32%)/20000 (42%) | quotes only: Feb 26 K2000: OI 11.9 = $23,800 < $500,000, width 67% > 50% | 1 | 10.28-14.28 | 12.27 |  |  |
+| BTC | 50% ($23,666.56) | single | 2027-02-26 | 20000 (42%) | qualifies | 9 | 7.95-8.52 | 8.23 |  |  |
+| BTC | 50% ($23,666.56) | single | 2027-03-26 | 20000 (42%) | qualifies | 9 | 7.97-8.82 | 8.40 |  |  |
+| BTC | 50% ($23,666.56) | single | 90d | Feb 26 20000 (42%); Mar 26 20000 (42%) | qualifies (both expiries pass the main gate) | 9 | 7.96-8.68 | 8.32 |  |  |
+| ETH | 30% ($439.15) | spread | 2027-02-26 |  | no pair: no strike at or below B | 0 |  |  |  |  |
+| ETH | 30% ($439.15) | spread | 2027-03-26 |  | no pair: no strike at or below B | 0 |  |  |  |  |
+| ETH | 30% ($439.15) | spread | 90d |  | no 90-day figure (Feb 26: no pair: no strike at or below B; Mar 26: no pair: no strike at or below B) | 0 |  |  |  |  |
+| ETH | 30% ($439.15) | single | 2027-02-26 |  | no strike at or below B | 0 |  |  |  |  |
+| ETH | 30% ($439.15) | single | 2027-03-26 |  | no strike at or below B | 0 |  |  |  |  |
+| ETH | 30% ($439.15) | single | 90d |  | no 90-day figure (Feb 26: no strike at or below B; Mar 26: no strike at or below B) | 0 |  |  |  |  |
+| ETH | 40% ($585.53) | spread | 2027-02-26 |  | no pair: no strike at or below B | 0 |  |  |  |  |
+| ETH | 40% ($585.53) | spread | 2027-03-26 |  | no pair: one strike at or below B | 0 |  |  |  |  |
+| ETH | 40% ($585.53) | spread | 90d |  | no 90-day figure (Feb 26: no pair: no strike at or below B; Mar 26: no pair: one strike at or below B) | 0 |  |  |  |  |
+| ETH | 40% ($585.53) | single | 2027-02-26 |  | no strike at or below B | 0 |  |  |  |  |
+| ETH | 40% ($585.53) | single | 2027-03-26 | 500 (34%) | qualifies | 6 | 5.69-6.73 | 6.21 |  |  |
+| ETH | 40% ($585.53) | single | 90d |  | no 90-day figure (Feb 26: no strike at or below B) | 0 |  |  |  |  |
+| ETH | 50% ($731.91) | spread | 2027-02-26 |  | no pair: one strike at or below B | 0 |  |  |  |  |
+| ETH | 50% ($731.91) | spread | 2027-03-26 |  | no pair: one strike at or below B | 0 |  |  |  |  |
+| ETH | 50% ($731.91) | spread | 90d |  | no 90-day figure (Feb 26: no pair: one strike at or below B; Mar 26: no pair: one strike at or below B) | 0 |  |  |  |  |
+| ETH | 50% ($731.91) | single | 2027-02-26 | 600 (41%) | qualifies | 6 | 7.01-8.19 | 7.60 |  |  |
+| ETH | 50% ($731.91) | single | 2027-03-26 | 500 (34%) | qualifies | 6 | 5.69-6.73 | 6.21 |  |  |
+| ETH | 50% ($731.91) | single | 90d | Feb 26 600 (41%); Mar 26 500 (34%) | qualifies (both expiries pass the main gate) | 6 | 6.32-7.43 | 6.87 |  |  |
+
+Gate counts, main cell (strikes at or below B passing / at or below B), per expiry:
+  COIN 30% 2027-02-19: 0/6; spread pair passes: False; single put passes: False
+  COIN 40% 2027-02-19: 0/8; spread pair passes: False; single put passes: False
+  COIN 50% 2027-02-19: 0/10; spread pair passes: False; single put passes: False
+  COIN 30% 2027-03-19: 0/6; spread pair passes: False; single put passes: False
+  COIN 40% 2027-03-19: 0/8; spread pair passes: False; single put passes: False
+  COIN 50% 2027-03-19: 1/10; spread pair passes: False; single put passes: True
+  IBKR 30% 2027-02-19: 0/0; spread pair passes: False; single put passes: False
+  IBKR 40% 2027-02-19: 0/0; spread pair passes: False; single put passes: False
+  IBKR 50% 2027-02-19: 0/0; spread pair passes: False; single put passes: False
+  IBKR 30% 2027-03-19: 0/0; spread pair passes: False; single put passes: False
+  IBKR 40% 2027-03-19: 0/0; spread pair passes: False; single put passes: False
+  IBKR 50% 2027-03-19: 0/1; spread pair passes: False; single put passes: False
+  BTC 30% 2027-02-26: 0/1; spread pair passes: False; single put passes: False
+  BTC 40% 2027-02-26: 0/1; spread pair passes: False; single put passes: False
+  BTC 50% 2027-02-26: 1/2; spread pair passes: False; single put passes: True
+  BTC 30% 2027-03-26: 0/0; spread pair passes: False; single put passes: False
+  BTC 40% 2027-03-26: 1/1; spread pair passes: False; single put passes: True
+  BTC 50% 2027-03-26: 2/2; spread pair passes: True; single put passes: True
+  ETH 30% 2027-02-26: 0/0; spread pair passes: False; single put passes: False
+  ETH 40% 2027-02-26: 0/0; spread pair passes: False; single put passes: False
+  ETH 50% 2027-02-26: 1/1; spread pair passes: False; single put passes: True
+  ETH 30% 2027-03-26: 0/0; spread pair passes: False; single put passes: False
+  ETH 40% 2027-03-26: 1/1; spread pair passes: False; single put passes: True
+  ETH 50% 2027-03-26: 1/1; spread pair passes: False; single put passes: True
+
+Spread pairs passing, all nine gate cells (name, barrier, expiry: cells passing / 9):
+  COIN 30% 2027-02-19: spread 0/9, single 0/9
+  COIN 30% 2027-03-19: spread 0/9, single 0/9
+  COIN 40% 2027-02-19: spread 0/9, single 0/9
+  COIN 40% 2027-03-19: spread 0/9, single 0/9
+  COIN 50% 2027-02-19: spread 0/9, single 2/9
+  COIN 50% 2027-03-19: spread 1/9, single 6/9
+  IBKR 30% 2027-02-19: spread 0/9, single 0/9
+  IBKR 30% 2027-03-19: spread 0/9, single 0/9
+  IBKR 40% 2027-02-19: spread 0/9, single 0/9
+  IBKR 40% 2027-03-19: spread 0/9, single 0/9
+  IBKR 50% 2027-02-19: spread 0/9, single 0/9
+  IBKR 50% 2027-03-19: spread 0/9, single 0/9
+  BTC 30% 2027-02-26: spread 0/9, single 1/9
+  BTC 30% 2027-03-26: spread 0/9, single 0/9
+  BTC 40% 2027-02-26: spread 0/9, single 1/9
+  BTC 40% 2027-03-26: spread 0/9, single 9/9
+  BTC 50% 2027-02-26: spread 1/9, single 9/9
+  BTC 50% 2027-03-26: spread 9/9, single 9/9
+  ETH 30% 2027-02-26: spread 0/9, single 0/9
+  ETH 30% 2027-03-26: spread 0/9, single 0/9
+  ETH 40% 2027-02-26: spread 0/9, single 0/9
+  ETH 40% 2027-03-26: spread 0/9, single 6/9
+  ETH 50% 2027-02-26: spread 0/9, single 6/9
+  ETH 50% 2027-03-26: spread 0/9, single 6/9
+
+Corridor consistency (information): max lower vs min upper over every pair at or below B
+  COIN 2027-02-19 30%: 15 pairs; max lower 0.00000 (5/10), min upper 0.01400 (5/10): consistent
+  COIN 2027-02-19 40%: 28 pairs; max lower 0.00000 (5/10), min upper 0.01233 (5/35): consistent
+  COIN 2027-02-19 50%: 45 pairs; max lower 0.01025 (10/50), min upper 0.01233 (5/35): consistent
+  COIN 2027-03-19 30%: 15 pairs; max lower 0.00000 (5/10), min upper 0.01680 (5/30): consistent
+  COIN 2027-03-19 40%: 28 pairs; max lower 0.00371 (5/40), min upper 0.01680 (5/30): consistent
+  COIN 2027-03-19 50%: 45 pairs; max lower 0.03150 (30/50), min upper 0.01680 (5/30): EMPTY: the quotes contradict a common U
+
+Parity brackets: COIN 2026-12-11 $100.40-$100.82; IBKR 2026-12-11 $76.89-$78.05
+
+Checks
+- PASS Archive vcs_quotes_2026-12-10.json sha256 c80e72997b327721... matches the hash recorded at capture
+- PASS Capture pinned to the 4:00 PM ET close: close_utc 2026-12-10 21:00:00 = 2026-12-10 21:00:00, not a rehearsal, no capture problems
+- PASS Deribit: 4 responses, HTTP 200, server Date 0-10 s after the close
+- PASS Nasdaq: 2 reads x 4 responses, HTTP 200, server Date 15-45 min after the close (15-minute delay)
+- PASS Quote records in both reads say 'Closed at Dec 10, 2026 4:00 PM ET' for COIN and IBKR
+- PASS COIN: read 1 and read 2 chain rows identical (1071 rows, 1071 records)
+- PASS COIN: every put id derives from its row's drillDownURL (call symbol, c -> P) with matching expiry and strike (1056 rows)
+- PASS IBKR: read 1 and read 2 chain rows identical (512 rows, 512 records)
+- PASS IBKR: every put id derives from its row's drillDownURL (call symbol, c -> P) with matching expiry and strike (497 rows)
+- PASS COIN: chain headers ['LAST TRADE: $100.54 (AS OF DEC 9, 2026)', 'LAST TRADE: $100.54 (AS OF DEC 10, 2026)'] carry $100.54 = the quote record's Dec 10 4:00 PM sale $100.54; sale - netChange -6.85 = $107.39 = Nasdaq's Dec 9 close $107.39, so the header price is Dec 10's
+- PASS IBKR: chain headers ['LAST TRADE: $77.33 (AS OF DEC 9, 2026)', 'LAST TRADE: $77.33 (AS OF DEC 10, 2026)'] carry $77.33 = the quote record's Dec 10 4:00 PM sale $77.33; sale - netChange -2.40 = $79.73 = Nasdaq's Dec 9 close $79.73, so the header price is Dec 10's
+- PASS COIN: Dec 11 put-call parity brackets the quoted stock at $100.40-$100.82 (+$0.50 dividend allowance): holds the Dec 10 close $100.59, excludes the Dec 9 close $107.39
+- PASS IBKR: Dec 11 put-call parity brackets the quoted stock at $76.89-$78.05 (+$0.50 dividend allowance): holds the Dec 10 close $77.33, excludes the Dec 9 close $79.73
+- PASS BTC: 547 Deribit put rows stamped 0.008-0.033 s after the close
+- PASS ETH: 395 Deribit put rows stamped 2.102-2.254 s after the close
+- PASS COIN: barriers from the official close $100.59 and from the quote record's $100.54 select the same strikes at 30/40/50%
+- PASS IBKR: barriers from the official close $77.33 and from the quote record's $77.33 select the same strikes at 30/40/50%
+- PASS Every expiry-level upper bound recomputes from the verbatim quotes; lower <= upper; Q < 1
+- PASS 90-day interpolation weights in [0, 1]; 90-day lower <= upper
+- PASS Netting adds up on the printed figures: max(venue - 1 x market, 0), bounds paired
+- PASS Bill row dated the close day
+21/21 checks pass
