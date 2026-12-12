@@ -14,5 +14,6 @@ Each folder is one dated snapshot at a stated close. It holds the note (`README.
 | 2026-12-10 | [Aave v3 USDC, Spark Lend USDC and Sky sUSDS net of Nexus Mutual cover vs the 3-month bill, and what a withdrawal freeze gets](2026-12-10-nexus-cover-net-yields/) |
 | 2026-12-10 | [Coinbase (COIN) and Interactive Brokers (IBKR) default hazard from deep puts: bounds, gate counts and BTC/ETH netting](2026-12-10-coin-ibkr-put-hazard-bounds/) |
 | 2026-12-11 | [xyz:BMNR as BMNRC's hedge leg: funding carry vs MSTR and COIN, displayed depth at the close, the 15 bp basis gate and keeper costs](2026-12-11-bmnr-hedge-carry-depth/) |
+| 2026-12-11 | [BMNRC pro-forma replay, Sep 4 to Dec 11: carry vs the bill and the 25% liquidation gate at 1.5x, 2x and 3x, rules committed first](2026-12-11-bmnrc-replay/) |
 
 Built with AI assistance and checked by hand. Not trade recommendations.

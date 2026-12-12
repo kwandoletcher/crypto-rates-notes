@@ -1,0 +1,51 @@
+BMNRC pro-forma replay: long BMNR, short Hyperliquid xyz:BMNR isolated; rules commit f44f53b
+window 2026-09-04 .. 2026-12-11 (69 closes); post-launch from 2026-10-01 (51 closes)
+inputs: Nasdaq history fetched 2026-12-12T02:13:25.958Z (server Sat, 12 Dec 2026 02:13:24 GMT); candles 2358 fetched 2026-12-12T02:13:29.838Z; funding rows 2356 in 5 pages; bills fetched 2026-12-12T02:13:32.849Z
+
+Checks
+  PASS 1 rules files match the rules commit (LF-normalized sha256): RULES.md 3b0f9d768500, replay_rules.json 40f34a3d47c8
+  PASS 2 every close has a Nasdaq close and a perp candle ending at the close time: 69 closes
+  PASS 3 funding rows are hourly over the window: 2353 hourly rows for 2353 hours; gaps none; duplicate hours 0
+  PASS 4 every close has a bill row on or before its date: prior-row dates 2026-10-12 -> 2026-10-09; 2026-11-11 -> 2026-11-10; 2026-11-27 -> 2026-11-25
+  PASS 5 liquidation formula gives +42.857% for a fresh 2x short: liq = (M + Q x P) / (Q x (1 + l)) = 42.857143%
+  PASS 6 each case's NAV recomputes from its per-close rows (funding - fees + price_mtm - liq_loss): max error 2.44e-15
+  PASS 7 the 2026-12-11 history close equals the archived quote record to the cent: history row $11.31 vs archived $11.305 'Closed at Dec 11, 2026 4:00 PM ET' (server Fri, 11 Dec 2026 21:05:03 GMT), rounded half-up to the cent; using $11.305 would move the 2x post-launch net by -0.064 points
+  PASS 8 a second in-process rebuild from the archive is byte-identical: replay_closes_full.csv 35ff8b678240, replay_closes_post_launch.csv ba7bc17914bf, replay_summary.csv 2601cfd20028
+  PASS venue: live meta and fees.md give the rules' taker fee and maintenance: tier-0 taker 0.0450% x scale 2 = 0.090%; maxLeverage 10, marginTableId 10, onlyIsolated True; maintenance 1/(2x10) = 5%
+  PASS docs carry the quoted margin rules: margining.md, liquidations.md
+  PASS no BMNR dividend in the window (Nasdaq dividends endpoint): 0 rows
+  PASS NAV change = funding - fees + basis mark-to-market - liquidation losses, every case: max error 2.44e-15
+  PASS hourly candles present for every hour tested: 0 missing
+
+MARKET
+  worst hourly rise (largest single-candle high / open - 1): full 7.32% (candle 2026-11-25 17:00); post-launch 7.32% (candle 2026-11-25 17:00)
+  basis at the close (perp 1h candle close vs Nasdaq close), 69 closes: median 14.6 bp, max 141.3 bp, over 15 bp at 32 closes (trade prices; the 15 bp gate is not replayed)
+  BMNR close: 2026-09-04 $24.97; peak 2026-09-22 $28.76; launch 2026-10-01 $26.73; end 2026-12-11 $11.31 (-57.7% since launch)
+  2x post-launch: margin / NAV 0.333 -> 0.723 (margin 0.735 of NAV 1.017); notional / NAV 0.666 -> 0.276
+  1.5x fresh: liquidation distance 58.73% (33.73 points above the 25% gate); a rise of 26.98% takes it under 25% (before funding)
+  2x fresh: liquidation distance 42.86% (17.86 points above the 25% gate); a rise of 14.29% takes it under 25% (before funding)
+  3x fresh: liquidation distance 26.98% (1.98 points above the 25% gate); a rise of 1.59% takes it under 25% (before funding)
+
+RUN full:2026-09-04 .. 2026-12-11, 69 closes, 98 days
+  lev   net/yr  fund/yr  fees/yr  fund-fees  basis/yr  liq/yr   bill  net-bill  under25 resets liqP liqS  rise-from-reset (dist at reset)  min headroom  notional/NAV
+  1.5x   11.28%   13.25%    0.29%    12.96%    -1.68%   0.00%  4.17%    7.11%        0      0    0    0  24.36% from 2026-09-04 to 2026-09-22 23:00 (58.73%)   29.24% 2026-09-22 23:00  0.491
+    2x   11.25%   13.49%    0.34%    13.15%    -1.90%   0.00%  4.17%    7.08%        1      1    0    0  16.79% from 2026-09-04 to 2026-09-22 08:00 (42.86%)   23.91% 2026-09-22 08:00  0.489
+    3x   12.74%   15.07%    0.38%    14.69%    -1.95%   0.00%  4.17%    8.56%        3      3    0    0  10.30% from 2026-09-14 to 2026-09-21 19:00 (26.98%)   15.89% 2026-09-21 19:00  0.546
+  1.5x NAV end 1.030540 -> 1.030295 after closing fee; closes under 25%: none; liquidations: none; unmodelled costs (Felix, bridge, gas) that would erase the lead over the bill: 7.11% of NAV a year
+  2x NAV end 1.030444 -> 1.030207 after closing fee; closes under 25%: 2026-09-22; liquidations: none; unmodelled costs (Felix, bridge, gas) that would erase the lead over the bill: 7.08% of NAV a year
+  3x NAV end 1.034464 -> 1.034197 after closing fee; closes under 25%: 2026-09-14, 2026-09-21, 2026-09-22; liquidations: none; unmodelled costs (Felix, bridge, gas) that would erase the lead over the bill: 8.56% of NAV a year
+
+RUN post_launch:2026-10-01 .. 2026-12-11, 51 closes, 71 days
+  lev   net/yr  fund/yr  fees/yr  fund-fees  basis/yr  liq/yr   bill  net-bill  under25 resets liqP liqS  rise-from-reset (dist at reset)  min headroom  notional/NAV
+  1.5x    7.67%    7.88%    0.39%     7.49%     0.18%   0.00%  4.21%    3.46%        0      0    0    0   5.60% from 2026-10-01 to 2026-10-02 13:00 (58.73%)   50.38% 2026-10-02 13:00  0.421
+    2x    8.52%    8.76%    0.44%     8.32%     0.21%   0.00%  4.21%    4.31%        0      0    0    0   5.60% from 2026-10-01 to 2026-10-02 13:00 (42.86%)   35.34% 2026-10-02 13:00  0.467
+    3x    9.59%    9.85%    0.49%     9.36%     0.23%   0.00%  4.21%    5.38%        0      0    0    0   5.60% from 2026-10-01 to 2026-10-02 13:00 (26.98%)   20.31% 2026-10-02 13:00  0.525
+  1.5x NAV end 1.015150 -> 1.014922 after closing fee; closes under 25%: none; liquidations: none; unmodelled costs (Felix, bridge, gas) that would erase the lead over the bill: 3.46% of NAV a year
+  2x NAV end 1.016831 -> 1.016578 after closing fee; closes under 25%: none; liquidations: none; unmodelled costs (Felix, bridge, gas) that would erase the lead over the bill: 4.31% of NAV a year
+  3x NAV end 1.018933 -> 1.018648 after closing fee; closes under 25%: none; liquidations: none; unmodelled costs (Felix, bridge, gas) that would erase the lead over the bill: 5.38% of NAV a year
+
+DECISION (post-launch run, rule fixed in RULES.md)
+  top case by funding minus fees with no primary liquidation: 3x, funding-fees 9.36%, net 9.59%, mean bill 4.21%
+  recommendation: 3x
+
+checks: all PASS
