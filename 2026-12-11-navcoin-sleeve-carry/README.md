@@ -160,6 +160,6 @@ python build_navcoin_sleeve_carry.py                    # Dec 11, 2026 close (th
 python build_navcoin_sleeve_carry.py --date 2026-12-10  # any other regular US trading day
 ```
 
-Python 3.9+, standard library only, no API keys. It writes `sleeve_inputs_<date>.json`, `sleeve_context_reads_<date>.json`, `sleeve_funds_<date>.csv` and `sleeve_grid_<date>.csv`, and prints every table here plus 25 checks. `run_output_2026-12-11.txt` is the run behind this note, and `run_output_2026-12-10.txt` is the same script on the prior close. Two runs produce byte-identical files. Function selectors are computed in the script from their signatures, with its own keccak-256.
+Python 3.9+, standard library only, no API keys. It writes `sleeve_inputs_<date>.json`, `sleeve_context_reads_<date>.json`, `sleeve_funds_<date>.csv` and `sleeve_grid_<date>.csv`, and prints every table here plus 25 checks. `run_output_2026-12-11.txt` is the run behind this note, and `run_output_2026-12-10.txt` is the same script on the prior close. Two runs produce byte-identical files, and `clean_clone_rerun.txt` records a fresh clone reproducing every committed output with all 25 checks passing. Function selectors are computed in the script from their signatures, with its own keccak-256.
 
 Built with AI assistance and checked by hand. Not investment advice.

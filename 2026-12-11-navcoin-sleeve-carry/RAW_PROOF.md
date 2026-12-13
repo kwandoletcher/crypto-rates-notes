@@ -31,6 +31,8 @@ AUM = 1,097,875.720954 x 117.572754 = $129,080,272.06. **s = 8,499,999.998275 / 
 
 **BUIDL** (L384-L397): Circle settlement 0x57dd4e92712b0fbc8d3f3e3645eebcf2600acef0 `paused()` (calldata `0x5c975abb`) raw ends `...0001` (true), `availableLiquidity()` (calldata `0x74375359`) raw `0x` + 64 zeros: **no instant facility**.
 
+**Clean-clone rerun** (`clean_clone_rerun.txt`): a fresh LF clone of dfd4793 ran `python build_navcoin_sleeve_carry.py` (exit code 0, 02:52:46-02:53:08 UTC Dec 13). `cmp rerun.txt run_output_2026-12-11.txt` printed `identical`; `git status --porcelain` printed nothing after the script rewrote its four data files; 25 checks PASS.
+
 **Replay (keyless, any Ethereum archive node)**
 ```
 curl -s -X POST https://gateway.tenderly.co/public/mainnet -H 'Content-Type: application/json' -d '{"jsonrpc":"2.0","id":1,"method":"eth_call","params":[{"to":"0x99b8d1d1c17a10cd1a878d1a44c11fd7e4dad7bc","data":"0x6cde714a0000000000000000000000001b19c19393e2d034d8ff31ff34c81252fcbbee92000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb480000000000000000000000000000000000000000000000000000000000000000"},"0x1960775"]}'

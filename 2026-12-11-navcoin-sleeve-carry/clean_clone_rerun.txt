@@ -1,0 +1,38 @@
+Clean-clone rerun of 2026-12-11-navcoin-sleeve-carry (fresh clone with LF checkout, core.autocrlf=false; nothing reused)
+$ git log -1 --format='%H %cI %s'
+dfd4793ca00a7bfba48c526d6179321945447347 2026-12-13T02:52:45Z Treasury NAVCoin instant-redemption sleeve vs OUSG, USTB, USYC and BUIDL at the Dec 11 2026 close: script, close-block reads, per-fund table, sensitivity grid and note
+$ cd 2026-12-11-navcoin-sleeve-carry && python build_navcoin_sleeve_carry.py > rerun.txt
+started 2026-12-13T02:52:46Z
+exit code 0
+finished 2026-12-13T02:53:08Z
+$ cmp rerun.txt run_output_2026-12-11.txt   (stdout saved with LF line endings)
+identical
+$ git status --porcelain   (the script rewrote its four data files)
+(no lines above: all four rewritten files are byte-identical to the commit)
+$ sed -n '/^Checks/,$p' run_output_2026-12-11.txt
+Checks
+  PASS in-script keccak-256 gives the known selector balanceOf(address) = 0x70a08231
+  PASS close block 26609525 is the last block at or before 21:00 UTC (mined 20:59:59; next block 21:00:11)
+  PASS OUSG instant manager reads decode to OUSG and its oracle (rwaToken, ondoOracle match)
+  PASS OUSG router's USDC source pays USDC (usdcTokenAddress) and its availableToWithdraw equals its USDC balance
+  PASS OUSG rate limiter: 24 h windows (global and per-user window = 86400 s)
+  PASS OUSG redemptions not paused at the close
+  PASS USTB RedemptionIdle decodes to USTB and pays USDC (SUPERSTATE_TOKEN, USDC match)
+  PASS USTB cap x feed price matches the USDC it holds ($7,100,011.74 vs $7,100,011.74)
+  PASS USTB cap is priced at the feed's latest round (maxUstbRedemptionAmount price = latestRoundData answer)
+  PASS USTB redemptions not paused at the close
+  PASS USTB feed price published before the close, within 4 days (0.0 h old)
+  PASS USYC Teller decodes to USYC, pays USDC and prices off the USYC oracle (share, asset, oracle match)
+  PASS USYC default daily redemption limit in USDC units: limit(0x0).redeem = remaining today = 100,000,000
+  PASS USYC price published before the close, within 4 days (7.5 h old)
+  PASS BUIDL redeemer decodes to BUIDL in, USDC out (asset, liquidity match)
+  PASS OUSG price set at block 26602795 (2026-12-10 22:28 UTC), before the close, within 4 days (22.5 h old)
+  PASS OUSG's USDC source is the same contract at all five closes
+  PASS Aave read decodes to the USDC market (aToken matches)
+  PASS bill input is the 12/10/2026 row, published before the 12/11/2026 close; same-day row 4.36% (+0 bp)
+  PASS pinned white paper has the r_max formula and the 10-25 bp sentence used here
+  PASS forward check on every feasible grid sleeve: paying the fund's share out of it leaves V_liq/V_NAV exactly at rho_min, and a sleeve smaller by 1e-6 of V_NAV breaches it (180 rows)
+  PASS lower bound holds: every feasible sleeve is at least the fund's share (c >= s)
+  PASS OUSG printed drags recompute from the printed share and rates (within 0.1 bp)
+  PASS USTB printed drags recompute from the printed share and rates (within 0.1 bp)
+  PASS Aave v3 USDC cash at the close ($492.1M) covers the largest incumbent-sized lent sleeve ($8.50M) 58 times
