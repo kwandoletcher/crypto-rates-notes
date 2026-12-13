@@ -1,0 +1,312 @@
+Window: 2025-12-11T21:00:00Z to 2026-12-11T21:00:00Z (365 days ending at the 4:00 PM ET close of 2026-12-11); Coinbase 5-minute closes
+  BTC-USD: 105121 closes, 0 gaps; close at the pin 46476.25; sha256 38190c89c4523782
+  ETH-USD: 105121 closes, 0 gaps; close at the pin 1435.64; sha256 f5213192a76aa160
+  XRP-USD: 105121 closes, 0 gaps; close at the pin 0.7689; sha256 bc3bec7eef8eca57
+  USDT-USD: 105121 closes, 0 gaps; close at the pin 0.99918; sha256 7988fd20bc917439
+
+Spec sec. 11.5 pfBTC example terms: issue 1.005, redeem 0.9995, asset factors 1.0000 / 1.0000 (spread 50 bp in, 5 bp out)
+
+Free option per order at the spec's example terms (bp of the order; mean over every 5-minute start). With a window, the floor decides at the window's end with no foresight, and the upper bound takes the best close in hindsight (exercise rate in brackets). With no window the two are equal.
+
+| Asset | Price age | Window | Redeem: floor | Redeem: upper bound | Issue: floor | Issue: upper bound |
+|---|---|---|---|---|---|---|
+| BTC-USD | 5 min | none | 2.64 bp | 2.64 bp (26.5%) | 0.15 bp | 0.15 bp (0.6%) |
+| BTC-USD | 15 min | none | 5.66 bp | 5.66 bp (35.0%) | 0.74 bp | 0.74 bp (2.5%) |
+| BTC-USD | 1 h | none | 13.07 bp | 13.07 bp (42.0%) | 4.09 bp | 4.09 bp (9.3%) |
+| BTC-USD | 4 h | none | 28.16 bp | 28.16 bp (45.7%) | 16.29 bp | 16.29 bp (22.0%) |
+| BTC-USD | 24 h | none | 74.19 bp | 74.19 bp (47.8%) | 70.20 bp | 70.20 bp (39.1%) |
+| BTC-USD | 5 min | 5 min | 4.35 bp | 5.15 bp (39.8%) | 0.43 bp | 0.48 bp (1.8%) |
+| BTC-USD | 15 min | 5 min | 6.79 bp | 8.02 bp (43.6%) | 1.09 bp | 1.30 bp (4.1%) |
+| BTC-USD | 1 h | 5 min | 13.68 bp | 15.33 bp (46.5%) | 4.46 bp | 5.10 bp (11.2%) |
+| BTC-USD | 4 h | 5 min | 28.48 bp | 30.34 bp (48.0%) | 16.58 bp | 17.84 bp (23.6%) |
+| BTC-USD | 24 h | 5 min | 74.34 bp | 76.29 bp (48.7%) | 70.39 bp | 72.32 bp (39.8%) |
+| BTC-USD | 5 min | 1 h | 13.68 bp | 22.37 bp (72.5%) | 4.46 bp | 7.11 bp (16.0%) |
+| BTC-USD | 15 min | 1 h | 14.85 bp | 24.08 bp (69.9%) | 5.20 bp | 8.39 bp (18.0%) |
+| BTC-USD | 1 h | 1 h | 19.31 bp | 29.49 bp (64.2%) | 8.51 bp | 13.35 bp (23.6%) |
+| BTC-USD | 4 h | 1 h | 31.75 bp | 42.71 bp (58.1%) | 19.72 bp | 27.45 bp (32.5%) |
+| BTC-USD | 24 h | 1 h | 75.82 bp | 87.10 bp (52.5%) | 72.35 bp | 83.53 bp (43.6%) |
+| BTC-USD | 5 min | 4 h | 28.48 bp | 52.18 bp (85.7%) | 16.58 bp | 30.12 bp (40.7%) |
+| BTC-USD | 15 min | 4 h | 29.12 bp | 53.12 bp (83.7%) | 17.17 bp | 31.24 bp (41.5%) |
+| BTC-USD | 1 h | 4 h | 31.75 bp | 56.41 bp (78.3%) | 19.72 bp | 35.70 bp (43.4%) |
+| BTC-USD | 4 h | 4 h | 40.50 bp | 66.19 bp (69.7%) | 29.02 bp | 48.96 bp (46.0%) |
+| BTC-USD | 24 h | 4 h | 80.31 bp | 106.41 bp (58.3%) | 78.56 bp | 104.29 bp (49.4%) |
+| BTC-USD | 5 min | 24 h | 74.34 bp | 145.51 bp (94.3%) | 70.39 bp | 132.10 bp (73.2%) |
+| BTC-USD | 15 min | 24 h | 74.61 bp | 145.94 bp (93.3%) | 70.75 bp | 132.75 bp (73.3%) |
+| BTC-USD | 1 h | 24 h | 75.82 bp | 147.46 bp (90.4%) | 72.35 bp | 135.42 bp (73.0%) |
+| BTC-USD | 4 h | 24 h | 80.31 bp | 152.65 bp (84.4%) | 78.56 bp | 144.31 bp (71.5%) |
+| BTC-USD | 24 h | 24 h | 105.03 bp | 179.63 bp (70.4%) | 113.14 bp | 186.90 bp (65.2%) |
+| ETH-USD | 5 min | none | 3.69 bp | 3.69 bp (30.6%) | 0.30 bp | 0.30 bp (1.2%) |
+| ETH-USD | 15 min | none | 7.64 bp | 7.64 bp (38.0%) | 1.38 bp | 1.38 bp (4.1%) |
+| ETH-USD | 1 h | none | 17.24 bp | 17.24 bp (43.8%) | 6.71 bp | 6.71 bp (12.8%) |
+| ETH-USD | 4 h | none | 37.11 bp | 37.11 bp (47.1%) | 24.46 bp | 24.46 bp (25.7%) |
+| ETH-USD | 24 h | none | 97.39 bp | 97.39 bp (48.2%) | 94.49 bp | 94.49 bp (41.4%) |
+| ETH-USD | 5 min | 5 min | 5.92 bp | 7.04 bp (44.2%) | 0.82 bp | 0.92 bp (3.0%) |
+| ETH-USD | 15 min | 5 min | 9.11 bp | 10.75 bp (46.8%) | 1.99 bp | 2.33 bp (6.3%) |
+| ETH-USD | 1 h | 5 min | 18.04 bp | 20.16 bp (48.3%) | 7.29 bp | 8.26 bp (15.3%) |
+| ETH-USD | 4 h | 5 min | 37.55 bp | 39.94 bp (49.3%) | 24.87 bp | 26.61 bp (27.5%) |
+| ETH-USD | 24 h | 5 min | 97.59 bp | 100.10 bp (49.1%) | 94.72 bp | 97.22 bp (42.3%) |
+| ETH-USD | 5 min | 1 h | 18.04 bp | 29.46 bp (75.3%) | 7.29 bp | 11.58 bp (22.2%) |
+| ETH-USD | 15 min | 1 h | 19.56 bp | 31.61 bp (72.2%) | 8.41 bp | 13.51 bp (24.4%) |
+| ETH-USD | 1 h | 1 h | 25.35 bp | 38.52 bp (65.8%) | 13.31 bp | 20.62 bp (29.8%) |
+| ETH-USD | 4 h | 1 h | 42.00 bp | 56.13 bp (59.4%) | 29.27 bp | 40.00 bp (37.3%) |
+| ETH-USD | 24 h | 1 h | 99.49 bp | 114.13 bp (53.1%) | 97.13 bp | 111.79 bp (46.1%) |
+| ETH-USD | 5 min | 4 h | 37.55 bp | 68.34 bp (87.3%) | 24.87 bp | 44.54 bp (48.3%) |
+| ETH-USD | 15 min | 4 h | 38.42 bp | 69.56 bp (85.1%) | 25.69 bp | 46.08 bp (48.9%) |
+| ETH-USD | 1 h | 4 h | 42.00 bp | 73.89 bp (79.5%) | 29.27 bp | 51.98 bp (50.1%) |
+| ETH-USD | 4 h | 4 h | 53.75 bp | 86.99 bp (70.7%) | 41.99 bp | 69.50 bp (51.2%) |
+| ETH-USD | 24 h | 4 h | 105.15 bp | 139.39 bp (58.7%) | 104.76 bp | 138.77 bp (52.0%) |
+| ETH-USD | 5 min | 24 h | 97.59 bp | 191.96 bp (94.7%) | 94.72 bp | 178.19 bp (77.7%) |
+| ETH-USD | 15 min | 24 h | 97.95 bp | 192.52 bp (93.6%) | 95.17 bp | 178.99 bp (77.7%) |
+| ETH-USD | 1 h | 24 h | 99.49 bp | 194.60 bp (90.6%) | 97.13 bp | 182.23 bp (77.2%) |
+| ETH-USD | 4 h | 24 h | 105.15 bp | 201.69 bp (84.4%) | 104.76 bp | 193.00 bp (74.8%) |
+| ETH-USD | 24 h | 24 h | 137.52 bp | 236.67 bp (69.6%) | 148.82 bp | 246.52 bp (67.9%) |
+| XRP-USD | 5 min | none | 4.31 bp | 4.31 bp (32.5%) | 0.33 bp | 0.33 bp (1.3%) |
+| XRP-USD | 15 min | none | 8.79 bp | 8.79 bp (39.1%) | 1.55 bp | 1.55 bp (4.9%) |
+| XRP-USD | 1 h | none | 19.42 bp | 19.42 bp (43.8%) | 7.60 bp | 7.60 bp (15.4%) |
+| XRP-USD | 4 h | none | 40.24 bp | 40.24 bp (44.9%) | 26.36 bp | 26.36 bp (29.1%) |
+| XRP-USD | 24 h | none | 102.83 bp | 102.83 bp (43.3%) | 100.81 bp | 100.81 bp (46.2%) |
+| XRP-USD | 5 min | 5 min | 6.84 bp | 8.15 bp (46.1%) | 0.91 bp | 1.02 bp (3.6%) |
+| XRP-USD | 15 min | 5 min | 10.41 bp | 12.33 bp (47.7%) | 2.22 bp | 2.64 bp (7.7%) |
+| XRP-USD | 1 h | 5 min | 20.28 bp | 22.73 bp (48.3%) | 8.24 bp | 9.41 bp (18.2%) |
+| XRP-USD | 4 h | 5 min | 40.71 bp | 43.42 bp (47.2%) | 26.80 bp | 28.81 bp (31.1%) |
+| XRP-USD | 24 h | 5 min | 103.02 bp | 105.79 bp (44.2%) | 101.07 bp | 103.97 bp (47.1%) |
+| XRP-USD | 5 min | 1 h | 20.28 bp | 33.46 bp (76.0%) | 8.24 bp | 13.18 bp (25.9%) |
+| XRP-USD | 15 min | 1 h | 21.91 bp | 35.84 bp (72.6%) | 9.52 bp | 15.33 bp (28.2%) |
+| XRP-USD | 1 h | 1 h | 27.98 bp | 43.37 bp (65.8%) | 14.79 bp | 23.12 bp (33.6%) |
+| XRP-USD | 4 h | 1 h | 45.38 bp | 61.47 bp (57.3%) | 31.58 bp | 43.61 bp (41.4%) |
+| XRP-USD | 24 h | 1 h | 104.91 bp | 121.14 bp (48.1%) | 103.62 bp | 120.27 bp (51.4%) |
+| XRP-USD | 5 min | 4 h | 40.71 bp | 76.50 bp (87.5%) | 26.80 bp | 48.37 bp (52.9%) |
+| XRP-USD | 15 min | 4 h | 41.61 bp | 77.80 bp (85.2%) | 27.68 bp | 49.97 bp (53.5%) |
+| XRP-USD | 1 h | 4 h | 45.38 bp | 82.34 bp (79.0%) | 31.58 bp | 56.14 bp (54.6%) |
+| XRP-USD | 4 h | 4 h | 57.80 bp | 95.93 bp (68.5%) | 45.11 bp | 74.80 bp (55.5%) |
+| XRP-USD | 24 h | 4 h | 110.37 bp | 148.64 bp (54.0%) | 111.47 bp | 149.06 bp (57.1%) |
+| XRP-USD | 5 min | 24 h | 103.02 bp | 214.34 bp (94.4%) | 101.07 bp | 189.39 bp (81.2%) |
+| XRP-USD | 15 min | 24 h | 103.39 bp | 214.95 bp (93.2%) | 101.57 bp | 190.27 bp (81.2%) |
+| XRP-USD | 1 h | 24 h | 104.91 bp | 217.11 bp (89.8%) | 103.62 bp | 193.80 bp (80.6%) |
+| XRP-USD | 4 h | 24 h | 110.37 bp | 223.98 bp (82.8%) | 111.47 bp | 205.55 bp (78.0%) |
+| XRP-USD | 24 h | 24 h | 140.05 bp | 255.91 bp (67.6%) | 155.66 bp | 262.43 bp (72.2%) |
+| USDT-USD | 5 min | none | 0.00 bp | 0.00 bp (0.0%) | 0.00 bp | 0.00 bp (0.0%) |
+| USDT-USD | 15 min | none | 0.00 bp | 0.00 bp (0.0%) | 0.00 bp | 0.00 bp (0.0%) |
+| USDT-USD | 1 h | none | 0.00 bp | 0.00 bp (0.0%) | 0.00 bp | 0.00 bp (0.0%) |
+| USDT-USD | 4 h | none | 0.01 bp | 0.01 bp (0.5%) | 0.00 bp | 0.00 bp (0.0%) |
+| USDT-USD | 24 h | none | 0.06 bp | 0.06 bp (3.2%) | 0.00 bp | 0.00 bp (0.0%) |
+| USDT-USD | 5 min | 5 min | 0.00 bp | 0.00 bp (0.0%) | 0.00 bp | 0.00 bp (0.0%) |
+| USDT-USD | 15 min | 5 min | 0.00 bp | 0.00 bp (0.0%) | 0.00 bp | 0.00 bp (0.0%) |
+| USDT-USD | 1 h | 5 min | 0.00 bp | 0.00 bp (0.1%) | 0.00 bp | 0.00 bp (0.0%) |
+| USDT-USD | 4 h | 5 min | 0.01 bp | 0.01 bp (0.6%) | 0.00 bp | 0.00 bp (0.0%) |
+| USDT-USD | 24 h | 5 min | 0.06 bp | 0.06 bp (3.6%) | 0.00 bp | 0.00 bp (0.0%) |
+| USDT-USD | 5 min | 1 h | 0.00 bp | 0.00 bp (0.1%) | 0.00 bp | 0.00 bp (0.0%) |
+| USDT-USD | 15 min | 1 h | 0.00 bp | 0.00 bp (0.2%) | 0.00 bp | 0.00 bp (0.0%) |
+| USDT-USD | 1 h | 1 h | 0.00 bp | 0.00 bp (0.4%) | 0.00 bp | 0.00 bp (0.0%) |
+| USDT-USD | 4 h | 1 h | 0.01 bp | 0.02 bp (1.2%) | 0.00 bp | 0.00 bp (0.0%) |
+| USDT-USD | 24 h | 1 h | 0.06 bp | 0.09 bp (4.8%) | 0.00 bp | 0.00 bp (0.0%) |
+| USDT-USD | 5 min | 4 h | 0.01 bp | 0.02 bp (1.3%) | 0.00 bp | 0.00 bp (0.0%) |
+| USDT-USD | 15 min | 4 h | 0.01 bp | 0.02 bp (1.4%) | 0.00 bp | 0.00 bp (0.0%) |
+| USDT-USD | 1 h | 4 h | 0.01 bp | 0.03 bp (1.8%) | 0.00 bp | 0.00 bp (0.0%) |
+| USDT-USD | 4 h | 4 h | 0.02 bp | 0.05 bp (3.1%) | 0.00 bp | 0.00 bp (0.0%) |
+| USDT-USD | 24 h | 4 h | 0.07 bp | 0.15 bp (7.3%) | 0.00 bp | 0.00 bp (0.0%) |
+| USDT-USD | 5 min | 24 h | 0.06 bp | 0.23 bp (11.4%) | 0.00 bp | 0.00 bp (0.0%) |
+| USDT-USD | 15 min | 24 h | 0.06 bp | 0.23 bp (11.5%) | 0.00 bp | 0.00 bp (0.0%) |
+| USDT-USD | 1 h | 24 h | 0.06 bp | 0.24 bp (11.8%) | 0.00 bp | 0.00 bp (0.0%) |
+| USDT-USD | 4 h | 24 h | 0.07 bp | 0.27 bp (12.9%) | 0.00 bp | 0.00 bp (0.0%) |
+| USDT-USD | 24 h | 24 h | 0.16 bp | 0.44 bp (16.3%) | 0.00 bp | 0.00 bp (0.0%) |
+
+Redeem option with no window at wider redeem spreads (Ho = 1; sensitivity, not the spec's terms)
+
+| Asset | Price age | At 5 bp (spec) | At 10 bp | At 25 bp |
+|---|---|---|---|---|
+| BTC-USD | 5 min | 2.64 bp | 1.65 bp | 0.55 bp |
+| BTC-USD | 15 min | 5.66 bp | 4.19 bp | 1.94 bp |
+| BTC-USD | 1 h | 13.07 bp | 11.14 bp | 7.10 bp |
+| BTC-USD | 4 h | 28.16 bp | 25.95 bp | 20.43 bp |
+| BTC-USD | 24 h | 74.19 bp | 71.79 bp | 65.02 bp |
+| ETH-USD | 5 min | 3.69 bp | 2.48 bp | 0.96 bp |
+| ETH-USD | 15 min | 7.64 bp | 5.98 bp | 3.12 bp |
+| ETH-USD | 1 h | 17.24 bp | 15.19 bp | 10.55 bp |
+| ETH-USD | 4 h | 37.11 bp | 34.82 bp | 28.85 bp |
+| ETH-USD | 24 h | 97.39 bp | 94.96 bp | 88.00 bp |
+| XRP-USD | 5 min | 4.31 bp | 2.99 bp | 1.19 bp |
+| XRP-USD | 15 min | 8.79 bp | 7.06 bp | 3.85 bp |
+| XRP-USD | 1 h | 19.42 bp | 17.34 bp | 12.46 bp |
+| XRP-USD | 4 h | 40.24 bp | 38.04 bp | 32.20 bp |
+| XRP-USD | 24 h | 102.83 bp | 100.64 bp | 94.32 bp |
+
+Asset factors that hold exercise to 1% of orders, and what they cost an honest user (bp per order)
+
+| Asset | Price age | Window | Ho (redeem) | Honest redeem cost | Option left | Hi (issue) | Honest issue cost | Option left |
+|---|---|---|---|---|---|---|---|---|
+| BTC-USD | 5 min | none | 1.0037 | 37.3 | 0.230 | 1.0000 | 0.0 | 0.147 |
+| BTC-USD | 15 min | none | 1.0068 | 67.9 | 0.385 | 0.9977 | 22.9 | 0.374 |
+| BTC-USD | 1 h | none | 1.0139 | 137.3 | 0.683 | 0.9899 | 102.2 | 0.705 |
+| BTC-USD | 4 h | none | 1.0282 | 274.7 | 0.849 | 0.9738 | 269.2 | 1.320 |
+| BTC-USD | 24 h | none | 1.0676 | 633.6 | 1.536 | 0.9339 | 707.2 | 4.182 |
+| BTC-USD | 5 min | 5 min | 1.0058 | 57.6 | 0.331 | 0.9987 | 12.9 | 0.308 |
+| BTC-USD | 15 min | 5 min | 1.0085 | 84.4 | 0.443 | 0.9959 | 40.7 | 0.444 |
+| BTC-USD | 1 h | 5 min | 1.0152 | 149.6 | 0.729 | 0.9885 | 116.6 | 0.765 |
+| BTC-USD | 4 h | 5 min | 1.0292 | 283.6 | 0.874 | 0.9727 | 281.1 | 1.386 |
+| BTC-USD | 24 h | 5 min | 1.0686 | 641.9 | 1.545 | 0.9326 | 723.2 | 4.236 |
+| BTC-USD | 5 min | 1 h | 1.0173 | 169.7 | 0.772 | 0.9866 | 136.1 | 0.859 |
+| BTC-USD | 15 min | 1 h | 1.0187 | 183.6 | 0.794 | 0.9852 | 149.8 | 0.941 |
+| BTC-USD | 1 h | 1 h | 1.0232 | 226.7 | 0.943 | 0.9799 | 204.7 | 1.152 |
+| BTC-USD | 4 h | 1 h | 1.0347 | 335.5 | 0.985 | 0.9654 | 358.6 | 1.708 |
+| BTC-USD | 24 h | 1 h | 1.0734 | 684.0 | 1.582 | 0.9256 | 804.3 | 4.575 |
+| BTC-USD | 5 min | 4 h | 1.0345 | 333.9 | 1.012 | 0.9662 | 350.2 | 1.527 |
+| BTC-USD | 15 min | 4 h | 1.0351 | 339.3 | 1.027 | 0.9652 | 360.8 | 1.549 |
+| BTC-USD | 1 h | 4 h | 1.0381 | 367.4 | 1.017 | 0.9622 | 393.2 | 1.752 |
+| BTC-USD | 4 h | 4 h | 1.0458 | 437.5 | 1.176 | 0.9533 | 490.3 | 2.440 |
+| BTC-USD | 24 h | 4 h | 1.0800 | 740.4 | 1.842 | 0.9135 | 947.0 | 5.277 |
+| BTC-USD | 5 min | 24 h | 1.0824 | 761.1 | 1.328 | 0.9127 | 957.0 | 5.362 |
+| BTC-USD | 15 min | 24 h | 1.0825 | 762.4 | 1.343 | 0.9122 | 962.8 | 5.375 |
+| BTC-USD | 1 h | 24 h | 1.0831 | 766.9 | 1.419 | 0.9091 | 999.7 | 5.341 |
+| BTC-USD | 4 h | 24 h | 1.0862 | 793.4 | 1.642 | 0.8996 | 1115.6 | 5.474 |
+| BTC-USD | 24 h | 24 h | 1.1015 | 921.8 | 3.335 | 0.8447 | 1838.7 | 5.080 |
+| ETH-USD | 5 min | none | 1.0048 | 47.6 | 0.294 | 0.9996 | 3.8 | 0.258 |
+| ETH-USD | 15 min | none | 1.0088 | 87.3 | 0.500 | 0.9956 | 44.4 | 0.465 |
+| ETH-USD | 1 h | none | 1.0180 | 177.2 | 0.990 | 0.9858 | 143.9 | 0.943 |
+| ETH-USD | 4 h | none | 1.0385 | 370.4 | 1.217 | 0.9647 | 365.4 | 1.248 |
+| ETH-USD | 24 h | none | 1.0853 | 786.3 | 2.950 | 0.9160 | 916.5 | 2.404 |
+| ETH-USD | 5 min | 5 min | 1.0074 | 73.7 | 0.413 | 0.9970 | 29.7 | 0.390 |
+| ETH-USD | 15 min | 5 min | 1.0110 | 108.4 | 0.578 | 0.9934 | 66.7 | 0.552 |
+| ETH-USD | 1 h | 5 min | 1.0199 | 195.2 | 1.023 | 0.9841 | 161.5 | 1.004 |
+| ETH-USD | 4 h | 5 min | 1.0398 | 382.9 | 1.226 | 0.9633 | 381.0 | 1.295 |
+| ETH-USD | 24 h | 5 min | 1.0864 | 795.3 | 2.959 | 0.9148 | 931.1 | 2.460 |
+| ETH-USD | 5 min | 1 h | 1.0222 | 216.8 | 1.051 | 0.9816 | 187.9 | 1.031 |
+| ETH-USD | 15 min | 1 h | 1.0243 | 237.1 | 1.089 | 0.9799 | 205.3 | 1.117 |
+| ETH-USD | 1 h | 1 h | 1.0311 | 301.2 | 1.258 | 0.9725 | 283.2 | 1.216 |
+| ETH-USD | 4 h | 1 h | 1.0468 | 447.5 | 1.281 | 0.9552 | 469.1 | 1.594 |
+| ETH-USD | 24 h | 1 h | 1.0913 | 836.3 | 3.091 | 0.9077 | 1016.3 | 2.748 |
+| ETH-USD | 5 min | 4 h | 1.0461 | 440.6 | 1.376 | 0.9570 | 449.8 | 1.419 |
+| ETH-USD | 15 min | 4 h | 1.0469 | 447.9 | 1.388 | 0.9560 | 459.9 | 1.450 |
+| ETH-USD | 1 h | 4 h | 1.0504 | 479.6 | 1.380 | 0.9527 | 496.0 | 1.656 |
+| ETH-USD | 4 h | 4 h | 1.0621 | 584.7 | 1.435 | 0.9394 | 645.6 | 2.011 |
+| ETH-USD | 24 h | 4 h | 1.0999 | 908.5 | 3.464 | 0.8928 | 1200.2 | 2.853 |
+| ETH-USD | 5 min | 24 h | 1.1002 | 911.1 | 2.926 | 0.8935 | 1192.2 | 3.210 |
+| ETH-USD | 15 min | 24 h | 1.1006 | 914.2 | 2.933 | 0.8929 | 1199.1 | 3.204 |
+| ETH-USD | 1 h | 24 h | 1.1032 | 935.7 | 2.874 | 0.8914 | 1218.5 | 3.281 |
+| ETH-USD | 4 h | 24 h | 1.1082 | 976.6 | 3.130 | 0.8816 | 1343.1 | 3.074 |
+| ETH-USD | 24 h | 24 h | 1.1366 | 1201.5 | 4.692 | 0.8445 | 1841.9 | 3.758 |
+| XRP-USD | 5 min | none | 1.0053 | 52.8 | 0.297 | 0.9994 | 5.8 | 0.267 |
+| XRP-USD | 15 min | none | 1.0098 | 97.1 | 0.497 | 0.9953 | 47.1 | 0.469 |
+| XRP-USD | 1 h | none | 1.0202 | 198.1 | 0.870 | 0.9857 | 144.9 | 0.910 |
+| XRP-USD | 4 h | none | 1.0405 | 388.9 | 1.422 | 0.9667 | 344.1 | 1.385 |
+| XRP-USD | 24 h | none | 1.1093 | 985.4 | 4.183 | 0.9159 | 918.7 | 3.413 |
+| XRP-USD | 5 min | 5 min | 1.0082 | 81.8 | 0.417 | 0.9969 | 31.5 | 0.413 |
+| XRP-USD | 15 min | 5 min | 1.0120 | 118.9 | 0.587 | 0.9931 | 69.0 | 0.571 |
+| XRP-USD | 1 h | 5 min | 1.0222 | 217.5 | 0.914 | 0.9839 | 163.1 | 0.986 |
+| XRP-USD | 4 h | 5 min | 1.0419 | 402.2 | 1.484 | 0.9650 | 362.2 | 1.419 |
+| XRP-USD | 24 h | 5 min | 1.1110 | 998.9 | 4.239 | 0.9147 | 932.7 | 3.484 |
+| XRP-USD | 5 min | 1 h | 1.0250 | 244.2 | 0.915 | 0.9815 | 189.0 | 1.145 |
+| XRP-USD | 15 min | 1 h | 1.0272 | 265.2 | 0.959 | 0.9797 | 206.8 | 1.226 |
+| XRP-USD | 1 h | 1 h | 1.0338 | 326.6 | 1.284 | 0.9725 | 282.7 | 1.330 |
+| XRP-USD | 4 h | 1 h | 1.0504 | 479.8 | 1.901 | 0.9557 | 463.5 | 1.586 |
+| XRP-USD | 24 h | 1 h | 1.1183 | 1057.7 | 4.713 | 0.9080 | 1013.1 | 3.824 |
+| XRP-USD | 5 min | 4 h | 1.0502 | 477.6 | 1.751 | 0.9581 | 437.4 | 1.846 |
+| XRP-USD | 15 min | 4 h | 1.0511 | 486.5 | 1.808 | 0.9571 | 448.0 | 1.863 |
+| XRP-USD | 1 h | 4 h | 1.0546 | 517.5 | 2.112 | 0.9533 | 489.6 | 1.909 |
+| XRP-USD | 4 h | 4 h | 1.0682 | 638.4 | 2.947 | 0.9414 | 622.1 | 2.342 |
+| XRP-USD | 24 h | 4 h | 1.1304 | 1153.3 | 5.921 | 0.8997 | 1115.4 | 4.814 |
+| XRP-USD | 5 min | 24 h | 1.1370 | 1204.9 | 5.832 | 0.8974 | 1142.9 | 6.126 |
+| XRP-USD | 15 min | 24 h | 1.1375 | 1208.5 | 5.878 | 0.8973 | 1144.8 | 6.183 |
+| XRP-USD | 1 h | 24 h | 1.1396 | 1224.9 | 6.060 | 0.8963 | 1157.6 | 6.380 |
+| XRP-USD | 4 h | 24 h | 1.1529 | 1326.3 | 6.308 | 0.8924 | 1206.2 | 7.173 |
+| XRP-USD | 24 h | 24 h | 1.1833 | 1548.7 | 11.421 | 0.8625 | 1594.5 | 9.893 |
+| USDT-USD | 5 min | none | 1.0000 | 0.0 | 0.000 | 1.0000 | 0.0 | 0.000 |
+| USDT-USD | 15 min | none | 1.0000 | 0.0 | 0.000 | 1.0000 | 0.0 | 0.000 |
+| USDT-USD | 1 h | none | 1.0000 | 0.0 | 0.001 | 1.0000 | 0.0 | 0.000 |
+| USDT-USD | 4 h | none | 1.0000 | 0.0 | 0.007 | 1.0000 | 0.0 | 0.000 |
+| USDT-USD | 24 h | none | 1.0002 | 2.1 | 0.017 | 1.0000 | 0.0 | 0.000 |
+| USDT-USD | 5 min | 5 min | 1.0000 | 0.0 | 0.000 | 1.0000 | 0.0 | 0.000 |
+| USDT-USD | 15 min | 5 min | 1.0000 | 0.0 | 0.000 | 1.0000 | 0.0 | 0.000 |
+| USDT-USD | 1 h | 5 min | 1.0000 | 0.0 | 0.001 | 1.0000 | 0.0 | 0.000 |
+| USDT-USD | 4 h | 5 min | 1.0000 | 0.0 | 0.008 | 1.0000 | 0.0 | 0.000 |
+| USDT-USD | 24 h | 5 min | 1.0002 | 2.3 | 0.017 | 1.0000 | 0.0 | 0.000 |
+| USDT-USD | 5 min | 1 h | 1.0000 | 0.0 | 0.002 | 1.0000 | 0.0 | 0.000 |
+| USDT-USD | 15 min | 1 h | 1.0000 | 0.0 | 0.002 | 1.0000 | 0.0 | 0.000 |
+| USDT-USD | 1 h | 1 h | 1.0000 | 0.0 | 0.004 | 1.0000 | 0.0 | 0.000 |
+| USDT-USD | 4 h | 1 h | 1.0000 | 0.2 | 0.016 | 1.0000 | 0.0 | 0.000 |
+| USDT-USD | 24 h | 1 h | 1.0003 | 3.2 | 0.017 | 1.0000 | 0.0 | 0.000 |
+| USDT-USD | 5 min | 4 h | 1.0000 | 0.3 | 0.017 | 1.0000 | 0.0 | 0.000 |
+| USDT-USD | 15 min | 4 h | 1.0000 | 0.4 | 0.017 | 1.0000 | 0.0 | 0.000 |
+| USDT-USD | 1 h | 4 h | 1.0001 | 0.7 | 0.018 | 1.0000 | 0.0 | 0.000 |
+| USDT-USD | 4 h | 4 h | 1.0002 | 1.7 | 0.019 | 1.0000 | 0.0 | 0.000 |
+| USDT-USD | 24 h | 4 h | 1.0004 | 4.2 | 0.019 | 1.0000 | 0.0 | 0.000 |
+| USDT-USD | 5 min | 24 h | 1.0005 | 5.1 | 0.023 | 1.0000 | 0.0 | 0.000 |
+| USDT-USD | 15 min | 24 h | 1.0005 | 5.1 | 0.023 | 1.0000 | 0.0 | 0.000 |
+| USDT-USD | 1 h | 24 h | 1.0005 | 5.2 | 0.023 | 1.0000 | 0.0 | 0.000 |
+| USDT-USD | 4 h | 24 h | 1.0006 | 5.5 | 0.024 | 1.0000 | 0.0 | 0.000 |
+| USDT-USD | 24 h | 24 h | 1.0007 | 7.4 | 0.027 | 1.0000 | 0.0 | 0.000 |
+
+Honest-user cost of the covering Ho divided by the redeem option it removes (BTC, ETH, XRP): 4.7 to 14.1 times across the grid; 10.2 to 14.1 times with no window and ages up to 1 h.
+
+Reference vectors (sec. 11.2-11.3 integer rules; NAVCoin 6 decimals assumed, prices USD_1E8, asset 8 decimals)
+
+| NAVCoin qty | NAV | Asset price | Ai | Br | Hi | Ho | Issue: asset in (sats) | Exact | Redeem: asset out (sats) | Exact |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 100,000 | 1.0 | 100,000 | 10050 | 9995 | 10000 | 10000 | 100,500,000 | 100500000.000000 | 99,950,000 | 99950000.000000 |
+| 100,000 | 1.0 | 101,000 | 10050 | 9995 | 10000 | 10000 | 99,504,951 | 99504950.495050 | 98,960,396 | 98960396.039604 |
+| 100,000 | 1.0 | 99,000 | 10050 | 9995 | 10000 | 10000 | 101,515,152 | 101515151.515152 | 100,959,595 | 100959595.959596 |
+| 250,000 | 1.0123 | 46,699.5 | 10050 | 9995 | 9900 | 10100 | 550,133,235 | 550133234.182314 | 536,288,444 | 536288444.795400 |
+| 1 | 1.0 | 100,000 | 10050 | 9995 | 10000 | 10000 | 1,005 | 1005.000000 | 999 | 999.500000 |
+
+Bounds, each conditional on its row. Criterion: the spread one honest order pays (5 bp out, 50 bp in) covers the option one timed order takes. The option is already net of the spread, because the payoff uses Br and Ai. The fee that zeroes a timed order's edge is the whole option at that cell, shown at a 5-minute price age (floor / upper bound).
+
+| Asset | Reservation window | Longest price age inside the spreads: floor / upper bound | Fee to zero the edge at 5 min age: redeem | Issue |
+|---|---|---|---|---|
+| BTC-USD | none | 5 min / 5 min | 2.64 / 2.64 bp | 0.15 / 0.15 bp |
+| BTC-USD | 5 min | 5 min / none | 4.35 / 5.15 bp | 0.43 / 0.48 bp |
+| BTC-USD | 1 h | none / none | 13.68 / 22.37 bp | 4.46 / 7.11 bp |
+| BTC-USD | 4 h | none / none | 28.48 / 52.18 bp | 16.58 / 30.12 bp |
+| BTC-USD | 24 h | none / none | 74.34 / 145.51 bp | 70.39 / 132.10 bp |
+| ETH-USD | none | 5 min / 5 min | 3.69 / 3.69 bp | 0.30 / 0.30 bp |
+| ETH-USD | 5 min | none / none | 5.92 / 7.04 bp | 0.82 / 0.92 bp |
+| ETH-USD | 1 h | none / none | 18.04 / 29.46 bp | 7.29 / 11.58 bp |
+| ETH-USD | 4 h | none / none | 37.55 / 68.34 bp | 24.87 / 44.54 bp |
+| ETH-USD | 24 h | none / none | 97.59 / 191.96 bp | 94.72 / 178.19 bp |
+| XRP-USD | none | 5 min / 5 min | 4.31 / 4.31 bp | 0.33 / 0.33 bp |
+| XRP-USD | 5 min | none / none | 6.84 / 8.15 bp | 0.91 / 1.02 bp |
+| XRP-USD | 1 h | none / none | 20.28 / 33.46 bp | 8.24 / 13.18 bp |
+| XRP-USD | 4 h | none / none | 40.71 / 76.50 bp | 26.80 / 48.37 bp |
+| XRP-USD | 24 h | none / none | 103.02 / 214.34 bp | 101.07 / 189.39 bp |
+| USDT-USD | none | 24 h / 24 h | 0.00 / 0.00 bp | 0.00 / 0.00 bp |
+| USDT-USD | 5 min | 24 h / 24 h | 0.00 / 0.00 bp | 0.00 / 0.00 bp |
+| USDT-USD | 1 h | 24 h / 24 h | 0.00 / 0.00 bp | 0.00 / 0.00 bp |
+| USDT-USD | 4 h | 24 h / 24 h | 0.01 / 0.02 bp | 0.00 / 0.00 bp |
+| USDT-USD | 24 h | 24 h / 24 h | 0.06 / 0.23 bp | 0.00 / 0.00 bp |
+
+Assumptions and limits
+- The NAVCoin's own NAV is held fixed (a dollar NAV): this isolates the settlement-asset leg. A NAVCoin whose NAV
+  moves with the settlement asset, or a stale NAV epoch, changes the option.
+- Value is per order and one-sided: the user exercises only when the pinned price favors them. No round trip or
+  secondary market is assumed.
+- 5-minute closes miss moves inside each bar, so the option is understated, more at short ages.
+- Ages and windows are in time. The spec states no block interval, so no blocks are converted.
+- Orders start at every 5-minute close and overlap, so the samples are not independent.
+- The 1-hour quantiles were seen in a data check before the task card; nothing here is pre-registered.
+
+Output checksums (sha256; the fetch log is excluded because it records retrieval times)
+  38190c89c4523782c73b70e9ed902dd3ac253eec6405549f060fa7cc88031018  candles_btc_2026-12-11.csv.gz
+  f5213192a76aa16086dbda82622f74954544fd5e5f7309c9e73577b94864a507  candles_eth_2026-12-11.csv.gz
+  bc3bec7eef8eca57a8c231393b8d104c62b947b3c3971dc5676be8100043bdb1  candles_xrp_2026-12-11.csv.gz
+  7988fd20bc917439aab2c323d482a3e940477a8c579a3c4c0a320715739db517  candles_usdt_2026-12-11.csv.gz
+  566cf81b9c6f134c5fb6951282b19c79d812ed0bf16ce4010df2cd77d5f51c88  option_values_2026-12-11.csv
+  de34cf39b267d9ca1c6af153e27a9e788bef6671e9ed0012545d42c89786ee64  reference_vectors_2026-12-11.csv
+  d6b86923ee48ebe20115f0fba78e40663fcb7f7acecf44ad0e812cb6d4b98f54  parameter_bounds_2026-12-11.csv
+
+Checks
+  PASS BTC-USD: archive candles_btc_2026-12-11.csv.gz reads back identical to the fetched closes (105121 rows); 0 duplicate bars across overlapping pages, 0 bars outside the UTC boundaries, dropped
+  PASS BTC-USD: last 5-minute bar ends at the close 2026-12-11T21:00:00Z (close 46476.25)
+  PASS BTC-USD: 0 of 105121 5-minute points missing (0.00%), skipped, not filled
+  PASS ETH-USD: archive candles_eth_2026-12-11.csv.gz reads back identical to the fetched closes (105121 rows); 0 duplicate bars across overlapping pages, 0 bars outside the UTC boundaries, dropped
+  PASS ETH-USD: last 5-minute bar ends at the close 2026-12-11T21:00:00Z (close 1435.64)
+  PASS ETH-USD: 0 of 105121 5-minute points missing (0.00%), skipped, not filled
+  PASS XRP-USD: archive candles_xrp_2026-12-11.csv.gz reads back identical to the fetched closes (105121 rows); 0 duplicate bars across overlapping pages, 0 bars outside the UTC boundaries, dropped
+  PASS XRP-USD: last 5-minute bar ends at the close 2026-12-11T21:00:00Z (close 0.7689)
+  PASS XRP-USD: 0 of 105121 5-minute points missing (0.00%), skipped, not filled
+  PASS USDT-USD: archive candles_usdt_2026-12-11.csv.gz reads back identical to the fetched closes (105121 rows); 0 duplicate bars across overlapping pages, 0 bars outside the UTC boundaries, dropped
+  PASS USDT-USD: last 5-minute bar ends at the close 2026-12-11T21:00:00Z (close 0.99918)
+  PASS USDT-USD: 0 of 105121 5-minute points missing (0.00%), skipped, not filled
+  PASS pinned spec has the sec. 11.2-11.3 quote rules, the sec. 11.5 pfBTC example and the sec. 13.2 reservation fields used here
+  PASS spec sec. 11.5 example reproduces with the integer rules: issue pays 1.00500000 pfBTC, redeem receives 0.99950000 pfBTC
+  PASS integer rounding on all 5 reference vectors runs toward the reserve: the issuer receives at least, and pays out at most, the exact rational amount, each within 2 atoms
+  PASS every option value is non-negative and falls (or stays) at the covering factors
+  PASS a longer window never lowers the option (same asset and price age)

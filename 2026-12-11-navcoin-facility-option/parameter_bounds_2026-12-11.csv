@@ -1,0 +1,21 @@
+asset,window,longest_age_inside_spreads_floor,longest_age_inside_spreads_upper,fee_to_zero_edge_5min_redeem_floor_bp,fee_to_zero_edge_5min_redeem_upper_bp,fee_to_zero_edge_5min_issue_floor_bp,fee_to_zero_edge_5min_issue_upper_bp
+BTC-USD,none,5 min,5 min,2.64,2.64,0.15,0.15
+BTC-USD,5 min,5 min,none,4.35,5.15,0.43,0.48
+BTC-USD,1 h,none,none,13.68,22.37,4.46,7.11
+BTC-USD,4 h,none,none,28.48,52.18,16.58,30.12
+BTC-USD,24 h,none,none,74.34,145.51,70.39,132.1
+ETH-USD,none,5 min,5 min,3.69,3.69,0.3,0.3
+ETH-USD,5 min,none,none,5.92,7.04,0.82,0.92
+ETH-USD,1 h,none,none,18.04,29.46,7.29,11.58
+ETH-USD,4 h,none,none,37.55,68.34,24.87,44.54
+ETH-USD,24 h,none,none,97.59,191.96,94.72,178.19
+XRP-USD,none,5 min,5 min,4.31,4.31,0.33,0.33
+XRP-USD,5 min,none,none,6.84,8.15,0.91,1.02
+XRP-USD,1 h,none,none,20.28,33.46,8.24,13.18
+XRP-USD,4 h,none,none,40.71,76.5,26.8,48.37
+XRP-USD,24 h,none,none,103.02,214.34,101.07,189.39
+USDT-USD,none,24 h,24 h,0.0,0.0,0.0,0.0
+USDT-USD,5 min,24 h,24 h,0.0,0.0,0.0,0.0
+USDT-USD,1 h,24 h,24 h,0.0,0.0,0.0,0.0
+USDT-USD,4 h,24 h,24 h,0.01,0.02,0.0,0.0
+USDT-USD,24 h,24 h,24 h,0.06,0.23,0.0,0.0

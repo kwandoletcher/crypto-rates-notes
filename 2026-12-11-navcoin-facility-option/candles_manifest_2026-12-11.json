@@ -1,0 +1,46 @@
+{
+ "close_utc": "2026-12-11T21:00:00Z",
+ "start_utc": "2025-12-11T21:00:00Z",
+ "boundaries": "bars whose END time is in [start_utc, close_utc]; Coinbase stamps bars by start, so bar_end = Coinbase time + 300 s",
+ "bar": "5 min close",
+ "assets": {
+  "BTC-USD": {
+   "file": "candles_btc_2026-12-11.csv.gz",
+   "rows": 105121,
+   "grid_points": 105121,
+   "gaps": 0,
+   "first_close": "91808.02",
+   "last_close": "46476.25",
+   "sha256": "38190c89c4523782c73b70e9ed902dd3ac253eec6405549f060fa7cc88031018"
+  },
+  "ETH-USD": {
+   "file": "candles_eth_2026-12-11.csv.gz",
+   "rows": 105121,
+   "grid_points": 105121,
+   "gaps": 0,
+   "first_close": "3223.22",
+   "last_close": "1435.64",
+   "sha256": "f5213192a76aa16086dbda82622f74954544fd5e5f7309c9e73577b94864a507"
+  },
+  "XRP-USD": {
+   "file": "candles_xrp_2026-12-11.csv.gz",
+   "rows": 105121,
+   "grid_points": 105121,
+   "gaps": 0,
+   "first_close": "2.0246",
+   "last_close": "0.7689",
+   "sha256": "bc3bec7eef8eca57a8c231393b8d104c62b947b3c3971dc5676be8100043bdb1"
+  },
+  "USDT-USD": {
+   "file": "candles_usdt_2026-12-11.csv.gz",
+   "rows": 105121,
+   "grid_points": 105121,
+   "gaps": 0,
+   "first_close": "1.00019",
+   "last_close": "0.99918",
+   "sha256": "7988fd20bc917439aab2c323d482a3e940477a8c579a3c4c0a320715739db517"
+  }
+ },
+ "fetch_log": "candles_fetch_log_2026-12-11.txt (retrieval time, URL and rows returned per request; differs per run)",
+ "source": "https://api.exchange.coinbase.com/products/<PRODUCT>/candles?granularity=300&start={s}&end={e}"
+}
