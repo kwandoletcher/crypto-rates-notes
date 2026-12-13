@@ -123,11 +123,11 @@ python build_a666_aave_leg.py --fetch   # re-reads all values from the public Ar
 ```
 
 - **Requirements:** Python 3.9+, standard library only, no API keys. Selectors are computed in the script from their signatures.
-- **Outputs:** the run prints every table here and 7 checks. `run_output_2026-12-11.txt` is the replay run behind this note.
+- **Outputs:** the run prints every table here and 6 checks. `run_output_2026-12-11.txt` is the replay run behind this note.
 - **Reproducibility:**
   - Two replays produce byte-identical files.
   - The replay tables are byte-identical to the fetch run's.
-  - A fresh clone reproduces the outputs (transcript added in the next commit).
+  - `clean_clone_rerun.txt` records a fresh LF clone of 65ee31a reproducing the run output and both tables, with all 6 checks passing.
 - **The archive:** it holds every read (label, block, contract, calldata, raw hex), each close's block and the block times used to check it.
 
 This note was built with AI assistance (Claude) and checked by hand. Not investment advice.

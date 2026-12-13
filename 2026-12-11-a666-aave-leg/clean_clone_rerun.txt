@@ -1,0 +1,19 @@
+Clean-clone rerun of 2026-12-11-a666-aave-leg (fresh clone with LF checkout, core.autocrlf=false; nothing reused)
+$ git log -1 --format='%H %cI %s'
+65ee31a057861fc89c2ad1c21b69457497291087 2026-12-13T04:26:46Z A666's Aave v3 Arbitrum leg: USDC financing cost vs the bill and ETH liquidation distance over 127 closes (Jun 12 to Dec 11 2026), and a $1M/$10M/$50M size curve (script, archived raw reads, tables, note)
+$ cd 2026-12-11-a666-aave-leg && python build_a666_aave_leg.py > rerun.txt   (replays the archived reads; fetches Treasury's CSV)
+started 2026-12-13T04:26:59Z
+exit code 0
+finished 2026-12-13T04:26:59Z
+$ cmp rerun.txt run_output_2026-12-11.txt
+identical
+$ git status --porcelain   (the script rewrote its two CSV tables)
+(no lines above: both rewritten tables are byte-identical to the commit)
+$ sed -n '/^Checks/,$p' run_output_2026-12-11.txt
+Checks
+  PASS in-script keccak-256 gives the known selector balanceOf(address) = 0x70a08231
+  PASS first borrow bracketed: debt 0 at block 472599491, $199.96 at block 472599492 (2026-06-12 04:08 UTC)
+  PASS 127 closes from 2026-06-12 to 2026-12-11: each read at the last Arbitrum block at or before the close (block time <= close < next block's time, from the archived block times)
+  PASS the leg carried debt at every close
+  PASS rate model reproduces the live borrow rate at the end close: 4.2247% vs 4.2247% APR (utilization 86.37% = debt / (debt + cash))
+  PASS caps read in whole USDC (getReserveCaps: borrow, supply) and below supply

@@ -27,4 +27,4 @@ Collateral 0xa16b1dd80 / 1e8 = $433.30; debt 0x4bfc7082e / 1e8 = $203.97; liquid
 ```
 curl -s -X POST https://arbitrum-one.public.blastapi.io -H 'Content-Type: application/json' -d '{"jsonrpc":"2.0","id":1,"method":"eth_call","params":[{"to":"0x794a61358d6845594f94dc1db02a252b5b4814ad","data":"0xbf92857c0000000000000000000000001455bd7fbfbf92a171ef36025e13959e3b0ad8c0"},"0x1fbcd610"]}'
 ```
-`python build_a666_aave_leg.py` replays every read from the archive; `--fetch` re-reads them all from the node.
+`python build_a666_aave_leg.py` replays every read from the archive; `--fetch` re-reads them all from the node. `clean_clone_rerun.txt`: a fresh clone of 65ee31a printed `identical` against the run output, left both tables byte-identical, and passed 6/6 checks.
