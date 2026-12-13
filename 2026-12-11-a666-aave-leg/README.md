@@ -6,16 +6,16 @@
 
 **Answer, from 127 closes (Jun 12 to Dec 11, 2026, 4:00 PM ET; 1:00 PM on Nov 27) on Arbitrum:**
 - **Financing: cheaper than the bill most days, with spikes.** USDC variable debt on Aave v3 Arbitrum cost less than the 3-month bill on 112 of 127 closes. The mean spread over the bill was +7.5 bp, ranging from −86.8 bp (Oct 16) to +1,098.5 bp (Nov 16).
-  - The spikes come from utilization crossing the 92% kink. On Nov 16 the USDC reserve was 99.92% used and the borrow rate was 15.28%.
+  - The spikes come from utilization crossing the rate kink: 92% at Dec 11. The parameters were read at Dec 11 only, and the Sep-Oct closes fit a lower kink. On Nov 16 the USDC reserve was 99.92% used and the borrow rate was 15.28%.
 - **Liquidation distance: wide at this size.** The leg's health factor never fell below 1.7789 (Dec 8). At the Dec 11 close it was 1.7844, so ETH could fall 43.96%, to $805.56, before liquidation.
-- **The leg is small.** About $200 of USDC debt against $433-$812 of WETH. Interest accrued close to close was $4.18 over the window, against $4.08 at the bill.
+- **The leg is small.** About $200 of USDC debt against $433-$812 of WETH. On-chain, debt grew $4.01 between the first and last close ($199.96 to $203.97), under the $4.08 the bill would have cost. The close-sampled estimate of $4.18 overstates, because each close's rate is held until the next close.
 - **Size curve at the Dec 11 close:**
   - $1M more debt costs 4.3502% APY, 8.2 bp under the bill.
   - $10M costs 6.2195% APY, 178.8 bp over the bill, because it pushes utilization to 93.23%, past the kink.
-  - $50M does not fit. The reserve held $19,880,080 of USDC cash, and the borrow cap left $11,308,543 of room.
+  - $50M is infeasible. The reserve held $19,880,080 of USDC cash, and the borrow cap left $11,308,543 of room.
 
 **For a NAVCoin issuer sizing a leveraged reserve:**
-- At a few million dollars, this leg finances at or under the bill on most days. Plan for kink spikes and set the reserve's liquidity floor for them; a 15% rate lasting days is in this sample.
+- At a few million dollars, this leg finances at or under the bill on most days. Plan for kink spikes and set the reserve's liquidity floor for them. The sample has closes at 15% (Nov 16 and Nov 20) and 10.8% (Nov 17), with 4.4% closes between them.
 - At $10M the leg pays about 1.8 points over the bill, and the borrow-cap room is close to binding.
 - Above about $11.3M, the leg needs a second venue or a cap raise.
 
@@ -48,7 +48,7 @@ A NAVCoin issuer (Post Fiat's A666 or a new leveraged reserve) deciding how much
 | 3-month bill | observed, from the latest Treasury row before each close |
 | Collateral is WETH only and debt is USDC only | from Post Fiat's reserve-proof policy; the liquidation price moves ETH alone with debt fixed |
 | Size curve | assumed: supply fixed, no new deposits; the whole added debt priced at the post-borrow utilization |
-| Interest accrued | estimated as close-to-close debt × borrow APY × days/365 |
+| Interest accrued | estimated as close-to-close debt × borrow APY × days/365, which overstates; on-chain debt growth ($4.01) is observed |
 
 ## Method
 
@@ -74,7 +74,7 @@ A NAVCoin issuer (Post Fiat's A666 or a new leveraged reserve) deciding how much
 | 2026-12-11 | $433.30 | $203.97 | 1.7844 | $1,437.45 | $805.56 | 43.96% | 4.3152% | 86.37% | 4.4319% | −11.7 bp |
 
 **Window summary:**
-- Average debt was $201.83. Borrow interest accrued $4.18, against $4.08 at the bill, over 0.499 years.
+- Average debt was $201.83. On-chain, debt grew $4.01 between the first and last close. The close-sampled interest estimate is $4.18, against $4.08 at the bill, over 0.499 years; it overstates because each close's rate is held until the next close.
 - Spread over the bill: mean 7.5 bp, minimum −86.8, maximum 1,098.5. 15 of 127 closes were above the bill.
 - The lowest health factor was 1.7789 on 2026-12-08, with ETH at $1,432.74, a 43.78% drop from liquidation.
 
@@ -106,7 +106,7 @@ A NAVCoin issuer (Post Fiat's A666 or a new leveraged reserve) deciding how much
 - **Small and safe today; capacity is the constraint, not cost.** Aave v3 Arbitrum USDC is a cheap funding leg at a few million dollars. Above about $11M, the borrow cap binds before the price does.
 - **A leveraged NAVCoin reserve on this venue should hold:**
   - a health-factor floor that survives a 40-50% ETH drop, which this leg did;
-  - a plan for multi-day 15% funding when utilization pins near 100%, as on Nov 16-20.
+  - a plan for 15% funding when utilization pins near 100%, as at the Nov 16 and Nov 20 closes.
 
 ## What would change the call
 
