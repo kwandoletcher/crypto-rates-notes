@@ -1,0 +1,445 @@
+{
+ "note": "context reads: the four prior weekday closes, and the OUSG oracle reads that date the price in force at the close",
+ "reads": [
+  {
+   "label": "OUSG oracle getAssetPrice(OUSG) [bisection]",
+   "block": 26609525,
+   "contract": "0x9cad45a8bf0ed41ff33074449b357c7a1fab4094",
+   "function": "getAssetPrice(address)",
+   "calldata": "0xb3596f070000000000000000000000001b19c19393e2d034d8ff31ff34c81252fcbbee92",
+   "raw": "0x0000000000000000000000000000000000000000000000065fa654d5fa632000"
+  },
+  {
+   "label": "OUSG oracle getAssetPrice(OUSG) [bisection]",
+   "block": 26602325,
+   "contract": "0x9cad45a8bf0ed41ff33074449b357c7a1fab4094",
+   "function": "getAssetPrice(address)",
+   "calldata": "0xb3596f070000000000000000000000001b19c19393e2d034d8ff31ff34c81252fcbbee92",
+   "raw": "0x0000000000000000000000000000000000000000000000065f7aee72d5cfa000"
+  },
+  {
+   "label": "OUSG oracle getAssetPrice(OUSG) [bisection]",
+   "block": 26605925,
+   "contract": "0x9cad45a8bf0ed41ff33074449b357c7a1fab4094",
+   "function": "getAssetPrice(address)",
+   "calldata": "0xb3596f070000000000000000000000001b19c19393e2d034d8ff31ff34c81252fcbbee92",
+   "raw": "0x0000000000000000000000000000000000000000000000065fa654d5fa632000"
+  },
+  {
+   "label": "OUSG oracle getAssetPrice(OUSG) [bisection]",
+   "block": 26604125,
+   "contract": "0x9cad45a8bf0ed41ff33074449b357c7a1fab4094",
+   "function": "getAssetPrice(address)",
+   "calldata": "0xb3596f070000000000000000000000001b19c19393e2d034d8ff31ff34c81252fcbbee92",
+   "raw": "0x0000000000000000000000000000000000000000000000065fa654d5fa632000"
+  },
+  {
+   "label": "OUSG oracle getAssetPrice(OUSG) [bisection]",
+   "block": 26603225,
+   "contract": "0x9cad45a8bf0ed41ff33074449b357c7a1fab4094",
+   "function": "getAssetPrice(address)",
+   "calldata": "0xb3596f070000000000000000000000001b19c19393e2d034d8ff31ff34c81252fcbbee92",
+   "raw": "0x0000000000000000000000000000000000000000000000065fa654d5fa632000"
+  },
+  {
+   "label": "OUSG oracle getAssetPrice(OUSG) [bisection]",
+   "block": 26602775,
+   "contract": "0x9cad45a8bf0ed41ff33074449b357c7a1fab4094",
+   "function": "getAssetPrice(address)",
+   "calldata": "0xb3596f070000000000000000000000001b19c19393e2d034d8ff31ff34c81252fcbbee92",
+   "raw": "0x0000000000000000000000000000000000000000000000065f7aee72d5cfa000"
+  },
+  {
+   "label": "OUSG oracle getAssetPrice(OUSG) [bisection]",
+   "block": 26603000,
+   "contract": "0x9cad45a8bf0ed41ff33074449b357c7a1fab4094",
+   "function": "getAssetPrice(address)",
+   "calldata": "0xb3596f070000000000000000000000001b19c19393e2d034d8ff31ff34c81252fcbbee92",
+   "raw": "0x0000000000000000000000000000000000000000000000065fa654d5fa632000"
+  },
+  {
+   "label": "OUSG oracle getAssetPrice(OUSG) [bisection]",
+   "block": 26602887,
+   "contract": "0x9cad45a8bf0ed41ff33074449b357c7a1fab4094",
+   "function": "getAssetPrice(address)",
+   "calldata": "0xb3596f070000000000000000000000001b19c19393e2d034d8ff31ff34c81252fcbbee92",
+   "raw": "0x0000000000000000000000000000000000000000000000065fa654d5fa632000"
+  },
+  {
+   "label": "OUSG oracle getAssetPrice(OUSG) [bisection]",
+   "block": 26602831,
+   "contract": "0x9cad45a8bf0ed41ff33074449b357c7a1fab4094",
+   "function": "getAssetPrice(address)",
+   "calldata": "0xb3596f070000000000000000000000001b19c19393e2d034d8ff31ff34c81252fcbbee92",
+   "raw": "0x0000000000000000000000000000000000000000000000065fa654d5fa632000"
+  },
+  {
+   "label": "OUSG oracle getAssetPrice(OUSG) [bisection]",
+   "block": 26602803,
+   "contract": "0x9cad45a8bf0ed41ff33074449b357c7a1fab4094",
+   "function": "getAssetPrice(address)",
+   "calldata": "0xb3596f070000000000000000000000001b19c19393e2d034d8ff31ff34c81252fcbbee92",
+   "raw": "0x0000000000000000000000000000000000000000000000065fa654d5fa632000"
+  },
+  {
+   "label": "OUSG oracle getAssetPrice(OUSG) [bisection]",
+   "block": 26602789,
+   "contract": "0x9cad45a8bf0ed41ff33074449b357c7a1fab4094",
+   "function": "getAssetPrice(address)",
+   "calldata": "0xb3596f070000000000000000000000001b19c19393e2d034d8ff31ff34c81252fcbbee92",
+   "raw": "0x0000000000000000000000000000000000000000000000065f7aee72d5cfa000"
+  },
+  {
+   "label": "OUSG oracle getAssetPrice(OUSG) [bisection]",
+   "block": 26602796,
+   "contract": "0x9cad45a8bf0ed41ff33074449b357c7a1fab4094",
+   "function": "getAssetPrice(address)",
+   "calldata": "0xb3596f070000000000000000000000001b19c19393e2d034d8ff31ff34c81252fcbbee92",
+   "raw": "0x0000000000000000000000000000000000000000000000065fa654d5fa632000"
+  },
+  {
+   "label": "OUSG oracle getAssetPrice(OUSG) [bisection]",
+   "block": 26602792,
+   "contract": "0x9cad45a8bf0ed41ff33074449b357c7a1fab4094",
+   "function": "getAssetPrice(address)",
+   "calldata": "0xb3596f070000000000000000000000001b19c19393e2d034d8ff31ff34c81252fcbbee92",
+   "raw": "0x0000000000000000000000000000000000000000000000065f7aee72d5cfa000"
+  },
+  {
+   "label": "OUSG oracle getAssetPrice(OUSG) [bisection]",
+   "block": 26602794,
+   "contract": "0x9cad45a8bf0ed41ff33074449b357c7a1fab4094",
+   "function": "getAssetPrice(address)",
+   "calldata": "0xb3596f070000000000000000000000001b19c19393e2d034d8ff31ff34c81252fcbbee92",
+   "raw": "0x0000000000000000000000000000000000000000000000065f7aee72d5cfa000"
+  },
+  {
+   "label": "OUSG oracle getAssetPrice(OUSG) [bisection]",
+   "block": 26602795,
+   "contract": "0x9cad45a8bf0ed41ff33074449b357c7a1fab4094",
+   "function": "getAssetPrice(address)",
+   "calldata": "0xb3596f070000000000000000000000001b19c19393e2d034d8ff31ff34c81252fcbbee92",
+   "raw": "0x0000000000000000000000000000000000000000000000065fa654d5fa632000"
+  },
+  {
+   "label": "[2026-12-07 close] OUSG router withdrawTokenSources(OUSG,USDC,0)",
+   "block": 26580892,
+   "contract": "0x99b8d1d1c17a10cd1a878d1a44c11fd7e4dad7bc",
+   "function": "withdrawTokenSources(address,address,uint256)",
+   "calldata": "0x2021065d0000000000000000000000001b19c19393e2d034d8ff31ff34c81252fcbbee92000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb480000000000000000000000000000000000000000000000000000000000000000",
+   "raw": "0x0000000000000000000000009f205e1ac7698f59edbaa0a28c4a4c4ed605b722"
+  },
+  {
+   "label": "[2026-12-07 close] OUSG router availableToWithdraw(OUSG,USDC,0x0)",
+   "block": 26580892,
+   "contract": "0x99b8d1d1c17a10cd1a878d1a44c11fd7e4dad7bc",
+   "function": "availableToWithdraw(address,address,bytes32)",
+   "calldata": "0x6cde714a0000000000000000000000001b19c19393e2d034d8ff31ff34c81252fcbbee92000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb480000000000000000000000000000000000000000000000000000000000000000",
+   "raw": "0x0000000000000000000000000000000000000000000000000000034443500bac"
+  },
+  {
+   "label": "[2026-12-07 close] OUSG totalSupply",
+   "block": 26580892,
+   "contract": "0x1b19c19393e2d034d8ff31ff34c81252fcbbee92",
+   "function": "totalSupply()",
+   "calldata": "0x18160ddd",
+   "raw": "0x00000000000000000000000000000000000000000000dc1293fab1b29aa0609f"
+  },
+  {
+   "label": "[2026-12-07 close] OUSG oracle getAssetPrice(OUSG)",
+   "block": 26580892,
+   "contract": "0x9cad45a8bf0ed41ff33074449b357c7a1fab4094",
+   "function": "getAssetPrice(address)",
+   "calldata": "0xb3596f070000000000000000000000001b19c19393e2d034d8ff31ff34c81252fcbbee92",
+   "raw": "0x0000000000000000000000000000000000000000000000065eaadb29b29b2000"
+  },
+  {
+   "label": "[2026-12-07 close] USTB RedemptionIdle maxUstbRedemptionAmount",
+   "block": 26580892,
+   "contract": "0x4c21b7577c8fe8b0b0669165ee7c8f67fa1454cf",
+   "function": "maxUstbRedemptionAmount()",
+   "calldata": "0x7faea7f1",
+   "raw": "0x0000000000000000000000000000000000000000000000000000006c4d354aea0000000000000000000000000000000000000000000000000000000000ac855b"
+  },
+  {
+   "label": "[2026-12-07 close] USDC balanceOf(USTB RedemptionIdle)",
+   "block": 26580892,
+   "contract": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+   "function": "balanceOf(address)",
+   "calldata": "0x70a082310000000000000000000000004c21b7577c8fe8b0b0669165ee7c8f67fa1454cf",
+   "raw": "0x000000000000000000000000000000000000000000000000000004c87e617328"
+  },
+  {
+   "label": "[2026-12-07 close] USTB totalSupply",
+   "block": 26580892,
+   "contract": "0x43415eb6ff9db7e26a15b704e7a3edce97d31c4e",
+   "function": "totalSupply()",
+   "calldata": "0x18160ddd",
+   "raw": "0x00000000000000000000000000000000000000000000000000002f3b9357c025"
+  },
+  {
+   "label": "[2026-12-07 close] BUIDL settlement paused",
+   "block": 26580892,
+   "contract": "0x57dd4e92712b0fbc8d3f3e3645eebcf2600acef0",
+   "function": "paused()",
+   "calldata": "0x5c975abb",
+   "raw": "0x0000000000000000000000000000000000000000000000000000000000000001"
+  },
+  {
+   "label": "[2026-12-07 close] BUIDL settlement availableLiquidity",
+   "block": 26580892,
+   "contract": "0x57dd4e92712b0fbc8d3f3e3645eebcf2600acef0",
+   "function": "availableLiquidity()",
+   "calldata": "0x74375359",
+   "raw": "0x0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "label": "[2026-12-07 close] USDC balanceOf(USYC treasury)",
+   "block": 26580892,
+   "contract": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+   "function": "balanceOf(address)",
+   "calldata": "0x70a0823100000000000000000000000051261c0fead5f7e2e3288b25208faaee70215ec5",
+   "raw": "0x00000000000000000000000000000000000000000000000000001c6dd09607e4"
+  },
+  {
+   "label": "[2026-12-08 close] OUSG router withdrawTokenSources(OUSG,USDC,0)",
+   "block": 26588012,
+   "contract": "0x99b8d1d1c17a10cd1a878d1a44c11fd7e4dad7bc",
+   "function": "withdrawTokenSources(address,address,uint256)",
+   "calldata": "0x2021065d0000000000000000000000001b19c19393e2d034d8ff31ff34c81252fcbbee92000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb480000000000000000000000000000000000000000000000000000000000000000",
+   "raw": "0x0000000000000000000000009f205e1ac7698f59edbaa0a28c4a4c4ed605b722"
+  },
+  {
+   "label": "[2026-12-08 close] OUSG router availableToWithdraw(OUSG,USDC,0x0)",
+   "block": 26588012,
+   "contract": "0x99b8d1d1c17a10cd1a878d1a44c11fd7e4dad7bc",
+   "function": "availableToWithdraw(address,address,bytes32)",
+   "calldata": "0x6cde714a0000000000000000000000001b19c19393e2d034d8ff31ff34c81252fcbbee92000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb480000000000000000000000000000000000000000000000000000000000000000",
+   "raw": "0x000000000000000000000000000000000000000000000000000007bb0f7b034c"
+  },
+  {
+   "label": "[2026-12-08 close] OUSG totalSupply",
+   "block": 26588012,
+   "contract": "0x1b19c19393e2d034d8ff31ff34c81252fcbbee92",
+   "function": "totalSupply()",
+   "calldata": "0x18160ddd",
+   "raw": "0x00000000000000000000000000000000000000000000dc1293fab1b29aa0609f"
+  },
+  {
+   "label": "[2026-12-08 close] OUSG oracle getAssetPrice(OUSG)",
+   "block": 26588012,
+   "contract": "0x9cad45a8bf0ed41ff33074449b357c7a1fab4094",
+   "function": "getAssetPrice(address)",
+   "calldata": "0xb3596f070000000000000000000000001b19c19393e2d034d8ff31ff34c81252fcbbee92",
+   "raw": "0x0000000000000000000000000000000000000000000000065f2b421ed2140000"
+  },
+  {
+   "label": "[2026-12-08 close] USTB RedemptionIdle maxUstbRedemptionAmount",
+   "block": 26588012,
+   "contract": "0x4c21b7577c8fe8b0b0669165ee7c8f67fa1454cf",
+   "function": "maxUstbRedemptionAmount()",
+   "calldata": "0x7faea7f1",
+   "raw": "0x000000000000000000000000000000000000000000000000000000000517ed6f0000000000000000000000000000000000000000000000000000000000ac8912"
+  },
+  {
+   "label": "[2026-12-08 close] USDC balanceOf(USTB RedemptionIdle)",
+   "block": 26588012,
+   "contract": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+   "function": "balanceOf(address)",
+   "calldata": "0x70a082310000000000000000000000004c21b7577c8fe8b0b0669165ee7c8f67fa1454cf",
+   "raw": "0x000000000000000000000000000000000000000000000000000000003997e02e"
+  },
+  {
+   "label": "[2026-12-08 close] USTB totalSupply",
+   "block": 26588012,
+   "contract": "0x43415eb6ff9db7e26a15b704e7a3edce97d31c4e",
+   "function": "totalSupply()",
+   "calldata": "0x18160ddd",
+   "raw": "0x00000000000000000000000000000000000000000000000000002fec57ef236c"
+  },
+  {
+   "label": "[2026-12-08 close] BUIDL settlement paused",
+   "block": 26588012,
+   "contract": "0x57dd4e92712b0fbc8d3f3e3645eebcf2600acef0",
+   "function": "paused()",
+   "calldata": "0x5c975abb",
+   "raw": "0x0000000000000000000000000000000000000000000000000000000000000001"
+  },
+  {
+   "label": "[2026-12-08 close] BUIDL settlement availableLiquidity",
+   "block": 26588012,
+   "contract": "0x57dd4e92712b0fbc8d3f3e3645eebcf2600acef0",
+   "function": "availableLiquidity()",
+   "calldata": "0x74375359",
+   "raw": "0x0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "label": "[2026-12-08 close] USDC balanceOf(USYC treasury)",
+   "block": 26588012,
+   "contract": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+   "function": "balanceOf(address)",
+   "calldata": "0x70a0823100000000000000000000000051261c0fead5f7e2e3288b25208faaee70215ec5",
+   "raw": "0x00000000000000000000000000000000000000000000000000001c73c9da5724"
+  },
+  {
+   "label": "[2026-12-09 close] OUSG router withdrawTokenSources(OUSG,USDC,0)",
+   "block": 26595172,
+   "contract": "0x99b8d1d1c17a10cd1a878d1a44c11fd7e4dad7bc",
+   "function": "withdrawTokenSources(address,address,uint256)",
+   "calldata": "0x2021065d0000000000000000000000001b19c19393e2d034d8ff31ff34c81252fcbbee92000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb480000000000000000000000000000000000000000000000000000000000000000",
+   "raw": "0x0000000000000000000000009f205e1ac7698f59edbaa0a28c4a4c4ed605b722"
+  },
+  {
+   "label": "[2026-12-09 close] OUSG router availableToWithdraw(OUSG,USDC,0x0)",
+   "block": 26595172,
+   "contract": "0x99b8d1d1c17a10cd1a878d1a44c11fd7e4dad7bc",
+   "function": "availableToWithdraw(address,address,bytes32)",
+   "calldata": "0x6cde714a0000000000000000000000001b19c19393e2d034d8ff31ff34c81252fcbbee92000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb480000000000000000000000000000000000000000000000000000000000000000",
+   "raw": "0x000000000000000000000000000000000000000000000000000007bb0f7b03b1"
+  },
+  {
+   "label": "[2026-12-09 close] OUSG totalSupply",
+   "block": 26595172,
+   "contract": "0x1b19c19393e2d034d8ff31ff34c81252fcbbee92",
+   "function": "totalSupply()",
+   "calldata": "0x18160ddd",
+   "raw": "0x00000000000000000000000000000000000000000000dcd1beaee32d2bfc23a5"
+  },
+  {
+   "label": "[2026-12-09 close] OUSG oracle getAssetPrice(OUSG)",
+   "block": 26595172,
+   "contract": "0x9cad45a8bf0ed41ff33074449b357c7a1fab4094",
+   "function": "getAssetPrice(address)",
+   "calldata": "0xb3596f070000000000000000000000001b19c19393e2d034d8ff31ff34c81252fcbbee92",
+   "raw": "0x0000000000000000000000000000000000000000000000065f52db592cbea000"
+  },
+  {
+   "label": "[2026-12-09 close] USTB RedemptionIdle maxUstbRedemptionAmount",
+   "block": 26595172,
+   "contract": "0x4c21b7577c8fe8b0b0669165ee7c8f67fa1454cf",
+   "function": "maxUstbRedemptionAmount()",
+   "calldata": "0x7faea7f1",
+   "raw": "0x000000000000000000000000000000000000000000000000000000000003eccd0000000000000000000000000000000000000000000000000000000000ac8e29"
+  },
+  {
+   "label": "[2026-12-09 close] USDC balanceOf(USTB RedemptionIdle)",
+   "block": 26595172,
+   "contract": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+   "function": "balanceOf(address)",
+   "calldata": "0x70a082310000000000000000000000004c21b7577c8fe8b0b0669165ee7c8f67fa1454cf",
+   "raw": "0x00000000000000000000000000000000000000000000000000000000002c62e2"
+  },
+  {
+   "label": "[2026-12-09 close] USTB totalSupply",
+   "block": 26595172,
+   "contract": "0x43415eb6ff9db7e26a15b704e7a3edce97d31c4e",
+   "function": "totalSupply()",
+   "calldata": "0x18160ddd",
+   "raw": "0x00000000000000000000000000000000000000000000000000002f63dc6e7a3f"
+  },
+  {
+   "label": "[2026-12-09 close] BUIDL settlement paused",
+   "block": 26595172,
+   "contract": "0x57dd4e92712b0fbc8d3f3e3645eebcf2600acef0",
+   "function": "paused()",
+   "calldata": "0x5c975abb",
+   "raw": "0x0000000000000000000000000000000000000000000000000000000000000001"
+  },
+  {
+   "label": "[2026-12-09 close] BUIDL settlement availableLiquidity",
+   "block": 26595172,
+   "contract": "0x57dd4e92712b0fbc8d3f3e3645eebcf2600acef0",
+   "function": "availableLiquidity()",
+   "calldata": "0x74375359",
+   "raw": "0x0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "label": "[2026-12-09 close] USDC balanceOf(USYC treasury)",
+   "block": 26595172,
+   "contract": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+   "function": "balanceOf(address)",
+   "calldata": "0x70a0823100000000000000000000000051261c0fead5f7e2e3288b25208faaee70215ec5",
+   "raw": "0x00000000000000000000000000000000000000000000000000001d619165c02f"
+  },
+  {
+   "label": "[2026-12-10 close] OUSG router withdrawTokenSources(OUSG,USDC,0)",
+   "block": 26602351,
+   "contract": "0x99b8d1d1c17a10cd1a878d1a44c11fd7e4dad7bc",
+   "function": "withdrawTokenSources(address,address,uint256)",
+   "calldata": "0x2021065d0000000000000000000000001b19c19393e2d034d8ff31ff34c81252fcbbee92000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb480000000000000000000000000000000000000000000000000000000000000000",
+   "raw": "0x0000000000000000000000009f205e1ac7698f59edbaa0a28c4a4c4ed605b722"
+  },
+  {
+   "label": "[2026-12-10 close] OUSG router availableToWithdraw(OUSG,USDC,0x0)",
+   "block": 26602351,
+   "contract": "0x99b8d1d1c17a10cd1a878d1a44c11fd7e4dad7bc",
+   "function": "availableToWithdraw(address,address,bytes32)",
+   "calldata": "0x6cde714a0000000000000000000000001b19c19393e2d034d8ff31ff34c81252fcbbee92000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb480000000000000000000000000000000000000000000000000000000000000000",
+   "raw": "0x000000000000000000000000000000000000000000000000000007bb0f7afb19"
+  },
+  {
+   "label": "[2026-12-10 close] OUSG totalSupply",
+   "block": 26602351,
+   "contract": "0x1b19c19393e2d034d8ff31ff34c81252fcbbee92",
+   "function": "totalSupply()",
+   "calldata": "0x18160ddd",
+   "raw": "0x00000000000000000000000000000000000000000000dc6abee2e5ced1cc23a5"
+  },
+  {
+   "label": "[2026-12-10 close] OUSG oracle getAssetPrice(OUSG)",
+   "block": 26602351,
+   "contract": "0x9cad45a8bf0ed41ff33074449b357c7a1fab4094",
+   "function": "getAssetPrice(address)",
+   "calldata": "0xb3596f070000000000000000000000001b19c19393e2d034d8ff31ff34c81252fcbbee92",
+   "raw": "0x0000000000000000000000000000000000000000000000065f7aee72d5cfa000"
+  },
+  {
+   "label": "[2026-12-10 close] USTB RedemptionIdle maxUstbRedemptionAmount",
+   "block": 26602351,
+   "contract": "0x4c21b7577c8fe8b0b0669165ee7c8f67fa1454cf",
+   "function": "maxUstbRedemptionAmount()",
+   "calldata": "0x7faea7f1",
+   "raw": "0x00000000000000000000000000000000000000000000000000000000000295ca0000000000000000000000000000000000000000000000000000000000ac92da"
+  },
+  {
+   "label": "[2026-12-10 close] USDC balanceOf(USTB RedemptionIdle)",
+   "block": 26602351,
+   "contract": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+   "function": "balanceOf(address)",
+   "calldata": "0x70a082310000000000000000000000004c21b7577c8fe8b0b0669165ee7c8f67fa1454cf",
+   "raw": "0x00000000000000000000000000000000000000000000000000000000001d3cb6"
+  },
+  {
+   "label": "[2026-12-10 close] USTB totalSupply",
+   "block": 26602351,
+   "contract": "0x43415eb6ff9db7e26a15b704e7a3edce97d31c4e",
+   "function": "totalSupply()",
+   "calldata": "0x18160ddd",
+   "raw": "0x00000000000000000000000000000000000000000000000000002f5f51f71db2"
+  },
+  {
+   "label": "[2026-12-10 close] BUIDL settlement paused",
+   "block": 26602351,
+   "contract": "0x57dd4e92712b0fbc8d3f3e3645eebcf2600acef0",
+   "function": "paused()",
+   "calldata": "0x5c975abb",
+   "raw": "0x0000000000000000000000000000000000000000000000000000000000000001"
+  },
+  {
+   "label": "[2026-12-10 close] BUIDL settlement availableLiquidity",
+   "block": 26602351,
+   "contract": "0x57dd4e92712b0fbc8d3f3e3645eebcf2600acef0",
+   "function": "availableLiquidity()",
+   "calldata": "0x74375359",
+   "raw": "0x0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "label": "[2026-12-10 close] USDC balanceOf(USYC treasury)",
+   "block": 26602351,
+   "contract": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+   "function": "balanceOf(address)",
+   "calldata": "0x70a0823100000000000000000000000051261c0fead5f7e2e3288b25208faaee70215ec5",
+   "raw": "0x00000000000000000000000000000000000000000000000000001d6b1ec2a10f"
+  }
+ ]
+}

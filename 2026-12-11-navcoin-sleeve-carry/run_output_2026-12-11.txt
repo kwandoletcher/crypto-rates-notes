@@ -1,0 +1,109 @@
+Close 2026-12-11 21:00 UTC (4:00 PM ET, 2026-12-11) | block 26609525 at 2026-12-11 20:59 UTC
+3-month bill: 12/10/2026 13-week coupon-equivalent 4.36% = 4.432% annual effective (latest published before the close)
+Aave v3 USDC supply: 3.332% APR = 3.389% APY; cash $492.1M
+Bill yield given up per dollar of sleeve: idle USDC 443.2 bp; Aave-lent 104.3 bp; 3-month bills 0.0 bp
+
+Inputs: observed at the close, or assumed
+
+| Input | Value | Observed or assumed | Source |
+|---|---|---|---|
+| 3-month bill | 4.36% CEY = 4.432% APY | observed (12/10/2026 row, published before the close) | Treasury daily bill rates CSV |
+| Aave v3 USDC supply rate | 3.389% APY | observed at block 26609525 | Pool getReserveData(USDC) |
+| Fund supply, NAV, instant capacity, fee | per-fund table | observed at block 26609525 (BUIDL NAV assumed $1.00) | contract reads in sleeve_inputs_2026-12-11.json |
+| r_max formula, 10-25 bp band | paper Sec. 1.2 and Part 2 | observed (fetched at db159c4) | https://raw.githubusercontent.com/postfiatorg/postfiatl1v2/db159c4e1ab2c84f4ade3bad07a0671ba6effac1/docs/whitepaper.md |
+| h_core (bills' liquidity factor) | 0.98, 0.99, 0.995 | assumed (grid) | none published for a treasury NAVCoin |
+| rho_min (liquidity floor) | h_core + k (1 - h_core), k = 0.02, 0.05, 0.1, 0.2, 0.5 | assumed (grid) | none published for a treasury NAVCoin |
+| h_sleeve (sleeve's liquidity factor) | bills (0.999, 0.9995), idle 1.0, Aave (1.0, 0.9995, 0.999) | assumed (grid) | our reading of the card's three scenarios |
+| 25 bp threshold | 25 bp/yr (also 10 bp) | chosen after the data check, not pre-registered | the paper's 10-25 bp band |
+| USYC share | not computed | not observable at the close (other chains' supply not read) | - |
+
+Posted instant-exit share at the close (Ethereum supply x NAV; observed = read on-chain at the block)
+
+| Fund | Supply | NAV | AUM (Ethereum) | Instant exit posted | Share | Redemption fee | How capacity is set |
+|---|---|---|---|---|---|---|---|
+| OUSG | 1,097,875.72 | $117.572754 | $129.1M | $8.50M | 6.59% | defaultFee active=1 flat=0 bps=0 | min(router USDC $8,500,000.00, global 24 h limit left $50,000,000, per-user 24 h $25,000,000); min redemption $5,000 |
+| USTB | 48,801,601.59 | $11.310970 | $552.0M | $7.10M | 1.29% | redemptionFee 0/10000 | maxUstbRedemptionAmount 627,710.244152 USTB at $11.310970; USDC held $7,100,011.74 |
+| USYC | 15,528,672.61 | $1.146702 | $17.8M | $32.31M | not comparable (multichain) | computeRedeemFee($1M) = $0.00; redemptionFeeRate raw 30000000000000000 | min(treasury USDC $32,306,452.35, allowance to Teller $34,445,549.27, default limit left today $100,000,000) |
+| BUIDL | 166,301,746.43 | $1.000000 | $166.3M | $0.00M | 0 (no instant facility at the close: paused, 0) | n/a (no facility at the close) | Circle settlement 0x57dd4e92712b0fbc8d3f3e3645eebcf2600acef0: paused=1, availableLiquidity $0.00 |
+
+The same capacity reads at the five weekday closes ending on the snapshot (context; reads in sleeve_context_reads_2026-12-11.json)
+
+| Close | Block | OUSG posted | OUSG share | USTB posted | USTB share | BUIDL facility | USYC treasury USDC |
+|---|---|---|---|---|---|---|---|
+| 2026-12-07 | 26580892 | $3.59M | 2.94% | $5,259,160.29 | 0.90% | paused | $31.26M |
+| 2026-12-08 | 26588012 | $8.50M | 6.96% | $966.25 | 0.00% | paused | $31.28M |
+| 2026-12-09 | 26595172 | $8.50M | 6.93% | $2.91 | 0.00% | paused | $32.30M |
+| 2026-12-10 | 26602351 | $8.50M | 6.95% | $1.92 | 0.00% | paused | $32.35M |
+| 2026-12-11 | 26609525 | $8.50M | 6.59% | $7,100,011.74 | 1.29% | paused | $32.31M |
+
+Carry of a cash-counted sleeve matching each share (lower bound: rho_min just above h_core, so c = s; 25 bp threshold set after the data check, disclosed)
+
+| Fund | Share s | Idle USDC drag | 10 bp | 25 bp | Aave-lent drag | 10 bp | 25 bp | Max floor position delta for 25 bp, idle / lent |
+|---|---|---|---|---|---|---|---|---|
+| OUSG | 6.59% | 29.2 bp | FAIL | FAIL | 6.9 bp | pass | pass | none / 0.186 |
+| USTB | 1.29% | 5.7 bp | pass | pass | 1.3 bp | pass | pass | 0.044 / 0.230 |
+
+Shares use Ethereum supply only; supply on other chains is not read, so each share is an upper bound.
+OUSG: its idle sleeve fits 25 bp if all-chain AUM is above $150.7M (17% above its Ethereum AUM of $129.1M).
+The band is read as a yearly budget: one round trip of primary volume per unit of AUM per year, so the budget scales with turnover; AUM fees are not counted.
+
+Ceiling on rho_min for drag at or under each band end (rho_min = h_core + delta_max (h_sleeve - h_core); idle and Aave sleeves counted at 1.0)
+
+| Fund | h_core | Idle USDC, 10 bp | Idle USDC, 25 bp | Aave-lent, 10 bp | Aave-lent, 25 bp |
+|---|---|---|---|---|---|
+| OUSG | 0.98 | none (fails at any rho_min) | none (fails at any rho_min) | 0.98064 | 0.98372 |
+| OUSG | 0.99 | none (fails at any rho_min) | none (fails at any rho_min) | 0.99032 | 0.99186 |
+| OUSG | 0.995 | none (fails at any rho_min) | none (fails at any rho_min) | 0.99516 | 0.99593 |
+| USTB | 0.98 | 0.98020 | 0.98088 | 0.98168 | 0.98459 |
+| USTB | 0.99 | 0.99010 | 0.99044 | 0.99084 | 0.99230 |
+| USTB | 0.995 | 0.99505 | 0.99522 | 0.99542 | 0.99615 |
+
+Sensitivity grid (drag per year; c = delta + s (1 - delta), delta = (rho_min - h_core) / (h_sleeve - h_core); pass/FAIL at 25 bp; full grid with 10 bp marks in the CSV)
+
+| h_core | k | rho_min | OUSG idle | OUSG Aave h=1 | OUSG Aave h=0.999 | OUSG bills h=0.999: sleeve | USTB idle | USTB Aave h=1 | USTB Aave h=0.999 | USTB bills h=0.999: sleeve |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 0.98 | 0.02 | 0.9804 | 37.5 bp (8.5%) FAIL | 8.8 bp (8.5%) pass | 8.9 bp (8.6%) pass | 8.55% | 14.4 bp (3.3%) pass | 3.4 bp (3.3%) pass | 3.5 bp (3.4%) pass | 3.36% |
+| 0.98 | 0.05 | 0.981 | 49.9 bp (11.3%) FAIL | 11.7 bp (11.3%) pass | 12.0 bp (11.5%) pass | 11.50% | 27.6 bp (6.2%) FAIL | 6.5 bp (6.2%) pass | 6.8 bp (6.5%) pass | 6.48% |
+| 0.98 | 0.1 | 0.982 | 70.6 bp (15.9%) FAIL | 16.6 bp (15.9%) pass | 17.1 bp (16.4%) pass | 16.42% | 49.5 bp (11.2%) FAIL | 11.6 bp (11.2%) pass | 12.2 bp (11.7%) pass | 11.68% |
+| 0.98 | 0.2 | 0.984 | 112.0 bp (25.3%) FAIL | 26.4 bp (25.3%) FAIL | 27.4 bp (26.3%) FAIL | 26.25% | 93.2 bp (21.0%) FAIL | 21.9 bp (21.0%) pass | 23.0 bp (22.1%) pass | 22.07% |
+| 0.98 | 0.5 | 0.99 | 236.2 bp (53.3%) FAIL | 55.6 bp (53.3%) FAIL | 58.2 bp (55.8%) FAIL | 55.75% | 224.4 bp (50.6%) FAIL | 52.8 bp (50.6%) FAIL | 55.5 bp (53.2%) FAIL | 53.24% |
+| 0.99 | 0.02 | 0.9902 | 37.5 bp (8.5%) FAIL | 8.8 bp (8.5%) pass | 9.0 bp (8.7%) pass | 8.66% | 14.4 bp (3.3%) pass | 3.4 bp (3.3%) pass | 3.6 bp (3.5%) pass | 3.48% |
+| 0.99 | 0.05 | 0.9905 | 49.9 bp (11.3%) FAIL | 11.7 bp (11.3%) pass | 12.3 bp (11.8%) pass | 11.77% | 27.6 bp (6.2%) FAIL | 6.5 bp (6.2%) pass | 7.1 bp (6.8%) pass | 6.77% |
+| 0.99 | 0.1 | 0.991 | 70.6 bp (15.9%) FAIL | 16.6 bp (15.9%) pass | 17.7 bp (17.0%) pass | 16.96% | 49.5 bp (11.2%) FAIL | 11.6 bp (11.2%) pass | 12.8 bp (12.3%) pass | 12.25% |
+| 0.99 | 0.2 | 0.992 | 112.0 bp (25.3%) FAIL | 26.4 bp (25.3%) FAIL | 28.5 bp (27.3%) FAIL | 27.34% | 93.2 bp (21.0%) FAIL | 21.9 bp (21.0%) pass | 24.2 bp (23.2%) pass | 23.22% |
+| 0.99 | 0.5 | 0.995 | 236.2 bp (53.3%) FAIL | 55.6 bp (53.3%) FAIL | 61.0 bp (58.5%) FAIL | 58.48% | 224.4 bp (50.6%) FAIL | 52.8 bp (50.6%) FAIL | 58.5 bp (56.1%) FAIL | 56.13% |
+| 0.995 | 0.02 | 0.9951 | 37.5 bp (8.5%) FAIL | 8.8 bp (8.5%) pass | 9.3 bp (8.9%) pass | 8.92% | 14.4 bp (3.3%) pass | 3.4 bp (3.3%) pass | 3.9 bp (3.8%) pass | 3.75% |
+| 0.995 | 0.05 | 0.99525 | 49.9 bp (11.3%) FAIL | 11.7 bp (11.3%) pass | 13.0 bp (12.4%) pass | 12.42% | 27.6 bp (6.2%) FAIL | 6.5 bp (6.2%) pass | 7.8 bp (7.5%) pass | 7.46% |
+| 0.995 | 0.1 | 0.9955 | 70.6 bp (15.9%) FAIL | 16.6 bp (15.9%) pass | 19.1 bp (18.3%) pass | 18.26% | 49.5 bp (11.2%) FAIL | 11.6 bp (11.2%) pass | 14.2 bp (13.6%) pass | 13.63% |
+| 0.995 | 0.2 | 0.996 | 112.0 bp (25.3%) FAIL | 26.4 bp (25.3%) FAIL | 31.2 bp (29.9%) FAIL | 29.94% | 93.2 bp (21.0%) FAIL | 21.9 bp (21.0%) pass | 27.1 bp (26.0%) FAIL | 25.96% |
+| 0.995 | 0.5 | 0.9975 | 236.2 bp (53.3%) FAIL | 55.6 bp (53.3%) FAIL | 67.8 bp (65.0%) FAIL | 64.97% | 224.4 bp (50.6%) FAIL | 52.8 bp (50.6%) FAIL | 65.7 bp (63.0%) FAIL | 62.98% |
+
+180 grid rows in sleeve_grid_2026-12-11.csv; 0 infeasible (the paper needs h_core < rho_min < h_sleeve).
+USYC: posted $32.31M against $17.8M of Ethereum supply; USYC also trades on other chains, whose supply is not read at this block, so no share is computed.
+
+Checks
+  PASS in-script keccak-256 gives the known selector balanceOf(address) = 0x70a08231
+  PASS close block 26609525 is the last block at or before 21:00 UTC (mined 20:59:59; next block 21:00:11)
+  PASS OUSG instant manager reads decode to OUSG and its oracle (rwaToken, ondoOracle match)
+  PASS OUSG router's USDC source pays USDC (usdcTokenAddress) and its availableToWithdraw equals its USDC balance
+  PASS OUSG rate limiter: 24 h windows (global and per-user window = 86400 s)
+  PASS OUSG redemptions not paused at the close
+  PASS USTB RedemptionIdle decodes to USTB and pays USDC (SUPERSTATE_TOKEN, USDC match)
+  PASS USTB cap x feed price matches the USDC it holds ($7,100,011.74 vs $7,100,011.74)
+  PASS USTB cap is priced at the feed's latest round (maxUstbRedemptionAmount price = latestRoundData answer)
+  PASS USTB redemptions not paused at the close
+  PASS USTB feed price published before the close, within 4 days (0.0 h old)
+  PASS USYC Teller decodes to USYC, pays USDC and prices off the USYC oracle (share, asset, oracle match)
+  PASS USYC default daily redemption limit in USDC units: limit(0x0).redeem = remaining today = 100,000,000
+  PASS USYC price published before the close, within 4 days (7.5 h old)
+  PASS BUIDL redeemer decodes to BUIDL in, USDC out (asset, liquidity match)
+  PASS OUSG price set at block 26602795 (2026-12-10 22:28 UTC), before the close, within 4 days (22.5 h old)
+  PASS OUSG's USDC source is the same contract at all five closes
+  PASS Aave read decodes to the USDC market (aToken matches)
+  PASS bill input is the 12/10/2026 row, published before the 12/11/2026 close; same-day row 4.36% (+0 bp)
+  PASS pinned white paper has the r_max formula and the 10-25 bp sentence used here
+  PASS forward check on every feasible grid sleeve: paying the fund's share out of it leaves V_liq/V_NAV exactly at rho_min, and a sleeve smaller by 1e-6 of V_NAV breaches it (180 rows)
+  PASS lower bound holds: every feasible sleeve is at least the fund's share (c >= s)
+  PASS OUSG printed drags recompute from the printed share and rates (within 0.1 bp)
+  PASS USTB printed drags recompute from the printed share and rates (within 0.1 bp)
+  PASS Aave v3 USDC cash at the close ($492.1M) covers the largest incumbent-sized lent sleeve ($8.50M) 58 times

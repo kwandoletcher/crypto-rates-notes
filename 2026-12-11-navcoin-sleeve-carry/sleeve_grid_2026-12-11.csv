@@ -1,0 +1,181 @@
+fund,scenario,h_core,floor_k,rho_min,h_sleeve,share_s,feasible,delta,sleeve_c,drag_bp,pass_10bp,pass_25bp
+OUSG,a: 3-month bills,0.98,0.02,0.9804,0.999,0.06585,yes,0.021053,0.085517,0.0,n/a (zero drag by construction),n/a (zero drag by construction)
+OUSG,a: 3-month bills,0.98,0.02,0.9804,0.9995,0.06585,yes,0.020513,0.085013,0.0,n/a (zero drag by construction),n/a (zero drag by construction)
+OUSG,a: 3-month bills,0.98,0.05,0.981,0.999,0.06585,yes,0.052632,0.115016,0.0,n/a (zero drag by construction),n/a (zero drag by construction)
+OUSG,a: 3-month bills,0.98,0.05,0.981,0.9995,0.06585,yes,0.051282,0.113756,0.0,n/a (zero drag by construction),n/a (zero drag by construction)
+OUSG,a: 3-month bills,0.98,0.1,0.982,0.999,0.06585,yes,0.105263,0.164182,0.0,n/a (zero drag by construction),n/a (zero drag by construction)
+OUSG,a: 3-month bills,0.98,0.1,0.982,0.9995,0.06585,yes,0.102564,0.161661,0.0,n/a (zero drag by construction),n/a (zero drag by construction)
+OUSG,a: 3-month bills,0.98,0.2,0.984,0.999,0.06585,yes,0.210526,0.262514,0.0,n/a (zero drag by construction),n/a (zero drag by construction)
+OUSG,a: 3-month bills,0.98,0.2,0.984,0.9995,0.06585,yes,0.205128,0.257471,0.0,n/a (zero drag by construction),n/a (zero drag by construction)
+OUSG,a: 3-month bills,0.98,0.5,0.99,0.999,0.06585,yes,0.526316,0.557508,0.0,n/a (zero drag by construction),n/a (zero drag by construction)
+OUSG,a: 3-month bills,0.98,0.5,0.99,0.9995,0.06585,yes,0.512821,0.544902,0.0,n/a (zero drag by construction),n/a (zero drag by construction)
+OUSG,a: 3-month bills,0.99,0.02,0.9902,0.999,0.06585,yes,0.022222,0.086609,0.0,n/a (zero drag by construction),n/a (zero drag by construction)
+OUSG,a: 3-month bills,0.99,0.02,0.9902,0.9995,0.06585,yes,0.021053,0.085517,0.0,n/a (zero drag by construction),n/a (zero drag by construction)
+OUSG,a: 3-month bills,0.99,0.05,0.9905,0.999,0.06585,yes,0.055556,0.117748,0.0,n/a (zero drag by construction),n/a (zero drag by construction)
+OUSG,a: 3-month bills,0.99,0.05,0.9905,0.9995,0.06585,yes,0.052632,0.115016,0.0,n/a (zero drag by construction),n/a (zero drag by construction)
+OUSG,a: 3-month bills,0.99,0.1,0.991,0.999,0.06585,yes,0.111111,0.169645,0.0,n/a (zero drag by construction),n/a (zero drag by construction)
+OUSG,a: 3-month bills,0.99,0.1,0.991,0.9995,0.06585,yes,0.105263,0.164182,0.0,n/a (zero drag by construction),n/a (zero drag by construction)
+OUSG,a: 3-month bills,0.99,0.2,0.992,0.999,0.06585,yes,0.222222,0.273439,0.0,n/a (zero drag by construction),n/a (zero drag by construction)
+OUSG,a: 3-month bills,0.99,0.2,0.992,0.9995,0.06585,yes,0.210526,0.262514,0.0,n/a (zero drag by construction),n/a (zero drag by construction)
+OUSG,a: 3-month bills,0.99,0.5,0.995,0.999,0.06585,yes,0.555556,0.584822,0.0,n/a (zero drag by construction),n/a (zero drag by construction)
+OUSG,a: 3-month bills,0.99,0.5,0.995,0.9995,0.06585,yes,0.526316,0.557508,0.0,n/a (zero drag by construction),n/a (zero drag by construction)
+OUSG,a: 3-month bills,0.995,0.02,0.9951,0.999,0.06585,yes,0.025,0.089204,0.0,n/a (zero drag by construction),n/a (zero drag by construction)
+OUSG,a: 3-month bills,0.995,0.02,0.9951,0.9995,0.06585,yes,0.022222,0.086609,0.0,n/a (zero drag by construction),n/a (zero drag by construction)
+OUSG,a: 3-month bills,0.995,0.05,0.99525,0.999,0.06585,yes,0.0625,0.124235,0.0,n/a (zero drag by construction),n/a (zero drag by construction)
+OUSG,a: 3-month bills,0.995,0.05,0.99525,0.9995,0.06585,yes,0.055556,0.117748,0.0,n/a (zero drag by construction),n/a (zero drag by construction)
+OUSG,a: 3-month bills,0.995,0.1,0.9955,0.999,0.06585,yes,0.125,0.182619,0.0,n/a (zero drag by construction),n/a (zero drag by construction)
+OUSG,a: 3-month bills,0.995,0.1,0.9955,0.9995,0.06585,yes,0.111111,0.169645,0.0,n/a (zero drag by construction),n/a (zero drag by construction)
+OUSG,a: 3-month bills,0.995,0.2,0.996,0.999,0.06585,yes,0.25,0.299388,0.0,n/a (zero drag by construction),n/a (zero drag by construction)
+OUSG,a: 3-month bills,0.995,0.2,0.996,0.9995,0.06585,yes,0.222222,0.273439,0.0,n/a (zero drag by construction),n/a (zero drag by construction)
+OUSG,a: 3-month bills,0.995,0.5,0.9975,0.999,0.06585,yes,0.625,0.649694,0.0,n/a (zero drag by construction),n/a (zero drag by construction)
+OUSG,a: 3-month bills,0.995,0.5,0.9975,0.9995,0.06585,yes,0.555556,0.584822,0.0,n/a (zero drag by construction),n/a (zero drag by construction)
+OUSG,b: idle USDC,0.98,0.02,0.9804,1.0,0.06585,yes,0.02,0.084533,37.46,False,False
+OUSG,b: idle USDC,0.98,0.05,0.981,1.0,0.06585,yes,0.05,0.112558,49.88,False,False
+OUSG,b: idle USDC,0.98,0.1,0.982,1.0,0.06585,yes,0.1,0.159265,70.58,False,False
+OUSG,b: idle USDC,0.98,0.2,0.984,1.0,0.06585,yes,0.2,0.25268,111.98,False,False
+OUSG,b: idle USDC,0.98,0.5,0.99,1.0,0.06585,yes,0.5,0.532925,236.19,False,False
+OUSG,b: idle USDC,0.99,0.02,0.9902,1.0,0.06585,yes,0.02,0.084533,37.46,False,False
+OUSG,b: idle USDC,0.99,0.05,0.9905,1.0,0.06585,yes,0.05,0.112558,49.88,False,False
+OUSG,b: idle USDC,0.99,0.1,0.991,1.0,0.06585,yes,0.1,0.159265,70.58,False,False
+OUSG,b: idle USDC,0.99,0.2,0.992,1.0,0.06585,yes,0.2,0.25268,111.98,False,False
+OUSG,b: idle USDC,0.99,0.5,0.995,1.0,0.06585,yes,0.5,0.532925,236.19,False,False
+OUSG,b: idle USDC,0.995,0.02,0.9951,1.0,0.06585,yes,0.02,0.084533,37.46,False,False
+OUSG,b: idle USDC,0.995,0.05,0.99525,1.0,0.06585,yes,0.05,0.112558,49.88,False,False
+OUSG,b: idle USDC,0.995,0.1,0.9955,1.0,0.06585,yes,0.1,0.159265,70.58,False,False
+OUSG,b: idle USDC,0.995,0.2,0.996,1.0,0.06585,yes,0.2,0.25268,111.98,False,False
+OUSG,b: idle USDC,0.995,0.5,0.9975,1.0,0.06585,yes,0.5,0.532925,236.19,False,False
+OUSG,c: Aave v3 USDC,0.98,0.02,0.9804,1.0,0.06585,yes,0.02,0.084533,8.82,True,True
+OUSG,c: Aave v3 USDC,0.98,0.02,0.9804,0.9995,0.06585,yes,0.020513,0.085013,8.87,True,True
+OUSG,c: Aave v3 USDC,0.98,0.02,0.9804,0.999,0.06585,yes,0.021053,0.085517,8.92,True,True
+OUSG,c: Aave v3 USDC,0.98,0.05,0.981,1.0,0.06585,yes,0.05,0.112558,11.74,False,True
+OUSG,c: Aave v3 USDC,0.98,0.05,0.981,0.9995,0.06585,yes,0.051282,0.113756,11.87,False,True
+OUSG,c: Aave v3 USDC,0.98,0.05,0.981,0.999,0.06585,yes,0.052632,0.115016,12.0,False,True
+OUSG,c: Aave v3 USDC,0.98,0.1,0.982,1.0,0.06585,yes,0.1,0.159265,16.62,False,True
+OUSG,c: Aave v3 USDC,0.98,0.1,0.982,0.9995,0.06585,yes,0.102564,0.161661,16.86,False,True
+OUSG,c: Aave v3 USDC,0.98,0.1,0.982,0.999,0.06585,yes,0.105263,0.164182,17.13,False,True
+OUSG,c: Aave v3 USDC,0.98,0.2,0.984,1.0,0.06585,yes,0.2,0.25268,26.36,False,False
+OUSG,c: Aave v3 USDC,0.98,0.2,0.984,0.9995,0.06585,yes,0.205128,0.257471,26.86,False,False
+OUSG,c: Aave v3 USDC,0.98,0.2,0.984,0.999,0.06585,yes,0.210526,0.262514,27.39,False,False
+OUSG,c: Aave v3 USDC,0.98,0.5,0.99,1.0,0.06585,yes,0.5,0.532925,55.6,False,False
+OUSG,c: Aave v3 USDC,0.98,0.5,0.99,0.9995,0.06585,yes,0.512821,0.544902,56.85,False,False
+OUSG,c: Aave v3 USDC,0.98,0.5,0.99,0.999,0.06585,yes,0.526316,0.557508,58.16,False,False
+OUSG,c: Aave v3 USDC,0.99,0.02,0.9902,1.0,0.06585,yes,0.02,0.084533,8.82,True,True
+OUSG,c: Aave v3 USDC,0.99,0.02,0.9902,0.9995,0.06585,yes,0.021053,0.085517,8.92,True,True
+OUSG,c: Aave v3 USDC,0.99,0.02,0.9902,0.999,0.06585,yes,0.022222,0.086609,9.04,True,True
+OUSG,c: Aave v3 USDC,0.99,0.05,0.9905,1.0,0.06585,yes,0.05,0.112558,11.74,False,True
+OUSG,c: Aave v3 USDC,0.99,0.05,0.9905,0.9995,0.06585,yes,0.052632,0.115016,12.0,False,True
+OUSG,c: Aave v3 USDC,0.99,0.05,0.9905,0.999,0.06585,yes,0.055556,0.117748,12.28,False,True
+OUSG,c: Aave v3 USDC,0.99,0.1,0.991,1.0,0.06585,yes,0.1,0.159265,16.62,False,True
+OUSG,c: Aave v3 USDC,0.99,0.1,0.991,0.9995,0.06585,yes,0.105263,0.164182,17.13,False,True
+OUSG,c: Aave v3 USDC,0.99,0.1,0.991,0.999,0.06585,yes,0.111111,0.169645,17.7,False,True
+OUSG,c: Aave v3 USDC,0.99,0.2,0.992,1.0,0.06585,yes,0.2,0.25268,26.36,False,False
+OUSG,c: Aave v3 USDC,0.99,0.2,0.992,0.9995,0.06585,yes,0.210526,0.262514,27.39,False,False
+OUSG,c: Aave v3 USDC,0.99,0.2,0.992,0.999,0.06585,yes,0.222222,0.273439,28.53,False,False
+OUSG,c: Aave v3 USDC,0.99,0.5,0.995,1.0,0.06585,yes,0.5,0.532925,55.6,False,False
+OUSG,c: Aave v3 USDC,0.99,0.5,0.995,0.9995,0.06585,yes,0.526316,0.557508,58.16,False,False
+OUSG,c: Aave v3 USDC,0.99,0.5,0.995,0.999,0.06585,yes,0.555556,0.584822,61.01,False,False
+OUSG,c: Aave v3 USDC,0.995,0.02,0.9951,1.0,0.06585,yes,0.02,0.084533,8.82,True,True
+OUSG,c: Aave v3 USDC,0.995,0.02,0.9951,0.9995,0.06585,yes,0.022222,0.086609,9.04,True,True
+OUSG,c: Aave v3 USDC,0.995,0.02,0.9951,0.999,0.06585,yes,0.025,0.089204,9.31,True,True
+OUSG,c: Aave v3 USDC,0.995,0.05,0.99525,1.0,0.06585,yes,0.05,0.112558,11.74,False,True
+OUSG,c: Aave v3 USDC,0.995,0.05,0.99525,0.9995,0.06585,yes,0.055556,0.117748,12.28,False,True
+OUSG,c: Aave v3 USDC,0.995,0.05,0.99525,0.999,0.06585,yes,0.0625,0.124235,12.96,False,True
+OUSG,c: Aave v3 USDC,0.995,0.1,0.9955,1.0,0.06585,yes,0.1,0.159265,16.62,False,True
+OUSG,c: Aave v3 USDC,0.995,0.1,0.9955,0.9995,0.06585,yes,0.111111,0.169645,17.7,False,True
+OUSG,c: Aave v3 USDC,0.995,0.1,0.9955,0.999,0.06585,yes,0.125,0.182619,19.05,False,True
+OUSG,c: Aave v3 USDC,0.995,0.2,0.996,1.0,0.06585,yes,0.2,0.25268,26.36,False,False
+OUSG,c: Aave v3 USDC,0.995,0.2,0.996,0.9995,0.06585,yes,0.222222,0.273439,28.53,False,False
+OUSG,c: Aave v3 USDC,0.995,0.2,0.996,0.999,0.06585,yes,0.25,0.299388,31.23,False,False
+OUSG,c: Aave v3 USDC,0.995,0.5,0.9975,1.0,0.06585,yes,0.5,0.532925,55.6,False,False
+OUSG,c: Aave v3 USDC,0.995,0.5,0.9975,0.9995,0.06585,yes,0.555556,0.584822,61.01,False,False
+OUSG,c: Aave v3 USDC,0.995,0.5,0.9975,0.999,0.06585,yes,0.625,0.649694,67.78,False,False
+USTB,a: 3-month bills,0.98,0.02,0.9804,0.999,0.012862,yes,0.021053,0.033644,0.0,n/a (zero drag by construction),n/a (zero drag by construction)
+USTB,a: 3-month bills,0.98,0.02,0.9804,0.9995,0.012862,yes,0.020513,0.033111,0.0,n/a (zero drag by construction),n/a (zero drag by construction)
+USTB,a: 3-month bills,0.98,0.05,0.981,0.999,0.012862,yes,0.052632,0.064817,0.0,n/a (zero drag by construction),n/a (zero drag by construction)
+USTB,a: 3-month bills,0.98,0.05,0.981,0.9995,0.012862,yes,0.051282,0.063485,0.0,n/a (zero drag by construction),n/a (zero drag by construction)
+USTB,a: 3-month bills,0.98,0.1,0.982,0.999,0.012862,yes,0.105263,0.116772,0.0,n/a (zero drag by construction),n/a (zero drag by construction)
+USTB,a: 3-month bills,0.98,0.1,0.982,0.9995,0.012862,yes,0.102564,0.114107,0.0,n/a (zero drag by construction),n/a (zero drag by construction)
+USTB,a: 3-month bills,0.98,0.2,0.984,0.999,0.012862,yes,0.210526,0.220681,0.0,n/a (zero drag by construction),n/a (zero drag by construction)
+USTB,a: 3-month bills,0.98,0.2,0.984,0.9995,0.012862,yes,0.205128,0.215352,0.0,n/a (zero drag by construction),n/a (zero drag by construction)
+USTB,a: 3-month bills,0.98,0.5,0.99,0.999,0.012862,yes,0.526316,0.532409,0.0,n/a (zero drag by construction),n/a (zero drag by construction)
+USTB,a: 3-month bills,0.98,0.5,0.99,0.9995,0.012862,yes,0.512821,0.519087,0.0,n/a (zero drag by construction),n/a (zero drag by construction)
+USTB,a: 3-month bills,0.99,0.02,0.9902,0.999,0.012862,yes,0.022222,0.034799,0.0,n/a (zero drag by construction),n/a (zero drag by construction)
+USTB,a: 3-month bills,0.99,0.02,0.9902,0.9995,0.012862,yes,0.021053,0.033644,0.0,n/a (zero drag by construction),n/a (zero drag by construction)
+USTB,a: 3-month bills,0.99,0.05,0.9905,0.999,0.012862,yes,0.055556,0.067703,0.0,n/a (zero drag by construction),n/a (zero drag by construction)
+USTB,a: 3-month bills,0.99,0.05,0.9905,0.9995,0.012862,yes,0.052632,0.064817,0.0,n/a (zero drag by construction),n/a (zero drag by construction)
+USTB,a: 3-month bills,0.99,0.1,0.991,0.999,0.012862,yes,0.111111,0.122544,0.0,n/a (zero drag by construction),n/a (zero drag by construction)
+USTB,a: 3-month bills,0.99,0.1,0.991,0.9995,0.012862,yes,0.105263,0.116772,0.0,n/a (zero drag by construction),n/a (zero drag by construction)
+USTB,a: 3-month bills,0.99,0.2,0.992,0.999,0.012862,yes,0.222222,0.232226,0.0,n/a (zero drag by construction),n/a (zero drag by construction)
+USTB,a: 3-month bills,0.99,0.2,0.992,0.9995,0.012862,yes,0.210526,0.220681,0.0,n/a (zero drag by construction),n/a (zero drag by construction)
+USTB,a: 3-month bills,0.99,0.5,0.995,0.999,0.012862,yes,0.555556,0.561272,0.0,n/a (zero drag by construction),n/a (zero drag by construction)
+USTB,a: 3-month bills,0.99,0.5,0.995,0.9995,0.012862,yes,0.526316,0.532409,0.0,n/a (zero drag by construction),n/a (zero drag by construction)
+USTB,a: 3-month bills,0.995,0.02,0.9951,0.999,0.012862,yes,0.025,0.037541,0.0,n/a (zero drag by construction),n/a (zero drag by construction)
+USTB,a: 3-month bills,0.995,0.02,0.9951,0.9995,0.012862,yes,0.022222,0.034799,0.0,n/a (zero drag by construction),n/a (zero drag by construction)
+USTB,a: 3-month bills,0.995,0.05,0.99525,0.999,0.012862,yes,0.0625,0.074559,0.0,n/a (zero drag by construction),n/a (zero drag by construction)
+USTB,a: 3-month bills,0.995,0.05,0.99525,0.9995,0.012862,yes,0.055556,0.067703,0.0,n/a (zero drag by construction),n/a (zero drag by construction)
+USTB,a: 3-month bills,0.995,0.1,0.9955,0.999,0.012862,yes,0.125,0.136255,0.0,n/a (zero drag by construction),n/a (zero drag by construction)
+USTB,a: 3-month bills,0.995,0.1,0.9955,0.9995,0.012862,yes,0.111111,0.122544,0.0,n/a (zero drag by construction),n/a (zero drag by construction)
+USTB,a: 3-month bills,0.995,0.2,0.996,0.999,0.012862,yes,0.25,0.259647,0.0,n/a (zero drag by construction),n/a (zero drag by construction)
+USTB,a: 3-month bills,0.995,0.2,0.996,0.9995,0.012862,yes,0.222222,0.232226,0.0,n/a (zero drag by construction),n/a (zero drag by construction)
+USTB,a: 3-month bills,0.995,0.5,0.9975,0.999,0.012862,yes,0.625,0.629823,0.0,n/a (zero drag by construction),n/a (zero drag by construction)
+USTB,a: 3-month bills,0.995,0.5,0.9975,0.9995,0.012862,yes,0.555556,0.561272,0.0,n/a (zero drag by construction),n/a (zero drag by construction)
+USTB,b: idle USDC,0.98,0.02,0.9804,1.0,0.012862,yes,0.02,0.032605,14.45,False,True
+USTB,b: idle USDC,0.98,0.05,0.981,1.0,0.012862,yes,0.05,0.062219,27.57,False,False
+USTB,b: idle USDC,0.98,0.1,0.982,1.0,0.012862,yes,0.1,0.111576,49.45,False,False
+USTB,b: idle USDC,0.98,0.2,0.984,1.0,0.012862,yes,0.2,0.21029,93.2,False,False
+USTB,b: idle USDC,0.98,0.5,0.99,1.0,0.012862,yes,0.5,0.506431,224.44,False,False
+USTB,b: idle USDC,0.99,0.02,0.9902,1.0,0.012862,yes,0.02,0.032605,14.45,False,True
+USTB,b: idle USDC,0.99,0.05,0.9905,1.0,0.012862,yes,0.05,0.062219,27.57,False,False
+USTB,b: idle USDC,0.99,0.1,0.991,1.0,0.012862,yes,0.1,0.111576,49.45,False,False
+USTB,b: idle USDC,0.99,0.2,0.992,1.0,0.012862,yes,0.2,0.21029,93.2,False,False
+USTB,b: idle USDC,0.99,0.5,0.995,1.0,0.012862,yes,0.5,0.506431,224.44,False,False
+USTB,b: idle USDC,0.995,0.02,0.9951,1.0,0.012862,yes,0.02,0.032605,14.45,False,True
+USTB,b: idle USDC,0.995,0.05,0.99525,1.0,0.012862,yes,0.05,0.062219,27.57,False,False
+USTB,b: idle USDC,0.995,0.1,0.9955,1.0,0.012862,yes,0.1,0.111576,49.45,False,False
+USTB,b: idle USDC,0.995,0.2,0.996,1.0,0.012862,yes,0.2,0.21029,93.2,False,False
+USTB,b: idle USDC,0.995,0.5,0.9975,1.0,0.012862,yes,0.5,0.506431,224.44,False,False
+USTB,c: Aave v3 USDC,0.98,0.02,0.9804,1.0,0.012862,yes,0.02,0.032605,3.4,True,True
+USTB,c: Aave v3 USDC,0.98,0.02,0.9804,0.9995,0.012862,yes,0.020513,0.033111,3.45,True,True
+USTB,c: Aave v3 USDC,0.98,0.02,0.9804,0.999,0.012862,yes,0.021053,0.033644,3.51,True,True
+USTB,c: Aave v3 USDC,0.98,0.05,0.981,1.0,0.012862,yes,0.05,0.062219,6.49,True,True
+USTB,c: Aave v3 USDC,0.98,0.05,0.981,0.9995,0.012862,yes,0.051282,0.063485,6.62,True,True
+USTB,c: Aave v3 USDC,0.98,0.05,0.981,0.999,0.012862,yes,0.052632,0.064817,6.76,True,True
+USTB,c: Aave v3 USDC,0.98,0.1,0.982,1.0,0.012862,yes,0.1,0.111576,11.64,False,True
+USTB,c: Aave v3 USDC,0.98,0.1,0.982,0.9995,0.012862,yes,0.102564,0.114107,11.9,False,True
+USTB,c: Aave v3 USDC,0.98,0.1,0.982,0.999,0.012862,yes,0.105263,0.116772,12.18,False,True
+USTB,c: Aave v3 USDC,0.98,0.2,0.984,1.0,0.012862,yes,0.2,0.21029,21.94,False,True
+USTB,c: Aave v3 USDC,0.98,0.2,0.984,0.9995,0.012862,yes,0.205128,0.215352,22.47,False,True
+USTB,c: Aave v3 USDC,0.98,0.2,0.984,0.999,0.012862,yes,0.210526,0.220681,23.02,False,True
+USTB,c: Aave v3 USDC,0.98,0.5,0.99,1.0,0.012862,yes,0.5,0.506431,52.83,False,False
+USTB,c: Aave v3 USDC,0.98,0.5,0.99,0.9995,0.012862,yes,0.512821,0.519087,54.15,False,False
+USTB,c: Aave v3 USDC,0.98,0.5,0.99,0.999,0.012862,yes,0.526316,0.532409,55.54,False,False
+USTB,c: Aave v3 USDC,0.99,0.02,0.9902,1.0,0.012862,yes,0.02,0.032605,3.4,True,True
+USTB,c: Aave v3 USDC,0.99,0.02,0.9902,0.9995,0.012862,yes,0.021053,0.033644,3.51,True,True
+USTB,c: Aave v3 USDC,0.99,0.02,0.9902,0.999,0.012862,yes,0.022222,0.034799,3.63,True,True
+USTB,c: Aave v3 USDC,0.99,0.05,0.9905,1.0,0.012862,yes,0.05,0.062219,6.49,True,True
+USTB,c: Aave v3 USDC,0.99,0.05,0.9905,0.9995,0.012862,yes,0.052632,0.064817,6.76,True,True
+USTB,c: Aave v3 USDC,0.99,0.05,0.9905,0.999,0.012862,yes,0.055556,0.067703,7.06,True,True
+USTB,c: Aave v3 USDC,0.99,0.1,0.991,1.0,0.012862,yes,0.1,0.111576,11.64,False,True
+USTB,c: Aave v3 USDC,0.99,0.1,0.991,0.9995,0.012862,yes,0.105263,0.116772,12.18,False,True
+USTB,c: Aave v3 USDC,0.99,0.1,0.991,0.999,0.012862,yes,0.111111,0.122544,12.78,False,True
+USTB,c: Aave v3 USDC,0.99,0.2,0.992,1.0,0.012862,yes,0.2,0.21029,21.94,False,True
+USTB,c: Aave v3 USDC,0.99,0.2,0.992,0.9995,0.012862,yes,0.210526,0.220681,23.02,False,True
+USTB,c: Aave v3 USDC,0.99,0.2,0.992,0.999,0.012862,yes,0.222222,0.232226,24.23,False,True
+USTB,c: Aave v3 USDC,0.99,0.5,0.995,1.0,0.012862,yes,0.5,0.506431,52.83,False,False
+USTB,c: Aave v3 USDC,0.99,0.5,0.995,0.9995,0.012862,yes,0.526316,0.532409,55.54,False,False
+USTB,c: Aave v3 USDC,0.99,0.5,0.995,0.999,0.012862,yes,0.555556,0.561272,58.55,False,False
+USTB,c: Aave v3 USDC,0.995,0.02,0.9951,1.0,0.012862,yes,0.02,0.032605,3.4,True,True
+USTB,c: Aave v3 USDC,0.995,0.02,0.9951,0.9995,0.012862,yes,0.022222,0.034799,3.63,True,True
+USTB,c: Aave v3 USDC,0.995,0.02,0.9951,0.999,0.012862,yes,0.025,0.037541,3.92,True,True
+USTB,c: Aave v3 USDC,0.995,0.05,0.99525,1.0,0.012862,yes,0.05,0.062219,6.49,True,True
+USTB,c: Aave v3 USDC,0.995,0.05,0.99525,0.9995,0.012862,yes,0.055556,0.067703,7.06,True,True
+USTB,c: Aave v3 USDC,0.995,0.05,0.99525,0.999,0.012862,yes,0.0625,0.074559,7.78,True,True
+USTB,c: Aave v3 USDC,0.995,0.1,0.9955,1.0,0.012862,yes,0.1,0.111576,11.64,False,True
+USTB,c: Aave v3 USDC,0.995,0.1,0.9955,0.9995,0.012862,yes,0.111111,0.122544,12.78,False,True
+USTB,c: Aave v3 USDC,0.995,0.1,0.9955,0.999,0.012862,yes,0.125,0.136255,14.21,False,True
+USTB,c: Aave v3 USDC,0.995,0.2,0.996,1.0,0.012862,yes,0.2,0.21029,21.94,False,True
+USTB,c: Aave v3 USDC,0.995,0.2,0.996,0.9995,0.012862,yes,0.222222,0.232226,24.23,False,True
+USTB,c: Aave v3 USDC,0.995,0.2,0.996,0.999,0.012862,yes,0.25,0.259647,27.09,False,False
+USTB,c: Aave v3 USDC,0.995,0.5,0.9975,1.0,0.012862,yes,0.5,0.506431,52.83,False,False
+USTB,c: Aave v3 USDC,0.995,0.5,0.9975,0.9995,0.012862,yes,0.555556,0.561272,58.55,False,False
+USTB,c: Aave v3 USDC,0.995,0.5,0.9975,0.999,0.012862,yes,0.625,0.629823,65.71,False,False
