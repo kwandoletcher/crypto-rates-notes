@@ -17,5 +17,6 @@ Each folder is one dated snapshot at a stated close. It holds the note (`README.
 | 2026-12-11 | [BMNRC pro-forma replay, Sep 4 to Dec 11: carry vs the bill and the 25% liquidation gate at 1.5x, 2x and 3x, rules committed first](2026-12-11-bmnrc-replay/) |
 | 2026-12-11 | [Treasury NAVCoin instant-redemption sleeve vs OUSG, USTB, USYC and BUIDL: what the white paper's 10-25 bp spread band covers](2026-12-11-navcoin-sleeve-carry/) |
 | 2026-12-11 | [The free option in Post Fiat's NAVCoin reserve-redemption facility: price age, reservation windows and Hi/Ho haircuts for BTC, ETH, XRP and USDT](2026-12-11-navcoin-facility-option/) |
+| 2026-12-11 | [A666's Aave v3 Arbitrum leg: USDC financing cost vs the bill, ETH liquidation distance over 127 closes, and a $1M/$10M/$50M size curve](2026-12-11-a666-aave-leg/) |
 
 Built with AI assistance and checked by hand. Not trade recommendations.

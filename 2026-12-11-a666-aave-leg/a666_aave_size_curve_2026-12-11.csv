@@ -1,0 +1,4 @@
+debt_usd,utilization_after_pct,borrow_apy_pct,spread_over_bill_bp,yearly_cost_usd,within_available_liquidity,within_borrow_cap
+1000000,87.06,4.3502,-8.2,43502,True,True
+10000000,93.23,6.2195,178.8,621949,True,True
+50000000,120.65,,,,False,False
