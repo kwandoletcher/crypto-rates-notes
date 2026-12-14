@@ -1,0 +1,22 @@
+Clean-clone rerun of 2026-12-11-pendle-spreads (fresh clone with LF checkout, core.autocrlf=false, run in Git Bash; nothing reused)
+$ git log -1 --format='%H %cI'
+ba285d85bc1a33587c44297b2d4e950abf112256 2026-12-14T06:26:49Z
+$ sha256sum -c SHA256SUMS.txt
+pendle_spreads.py: OK
+test_pendle_spreads.py: OK
+pendle_spreads_2026-12-11.csv: OK
+reads_pendle_spreads.json: OK
+reads_pendle_spreads_bulk.json: OK
+exit code 0
+$ python -W error::ResourceWarning -m unittest test_pendle_spreads -v > tests.txt 2>&1
+exit code 0
+$ diff <(grep -v '^Ran ' tests.txt) <(grep -v '^Ran ' test_output.txt)   (timing line excluded)
+same 8 tests, same results
+Ran 8 tests in 0.110s
+OK
+$ python pendle_spreads.py > o.txt   (replay, no network; rewrites the CSV and report in place)
+exit code 0
+run output identical
+34 PASS, 0 FAIL
+$ git status --porcelain
+(no lines above: the CSV and report rewritten by the replay are byte-identical to the commit)
