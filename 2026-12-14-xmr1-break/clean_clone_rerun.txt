@@ -1,0 +1,16 @@
+Clean-clone rerun of 2026-12-14-xmr1-break (fresh clone with LF checkout, core.autocrlf=false, run in Git Bash; nothing reused)
+$ git log -1 --format='%H %cI'
+9ef036150e450a0b105cea8853db267cfb59be14 2026-12-14T05:07:31Z
+$ python -W error::ResourceWarning -m unittest test_xmr1_break -v > tests.txt 2>&1
+exit code 0
+$ diff <(grep -v '^Ran ' tests.txt) <(grep -v '^Ran ' test_output.txt)   (timing line excluded)
+same 12 tests, same results
+Ran 12 tests in 0.019s
+OK
+$ python xmr1_break.py --report r.md > o.txt   (replay, no network)
+exit code 0
+report identical
+run output identical
+9 PASS, 0 FAIL
+$ git status --porcelain
+(no lines above: the clone is unchanged)

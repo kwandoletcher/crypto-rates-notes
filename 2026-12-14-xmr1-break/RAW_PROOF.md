@@ -59,4 +59,4 @@ curl -s https://api.hyperliquid.xyz/info -H 'content-type: application/json' --d
 - Alternatively, B_max = (V_liq − ρ_min V_NAV) / ((1 − ρ_min) L). On the paper's example that is **$667,778**, 6.68% of NAV.
 - L comes from this one event.
 
-**6. Runs.** "9 PASS, 0 FAIL" from the offline replay; "Ran 12 tests", "OK".
+**6. Runs.** "9 PASS, 0 FAIL" from the offline replay; "Ran 12 tests", "OK". `clean_clone_rerun.txt` records a fresh LF clone of 9ef0361 running both with exit code 0, printing "same 12 tests, same results", `report identical` and `run output identical`, and leaving the clone unchanged.
