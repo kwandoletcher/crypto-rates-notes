@@ -36,6 +36,8 @@ curl -s -X POST https://arbitrum-one.public.blastapi.io -H 'Content-Type: applic
 - Threshold boundaries and input validation.
 - The epoch-8 reconciliation above.
 
+**Clean-clone rerun** (`clean_clone_rerun.txt`, Git Bash): a fresh LF clone of 8113758 ran the tests with exit code 0 ("Ran 26 tests", "OK", same results as `test_output.txt`). It then replayed both profiles with exit code 0, printing `report identical` and `run output identical` for each, and left the clone unchanged.
+
 **4. Sample reports.** `python navcoin_reserve_check.py --profile profiles/a666_example.json --archive reads_epoch-8.json` writes `sample_report_epoch-8_example.md`. Every metric has a threshold except the in-kind cap and the issue-side option, which are reported only:
 - HF 2.3604 PASS;
 - ETH drop to liquidation 57.63% PASS;

@@ -1,0 +1,19 @@
+Clean-clone rerun of 2026-12-14-navcoin-reserve-checker (fresh clone with LF checkout, core.autocrlf=false, run in Git Bash; nothing reused)
+$ git log -1 --format='%H %cI %s'
+8113758dfb0dabbe13e44ce8db601cc429fb46e4 2026-12-14T02:17:30Z NAVCoin reserve checker: rerunnable epoch check (leverage leg, white paper composition gate, facility timing option) with 26 unit tests, an A666 epoch-8 reconciliation to the unit, and example and stress sample reports
+$ python -W error::ResourceWarning -m unittest test_navcoin_reserve_check -v > tests.txt 2>&1
+exit code 0
+$ diff <(grep -v '^Ran ' tests.txt) <(grep -v '^Ran ' test_output.txt)   (timing line excluded)
+same 26 tests, same results
+Ran 26 tests in 0.005s
+OK
+$ python navcoin_reserve_check.py --profile profiles/a666_example.json --archive reads_epoch-8.json --report r_example.md > o_example.txt
+exit code 0
+report identical (example)
+run output identical (example)
+$ python navcoin_reserve_check.py --profile profiles/a666_stress.json --archive reads_epoch-8.json --report r_stress.md > o_stress.txt
+exit code 0
+report identical (stress)
+run output identical (stress)
+$ git status --porcelain
+(no lines above: the clone is unchanged)

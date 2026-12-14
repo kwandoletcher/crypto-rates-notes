@@ -90,6 +90,10 @@ There are 26 unit tests, all passing, run with warnings as errors. Reference vec
 - **Input validation:** a malformed leg file, rho_min ≤ h_core, a sleeve larger than cash, and a redeem multiplier above 10000.
 - **The epoch-8 reconciliation** from `reads_epoch-8.json`. The independent proof is the curl in RAW_PROOF.
 
+## Rerun
+
+`clean_clone_rerun.txt` records a fresh LF clone of 8113758 running the tests and both replays. All 26 tests pass, and both sample reports and run outputs reproduce byte for byte.
+
 ## Archive and provenance
 
 - **`reads_epoch-8.json`:**
