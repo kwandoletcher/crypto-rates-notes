@@ -1,0 +1,27 @@
+Clean-clone rerun of 2026-12-11-bridged-haircut (fresh clone with LF checkout, core.autocrlf=false, run in Git Bash; nothing reused)
+$ git log -1 --format='%H %cI'
+fcbbf28a616bfb59b4d14eff885e025edf9a0a0b 2026-12-14T06:23:21Z
+$ git log --format='%h %cI %s' -- RULES.md | cut -c1-90   (the rules file's only commit)
+c3825e7 2026-12-14T06:02:33Z Bridged-token peg haircut screen: rules fixed before any toke
+$ sha256sum -c SHA256SUMS.txt
+bridged_haircut.py: OK
+test_bridged_haircut.py: OK
+bridged_haircut_2026-12-11.csv: OK
+xmr1_outbound_prebreak.txt: OK
+reads_bridged.json: OK
+reads_bridged_bulk.json: OK
+reads_bridged_ledgers.json.gz: OK
+RULES.md: OK
+exit code 0
+$ python -W error::ResourceWarning -m unittest test_bridged_haircut -v > tests.txt 2>&1
+exit code 0
+$ diff <(grep -v '^Ran ' tests.txt) <(grep -v '^Ran ' test_output.txt)   (timing line excluded)
+same 8 tests, same results
+Ran 8 tests in 0.620s
+OK
+$ python bridged_haircut.py > o.txt   (replay, no network; rewrites the CSV, report and transfer list in place)
+exit code 0
+run output identical
+35 PASS, 0 FAIL
+$ git status --porcelain
+(no lines above: the CSV, report and transfer list rewritten by the replay are byte-identical to the commit)
