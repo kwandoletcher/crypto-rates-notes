@@ -1,0 +1,16 @@
+test_bill_simple_yield_and_interpolation (test_deribit_carry.Formulas.test_bill_simple_yield_and_interpolation) ... ok
+test_close_is_4pm_new_york (test_deribit_carry.Formulas.test_close_is_4pm_new_york) ... ok
+test_inverse_short_sized_at_q_times_f_locks_the_basis (test_deribit_carry.Formulas.test_inverse_short_sized_at_q_times_f_locks_the_basis) ... ok
+test_leverage_matches_deribit_worked_example (test_deribit_carry.Formulas.test_leverage_matches_deribit_worked_example) ... ok
+test_liquidation_rally_matches_brute_force (test_deribit_carry.Formulas.test_liquidation_rally_matches_brute_force) ... ok
+test_selectors (test_deribit_carry.Formulas.test_selectors) ... ok
+test_small_short_gets_start_leverage (test_deribit_carry.Formulas.test_small_short_gets_start_leverage) ... ok
+test_all_checks_pass (test_deribit_carry.Replay.test_all_checks_pass) ... ok
+test_csv_rebuilds_byte_for_byte (test_deribit_carry.Replay.test_csv_rebuilds_byte_for_byte) ... ok
+test_headline_rows (test_deribit_carry.Replay.test_headline_rows) ... ok
+test_liquidation_rallies (test_deribit_carry.Replay.test_liquidation_rallies) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.010s
+
+OK

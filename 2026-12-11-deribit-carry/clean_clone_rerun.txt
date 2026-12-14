@@ -1,0 +1,19 @@
+Clean-clone rerun of 2026-12-11-deribit-carry (fresh clone with LF checkout, core.autocrlf=false, run in Git Bash; nothing reused)
+$ git log -1 --format='%H %cI'
+2524fcc462ef52cf1130aa751bdbd98444d73ca4 2026-12-14T05:51:52Z
+$ python -W error::ResourceWarning -m unittest test_deribit_carry -v > tests.txt 2>&1
+exit code 0
+$ diff <(grep -v '^Ran ' tests.txt) <(grep -v '^Ran ' test_output.txt)   (timing line excluded)
+same 11 tests, same results
+Ran 11 tests in 0.011s
+OK
+$ python deribit_carry.py > o.txt   (replay of the Dec 11 close, no network; rewrites the CSV and report in place)
+exit code 0
+run output identical
+76 PASS, 0 FAIL
+$ python deribit_carry.py --date 2026-12-10 --archive reads_2026-12-10.json > o10.txt   (second close; its one FAIL is the fee page edited after that close)
+exit code 1
+run output identical
+83 PASS, 1 FAIL
+$ git status --porcelain
+(no lines above: the CSVs and reports rewritten by both runs are byte-identical to the commit)
