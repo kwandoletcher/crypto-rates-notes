@@ -1,0 +1,16 @@
+Clean-clone rerun of 2026-12-14-a666-counterparty-split (fresh clone with LF checkout, core.autocrlf=false, run in Git Bash; nothing reused)
+$ git log -1 --format='%H %cI'
+bfeda8d1c65ac60681b094ff9bbaa904d9227957 2026-12-14T02:51:12Z
+$ python -W error::ResourceWarning -m unittest test_a666_exposure_split -v > tests.txt 2>&1
+exit code 0
+$ diff <(grep -v '^Ran ' tests.txt) <(grep -v '^Ran ' test_output.txt)   (timing line excluded)
+same 16 tests, same results
+Ran 16 tests in 0.096s
+OK
+$ python a666_exposure_split.py --report r.md > o.txt   (replay, no network)
+exit code 0
+report identical
+run output identical
+96 PASS, 0 FAIL
+$ git status --porcelain
+(no lines above: the clone is unchanged)
