@@ -50,4 +50,4 @@ curl -s https://api.hyperliquid.xyz/info -H 'content-type: application/json' --d
 curl -s "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_bill_rates&field_tdr_date_value=2026&page&_format=csv" | python3 -c "import csv,sys,calendar,time;R=sorted((calendar.timegm(time.strptime(r['Date'],'%m/%d/%Y'))+75600,float(r['13 WEEKS COUPON EQUIVALENT'])) for r in csv.DictReader(sys.stdin));s,e=1783110900,1785702900;u=[[x for x in R if x[0]<=s][-1]]+[x for x in R if s<x[0]<e];t=[s]+[x[0] for x in u[1:]]+[e];a=sum(u[i][1]*(t[i+1]-t[i]) for i in range(len(u)))/(e-s);print(round(a,4),round(28396.94289118*a/100*(e-s)/31536000,2))"
 ```
 
-**6. Runs.** The offline replay prints "31 PASS, 0 FAIL", and the tests give "Ran 13 tests", "OK".
+**6. Runs.** The offline replay prints "31 PASS, 0 FAIL", and the tests give "Ran 13 tests", "OK". `clean_clone_rerun.txt` records a fresh LF clone of 6f01546 running both with exit code 0, printing "same 13 tests, same results", `report identical`, `run output identical` and "31 PASS, 0 FAIL", and leaving the clone unchanged.

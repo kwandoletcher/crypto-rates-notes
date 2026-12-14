@@ -1,0 +1,16 @@
+Clean-clone rerun of 2026-12-14-a666-hedge-carry (fresh clone with LF checkout, core.autocrlf=false, run in Git Bash; nothing reused)
+$ git log -1 --format='%H %cI'
+6f0154634ca9c9fb55edab8ab4605869cdc4a20f 2026-12-14T04:47:09Z
+$ python -W error::ResourceWarning -m unittest test_a666_hedge_carry -v > tests.txt 2>&1
+exit code 0
+$ diff <(grep -v '^Ran ' tests.txt) <(grep -v '^Ran ' test_output.txt)   (timing line excluded)
+same 13 tests, same results
+Ran 13 tests in 0.041s
+OK
+$ python a666_hedge_carry.py --report r.md > o.txt   (replay, no network)
+exit code 0
+report identical
+run output identical
+31 PASS, 0 FAIL
+$ git status --porcelain
+(no lines above: the clone is unchanged)
