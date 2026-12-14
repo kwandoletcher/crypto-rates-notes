@@ -1,0 +1,21 @@
+test_base58_stake_program (test_a666_exposure_split.Codecs.test_base58_stake_program) ... ok
+test_chainlink_answer (test_a666_exposure_split.Codecs.test_chainlink_answer) ... ok
+test_hypercore_snapshot_topic (test_a666_exposure_split.Codecs.test_hypercore_snapshot_topic) ... ok
+test_keccak_known (test_a666_exposure_split.Codecs.test_keccak_known) ... ok
+test_evm_spot_floors_per_position (test_a666_exposure_split.FloorRules.test_evm_spot_floors_per_position) ... ok
+test_near_value (test_a666_exposure_split.FloorRules.test_near_value) ... ok
+test_solana_floors_the_aggregate (test_a666_exposure_split.FloorRules.test_solana_floors_the_aggregate) ... ok
+test_all_checks_pass (test_a666_exposure_split.FullReplay.test_all_checks_pass) ... ok
+test_epoch8_shares (test_a666_exposure_split.FullReplay.test_epoch8_shares) ... ok
+test_hyperliquid_split_and_hedges (test_a666_exposure_split.FullReplay.test_hyperliquid_split_and_hedges) ... ok
+test_decode_and_values (test_a666_exposure_split.HyperliquidRules.test_decode_and_values) ... ok
+test_public_log_reproduces_published_gross (test_a666_exposure_split.HyperliquidRules.test_public_log_reproduces_published_gross) ... ok
+test_rejects_withdrawable_above_value (test_a666_exposure_split.HyperliquidRules.test_rejects_withdrawable_above_value) ... ok
+test_layout (test_a666_exposure_split.SolanaPayload.test_layout) ... ok
+test_rejects_bad_magic (test_a666_exposure_split.SolanaPayload.test_rejects_bad_magic) ... ok
+test_stake_accounts_deactivated (test_a666_exposure_split.SolanaPayload.test_stake_accounts_deactivated) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.101s
+
+OK
