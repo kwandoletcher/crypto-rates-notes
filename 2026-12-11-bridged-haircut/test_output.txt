@@ -1,0 +1,13 @@
+test_all_checks_pass (test_bridged_haircut.Replay.test_all_checks_pass) ... ok
+test_csv_rebuilds_byte_for_byte (test_bridged_haircut.Replay.test_csv_rebuilds_byte_for_byte) ... ok
+test_every_token_and_the_control (test_bridged_haircut.Replay.test_every_token_and_the_control) ... ok
+test_tiers_follow_the_rules (test_bridged_haircut.Replay.test_tiers_follow_the_rules) ... ok
+test_longest_run_needs_consecutive_clock_hours (test_bridged_haircut.Rules.test_longest_run_needs_consecutive_clock_hours) ... ok
+test_quantile_interpolates (test_bridged_haircut.Rules.test_quantile_interpolates) ... ok
+test_round_up_to_half_percent (test_bridged_haircut.Rules.test_round_up_to_half_percent) ... ok
+test_tier_order_and_haircuts (test_bridged_haircut.Rules.test_tier_order_and_haircuts) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.611s
+
+OK
