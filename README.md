@@ -24,5 +24,6 @@ Each folder is one dated snapshot at a stated close. It holds the note (`README.
 | 2026-12-14 | [XMR1, the bridged Monero token on Hyperliquid spot: a 0.86-2.90% peg-based haircut against the 99.83% price loss of the Nov 20 break, A666's exposure path, and a jump-risk term for NAVCoin profiles](2026-12-14-xmr1-break/) |
 | 2026-12-11 | [Deribit BTC and ETH futures carry against Treasury bills by tenor: after fees no tenor beats the bill (best BTC-24SEP27 at -145 bp), with liquidation rallies for a $1M coin-margined short](2026-12-11-deribit-carry/) |
 | 2026-12-11 | [Hyperliquid bridged-token peg haircut screen: rules fixed first (c3825e7); UBTC, UETH, USOL Tier A at 1.0%, XMR2 Tier B at 10.5%, and the pre-break XMR1 control not flagged (Tier B, 6.0%)](2026-12-11-bridged-haircut/) |
+| 2026-12-11 | [Pendle dollar-stablecoin PT spreads over bills by issuer: sUSDe +13 bp but under the bill after a $250K buy; sUSDfr +1702 bp, +532 bp above realized yield; reUSDe cannot fill $250K](2026-12-11-pendle-spreads/) |
 
 Built with AI assistance and checked by hand. Not trade recommendations.

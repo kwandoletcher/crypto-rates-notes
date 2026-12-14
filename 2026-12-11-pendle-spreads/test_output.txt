@@ -1,0 +1,13 @@
+test_bills_and_interpolation (test_pendle_spreads.Formulas.test_bills_and_interpolation) ... ok
+test_close_is_4pm_new_york (test_pendle_spreads.Formulas.test_close_is_4pm_new_york) ... ok
+test_loss_probability (test_pendle_spreads.Formulas.test_loss_probability) ... ok
+test_pt_price_and_fixed_yield (test_pendle_spreads.Formulas.test_pt_price_and_fixed_yield) ... ok
+test_selectors_and_decoding (test_pendle_spreads.Formulas.test_selectors_and_decoding) ... ok
+test_all_checks_pass (test_pendle_spreads.Replay.test_all_checks_pass) ... ok
+test_csv_rebuilds_byte_for_byte (test_pendle_spreads.Replay.test_csv_rebuilds_byte_for_byte) ... ok
+test_screen_and_rows (test_pendle_spreads.Replay.test_screen_and_rows) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.107s
+
+OK
