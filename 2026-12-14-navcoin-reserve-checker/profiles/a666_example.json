@@ -1,0 +1,29 @@
+{
+ "name": "A666 epoch 8 (Aave leg), with the white paper's worked composition example",
+ "notes": "Post Fiat publishes no rho_min, haircut or facility spreads for A666, so these are example settings, not A666 parameters. Composition is the white paper's worked NAV-epoch example (sec. 1.5): E $7,000,000 at h 0.80, C $3,200,000 of which $700,000 is the on-chain pfUSDC instant-redemption sleeve, L $200,000, rho_min 0.85. Facility multipliers follow the reserve-redemption spec's pfBTC example (issue 1.005, redeem 0.9995). Thresholds are illustrative and configurable.",
+ "leverage": {
+  "min_health_factor": 1.5,
+  "min_eth_drop_to_liquidation": 0.4,
+  "max_borrow_spread_bp": 100
+ },
+ "composition": {
+  "noncash_usd": 7000000,
+  "cash_usd": 3200000,
+  "sleeve_usd": 700000,
+  "liabilities_usd": 200000,
+  "h_core": 0.8,
+  "rho_min": 0.85,
+  "min_r_max_share": 0.05,
+  "sleeve_yield": "aave_supply",
+  "max_sleeve_drag_bp": 25
+ },
+ "facility": {
+  "settlement_product": "ETH-USD",
+  "issue_multiplier_bps": 10050,
+  "redeem_multiplier_bps": 9995,
+  "price_age_minutes": 5,
+  "reservation_window_minutes": 0,
+  "lookback_days": 90,
+  "max_option_bp": null
+ }
+}

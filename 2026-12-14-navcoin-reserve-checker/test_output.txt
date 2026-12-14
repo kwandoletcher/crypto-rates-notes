@@ -1,0 +1,31 @@
+test_archived_reads_match_published (test_navcoin_reserve_check.Epoch8Reconciliation.test_archived_reads_match_published) ... ok
+test_leg_missing_owner (test_navcoin_reserve_check.InputValidation.test_leg_missing_owner) ... ok
+test_profile_bad_floor (test_navcoin_reserve_check.InputValidation.test_profile_bad_floor) ... ok
+test_profile_bad_multiplier (test_navcoin_reserve_check.InputValidation.test_profile_bad_multiplier) ... ok
+test_profile_sleeve_above_cash (test_navcoin_reserve_check.InputValidation.test_profile_sleeve_above_cash) ... ok
+test_empty_input (test_navcoin_reserve_check.Keccak.test_empty_input) ... ok
+test_known_selectors (test_navcoin_reserve_check.Keccak.test_known_selectors) ... ok
+test_aave_rate_above_kink (test_navcoin_reserve_check.LeverageFormulas.test_aave_rate_above_kink) ... ok
+test_aave_rate_model_dec11 (test_navcoin_reserve_check.LeverageFormulas.test_aave_rate_model_dec11) ... ok
+test_aave_rate_rejects_bad_utilization (test_navcoin_reserve_check.LeverageFormulas.test_aave_rate_rejects_bad_utilization) ... ok
+test_apy_and_bill (test_navcoin_reserve_check.LeverageFormulas.test_apy_and_bill) ... ok
+test_health_factor_dec8_row (test_navcoin_reserve_check.LeverageFormulas.test_health_factor_dec8_row) ... ok
+test_liquidation (test_navcoin_reserve_check.LeverageFormulas.test_liquidation) ... ok
+test_boundaries (test_navcoin_reserve_check.Thresholds.test_boundaries) ... ok
+test_unknown_kind (test_navcoin_reserve_check.Thresholds.test_unknown_kind) ... ok
+test_flat_path_has_no_value (test_navcoin_reserve_check.TimingOption.test_flat_path_has_no_value) ... ok
+test_hand_vector (test_navcoin_reserve_check.TimingOption.test_hand_vector) ... ok
+test_redeem_breaks_even_at_the_spread (test_navcoin_reserve_check.TimingOption.test_redeem_breaks_even_at_the_spread) ... ok
+test_too_short (test_navcoin_reserve_check.TimingOption.test_too_short) ... ok
+test_window_upper_at_least_floor (test_navcoin_reserve_check.TimingOption.test_window_upper_at_least_floor) ... ok
+test_draining_full_sleeve_breaches (test_navcoin_reserve_check.WhitePaperGate.test_draining_full_sleeve_breaches) ... ok
+test_in_kind_cap (test_navcoin_reserve_check.WhitePaperGate.test_in_kind_cap) ... ok
+test_instant_cash_cap (test_navcoin_reserve_check.WhitePaperGate.test_instant_cash_cap) ... ok
+test_nav_and_liquidity (test_navcoin_reserve_check.WhitePaperGate.test_nav_and_liquidity) ... ok
+test_rejects_bad_ordering (test_navcoin_reserve_check.WhitePaperGate.test_rejects_bad_ordering) ... ok
+test_sleeve_covers_r_max (test_navcoin_reserve_check.WhitePaperGate.test_sleeve_covers_r_max) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.005s
+
+OK
