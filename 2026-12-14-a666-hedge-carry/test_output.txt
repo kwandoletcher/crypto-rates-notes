@@ -1,0 +1,18 @@
+test_interest_and_annualizing (test_a666_hedge_carry.Arithmetic.test_interest_and_annualizing) ... ok
+test_keccak_topic (test_a666_hedge_carry.Arithmetic.test_keccak_topic) ... ok
+test_short_pays_negative_funding (test_a666_hedge_carry.Arithmetic.test_short_pays_negative_funding) ... ok
+test_short_receives_positive_funding (test_a666_hedge_carry.Arithmetic.test_short_receives_positive_funding) ... ok
+test_step_segments (test_a666_hedge_carry.Arithmetic.test_step_segments) ... ok
+test_all_checks_pass (test_a666_hedge_carry.Replay.test_all_checks_pass) ... ok
+test_book_constant_from_jun13 (test_a666_hedge_carry.Replay.test_book_constant_from_jun13) ... ok
+test_epoch8_sizes (test_a666_hedge_carry.Replay.test_epoch8_sizes) ... ok
+test_nav_and_bill (test_a666_hedge_carry.Replay.test_nav_and_bill) ... ok
+test_near_rewards_after_the_main_deposit (test_a666_hedge_carry.Replay.test_near_rewards_after_the_main_deposit) ... ok
+test_replay_matches_the_account_ledger (test_a666_hedge_carry.Replay.test_replay_matches_the_account_ledger) ... ok
+test_rows_reconcile (test_a666_hedge_carry.Replay.test_rows_reconcile) ... ok
+test_windows_end_at_epoch8 (test_a666_hedge_carry.Replay.test_windows_end_at_epoch8) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.039s
+
+OK
