@@ -1,11 +1,21 @@
 Clean-clone rerun of 2026-12-11-deribit-carry (fresh clone with LF checkout, core.autocrlf=false, run in Git Bash; nothing reused)
 $ git log -1 --format='%H %cI'
-2524fcc462ef52cf1130aa751bdbd98444d73ca4 2026-12-14T05:51:52Z
+2342e3e82c302ea200785b98fb906500741bf739 2026-12-14T05:55:52Z
+$ sha256sum -c SHA256SUMS.txt
+deribit_carry.py: OK
+test_deribit_carry.py: OK
+deribit_carry_2026-12-11.csv: OK
+deribit_carry_2026-12-10.csv: OK
+reads_deribit_carry.json: OK
+reads_deribit_carry_bulk.json: OK
+reads_2026-12-10.json: OK
+reads_2026-12-10_bulk.json: OK
+exit code 0
 $ python -W error::ResourceWarning -m unittest test_deribit_carry -v > tests.txt 2>&1
 exit code 0
 $ diff <(grep -v '^Ran ' tests.txt) <(grep -v '^Ran ' test_output.txt)   (timing line excluded)
 same 11 tests, same results
-Ran 11 tests in 0.011s
+Ran 11 tests in 0.010s
 OK
 $ python deribit_carry.py > o.txt   (replay of the Dec 11 close, no network; rewrites the CSV and report in place)
 exit code 0
