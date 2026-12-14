@@ -21,5 +21,6 @@ Each folder is one dated snapshot at a stated close. It holds the note (`README.
 | 2026-12-14 | [NAVCoin reserve checker: a rerunnable epoch check of leverage, the white paper's composition gate and the facility timing option, reconciled to A666 epoch 8](2026-12-14-navcoin-reserve-checker/) |
 | 2026-12-14 | [A666 NAVCoin counterparty-exposure split, epochs 7 and 8: 99.80% of the proven reserve reproduced from keyless public reads, 62.80% in one Hyperliquid account](2026-12-14-a666-counterparty-split/) |
 | 2026-12-14 | [A666 hedge-book carry at epoch-8 sizes: Hyperliquid funding on five shorts, NEAR staking and Aave vs the bill, 1,170 bp of NAV a year over 30 days, matched to the account's own funding ledger](2026-12-14-a666-hedge-carry/) |
+| 2026-12-14 | [XMR1, the bridged Monero token on Hyperliquid spot: a 0.86-2.90% peg-based haircut against the 99.83% price loss of the Nov 20 break, A666's exposure path, and a jump-risk term for NAVCoin profiles](2026-12-14-xmr1-break/) |
 
 Built with AI assistance and checked by hand. Not trade recommendations.
