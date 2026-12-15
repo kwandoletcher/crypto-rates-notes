@@ -1,0 +1,15 @@
+Clean-clone rerun of 2026-12-15-bmnrc-reset-bands (fresh clone from github.com/kwandoletcher/crypto-rates-notes with LF checkout, core.autocrlf=false, sparse checkout of this folder and ../2026-12-11-bmnrc-replay, run in Git Bash; nothing reused). Each $ line below is the exact command that ran.
+$ git log -1 --format='%H %cI'
+64d5048b3ffb5253d2b3ae17547eb40a5531a240 2026-12-15T07:07:55Z
+$ python build_reset_bands.py > o.txt; echo "exit code $?"
+exit code 0
+$ tr -d '\r' < o.txt | cmp - run_output_2026-12-14.txt && echo 'run output identical to run_output_2026-12-14.txt (after removing the CR that Windows Python writes to a redirected stdout)'
+run output identical to run_output_2026-12-14.txt (after removing the CR that Windows Python writes to a redirected stdout)
+$ tr -d '\r' < o.txt | tail -1
+10 PASS, 0 FAIL
+$ sha256sum -c SHA256SUMS | grep -vc ': OK$'
+0
+$ wc -l < SHA256SUMS
+9
+$ rm o.txt && git status --porcelain
+(no lines above: the three CSVs rewritten by the rebuild are byte-identical to the commit)
