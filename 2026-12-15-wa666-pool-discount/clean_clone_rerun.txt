@@ -1,0 +1,26 @@
+Fresh public clone of crypto-rates-notes, rebuilt offline. Git Bash on Windows; started 2026-12-15T20:31:54Z.
+Windows writes CRLF when a program prints into a pipe, so the build's stdout passes through tr -d '\r' before it is compared.
+
+$ python --version
+Python 3.13.14
+$ git -c core.autocrlf=false clone -q https://github.com/kwandoletcher/crypto-rates-notes rerun
+$ cd rerun/2026-12-15-wa666-pool-discount
+$ git log -1 --format='%H %an <%ae> %cI'
+042f98a27a1c0e2fd8b94a51feae7943f60b7a16 kwandoletcher <24406456+kwandoletcher@users.noreply.github.com> 2026-12-15T20:30:12Z
+$ python -I trace_pool.py | tr -d '\r' > ../../rerun_stdout.txt; tail -n 1 ../../rerun_stdout.txt
+94 PASS, 0 FAIL
+$ cmp ../../rerun_stdout.txt run_output_2026-12-14.txt && echo 'stdout identical to the committed run_output_2026-12-14.txt'
+stdout identical to the committed run_output_2026-12-14.txt
+$ sha256sum -c SHA256SUMS | grep -c ': OK$'
+17
+$ sha256sum -c --quiet SHA256SUMS && echo 'all 17 sums OK'
+all 17 sums OK
+$ git status --porcelain | wc -l
+0
+
+Then, from PowerShell (node reads run from PowerShell on this machine), the getSlot0 replay from RAW_PROOF section 1 at 2026-12-15T20:32:10Z:
+
+PS> Get-Content getslot0.json
+{"jsonrpc":"2.0","id":1,"method":"eth_call","params":[{"to":"0x7ffe42c4a5deea5b0fec41c94c136cf115597227","data":"0xc815641cc5f1e4b5bb07c0718eddcc3d102dc751b8953ec25bb05cdc14d95419d4d16e98"},"0x1965b9c"]}
+PS> curl.exe -s https://gateway.tenderly.co/public/mainnet -H "content-type: application/json" --data-binary "@getslot0.json"
+{"id":1,"jsonrpc":"2.0","result":"0x00000000000000000000000000000000000000013b3af462418ff68159e75adb0000000000000000000000000000000000000000000000000000000000001042000000000000000000000000000000000000000000000000000000000007d07d00000000000000000000000000000000000000000000000000000000000001f4"}
