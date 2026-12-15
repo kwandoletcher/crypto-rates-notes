@@ -1,0 +1,6 @@
+{
+ "http_status": 200,
+ "pulled_utc": "2026-12-14T23:19:00Z",
+ "server_date": "Mon, 14 Dec 2026 23:19:02 GMT",
+ "url": "https://api.nasdaq.com/api/quote/CRCL/option-chain?assetclass=stocks&callput=callput&money=all&type=all&limit=5000&fromdate=2027-01-08&todate=2027-03-20"
+}

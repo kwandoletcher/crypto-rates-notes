@@ -1,0 +1,6 @@
+ticker,spot,spot_level,borrow30_low,borrow30_high,borrow30_how,flag_call_early_exercise,stock_carry_30d_at_low,stock_carry_30d_at_high,funding_hours,funding_mean_hourly,funding_annualized,floor_hours,perp_carry_30d_realized,perp_carry_30d_forward,perp_margin_forgone_sofr,oi_notional_2324utc,capacity_share,capacity_thin,perp_gap_to_spot
+BMNR,11.31,1,-0.246105,0.104502,"Jan 8 and Jan 15 bands, interpolated to 30 days",True,23466.26,-5184.52,720,2.4592055277777775e-05,0.215426,112,17706.28,4500.0,1720.83,2212228.58,0.452033,True,0.006808
+MSTR,59.05,1,-0.132752,0.037368,"Jan 8 and Jan 15 bands, interpolated to 30 days",False,14293.45,365.59,720,4.419749305555556e-06,0.038717,305,3182.22,4500.0,1720.83,20638822.5,0.048452,True,0.000373
+COIN,94.69,1,-0.116633,0.034794,"Jan 8 and Jan 15 bands, interpolated to 30 days",False,12982.16,577.78,720,9.505568888888889e-06,0.083269,312,6844.01,6661.8,1720.83,7054820.47,0.141747,True,0.000232
+HOOD,66.95,1,-0.177838,0.048586,"Jan 8 and Jan 15 bands, interpolated to 30 days",True,17952.21,-559.67,720,6.318129722222222e-06,0.055347,401,4549.05,4500.0,1720.83,6994141.75,0.142977,True,0.000105
+CRCL,43.35,1,-0.231307,0.047754,"Jan 8 and Jan 15 bands, interpolated to 30 days",True,22273.62,-491.05,720,7.094371388888889e-06,0.062147,355,5107.95,4500.0,1720.83,47660902.69,0.020982,True,-0.000231

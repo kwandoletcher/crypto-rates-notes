@@ -1,0 +1,267 @@
+Close: 2026-12-14T21:00:00Z  SOFR 4.13% (effective 2026-12-11)  bills from the 12/11/2026 row
+
+BMNR  spot 11.31 (level 1: Nasdaq official close)  Nasdaq official close: 11.31  Yahoo 16:00:0x print: 11.31
+  Nasdaq lastTrade field: LAST TRADE: $11.2985 (AS OF DEC 14, 2026); Nasdaq chart 3:58 11.3221, 3:59 11.2985, 4:00 11.25, 4:01 11.22 (ET)
+  2027-01-08 d=25 bill 4.180% (flat 4-week) borrow band -40.37% to 10.73%  floor -44.49%  strikes [11.0, 12.0]  FLAG call early exercise possible
+  2027-01-15 d=32 bill 4.183% (28-42d interp) borrow band -18.30% to 10.34%  floor -22.47%  strikes [11.0, 12.0]  FLAG call early exercise possible
+  2027-01-22 d=39 bill 4.188% (28-42d interp) borrow band -23.18% to 16.85%  floor -27.31%  strikes [11.0, 12.0]  FLAG call early exercise possible
+  2027-01-29 d=46 bill 4.216% (42-56d interp) borrow band -20.02% to 11.38%  floor -24.17%  strikes [11.0, 12.0]  FLAG call early exercise possible
+  2027-02-19 d=67 bill 4.305% (56-91d interp) borrow band -11.20% to 6.81%  floor -15.43%  strikes [11.0, 12.0]  FLAG call early exercise possible
+  2027-03-19 d=95 bill 4.373% (91-119d interp) borrow band -6.92% to 6.83%  floor -11.21%  strikes [11.0, 12.0]  FLAG call early exercise possible
+  30-day band -24.61% to 10.45%, r_c 4.175% FLAG call early exercise possible: b_high is not an upper bound (Jan 8 and Jan 15 bands, interpolated to 30 days); spot -0.1%: -25.84% to 9.22%; spot +0.1%: -23.38% to 11.68%
+    strikes used at spot -0.1% (11.2987): Jan 8 11, 12; Jan 15 11, 12
+    strikes used at spot +0.1% (11.3213): Jan 8 11, 12; Jan 15 11, 12
+  30-day upper edge = Jan 8 median 10.73% (strikes 10.55%, 10.92%) + (Jan 15 median 10.34% (strikes 8.12%, 12.56%) - Jan 8) x 5/7 = 10.45%
+  funding 720 h, mean 0.0000245921/h = 21.54%/yr, hours at 0.00000625 112, modal 6.25e-06 (112 h), negative hours 110, sum of rates 0.01770628
+  1% of OI notional at 23:24 UTC: $22,122
+  $1M short, 30 days: stock -5,185 to 23,466; perp realized 17,706, forward 4,500; margin forgone 1,721
+  OI notional at 23:24 UTC $2,212,229; $1M = 45.20% THIN; perp last trade at close 11.387 (0.681% vs spot)
+
+MSTR  spot 59.05 (level 1: Nasdaq official close)  Nasdaq official close: 59.05  Yahoo 16:00:0x print: 59.05
+  Nasdaq lastTrade field: LAST TRADE: $59.06 (AS OF DEC 14, 2026); Nasdaq chart 3:58 59.065, 3:59 59.06, 4:00 59.0755, 4:01 59.0 (ET)
+  expiries in the 25-95 day window not listed for MSTR: 2027-02-19 (not interpolated)
+  2027-01-08 d=25 bill 4.180% (flat 4-week) borrow band -21.71% to 6.55%  floor -25.70%  strikes [55.0, 60.0]  FLAG call early exercise possible
+  2027-01-15 d=32 bill 4.183% (28-42d interp) borrow band -9.90% to 2.61%  floor -13.92%  strikes [55.0, 60.0]
+  2027-01-22 d=39 bill 4.188% (28-42d interp) borrow band -17.96% to 7.26%  floor -21.93%  strikes [55.0, 60.0]  FLAG call early exercise possible
+  2027-01-29 d=46 bill 4.216% (42-56d interp) borrow band -14.59% to 6.12%  floor -18.59%  strikes [55.0, 60.0]  FLAG call early exercise possible
+  2027-03-19 d=95 bill 4.373% (91-119d interp) borrow band -5.03% to 1.28%  floor -9.16%  strikes [55.0, 60.0]
+  30-day band -13.28% to 3.74%, r_c 4.175%: b_high is an upper bound (Jan 8 and Jan 15 bands, interpolated to 30 days); spot -0.1%: -14.51% to 2.50%; spot +0.1%: -8.99% to 5.66%
+    strikes used at spot -0.1% (58.9909): Jan 8 55, 60; Jan 15 55, 60
+    strikes used at spot +0.1% (59.1090): Jan 8 55, 60, 65; Jan 15 55, 60, 65
+  30-day upper edge = Jan 8 median 6.55% (strikes 8.85%, 4.24%) + (Jan 15 median 2.61% (strikes 2.92%, 2.31%) - Jan 8) x 5/7 = 3.74%
+  funding 720 h, mean 0.0000044197/h = 3.87%/yr, hours at 0.00000625 305, modal 6.25e-06 (305 h), negative hours 173, sum of rates 0.00318222
+  1% of OI notional at 23:24 UTC: $206,388
+  $1M short, 30 days: stock 366 to 14,293; perp realized 3,182, forward 4,500; margin forgone 1,721
+  OI notional at 23:24 UTC $20,638,823; $1M = 4.85% THIN; perp last trade at close 59.072 (0.037% vs spot)
+
+COIN  spot 94.69 (level 1: Nasdaq official close)  Nasdaq official close: 94.69  Yahoo 16:00:0x print: 94.69
+  Nasdaq lastTrade field: LAST TRADE: $94.64 (AS OF DEC 14, 2026); Nasdaq chart 3:58 94.765, 3:59 94.64, 4:00 94.6, 4:01 94.41 (ET)
+  2027-01-08 d=25 bill 4.180% (flat 4-week) borrow band -21.47% to 5.58%  floor -25.37%  strikes [90.0, 95.0, 100.0]  FLAG call early exercise possible
+  2027-01-15 d=32 bill 4.183% (28-42d interp) borrow band -7.74% to 2.64%  floor -12.10%  strikes [90.0, 95.0, 100.0]
+  2027-01-22 d=39 bill 4.188% (28-42d interp) borrow band -19.17% to 4.31%  floor -23.04%  strikes [90.0, 95.0, 100.0]  FLAG call early exercise possible
+  2027-01-29 d=46 bill 4.216% (42-56d interp) borrow band -19.73% to 5.82%  floor -23.61%  strikes [90.0, 95.0, 100.0]  FLAG call early exercise possible
+  2027-02-19 d=67 bill 4.305% (56-91d interp) borrow band -10.06% to 2.28%  floor -14.25%  strikes [90.0, 95.0, 100.0]
+  2027-03-19 d=95 bill 4.373% (91-119d interp) borrow band -7.60% to 1.26%  floor -11.83%  strikes [90.0, 95.0, 100.0]
+  30-day band -11.66% to 3.48%, r_c 4.175%: b_high is an upper bound (Jan 8 and Jan 15 bands, interpolated to 30 days); spot -0.1%: -12.90% to 2.25%; spot +0.1%: -10.43% to 4.71%
+    strikes used at spot -0.1% (94.5953): Jan 8 90, 95, 100; Jan 15 90, 95, 100
+    strikes used at spot +0.1% (94.7847): Jan 8 90, 95, 100; Jan 15 90, 95, 100
+  30-day upper edge = Jan 8 median 5.58% (strikes 6.13%, 5.58%, 5.03%) + (Jan 15 median 2.64% (strikes 2.64%, 7.70%, 1.87%) - Jan 8) x 5/7 = 3.48%
+  funding 720 h, mean 0.0000095056/h = 8.33%/yr, hours at 0.00000625 312, modal 6.25e-06 (312 h), negative hours 89, sum of rates 0.00684401
+  1% of OI notional at 23:24 UTC: $70,548
+  $1M short, 30 days: stock 578 to 12,982; perp realized 6,844, forward 6,662; margin forgone 1,721
+  OI notional at 23:24 UTC $7,054,820; $1M = 14.17% THIN; perp last trade at close 94.712 (0.023% vs spot)
+
+HOOD  spot 66.95 (level 1: Nasdaq official close)  Nasdaq official close: 66.95  Yahoo 16:00:0x print: 66.95
+  Nasdaq lastTrade field: LAST TRADE: $66.91 (AS OF DEC 14, 2026); Nasdaq chart 3:58 66.995, 3:59 66.91, 4:00 66.8164, 4:01 66.58 (ET)
+  2027-01-08 d=25 bill 4.180% (flat 4-week) borrow band -27.19% to 10.75%  floor -31.28%  strikes [66.0, 67.0, 68.0]  FLAG call early exercise possible
+  2027-01-15 d=32 bill 4.183% (28-42d interp) borrow band -14.02% to 2.50%  floor -18.16%  strikes [65.0, 70.0]
+  2027-01-22 d=39 bill 4.188% (28-42d interp) borrow band -19.45% to 6.93%  floor -23.47%  strikes [66.0, 67.0, 68.0]  FLAG call early exercise possible
+  2027-01-29 d=46 bill 4.216% (42-56d interp) borrow band -16.95% to 7.73%  floor -21.05%  strikes [66.0, 67.0, 68.0]  FLAG call early exercise possible
+  2027-02-19 d=67 bill 4.305% (56-91d interp) borrow band -5.22% to 2.28%  floor -9.47%  strikes [65.0, 70.0]
+  2027-03-19 d=95 bill 4.373% (91-119d interp) borrow band -4.37% to 1.49%  floor -8.65%  strikes [65.0, 70.0]
+  30-day band -17.78% to 4.86%, r_c 4.175% FLAG call early exercise possible: b_high is not an upper bound (Jan 8 and Jan 15 bands, interpolated to 30 days); spot -0.1%: -19.02% to 3.63%; spot +0.1%: -16.55% to 6.09%
+    strikes used at spot -0.1% (66.8830): Jan 8 66, 67, 68; Jan 15 65, 70
+    strikes used at spot +0.1% (67.0169): Jan 8 66, 67, 68; Jan 15 65, 70
+  30-day upper edge = Jan 8 median 10.75% (strikes 10.69%, 10.75%, 11.91%) + (Jan 15 median 2.50% (strikes 2.34%, 2.66%) - Jan 8) x 5/7 = 4.86%
+  funding 720 h, mean 0.0000063181/h = 5.53%/yr, hours at 0.00000625 401, modal 6.25e-06 (401 h), negative hours 114, sum of rates 0.00454905
+  1% of OI notional at 23:24 UTC: $69,941
+  $1M short, 30 days: stock -560 to 17,952; perp realized 4,549, forward 4,500; margin forgone 1,721
+  OI notional at 23:24 UTC $6,994,142; $1M = 14.30% THIN; perp last trade at close 66.957 (0.010% vs spot)
+
+CRCL  spot 43.35 (level 1: Nasdaq official close)  Nasdaq official close: 43.35  Yahoo 16:00:0x print: 43.35
+  Nasdaq lastTrade field: LAST TRADE: $43.37 (AS OF DEC 14, 2026); Nasdaq chart 3:58 43.37, 3:59 43.37, 4:00 43.3141, 4:01 43.3096 (ET)
+  2027-01-08 d=25 bill 4.180% (flat 4-week) borrow band -29.16% to 9.12%  floor -33.30%  strikes [42.0, 43.0, 44.0]  FLAG call early exercise possible
+  2027-01-15 d=32 bill 4.183% (28-42d interp) borrow band -20.72% to 3.04%  floor -24.73%  strikes [40.0, 45.0]
+  2027-01-22 d=39 bill 4.188% (28-42d interp) borrow band -24.59% to 9.48%  floor -28.70%  strikes [42.0, 43.0, 44.0]  FLAG call early exercise possible
+  2027-01-29 d=46 bill 4.216% (42-56d interp) borrow band -21.09% to 10.54%  floor -25.22%  strikes [42.0, 43.0, 44.0]  FLAG call early exercise possible
+  2027-02-19 d=67 bill 4.305% (56-91d interp) borrow band -12.94% to 3.89%  floor -17.01%  strikes [40.0, 45.0]
+  2027-03-19 d=95 bill 4.373% (91-119d interp) borrow band -8.08% to 2.70%  floor -12.21%  strikes [40.0, 45.0]
+  30-day band -23.13% to 4.78%, r_c 4.175% FLAG call early exercise possible: b_high is not an upper bound (Jan 8 and Jan 15 bands, interpolated to 30 days); spot -0.1%: -24.36% to 3.54%; spot +0.1%: -21.90% to 6.01%
+    strikes used at spot -0.1% (43.3067): Jan 8 42, 43, 44; Jan 15 40, 45
+    strikes used at spot +0.1% (43.3933): Jan 8 42, 43, 44; Jan 15 40, 45
+  30-day upper edge = Jan 8 median 9.12% (strikes 9.12%, 5.83%, 9.31%) + (Jan 15 median 3.04% (strikes 1.74%, 4.33%) - Jan 8) x 5/7 = 4.78%
+  funding 720 h, mean 0.0000070944/h = 6.21%/yr, hours at 0.00000625 355, modal 6.25e-06 (355 h), negative hours 97, sum of rates 0.00510795
+  1% of OI notional at 23:24 UTC: $476,609
+  $1M short, 30 days: stock -491 to 22,274; perp realized 5,108, forward 4,500; margin forgone 1,721
+  OI notional at 23:24 UTC $47,660,903; $1M = 2.10% THIN; perp last trade at close 43.34 (-0.023% vs spot)
+
+Checks:
+  PASS  SHA256SUMS: every archived input matches (all match)
+  PASS  BMNR 8-K 0001493152-26-054131 EX-99.1 states record date December 8, 2026 for the $0.01 common dividend
+  PASS  BMNR: Yahoo dividend events, 10 years (pulled 2026-12-15T04:27:27Z), list ex 2025-12-08 $0.01; ex 2026-12-08 $0.01; none on or after the close
+  PASS  BMNR: Yahoo's latest ex-date 2026-12-08 ($0.01) matches the 8-K record date December 8, 2026
+  PASS  MSTR: Yahoo dividend events, 10 years (pulled 2026-12-15T04:27:27Z), list none; none on or after the close
+  PASS  COIN: Yahoo dividend events, 10 years (pulled 2026-12-15T04:27:28Z), list none; none on or after the close
+  PASS  HOOD: Yahoo dividend events, 10 years (pulled 2026-12-15T04:27:29Z), list none; none on or after the close
+  PASS  CRCL: Yahoo dividend events, 10 years (pulled 2026-12-15T04:27:29Z), list none; none on or after the close
+  PASS  BMNR: chain re-pulled at 01:07 UTC has rows identical to the 23:18 UTC pull
+  PASS  BMNR: Wayback copy 20261214231934 has rows identical to the archived chain
+  PASS  BMNR: Nasdaq lastTrade 11.2985 equals the 3:59 PM ET point of the archived Nasdaq chart (11.2985), so it is the last pre-close print, not an after-hours trade
+  PASS  BMNR 2027-01-08: days to expiry 25 = calendar days from Dec 14
+  PASS  BMNR 2027-01-08 K=11: b_high >= 0 (American upper parity bound)
+  PASS  BMNR 2027-01-08 K=12: b_high >= 0 (American upper parity bound)
+  PASS  BMNR 2027-01-08: strike bands overlap (gap -4697.4 bp)
+  PASS  BMNR 2027-01-15: days to expiry 32 = calendar days from Dec 14
+  PASS  BMNR 2027-01-15 K=11: b_high >= 0 (American upper parity bound)
+  PASS  BMNR 2027-01-15 K=12: b_high >= 0 (American upper parity bound)
+  PASS  BMNR 2027-01-15: strike bands overlap (gap -2475.1 bp)
+  PASS  BMNR 2027-01-22: days to expiry 39 = calendar days from Dec 14
+  PASS  BMNR 2027-01-22 K=11: b_high >= 0 (American upper parity bound)
+  PASS  BMNR 2027-01-22 K=12: b_high >= 0 (American upper parity bound)
+  PASS  BMNR 2027-01-22: strike bands overlap (gap -2713.8 bp)
+  PASS  BMNR 2027-01-29: days to expiry 46 = calendar days from Dec 14
+  PASS  BMNR 2027-01-29 K=11: b_high >= 0 (American upper parity bound)
+  PASS  BMNR 2027-01-29 K=12: b_high >= 0 (American upper parity bound)
+  PASS  BMNR 2027-01-29: strike bands overlap (gap -2021.9 bp)
+  PASS  BMNR 2027-02-19: days to expiry 67 = calendar days from Dec 14
+  PASS  BMNR 2027-02-19 K=11: b_high >= 0 (American upper parity bound)
+  PASS  BMNR 2027-02-19 K=12: b_high >= 0 (American upper parity bound)
+  PASS  BMNR 2027-02-19: strike bands overlap (gap -1349.0 bp)
+  PASS  BMNR 2027-03-19: days to expiry 95 = calendar days from Dec 14
+  PASS  BMNR 2027-03-19 K=11: b_high >= 0 (American upper parity bound)
+  PASS  BMNR 2027-03-19 K=12: b_high >= 0 (American upper parity bound)
+  PASS  BMNR 2027-03-19: strike bands overlap (gap -1295.8 bp)
+  PASS  BMNR: 720 funding hours of 720, one row per hour (duplicates 0)
+  PASS  BMNR: xyz hourly candle opening 20:00 UTC found
+  PASS  MSTR: chain re-pulled at 01:07 UTC has rows identical to the 23:18 UTC pull
+  PASS  MSTR: Wayback copy 20261214232010 has rows identical to the archived chain
+  PASS  MSTR: Nasdaq lastTrade 59.06 equals the 3:59 PM ET point of the archived Nasdaq chart (59.06), so it is the last pre-close print, not an after-hours trade
+  PASS  MSTR 2027-01-08: days to expiry 25 = calendar days from Dec 14
+  PASS  MSTR 2027-01-08 K=55: b_high >= 0 (American upper parity bound)
+  PASS  MSTR 2027-01-08 K=60: b_high >= 0 (American upper parity bound)
+  PASS  MSTR 2027-01-08: strike bands overlap (gap -1603.0 bp)
+  PASS  MSTR 2027-01-15: days to expiry 32 = calendar days from Dec 14
+  PASS  MSTR 2027-01-15 K=55: b_high >= 0 (American upper parity bound)
+  PASS  MSTR 2027-01-15 K=60: b_high >= 0 (American upper parity bound)
+  PASS  MSTR 2027-01-15: strike bands overlap (gap -1155.4 bp)
+  PASS  MSTR 2027-01-22: days to expiry 39 = calendar days from Dec 14
+  PASS  MSTR 2027-01-22 K=55: b_high >= 0 (American upper parity bound)
+  PASS  MSTR 2027-01-22 K=60: b_high >= 0 (American upper parity bound)
+  PASS  MSTR 2027-01-22: strike bands overlap (gap -2443.1 bp)
+  PASS  MSTR 2027-01-29: days to expiry 46 = calendar days from Dec 14
+  PASS  MSTR 2027-01-29 K=55: b_high >= 0 (American upper parity bound)
+  PASS  MSTR 2027-01-29 K=60: b_high >= 0 (American upper parity bound)
+  PASS  MSTR 2027-01-29: strike bands overlap (gap -1936.8 bp)
+  PASS  MSTR 2027-03-19: days to expiry 95 = calendar days from Dec 14
+  PASS  MSTR 2027-03-19 K=55: b_high >= 0 (American upper parity bound)
+  PASS  MSTR 2027-03-19 K=60: b_high >= 0 (American upper parity bound)
+  PASS  MSTR 2027-03-19: strike bands overlap (gap -421.5 bp)
+  PASS  MSTR: 720 funding hours of 720, one row per hour (duplicates 0)
+  PASS  MSTR: xyz hourly candle opening 20:00 UTC found
+  PASS  COIN: chain re-pulled at 01:07 UTC has rows identical to the 23:18 UTC pull
+  PASS  COIN: Wayback copy 20261214232041 has rows identical to the archived chain
+  PASS  COIN: Nasdaq lastTrade 94.64 equals the 3:59 PM ET point of the archived Nasdaq chart (94.64), so it is the last pre-close print, not an after-hours trade
+  PASS  COIN 2027-01-08: days to expiry 25 = calendar days from Dec 14
+  PASS  COIN 2027-01-08 K=90: b_high >= 0 (American upper parity bound)
+  PASS  COIN 2027-01-08 K=95: b_high >= 0 (American upper parity bound)
+  PASS  COIN 2027-01-08 K=100: b_high >= 0 (American upper parity bound)
+  PASS  COIN 2027-01-08: strike bands overlap (gap -1615.6 bp)
+  PASS  COIN 2027-01-15: days to expiry 32 = calendar days from Dec 14
+  PASS  COIN 2027-01-15 K=90: b_high >= 0 (American upper parity bound)
+  PASS  COIN 2027-01-15 K=95: b_high >= 0 (American upper parity bound)
+  PASS  COIN 2027-01-15 K=100: b_high >= 0 (American upper parity bound)
+  PASS  COIN 2027-01-15: strike bands overlap (gap -945.1 bp)
+  PASS  COIN 2027-01-22: days to expiry 39 = calendar days from Dec 14
+  PASS  COIN 2027-01-22 K=90: b_high >= 0 (American upper parity bound)
+  PASS  COIN 2027-01-22 K=95: b_high >= 0 (American upper parity bound)
+  PASS  COIN 2027-01-22 K=100: b_high >= 0 (American upper parity bound)
+  PASS  COIN 2027-01-22: strike bands overlap (gap -1677.5 bp)
+  PASS  COIN 2027-01-29: days to expiry 46 = calendar days from Dec 14
+  PASS  COIN 2027-01-29 K=90: b_high >= 0 (American upper parity bound)
+  PASS  COIN 2027-01-29 K=95: b_high >= 0 (American upper parity bound)
+  PASS  COIN 2027-01-29 K=100: b_high >= 0 (American upper parity bound)
+  PASS  COIN 2027-01-29: strike bands overlap (gap -2095.0 bp)
+  PASS  COIN 2027-02-19: days to expiry 67 = calendar days from Dec 14
+  PASS  COIN 2027-02-19 K=90: b_high >= 0 (American upper parity bound)
+  PASS  COIN 2027-02-19 K=95: b_high >= 0 (American upper parity bound)
+  PASS  COIN 2027-02-19 K=100: b_high >= 0 (American upper parity bound)
+  PASS  COIN 2027-02-19: strike bands overlap (gap -830.3 bp)
+  PASS  COIN 2027-03-19: days to expiry 95 = calendar days from Dec 14
+  PASS  COIN 2027-03-19 K=90: b_high >= 0 (American upper parity bound)
+  PASS  COIN 2027-03-19 K=95: b_high >= 0 (American upper parity bound)
+  PASS  COIN 2027-03-19 K=100: b_high >= 0 (American upper parity bound)
+  PASS  COIN 2027-03-19: strike bands overlap (gap -845.0 bp)
+  PASS  COIN: 720 funding hours of 720, one row per hour (duplicates 0)
+  PASS  COIN: xyz hourly candle opening 20:00 UTC found
+  PASS  HOOD: chain re-pulled at 01:07 UTC has rows identical to the 23:18 UTC pull
+  PASS  HOOD: Wayback copy 20261214232113 has rows identical to the archived chain
+  PASS  HOOD: Nasdaq lastTrade 66.91 equals the 3:59 PM ET point of the archived Nasdaq chart (66.91), so it is the last pre-close print, not an after-hours trade
+  PASS  HOOD 2027-01-08: days to expiry 25 = calendar days from Dec 14
+  PASS  HOOD 2027-01-08 K=66: b_high >= 0 (American upper parity bound)
+  PASS  HOOD 2027-01-08 K=67: b_high >= 0 (American upper parity bound)
+  PASS  HOOD 2027-01-08 K=68: b_high >= 0 (American upper parity bound)
+  PASS  HOOD 2027-01-08: strike bands overlap (gap -3031.2 bp)
+  PASS  HOOD 2027-01-15: days to expiry 32 = calendar days from Dec 14
+  PASS  HOOD 2027-01-15 K=65: b_high >= 0 (American upper parity bound)
+  PASS  HOOD 2027-01-15 K=70: b_high >= 0 (American upper parity bound)
+  PASS  HOOD 2027-01-15: strike bands overlap (gap -1242.4 bp)
+  PASS  HOOD 2027-01-22: days to expiry 39 = calendar days from Dec 14
+  PASS  HOOD 2027-01-22 K=66: b_high >= 0 (American upper parity bound)
+  PASS  HOOD 2027-01-22 K=67: b_high >= 0 (American upper parity bound)
+  PASS  HOOD 2027-01-22 K=68: b_high >= 0 (American upper parity bound)
+  PASS  HOOD 2027-01-22: strike bands overlap (gap -2497.8 bp)
+  PASS  HOOD 2027-01-29: days to expiry 46 = calendar days from Dec 14
+  PASS  HOOD 2027-01-29 K=66: b_high >= 0 (American upper parity bound)
+  PASS  HOOD 2027-01-29 K=67: b_high >= 0 (American upper parity bound)
+  PASS  HOOD 2027-01-29 K=68: b_high >= 0 (American upper parity bound)
+  PASS  HOOD 2027-01-29: strike bands overlap (gap -2240.6 bp)
+  PASS  HOOD 2027-02-19: days to expiry 67 = calendar days from Dec 14
+  PASS  HOOD 2027-02-19 K=65: b_high >= 0 (American upper parity bound)
+  PASS  HOOD 2027-02-19 K=70: b_high >= 0 (American upper parity bound)
+  PASS  HOOD 2027-02-19: strike bands overlap (gap -365.5 bp)
+  PASS  HOOD 2027-03-19: days to expiry 95 = calendar days from Dec 14
+  PASS  HOOD 2027-03-19 K=65: b_high >= 0 (American upper parity bound)
+  PASS  HOOD 2027-03-19 K=70: b_high >= 0 (American upper parity bound)
+  PASS  HOOD 2027-03-19: strike bands overlap (gap -485.7 bp)
+  PASS  HOOD: 720 funding hours of 720, one row per hour (duplicates 0)
+  PASS  HOOD: xyz hourly candle opening 20:00 UTC found
+  PASS  CRCL: chain re-pulled at 01:07 UTC has rows identical to the 23:18 UTC pull
+  PASS  CRCL: Wayback copy 20261214232143 has rows identical to the archived chain
+  PASS  CRCL: Nasdaq lastTrade 43.37 equals the 3:59 PM ET point of the archived Nasdaq chart (43.37), so it is the last pre-close print, not an after-hours trade
+  PASS  CRCL 2027-01-08: days to expiry 25 = calendar days from Dec 14
+  PASS  CRCL 2027-01-08 K=42: b_high >= 0 (American upper parity bound)
+  PASS  CRCL 2027-01-08 K=43: b_high >= 0 (American upper parity bound)
+  PASS  CRCL 2027-01-08 K=44: b_high >= 0 (American upper parity bound)
+  PASS  CRCL 2027-01-08: strike bands overlap (gap -2181.5 bp)
+  PASS  CRCL 2027-01-15: days to expiry 32 = calendar days from Dec 14
+  PASS  CRCL 2027-01-15 K=40: b_high >= 0 (American upper parity bound)
+  PASS  CRCL 2027-01-15 K=45: b_high >= 0 (American upper parity bound)
+  PASS  CRCL 2027-01-15: strike bands overlap (gap -2140.7 bp)
+  PASS  CRCL 2027-01-22: days to expiry 39 = calendar days from Dec 14
+  PASS  CRCL 2027-01-22 K=42: b_high >= 0 (American upper parity bound)
+  PASS  CRCL 2027-01-22 K=43: b_high >= 0 (American upper parity bound)
+  PASS  CRCL 2027-01-22 K=44: b_high >= 0 (American upper parity bound)
+  PASS  CRCL 2027-01-22: strike bands overlap (gap -3007.7 bp)
+  PASS  CRCL 2027-01-29: days to expiry 46 = calendar days from Dec 14
+  PASS  CRCL 2027-01-29 K=42: b_high >= 0 (American upper parity bound)
+  PASS  CRCL 2027-01-29 K=43: b_high >= 0 (American upper parity bound)
+  PASS  CRCL 2027-01-29 K=44: b_high >= 0 (American upper parity bound)
+  PASS  CRCL 2027-01-29: strike bands overlap (gap -2553.6 bp)
+  PASS  CRCL 2027-02-19: days to expiry 67 = calendar days from Dec 14
+  PASS  CRCL 2027-02-19 K=40: b_high >= 0 (American upper parity bound)
+  PASS  CRCL 2027-02-19 K=45: b_high >= 0 (American upper parity bound)
+  PASS  CRCL 2027-02-19: strike bands overlap (gap -1433.0 bp)
+  PASS  CRCL 2027-03-19: days to expiry 95 = calendar days from Dec 14
+  PASS  CRCL 2027-03-19 K=40: b_high >= 0 (American upper parity bound)
+  PASS  CRCL 2027-03-19 K=45: b_high >= 0 (American upper parity bound)
+  PASS  CRCL 2027-03-19: strike bands overlap (gap -793.2 bp)
+  PASS  CRCL: 720 funding hours of 720, one row per hour (duplicates 0)
+  PASS  CRCL: xyz hourly candle opening 20:00 UTC found
+  PASS  BMNR: each of the 12 strike rows in borrow_strikes CSV quotes archive/chain_BMNR.json at its chain_row (all match)
+  PASS  BMNR: r_c, f_low, f_high, b_low, b_high of each strike row recompute from the row's quotes, spot and bill to 2e-6 (all within)
+  PASS  BMNR: borrow_carry CSV recomputes from the strikes CSV and its own columns (30-day band = strike medians interpolated 5/7, to 2e-6; stock carry at both edges, to $0.05 since the CSV rounds borrow to 6 decimals; realized funding = mean x hours x $1M, capacity share and thin flag; 7 of 7 agree)
+  PASS  MSTR: each of the 10 strike rows in borrow_strikes CSV quotes archive/chain_MSTR.json at its chain_row (all match)
+  PASS  MSTR: r_c, f_low, f_high, b_low, b_high of each strike row recompute from the row's quotes, spot and bill to 2e-6 (all within)
+  PASS  MSTR: borrow_carry CSV recomputes from the strikes CSV and its own columns (30-day band = strike medians interpolated 5/7, to 2e-6; stock carry at both edges, to $0.05 since the CSV rounds borrow to 6 decimals; realized funding = mean x hours x $1M, capacity share and thin flag; 7 of 7 agree)
+  PASS  COIN: each of the 18 strike rows in borrow_strikes CSV quotes archive/chain_COIN.json at its chain_row (all match)
+  PASS  COIN: r_c, f_low, f_high, b_low, b_high of each strike row recompute from the row's quotes, spot and bill to 2e-6 (all within)
+  PASS  COIN: borrow_carry CSV recomputes from the strikes CSV and its own columns (30-day band = strike medians interpolated 5/7, to 2e-6; stock carry at both edges, to $0.05 since the CSV rounds borrow to 6 decimals; realized funding = mean x hours x $1M, capacity share and thin flag; 7 of 7 agree)
+  PASS  HOOD: each of the 15 strike rows in borrow_strikes CSV quotes archive/chain_HOOD.json at its chain_row (all match)
+  PASS  HOOD: r_c, f_low, f_high, b_low, b_high of each strike row recompute from the row's quotes, spot and bill to 2e-6 (all within)
+  PASS  HOOD: borrow_carry CSV recomputes from the strikes CSV and its own columns (30-day band = strike medians interpolated 5/7, to 2e-6; stock carry at both edges, to $0.05 since the CSV rounds borrow to 6 decimals; realized funding = mean x hours x $1M, capacity share and thin flag; 7 of 7 agree)
+  PASS  CRCL: each of the 15 strike rows in borrow_strikes CSV quotes archive/chain_CRCL.json at its chain_row (all match)
+  PASS  CRCL: r_c, f_low, f_high, b_low, b_high of each strike row recompute from the row's quotes, spot and bill to 2e-6 (all within)
+  PASS  CRCL: borrow_carry CSV recomputes from the strikes CSV and its own columns (30-day band = strike medians interpolated 5/7, to 2e-6; stock carry at both edges, to $0.05 since the CSV rounds borrow to 6 decimals; realized funding = mean x hours x $1M, capacity share and thin flag; 7 of 7 agree)
+  PASS  a second build from the archive gives byte-identical outputs (3 of 3 files: borrow_carry_2026-12-14.csv, borrow_strikes_2026-12-14.csv, results_2026-12-14.json)
+
+177 PASS, 0 FAIL

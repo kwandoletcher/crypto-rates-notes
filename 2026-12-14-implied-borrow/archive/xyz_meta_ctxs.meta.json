@@ -1,0 +1,6 @@
+{
+ "http_status": 200,
+ "pulled_utc": "2026-12-14T23:24:09Z",
+ "server_date": "Mon, 14 Dec 2026 23:24:09 GMT",
+ "url": "https://api.hyperliquid.xyz/info  POST {\"type\":\"metaAndAssetCtxs\",\"dex\":\"xyz\"}"
+}

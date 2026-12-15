@@ -27,5 +27,6 @@ Each folder is one dated snapshot at a stated close. It holds the note (`README.
 | 2026-12-11 | [Pendle dollar-stablecoin PT spreads over bills by issuer: sUSDe +13 bp but under the bill after a $250K buy; sUSDfr +1702 bp, +532 bp above realized yield; reUSDe cannot fill $250K](2026-12-11-pendle-spreads/) |
 | 2026-12-15 | [Post Fiat's basis NAVCoin policy counted a Solana stake account twice: fix and tests in postfiatl1v2#757, with a before/after replay on a mainnet stake account (staked leg 11.79 to 5.89 SOL; a 1:1 hedge now passes its band)](2026-12-15-basis-policy-fix/) |
 | 2026-12-14 | [Maple syrupUSDC and syrupUSDT over bills, 90 days to the close block: +99.7 bp and +84.4 bp, no losses, no first-loss cover, median exit 3.4 minutes, and the 30-day liquidity haircut if 25% of assets leave first](2026-12-14-maple-credit/) |
+| 2026-12-14 | [Shorting BMNR, MSTR, COIN, HOOD or CRCL: option-implied stock borrow bands vs Hyperliquid xyz perp funding at the close; MSTR and COIN bounded at 3.74% and 3.48% but flagged at spot +0.1%, and no perp has room for $1M](2026-12-14-implied-borrow/) |
 
 Built with AI assistance and checked by hand. Not trade recommendations.

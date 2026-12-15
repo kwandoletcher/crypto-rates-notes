@@ -1,0 +1,6 @@
+{
+ "http_status": 200,
+ "pulled_utc": "2026-12-15T01:11:14Z",
+ "server_date": "Tue, 15 Dec 2026 01:11:13 GMT",
+ "url": "https://query1.finance.yahoo.com/v8/finance/chart/BMNR?period1=1796947200&period2=1797379200&interval=1d&includePrePost=false"
+}
