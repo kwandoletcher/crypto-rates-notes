@@ -1,0 +1,17 @@
+Clean-clone rerun of 2026-12-14-implied-borrow (fresh clone from github.com/kwandoletcher/crypto-rates-notes with LF checkout, core.autocrlf=false, run in Git Bash; nothing reused)
+$ git log -1 --format='%H %cI'
+a6f1153256c3d50d31dd4eb95d05916ba1922f2d 2026-12-15T04:36:39Z
+$ sha256sum -c SHA256SUMS | grep -vc ': OK$'   (lines not OK, of 56 files)
+0
+$ python implied_borrow.py > o.txt; echo "exit code $?"   (offline rebuild from archive/ and reads_raw.jsonl; rewrites both CSVs and the results JSON in place)
+exit code 0
+$ tr -d '\r' < o.txt | cmp - run_output_2026-12-14.txt && echo "run output identical to run_output_2026-12-14.txt"   (Windows Python writes CRLF to a redirected stdout; the committed file is LF)
+run output identical to run_output_2026-12-14.txt
+$ tr -d '\r' < o.txt | tail -1
+177 PASS, 0 FAIL
+$ sha256sum borrow_carry_2026-12-14.csv borrow_strikes_2026-12-14.csv results_2026-12-14.json
+74a3272b5255f934c1f7b38fdd0522f180fe567b276e5f6450e2118361a7159d *borrow_carry_2026-12-14.csv
+184034329b89a75bd60753e2fae17e18a9289458f7923cf860aeb82a0c4e69ff *borrow_strikes_2026-12-14.csv
+1ab862af4f07cf0a9ac48c75b8850fd3e3f5c08317699af1d1d1d524787efbdc *results_2026-12-14.json
+$ rm o.txt && git status --porcelain
+(no lines above: the CSVs and results JSON rewritten by the rebuild are byte-identical to the commit)
