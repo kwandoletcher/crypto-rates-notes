@@ -1,0 +1,17 @@
+PR head vs fork CI branch, proof-kit subtree. Fresh clone at 07:37 UTC Dec 15, 2026: git clone --filter=blob:none --no-checkout https://github.com/kwandoletcher/postfiatl1v2.git fork && cd fork. Each $ line is the exact command that ran (Git Bash on Windows; on Linux use python3 for python -I).
+$ git rev-parse origin/fix/nav-valuation-scale origin/ci/nav-valuation-scale-tests
+6d40281a8af1cbedbf15cab9655d1c3b2e88ecad
+d2871a38ee2b9344305f4220a96119ae86bd456e
+$ git diff --stat 6d40281a8af1cbedbf15cab9655d1c3b2e88ecad d2871a38ee2b9344305f4220a96119ae86bd456e -- tools/nav-reserve-proof
+$ git rev-parse 6d40281a8af1cbedbf15cab9655d1c3b2e88ecad:tools/nav-reserve-proof d2871a38ee2b9344305f4220a96119ae86bd456e:tools/nav-reserve-proof
+f96d99334bb87be446258a8a1dce9520da53ff3b
+f96d99334bb87be446258a8a1dce9520da53ff3b
+$ git rev-parse 6d40281a8af1cbedbf15cab9655d1c3b2e88ecad:tools d2871a38ee2b9344305f4220a96119ae86bd456e:tools
+f6bfef427ce96c40edeab4ca83d2585c0bb338bc
+f6bfef427ce96c40edeab4ca83d2585c0bb338bc
+$ git diff --name-status 6d40281a8af1cbedbf15cab9655d1c3b2e88ecad d2871a38ee2b9344305f4220a96119ae86bd456e
+A	.github/workflows/nav-valuation-scale-tests.yml
+$ curl -s https://api.github.com/repos/kwandoletcher/postfiatl1v2/actions/runs/49487095089 | python -I -c "import json,sys;r=json.load(sys.stdin);print(r['head_sha'],r['head_branch'],r['conclusion'])"
+d2871a38ee2b9344305f4220a96119ae86bd456e ci/nav-valuation-scale-tests success
+$ curl -s https://api.github.com/repos/postfiatorg/postfiatl1v2/pulls/760 | python -I -c "import json,sys;p=json.load(sys.stdin);print(p['head']['sha'],p['head']['ref'])"
+6d40281a8af1cbedbf15cab9655d1c3b2e88ecad fix/nav-valuation-scale
