@@ -1,0 +1,42 @@
+close block 26631068 1797281999 next 1797282011
+== OUSG supply at close 1090412.88
+  mint 16 logs total 99208.31 | pct of supply 9.1 | median 1402.68 max 56985.99 | counterparties 7
+      0x44cea07ff231a66cf3689cf4e4e1cf9f831e3988 3 logs 70925.24 71.5%
+      0x4b5086dcb62cfaa9737a62431facda9354821eb3 1 logs 13640.24 13.7%
+      0xf134e53ce7c1671659551e6ee69933f5d158c05e 1 logs 6818.65 6.9%
+      0x92f907d7f3dba5fa290b5bbd786f07d56028e4de 1 logs 4377.54 4.4%
+  burn 15 logs total 97505.84 | pct of supply 8.94 | median 1000.0 max 65856.58 | counterparties 2
+      0x93358db73b6cd4b98d89c8f5f230e81a95c2643a 14 logs 92381.78 94.7%
+      0x72be8c14b7564f7a61ba2f6b7e50d18dc1d4b63d 1 logs 5124.06 5.3%
+== USTB supply at close 49353308.9
+  mint 261 logs total 23423806.58 | pct of supply 47.46 | median 13359.84 max 4423231.02 | counterparties 17
+      0x1fcc47ee0f19ca0f07f8b987f0ad32ac204c03a7 3 logs 8404137.18 35.9%
+      0xb32dd55d4ff63e39c304b00e069fbaefe885f0fb 2 logs 4231212.98 18.1%
+      0x0a4956a93fa13c34b84f5720b5499da9193fcf0d 24 logs 2513261.19 10.7%
+      0xd886e890c05bec13a3164891a6227e2f25f1f0e7 3 logs 2301984.57 9.8%
+  burn 719 logs total 14693889.01 | pct of supply 29.77 | median 1277.51 max 2863000.0 | counterparties 23
+      0x4c21b7577c8fe8b0b0669165ee7c8f67fa1454cf 595 logs 4576241.47 31.1%
+      0xb32dd55d4ff63e39c304b00e069fbaefe885f0fb 2 logs 2864879.0 19.5%
+      0x569d7dccbf6923350521ecbc28a555a500c4f0ec 3 logs 1914395.0 13.0%
+      0xd886e890c05bec13a3164891a6227e2f25f1f0e7 2 logs 1505887.82 10.2%
+== USYC supply at close 15602144.12
+  mint 38 logs total 450019729.1 | pct of supply 2884.35 | median 20904.4 max 65422665.98 | counterparties 5
+      0x231d51f23dad8a58b867c47884e88e6e122f3f12 15 logs 449441264.67 99.9%
+      0xed96e247655361031aee6514cd1b89c7141b59d5 19 logs 577299.34 0.1%
+      0x19ff1184fa488acfbcd26eb978e13854bfdbac68 1 logs 1161.95 0.0%
+      0x5dbeccecebcdc2ce3258f6e638373d2923560c7d 2 logs 2.09 0.0%
+  burn 27 logs total 465675630.54 | pct of supply 2984.69 | median 293196.71 max 65422665.98 | counterparties 9
+      0xfd78ee919681417d192449715b2594ab58f5d002 13 logs 449441262.22 96.5%
+      0xb1a6ac52a21435c744b5b4129b07e6c44bcd629b 1 logs 12217250.0 2.6%
+      0x53106deebe67455c0da039a30cb9a99193ba6924 2 logs 2495000.0 0.5%
+      0x34dc124e0ea6e0cdac7605ec3c5153dca17b6ba1 3 logs 878949.62 0.2%
+== BUIDL supply at close 165351609.05
+  mint 551 logs total 455713.79 | pct of supply 0.28 | median 115.29 max 16560.3 | counterparties 30
+      0xed71aa0da4fdba512ffa398fcff9db8c49a5cf72 19 logs 149945.73 32.9%
+      0x713742701e5aec2e31c272705d85aa8c3a51a258 19 logs 86266.12 18.9%
+      0xe827abf9f462ac4f147753d86bc5f91e186e4e9c 19 logs 43299.92 9.5%
+      0xa318d9af160110330d7e3b56cb7da0d9f7d6d67b 19 logs 29262.25 6.4%
+  burn 7 logs total 5428093.26 | pct of supply 3.28 | median 440000.0 max 3494417.56 | counterparties 2
+      0x8780dd016171b91e4df47075da0a947959c34200 6 logs 5428068.57 100.0%
+      0x8e2dbe8cfc821e36be5d95b7eb5a08f4d909ef45 1 logs 24.69 0.0%
+year-back USYC mint chunk: 27
