@@ -1,0 +1,17 @@
+Clean-clone rerun of 2026-12-14-navcoin-spread-turnover (fresh clone from github.com/kwandoletcher/crypto-rates-notes with LF checkout, core.autocrlf=false, run in Git Bash; nothing reused)
+$ git log -1 --format='%H %cI'
+e95440880f497d6d2d2b6238d6a8ed9cd756a6ea 2026-12-15T05:01:40Z
+$ sha256sum -c SHA256SUMS | grep -vc ': OK$'   (lines not OK, of 11 files)
+0
+$ python turnover.py > o.txt; echo "exit code $?"   (offline rebuild from the archive files; rewrites the per-log CSV, the summary CSV and the results JSON in place)
+exit code 0
+$ tr -d '\r' < o.txt | cmp - run_output_2026-12-14.txt && echo "run output identical to run_output_2026-12-14.txt"   (Windows Python writes CRLF to a redirected stdout; the committed file is LF)
+run output identical to run_output_2026-12-14.txt
+$ tr -d '\r' < o.txt | tail -1
+27 PASS, 0 FAIL
+$ sha256sum logs_classified_2026-12-14.csv turnover_summary_2026-12-14.csv results_2026-12-14.json
+56c0ec14d5f797c4c5246754d01b1afc381a0e2c4088cd665776d69d762878f0 *logs_classified_2026-12-14.csv
+0aa4bc5b8c0caf8914845800d5ae1581bc0ade8a99b6cf9f6c57105e0ee36628 *turnover_summary_2026-12-14.csv
+76f0398a858b886bb0166c9d11895d7d2ac5b6a1749a3b9e7f8f1486f278e1ca *results_2026-12-14.json
+$ rm o.txt && git status --porcelain
+(no lines above: the per-log CSV, summary CSV and results JSON rewritten by the rebuild are byte-identical to the commit)
