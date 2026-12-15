@@ -59,4 +59,4 @@ wA666_sold,usdc_received,avg_price_usd,price_after_usd,haircut_vs_latest_nav_pct
 100,64.17,0.641741,0.625228,45.03,2.69
 1000,518.76,0.518760,0.408557,55.56,21.34
 ```
-run_output lines 162 `[balance 3738695766, ledgers 3699969477, claims 38726289 atoms]` (PoolManager wA666 = three pools + ERC-6909 claims), 166 `[123 vs 123]` (Tenderly node sweep = Routescan logs), 169 `94 PASS, 0 FAIL`. Clean-clone rerun: clean_clone_rerun.txt, next to this file.
+run_output lines 162 `[balance 3738695766, ledgers 3699969477, claims 38726289 atoms]` (PoolManager wA666 = three pools + ERC-6909 claims), 166 `[123 vs 123]` (Tenderly node sweep = Routescan logs), 169 `94 PASS, 0 FAIL`. Clean-clone rerun of 042f98a: clean_clone_rerun.txt, next to this file. The commit that pins this file adds only RAW_PROOF.md and that transcript to 042f98a.
