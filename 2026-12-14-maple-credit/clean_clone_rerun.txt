@@ -1,0 +1,14 @@
+Clean-clone rerun of 2026-12-14-maple-credit (fresh clone with LF checkout, core.autocrlf=false, run in Git Bash; nothing reused)
+$ git log -1 --format='%H %cI'
+474abd7e603d011a55a856f7a4681cce79ae082f 2026-12-15T01:46:43Z
+$ sha256sum -c SHA256SUMS
+MapleAddressRegistryETH.md: OK
+reads_key.jsonl: OK
+reads_bulk.jsonl.gz: OK
+exit code 0
+$ python maple_credit.py > o.txt   (offline replay from reads_key.jsonl and reads_bulk.jsonl.gz; rewrites the CSVs and results JSON in place)
+exit code 1 (1 = the two pre-registered reconciliation FAILs explained in README.md)
+run output identical to run_output_2026-12-14.txt
+104 PASS, 2 FAIL
+$ git status --porcelain
+(no lines above: the CSVs and results JSON rewritten by the replay are byte-identical to the commit)
