@@ -1,0 +1,18 @@
+Clean-clone rerun of 2026-12-15-basis-policy-fix (fresh clone with LF checkout, core.autocrlf=false, run in Git Bash; nothing reused)
+$ git log -1 --format='%H %cI'
+c826c1f5cdcb7ff28abee7b11f14f4893d31ccf9 2026-12-15T02:58:31Z
+$ sha256sum -c SHA256SUMS
+basis_policy_after.py: OK
+basis_policy_before.py: OK
+pr757.patch: OK
+solana_reads.json: OK
+solana_reads_live.json: OK
+test_transcript.txt: OK
+exit code 0
+$ python replay_basis_fix.py > o.txt   (archived Solana reads; fetches both pinned basis_policy.py files and checks them against the archived sha256)
+exit code 0
+printed output identical to the committed replay_output_archived.txt (stdout has one extra final newline)
+policy files fetched and hash-matched: 2
+5 PASS, 0 FAIL
+$ git status --porcelain
+(no lines above: the replay rewrote replay_output_archived.txt byte-identical to the commit)
