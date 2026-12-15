@@ -1,0 +1,169 @@
+wA666/USDC Uniswap v4 pool vs published NAV, init block 25626970 (2026-07-27T21:55:11Z) to the December 14, 2026 4:00 PM ET (21:00:00 UTC) close, block 26631068 (2026-12-14T20:59:59Z)
+upstream files pinned at postfiatorg/postfiatl1v2@2449b304bb087eac56c1e31291bc5eea5d4d7a68
+
+close: price 0.659514 USD, sqrtPriceX96 97559049861188350126961679067, tick 4162, liquidity 3000000000
+latest published NAV 1.16736912 (epoch 9): premium -43.50%
+events: 90 swaps, 3 liquidity events, 0 donations; live positions 1
+PoolManager wA666 3738.695766; this pool's ledger 3697.464414; all wA666 pools' ledgers 3699.969477; outstanding ERC-6909 wA666 claims 38.726289 (claim logs at blocks 25627692; holders 0xeee0d66a81d3013a4f5a4c1266645fb372e51eee)
+  ledger wA666: 3697.464414 wA666
+  ledger wA666/USDT side pool: 2.505062 wA666
+  ledger wA666/USDC side pool: 0.000001 wA666
+
+timeline (wA666/USDC, from the swaps CSV):
+  high: 4.116235 after block 25627708 (2026-07-28T00:23:47Z)
+  first swap ending under 1.0: block 25630430 (2026-07-28T09:30:11Z), price 1.053212 to 0.819927
+  Aug 1 to Oct 31: 23 swaps, price after each from 0.728945 to 0.846085; second-highest 0.768167
+  deployer swaps: 20; sell-then-buy pairs within 0.05 wA666: 9; buys paid in USDC: 10.000000, 50.000000
+
+worked example, block 26417823 (2026-11-15T03:51:23Z), sale of 271.646609 wA666 (exact input, currency1 in):
+  amount in 271646609 atoms; fee 625 pips; in after fee = 271646609 * 999375 // 1000000 = 271476829
+  sqrtPriceX96 after = 90396861619414335493841247692 + (271476829 << 96) // 3000000000 = 97566398395037385373068181861; event 97566398395037385373068181861; equal
+  USDC out = L * 2^96 * (after - before) / after / before, rounded down = 193213874 atoms; event 193213874; equal
+  price after = 2^192 / sqrtPriceX96^2 = 0.659415 USDC per wA666
+
+liquidity events (wA666):
+  wA666, 25627679, 2026-07-28T00:17:59Z, 0xc9569c05f3582efc9266ae63b33fdd68145dcdaef732bc865e264a93fd7425e8, 485, 0x1455bd7fbfbf92a171ef36025e13959e3b0ad8c0, A666 deployer (pool-state.json), -887270, 887270, 3000000000, full range, 3000.000000, 3000.000000, 1.000000, USDC
+  wA666, 25627715, 2026-07-28T00:25:11Z, 0x000f859f595e557cdc4ab531e3e79dd630e1d46ce5a4e6c6f300c19d0e097806, 123, 0x3ee92cd00993a4488ae153ab41ac7947cbcbc1de, , -13590, -13580, 592327558650, concentrated, 0.000000, 150.151770, 3.884257, USDC
+  wA666, 25627715, 2026-07-28T00:25:11Z, 0xb033c95684223ff89716cff3c0ccf113b34635a1c87539727df97600a8d535b7, 141, 0x3ee92cd00993a4488ae153ab41ac7947cbcbc1de, , -13590, -13580, -592327558650, concentrated, -46.533217, -138.184272, 3.888455, USDC
+
+protocol fee updates (pool, block, time, tx, log index, packed, zeroForOne pips, oneForZero pips, swaps before):
+  wA666, 25627002, 2026-07-27T22:01:35Z, 0x4a00b4895de517a6e9c53702d478043c9d7d1d40455b1f91f1f5ea62606a1459, 509, 512125, 125, 125, 0
+  wBMNRC, 26107276, 2026-10-02T21:18:23Z, 0xfda5163d7465f62dca7d0419788fcb983a45676804b859c751ee075ec6f001a3, 160, 512125, 125, 125, 1
+  wB24, 26455279, 2026-11-20T09:01:35Z, 0x1048d3d05ecf93f60365be5cabadd8eb524cc43f278c52f29800ca6614b5ea71, 351, 512125, 125, 125, 2
+  wA666/USDT side pool, 25627897, 2026-07-28T01:01:35Z, 0x27e2128eccb66c72a2f7f42304f94ade032c43887dfb9430e9e829815750e897, 693, 4097000, 1000, 1000, 0
+  wA666/USDC side pool, 25627897, 2026-07-28T01:01:35Z, 0x27e2128eccb66c72a2f7f42304f94ade032c43887dfb9430e9e829815750e897, 697, 4097000, 1000, 1000, 0
+
+USDC to reach each published NAV from the close state (nav_gap CSV):
+  1, 342, 1.00000000, 0.659514, -34.05, 563.69, 564.04, 694.104977, 0.812613, 1.000000
+  2, 426, 0.90103113, 0.659514, -26.80, 411.37, 411.62, 533.637273, 0.771353, 0.901031
+  3, 547, 0.90115750, 0.659514, -26.81, 411.57, 411.82, 533.858878, 0.771408, 0.901158
+  4, 553, 0.90115750, 0.659514, -26.81, 411.57, 411.82, 533.858878, 0.771408, 0.901158
+  5, 655, 0.90234207, 0.659514, -26.91, 413.44, 413.70, 535.933902, 0.771914, 0.902342
+  6, 780, 0.90353505, 0.659514, -27.01, 415.32, 415.58, 538.019531, 0.772425, 0.903535
+  7, 885, 0.90248000, 0.659514, -26.92, 413.65, 413.91, 536.175249, 0.771973, 0.902480
+  8, 994, 1.03523693, 0.659514, -36.29, 616.08, 616.47, 745.603316, 0.826806, 1.035237
+  9, 1108, 1.16736912, 0.659514, -43.50, 805.03, 805.54, 917.480458, 0.877986, 1.167369
+
+exit haircut by size (exit_haircut CSV):
+  10, 6.57, 0.657324, 0.655960, 43.69, 0.33
+  50, 32.52, 0.650305, 0.642028, 44.29, 1.40
+  100, 64.17, 0.641741, 0.625228, 45.03, 2.69
+  250, 154.34, 0.617349, 0.578602, 47.12, 6.39
+  500, 290.29, 0.580570, 0.511716, 50.27, 11.97
+  1000, 518.76, 0.518760, 0.408557, 55.56, 21.34
+  2000, 855.39, 0.427693, 0.277704, 63.36, 35.15
+
+comparison (comparison CSV):
+  wA666, USDC, 0.659514, 1.16736912, epoch 9, Nov 10 routes fixture, -43.50, 500, 3000000000, 90, 3, no, 25627715, 1, 805.54, 0.000000, 25626970, 2026-07-27T21:55:11Z
+  wBMNRC, USDC, 1.001800, 1.00000000, epoch 1, Nov 10 routes fixture, 0.18, 500, 72931092354, 4, 1, no, , 1, 0.00, 65.598939, 26107272, 2026-10-02T21:17:35Z
+  wB24, USDC, 1.000011, 0.99992200, reading epoch 6, Nov 17 B24 handoff line 68, 0.01, 500, 502529165966, 2, 2, no, , 2, 0.00, 10.319837, 26414792, 2026-11-14T17:43:35Z
+  wA666/USDT side pool, USDT, 1.087260, 1.16736912, epoch 9, Nov 10 routes fixture, -6.86, 400000, 2456868, 4, 5, yes, , 2, 0.15, 0.000000, 25627780, 2026-07-28T00:38:11Z
+  wA666/USDC side pool, USDC, 2.424089, 1.16736912, epoch 9, Nov 10 routes fixture, n/a (no liquidity), 999990, 0, 0, 2, no, , 0, 0.00, 0.000000, 25627823, 2026-07-28T00:46:47Z
+
+largest wA666 flows by address (flows_by_address CSV, first 8):
+  wA666, 0xfde0d1575ed8e06fbf36256bcdfa1f359281455a, , 1, -1841.014687, 1079.773658, USDC
+  wA666, 0x43370398500dae4ba10669646a1fd1577407f637, , 1, -706.954221, 299.012006, USDC
+  wA666, 0x331d9a049d496385998067abf6cbb6371c8d2466, , 2, 696.212264, -494.277273, USDC
+  wA666, 0x4337034c17597470b36ce40a761f2e9f55a2df48, , 1, -556.258473, 355.233926, USDC
+  wA666, 0x63f2fc7802bbc0a21b7426936e8b0b65ea65d950, , 10, 553.981096, 0.000000, USDC
+  wA666, 0xf13176ece4ed8d9aa4c335cd4f247458d4863fe4, , 6, 534.351548, -259.552469, USDC
+  wA666, 0x56c262027e0de4aea31d2489529cb25d23e58a8b, , 1, 497.355114, -299.012006, USDC
+  wA666, 0x9b228b4f71b3bc7e4b478251f218060d7b70dc25, , 3, 231.586779, 0.000000, USDC
+
+checks:
+  PASS  upstream/navcoin-second-set-of-eyes-checklist-20261116.md.excerpt.txt: full-file sha256 and line numbers match the pull record  [f4814fe27bad63ab]
+  PASS  upstream/pool-state.json sha256 matches the pull record  [308317bbbf3fa28f]
+  PASS  upstream/routes-live-20261110T1950Z.json sha256 matches the pull record  [435dab6ec4d60d8b]
+  PASS  upstream/canary-rpc.json sha256 matches the pull record  [e5e46e7ded4f8e67]
+  PASS  upstream/launch_pool.py.excerpt.txt: full-file sha256 and line numbers match the pull record  [24edd506eef9828f]
+  PASS  upstream/2026-11-17-b24-handoff.md.excerpt.txt: full-file sha256 and line numbers match the pull record  [068d75110438af24]
+  PASS  upstream/LICENSE sha256 matches the pull record  [dbd614b07b5f8859]
+  PASS  wB24 NAV parsed from the Nov 17 handoff, line 68  [0.999922, reading epoch 6]
+  PASS  wB24 pool id and token match ops/b24-live/launch_pool.py lines 40 and 32
+  PASS  wA666 and wBMNRC pool ids and tokens match the Nov 10 routes fixture
+  PASS  A666 epoch 8 (NAV 1.03523693) is already finalized in the Sep 7 route record canary-rpc.json  [canary-rpc.json committed 2026-09-07T01:59:14Z]
+  PASS  the routes fixture was observed on Nov 10 at A666 finalized epoch 9  [observed_at 2026-11-10T19:50:24Z, committed 2026-11-11T09:01:05Z]
+  PASS  event topics computed with keccak-256 match the PoolManager Swap topic  [0x40e9cecb9f5f1f1c]
+  PASS  TickMath port reproduces MIN/MAX sqrt prices and tick 0
+  PASS  close block 26631068 is the last block at or before December 14, 2026 4:00 PM ET (21:00:00 UTC)  [2026-12-14T20:59:59Z <= 2026-12-14T21:00:00Z < 2026-12-14T21:00:11Z]
+  PASS  wA666: exactly one Initialize log for the pool id  [1]
+  PASS  wA666: keccak256(pool key) equals the published pool id  [fee 500, spacing 10, hooks 0x0000..]
+  PASS  wA666: pool pairs the wrapped token with USDC
+  PASS  wA666: ModifyLiquidity query below the explorer's 1000-row page cap  [3]
+  PASS  wA666: Swap query below the explorer's 1000-row page cap  [90]
+  PASS  wA666: Donate query below the explorer's 1000-row page cap  [0]
+  PASS  wA666: ProtocolFeeUpdated query below the explorer's 1000-row page cap  [1]
+  PASS  wA666: Initialize matches pool-state.json (block, sqrtPrice, key)  [block 25626970, sqrtPriceX96 79228162514264337593543950336]
+  PASS  wA666: replayed price at the Nov 10 fixture block 26386714 equals the fixture's sqrt_price_x96  [90396861619414335493841247692]
+  PASS  wA666: every swap recomputes exactly from the prior state (amounts, sqrtPrice, liquidity, tick)  [90/90]
+  PASS  wA666: each Swap event's liquidity word equals the liquidity the ModifyLiquidity events leave
+  PASS  wA666: every Swap event's fee word equals the swap fee the replay applied (LP 500 pips plus any protocol fee then in force)
+  PASS  wA666: final replayed state equals StateView at the close block (sqrtPrice, tick, liquidity)  [sqrtPriceX96 97559049861188350126961679067, tick 4162, L 3000000000]
+  PASS  wA666: close-block protocolFee equals the last ProtocolFeeUpdated value and lpFee is 500  [protocolFee 512125, lpFee 500]
+  PASS  wA666: tokens the pool's own events left in the PoolManager equal its live positions' claims plus accrued protocol fees (within 98 atoms of rounding)  [ledger 3697464414, owed 3696792526, protocol 671847 atoms]
+  PASS  wBMNRC: exactly one Initialize log for the pool id  [1]
+  PASS  wBMNRC: keccak256(pool key) equals the published pool id  [fee 500, spacing 10, hooks 0x0000..]
+  PASS  wBMNRC: pool pairs the wrapped token with USDC
+  PASS  wBMNRC: ModifyLiquidity query below the explorer's 1000-row page cap  [1]
+  PASS  wBMNRC: Swap query below the explorer's 1000-row page cap  [4]
+  PASS  wBMNRC: Donate query below the explorer's 1000-row page cap  [0]
+  PASS  wBMNRC: ProtocolFeeUpdated query below the explorer's 1000-row page cap  [1]
+  PASS  wBMNRC: replayed price at the Nov 10 fixture block 26386715 equals the fixture's sqrt_price_x96  [79299444981106085434232226359]
+  PASS  wBMNRC: every swap recomputes exactly from the prior state (amounts, sqrtPrice, liquidity, tick)  [4/4]
+  PASS  wBMNRC: each Swap event's liquidity word equals the liquidity the ModifyLiquidity events leave
+  PASS  wBMNRC: every Swap event's fee word equals the swap fee the replay applied (LP 500 pips plus any protocol fee then in force)
+  PASS  wBMNRC: final replayed state equals StateView at the close block (sqrtPrice, tick, liquidity)  [sqrtPriceX96 79299444981106085434232226359, tick 17, L 72931092354]
+  PASS  wBMNRC: close-block protocolFee equals the last ProtocolFeeUpdated value and lpFee is 500  [protocolFee 512125, lpFee 500]
+  PASS  wBMNRC: tokens the pool's own events left in the PoolManager equal its live positions' claims plus accrued protocol fees (within 8 atoms of rounding)  [ledger 298226601, owed 298215132, protocol 11466 atoms]
+  PASS  wB24: exactly one Initialize log for the pool id  [1]
+  PASS  wB24: keccak256(pool key) equals the published pool id  [fee 500, spacing 10, hooks 0x0000..]
+  PASS  wB24: pool pairs the wrapped token with USDC
+  PASS  wB24: ModifyLiquidity query below the explorer's 1000-row page cap  [2]
+  PASS  wB24: Swap query below the explorer's 1000-row page cap  [2]
+  PASS  wB24: Donate query below the explorer's 1000-row page cap  [0]
+  PASS  wB24: ProtocolFeeUpdated query below the explorer's 1000-row page cap  [1]
+  PASS  wB24: every swap recomputes exactly from the prior state (amounts, sqrtPrice, liquidity, tick)  [2/2]
+  PASS  wB24: each Swap event's liquidity word equals the liquidity the ModifyLiquidity events leave
+  PASS  wB24: every Swap event's fee word equals the swap fee the replay applied (LP 500 pips plus any protocol fee then in force)
+  PASS  wB24: final replayed state equals StateView at the close block (sqrtPrice, tick, liquidity)  [sqrtPriceX96 79228611046237991624118434449, tick 0, L 502529165966]
+  PASS  wB24: close-block protocolFee equals the last ProtocolFeeUpdated value and lpFee is 500  [protocolFee 512125, lpFee 500]
+  PASS  wB24: tokens the pool's own events left in the PoolManager equal its live positions' claims plus accrued protocol fees (within 8 atoms of rounding)  [ledger 4997155064, owed 4997155062, protocol 0 atoms]
+  PASS  wA666/USDT side pool: exactly one Initialize log for the pool id  [1]
+  PASS  wA666/USDT side pool: keccak256(pool key) equals the published pool id  [fee 400000, spacing 4000, hooks 0x0000..]
+  PASS  wA666/USDT side pool: pool pairs the wrapped token with USDT
+  PASS  wA666/USDT side pool: ModifyLiquidity query below the explorer's 1000-row page cap  [5]
+  PASS  wA666/USDT side pool: Swap query below the explorer's 1000-row page cap  [4]
+  PASS  wA666/USDT side pool: Donate query below the explorer's 1000-row page cap  [0]
+  PASS  wA666/USDT side pool: ProtocolFeeUpdated query below the explorer's 1000-row page cap  [1]
+  PASS  wA666/USDT side pool: every swap recomputes exactly from the prior state (amounts, sqrtPrice, liquidity, tick)  [4/4]
+  PASS  wA666/USDT side pool: each Swap event's liquidity word equals the liquidity the ModifyLiquidity events leave
+  PASS  wA666/USDT side pool: every Swap event's fee word equals the swap fee the replay applied (LP 400000 pips plus any protocol fee then in force)
+  PASS  wA666/USDT side pool: final replayed state equals StateView at the close block (sqrtPrice, tick, liquidity)  [sqrtPriceX96 75982381871012781302877018968, tick -837, L 2456868]
+  PASS  wA666/USDT side pool: close-block protocolFee equals the last ProtocolFeeUpdated value and lpFee is 400000  [protocolFee 4097000, lpFee 400000]
+  PASS  wA666/USDT side pool: tokens the pool's own events left in the PoolManager equal its live positions' claims plus accrued protocol fees (within 16 atoms of rounding)  [ledger 2505062, owed 2504504, protocol 553 atoms]
+  PASS  wA666/USDC side pool: exactly one Initialize log for the pool id  [1]
+  PASS  wA666/USDC side pool: keccak256(pool key) equals the published pool id  [fee 999990, spacing 10000, hooks 0x0000..]
+  PASS  wA666/USDC side pool: pool pairs the wrapped token with USDC
+  PASS  wA666/USDC side pool: ModifyLiquidity query below the explorer's 1000-row page cap  [2]
+  PASS  wA666/USDC side pool: Swap query below the explorer's 1000-row page cap  [0]
+  PASS  wA666/USDC side pool: Donate query below the explorer's 1000-row page cap  [0]
+  PASS  wA666/USDC side pool: ProtocolFeeUpdated query below the explorer's 1000-row page cap  [1]
+  PASS  wA666/USDC side pool: every swap recomputes exactly from the prior state (amounts, sqrtPrice, liquidity, tick)  [0/0]
+  PASS  wA666/USDC side pool: each Swap event's liquidity word equals the liquidity the ModifyLiquidity events leave
+  PASS  wA666/USDC side pool: every Swap event's fee word equals the swap fee the replay applied (LP 999990 pips plus any protocol fee then in force)
+  PASS  wA666/USDC side pool: final replayed state equals StateView at the close block (sqrtPrice, tick, liquidity)  [sqrtPriceX96 50886820407608511716999630775, tick -8855, L 0]
+  PASS  wA666/USDC side pool: close-block protocolFee equals the last ProtocolFeeUpdated value and lpFee is 999990  [protocolFee 4097000, lpFee 999990]
+  PASS  wA666/USDC side pool: tokens the pool's own events left in the PoolManager equal its live positions' claims plus accrued protocol fees (within 6 atoms of rounding)  [ledger 1, owed 0, protocol 0 atoms]
+  PASS  wB24: ERC-6909 claims minted minus burned equal the holders' claim balances read at the close  [0 claim logs, net 0, held 0 atoms]
+  PASS  wB24: PoolManager balance at the close equals the summed ledgers of every v4 pool holding it (wB24) plus outstanding ERC-6909 claims, within 8 atoms  [balance 4997155064, ledgers 4997155064, claims 0 atoms]
+  PASS  wBMNRC: ERC-6909 claims minted minus burned equal the holders' claim balances read at the close  [0 claim logs, net 0, held 0 atoms]
+  PASS  wBMNRC: PoolManager balance at the close equals the summed ledgers of every v4 pool holding it (wBMNRC) plus outstanding ERC-6909 claims, within 8 atoms  [balance 298226601, ledgers 298226601, claims 0 atoms]
+  PASS  wA666: ERC-6909 claims minted minus burned equal the holders' claim balances read at the close  [1 claim logs, net 38726289, held 38726289 atoms]
+  PASS  wA666: PoolManager balance at the close equals the summed ledgers of every v4 pool holding it (wA666, wA666/USDT side pool, wA666/USDC side pool) plus outstanding ERC-6909 claims, within 120 atoms  [balance 3738695766, ledgers 3699969477, claims 38726289 atoms]
+  PASS  wA666/USDT side pool: its pool id appears in none of the archived upstream files or excerpts  [0 files]
+  PASS  wA666/USDC side pool: its pool id appears in none of the archived upstream files or excerpts  [0 files]
+  PASS  Tenderly sweep covers every block from the first init to the close, contiguously  [670 chunks of 1500]
+  PASS  second source: the Tenderly node sweep returns exactly the same logs as Routescan (block, index, tx, topics, data)  [123 vs 123]
+  PASS  third source: every archived Blockscout response equals Routescan's for the same pool and event  [13 of 13 archived Blockscout queries match; 12 of the 25 pool/event queries were not archived from Blockscout]
+
+94 PASS, 0 FAIL

@@ -1,0 +1,8 @@
+Excerpt of ops/b24-live/launch_pool.py in postfiatorg/postfiatl1v2 at 2449b304bb087eac56c1e31291bc5eea5d4d7a68
+Full file: https://raw.githubusercontent.com/postfiatorg/postfiatl1v2/2449b304bb087eac56c1e31291bc5eea5d4d7a68/ops/b24-live/launch_pool.py
+Full file sha256: 24edd506eef9828f1f29a1cc20b1bb7920b3efd382e93058aea10f6e276e247e (29432 bytes)
+
+L31: OPERATOR = Web3.to_checksum_address('0xF77B1876803c01967C5a62EF28C5f6de4574F7E1')
+L32: TOKEN = Web3.to_checksum_address('0x540FDa223a2198690d31920a921A0b9DfF335dbF')
+L40: POOL = '0x70ab0a6fd1e33c7d3dfeae11a1ec60682efa2a9e95f028df1964b167326cc92c'
+L42: POOL_KEY = (TOKEN, USDC, 500, 10, '0x' + '00' * 20)

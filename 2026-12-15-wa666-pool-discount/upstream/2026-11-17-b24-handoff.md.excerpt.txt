@@ -1,0 +1,10 @@
+Excerpt of docs/handoffs/2026-11-17___claude__navcoin_b24_live_and_solana_route_to_dravlic.md in postfiatorg/postfiatl1v2 at 2449b304bb087eac56c1e31291bc5eea5d4d7a68
+Full file: https://raw.githubusercontent.com/postfiatorg/postfiatl1v2/2449b304bb087eac56c1e31291bc5eea5d4d7a68/docs/handoffs/2026-11-17___claude__navcoin_b24_live_and_solana_route_to_dravlic.md
+Full file sha256: 068d75110438af24f34113c6ea1434da021029641f06b1fba19108c301cee343 (13306 bytes)
+
+L68: | B24 NAV | 0.999922 USD, reading epoch 6, submitted at height 1381 |
+L73: | Handoff controller | `0x2C7DB4C2fF8514334F62e6630226E95e72Fa6056`; minting and returns both paused |
+L75: | Uniswap v4 pool | id `0x70ab0a6f…6cc92c`, wB24/USDC, 0.05% fee, price 1.000002 |
+L137: 4. **Returns are off.** wB24 cannot be turned back into B24: returns are paused on the
+L138:    controller, and minting is paused again after the launch. Someone who buys wB24 in the
+L139:    pool can only sell it back to the pool.

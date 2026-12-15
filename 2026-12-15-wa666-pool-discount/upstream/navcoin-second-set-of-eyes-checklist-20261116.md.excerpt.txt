@@ -1,0 +1,9 @@
+Excerpt of docs/review/navcoin-second-set-of-eyes-checklist-20261116.md in postfiatorg/postfiatl1v2 at 2449b304bb087eac56c1e31291bc5eea5d4d7a68
+Full file: https://raw.githubusercontent.com/postfiatorg/postfiatl1v2/2449b304bb087eac56c1e31291bc5eea5d4d7a68/docs/review/navcoin-second-set-of-eyes-checklist-20261116.md
+Full file sha256: f4814fe27bad63abe5c5aee337da5e661488ca62dad7e526b2083406276f5a1e (10144 bytes)
+
+L1: # Second Set of Eyes: NAVCoin review checklist for agents
+L78: ### E. The other coins and the private path
+L80: | ☐ | ID | Throw an agent at | Passes when | Start at |
+L81: | --- | --- | --- | --- | --- |
+L82: | ☐ | E1 | Why A666's pool trades at $0.66 against a NAV of $1.167 | The swap history explains it: never re-centred, sold into, or something else | Pool `0xc5f1e4b5…`, Ethereum logs |
