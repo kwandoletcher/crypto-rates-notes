@@ -1,0 +1,242 @@
+diff --git a/tools/nav-reserve-proof/crates/reserve-proof-types/src/aave_v3.rs b/tools/nav-reserve-proof/crates/reserve-proof-types/src/aave_v3.rs
+index d2ab70bc7..b90139f69 100644
+--- a/tools/nav-reserve-proof/crates/reserve-proof-types/src/aave_v3.rs
++++ b/tools/nav-reserve-proof/crates/reserve-proof-types/src/aave_v3.rs
+@@ -1909,6 +1909,91 @@ mod tests {
+         .unwrap();
+     }
+ 
++    /// Parts of the guest-dispatch case above, for the valuation-scale tests below.
++    fn aave_guest_dispatch_case() -> (
++        ReserveProofContextV1,
++        SourceManifestEntryV1,
++        SourceObservationV1,
++    ) {
++        let (proof, context) = synthetic_fixture();
++        let proof_context = ReserveProofContextV1 {
++            pftl_genesis_hash: context.pftl_genesis_hash.to_string(),
++            nav_asset_id: context.nav_asset_id.to_string(),
++            proof_profile_id: context.proof_profile_id.to_string(),
++            valuation_policy_hash: context.valuation_policy_hash.to_string(),
++            source_manifest_hash: context.source_manifest_hash.to_string(),
++            valuation_unit_id: "66".repeat(48),
++            valuation_scale: 100_000_000,
++            observation_epoch: 1,
++            observation_not_before: 199,
++            observation_not_after: 200,
++        };
++        let entry = SourceManifestEntryV1 {
++            source_id: context.source_id.to_string(),
++            adapter_kind: AAVE_V3_ADAPTER_KIND_V1.to_string(),
++            source_domain: context.source_domain.to_string(),
++            asset_or_position_id: context.asset_or_position_id.to_string(),
++            reserve_owner_commitment: context.reserve_owner_commitment.to_string(),
++            quantity_verifier_commitment: context.quantity_verifier_commitment.to_string(),
++            valuation_verifier_commitment: context.valuation_verifier_commitment.to_string(),
++            quantity_evidence_class: TrustClassV1::Cryptographic,
++            valuation_evidence_class: TrustClassV1::Cryptographic,
++            freshness_policy: FreshnessPolicyV1 {
++                max_age_blocks: 10,
++                max_observation_span_blocks: 10,
++            },
++            haircut_policy_hash: "77".repeat(48),
++            liability_treatment: LiabilityTreatmentV1::Asset,
++            adapter_schema_version: 1,
++        };
++        let evidence = SourceEvidenceV1::AaveV3 {
++            evidence_commitment: context.expected_evidence_commitment.to_string(),
++            proof: Box::new(proof),
++        };
++        let observation = SourceObservationV1 {
++            source_id: context.source_id.to_string(),
++            observed_at_block: 200,
++            gross_assets: 200_000_000,
++            total_liabilities: 0,
++            quantity_evidence: evidence.clone(),
++            valuation_evidence: evidence,
++            disclosure_commitment: "88".repeat(48),
++        };
++        (proof_context, entry, observation)
++    }
++
++    #[test]
++    fn guest_dispatch_accepts_aave_evidence_at_valuation_scale_1e8() {
++        let (proof_context, entry, observation) = aave_guest_dispatch_case();
++        assert_eq!(proof_context.valuation_scale, 100_000_000);
++        for dimension in [
++            EvidenceDimensionV1::Quantity,
++            EvidenceDimensionV1::Valuation,
++        ] {
++            verify_observation_evidence(&proof_context, &entry, &observation, dimension).unwrap();
++        }
++    }
++
++    #[test]
++    fn guest_dispatch_refuses_aave_evidence_at_valuation_scale_1e6() {
++        // The leg is valued in USD at 1e8. Under a 1e6 valuation scale the same
++        // observation would count $2 of collateral as $200, so it is refused.
++        let (proof_context, entry, observation) = aave_guest_dispatch_case();
++        let scaled_context = ReserveProofContextV1 {
++            valuation_scale: 1_000_000,
++            ..proof_context
++        };
++        for dimension in [
++            EvidenceDimensionV1::Quantity,
++            EvidenceDimensionV1::Valuation,
++        ] {
++            let error =
++                verify_observation_evidence(&scaled_context, &entry, &observation, dimension)
++                    .unwrap_err();
++            assert!(error.contains("valuation_scale"), "{error}");
++        }
++    }
++
+     #[test]
+     fn rejects_owner_policy_value_and_position_substitution() {
+         let (proof, context) = synthetic_fixture();
+diff --git a/tools/nav-reserve-proof/crates/reserve-proof-types/src/hyperliquid_receipt.rs b/tools/nav-reserve-proof/crates/reserve-proof-types/src/hyperliquid_receipt.rs
+index 3d06f86ec..df5af7b39 100644
+--- a/tools/nav-reserve-proof/crates/reserve-proof-types/src/hyperliquid_receipt.rs
++++ b/tools/nav-reserve-proof/crates/reserve-proof-types/src/hyperliquid_receipt.rs
+@@ -1644,6 +1644,91 @@ mod tests {
+         .unwrap();
+     }
+ 
++    /// Parts of the guest-dispatch case above, for the valuation-scale tests below.
++    fn hyperliquid_guest_dispatch_case() -> (
++        ReserveProofContextV1,
++        SourceManifestEntryV1,
++        SourceObservationV1,
++    ) {
++        let (proof, context) = fixture();
++        let proof_context = ReserveProofContextV1 {
++            pftl_genesis_hash: context.pftl_genesis_hash.to_string(),
++            nav_asset_id: context.nav_asset_id.to_string(),
++            proof_profile_id: context.proof_profile_id.to_string(),
++            valuation_policy_hash: context.valuation_policy_hash.to_string(),
++            source_manifest_hash: context.source_manifest_hash.to_string(),
++            valuation_unit_id: "66".repeat(48),
++            valuation_scale: 100_000_000,
++            observation_epoch: 1,
++            observation_not_before: context.observed_at_pftl_height - 1,
++            observation_not_after: context.observed_at_pftl_height,
++        };
++        let entry = SourceManifestEntryV1 {
++            source_id: context.source_id.to_string(),
++            adapter_kind: HYPERLIQUID_RECEIPT_ADAPTER_KIND_V1.to_string(),
++            source_domain: context.source_domain.to_string(),
++            asset_or_position_id: context.asset_or_position_id.to_string(),
++            reserve_owner_commitment: context.reserve_owner_commitment.to_string(),
++            quantity_verifier_commitment: context.quantity_verifier_commitment.to_string(),
++            valuation_verifier_commitment: context.valuation_verifier_commitment.to_string(),
++            quantity_evidence_class: TrustClassV1::Cryptographic,
++            valuation_evidence_class: TrustClassV1::Cryptographic,
++            freshness_policy: FreshnessPolicyV1 {
++                max_age_blocks: 10,
++                max_observation_span_blocks: 10,
++            },
++            haircut_policy_hash: "77".repeat(48),
++            liability_treatment: LiabilityTreatmentV1::Asset,
++            adapter_schema_version: 1,
++        };
++        let evidence = SourceEvidenceV1::HyperliquidReceipt {
++            evidence_commitment: context.expected_evidence_commitment.to_string(),
++            proof: Box::new(proof),
++        };
++        let observation = SourceObservationV1 {
++            source_id: context.source_id.to_string(),
++            observed_at_block: context.observed_at_pftl_height,
++            gross_assets: context.expected_gross_assets,
++            total_liabilities: context.expected_total_liabilities,
++            quantity_evidence: evidence.clone(),
++            valuation_evidence: evidence,
++            disclosure_commitment: "88".repeat(48),
++        };
++        (proof_context, entry, observation)
++    }
++
++    #[test]
++    fn guest_dispatch_accepts_hyperliquid_evidence_at_valuation_scale_1e8() {
++        let (proof_context, entry, observation) = hyperliquid_guest_dispatch_case();
++        assert_eq!(proof_context.valuation_scale, 100_000_000);
++        for dimension in [
++            EvidenceDimensionV1::Quantity,
++            EvidenceDimensionV1::Valuation,
++        ] {
++            verify_observation_evidence(&proof_context, &entry, &observation, dimension).unwrap();
++        }
++    }
++
++    #[test]
++    fn guest_dispatch_refuses_hyperliquid_evidence_at_valuation_scale_1e6() {
++        // The receipt is valued in USD at 1e8. Under a 1e6 valuation scale the same
++        // observation would be summed in the wrong unit, so it is refused.
++        let (proof_context, entry, observation) = hyperliquid_guest_dispatch_case();
++        let scaled_context = ReserveProofContextV1 {
++            valuation_scale: 1_000_000,
++            ..proof_context
++        };
++        for dimension in [
++            EvidenceDimensionV1::Quantity,
++            EvidenceDimensionV1::Valuation,
++        ] {
++            let error =
++                verify_observation_evidence(&scaled_context, &entry, &observation, dimension)
++                    .unwrap_err();
++            assert!(error.contains("valuation_scale"), "{error}");
++        }
++    }
++
+     #[test]
+     fn rejects_receipt_policy_owner_value_and_bound_substitution() {
+         let (mut proof, mut context) = fixture();
+diff --git a/tools/nav-reserve-proof/crates/reserve-proof-types/src/lib.rs b/tools/nav-reserve-proof/crates/reserve-proof-types/src/lib.rs
+index e69ebb5a5..5e6480e89 100644
+--- a/tools/nav-reserve-proof/crates/reserve-proof-types/src/lib.rs
++++ b/tools/nav-reserve-proof/crates/reserve-proof-types/src/lib.rs
+@@ -663,6 +663,29 @@ fn validate_context(context: &ReserveProofContextV1) -> Result<(), String> {
+     Ok(())
+ }
+ 
++/// The Aave and Hyperliquid verifiers value a leg in USD at 1e8 and match that
++/// figure against the observation's gross assets and liabilities. Those amounts
++/// are then summed at the context's valuation scale, so any other scale would
++/// count the leg in the wrong unit.
++#[cfg(feature = "a666-public-adapters-v2")]
++const USD_E8_VALUATION_SCALE_V1: u64 = 100_000_000;
++
++#[cfg(feature = "a666-public-adapters-v2")]
++fn require_usd_e8_valuation_scale(
++    context: &ReserveProofContextV1,
++    source_id: &str,
++    leg: &str,
++) -> Result<(), String> {
++    if context.valuation_scale != USD_E8_VALUATION_SCALE_V1 {
++        return Err(format!(
++            "source {source_id} {leg} values are USD at scale {USD_E8_VALUATION_SCALE_V1}; \
++             the context valuation_scale is {}",
++            context.valuation_scale
++        ));
++    }
++    Ok(())
++}
++
+ fn verify_evidence(
+     context: &ReserveProofContextV1,
+     entry: &SourceManifestEntryV1,
+@@ -762,6 +785,7 @@ fn verify_evidence(
+                     entry.source_id
+                 ));
+             }
++            require_usd_e8_valuation_scale(context, &entry.source_id, "Hyperliquid receipt")?;
+             verify_hyperliquid_receipt_proof_v1(
+                 proof,
+                 &HyperliquidReceiptVerifyContextV1 {
+@@ -845,6 +869,7 @@ fn verify_evidence(
+                     entry.source_id
+                 ));
+             }
++            require_usd_e8_valuation_scale(context, &entry.source_id, "Aave proof")?;
+             verify_aave_v3_proof_v1(
+                 proof,
+                 &AaveV3VerifyContextV1 {
