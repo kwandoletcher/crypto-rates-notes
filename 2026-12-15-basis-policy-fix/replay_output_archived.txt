@@ -1,0 +1,24 @@
+Account 2oZ8LtZeDqRfr4f1L9BTxPP25bEXzZSVnmsZ68szqa51 (archived reads in solana_reads.json)
+getBalance: slot 481646624, 5893341625 lamports
+getAccountInfo jsonParsed: slot 481646629, delegation.stake 5892461134, owner Stake11111111111111111111111111111111111111
+Book: this one stake account, short 5.893341625 SOL on Hyperliquid (1:1 hedge), mark 150, equity 5000.0, margin used 1500.0, hedge band 500 bp
+(The mark and the Hyperliquid leg are illustrative inputs; the stake account is real.)
+
+upstream postfiatorg/postfiatl1v2 @ 63184dc (before)
+  source: https://raw.githubusercontent.com/postfiatorg/postfiatl1v2/63184dc808215fb108003bd3d9ef7b85c7ad0b47/python/postfiat_rpc/basis_policy.py (fetched, sha256 matches the archived copy; archived as basis_policy_before.py)
+  staked_qty 11.785802759 SOL | staked_value 1767.870413850 | nav 6767.870413850 | hedge_gap_bp 4999.6265 | hedge_within_band False | strategy_pass False
+  balance 0 with delegation 5892461134: valued, staked_qty 5.892461134 SOL
+
+PR #757 commit 8c9bc27 (after)
+  source: https://raw.githubusercontent.com/postfiatorg/postfiatl1v2/8c9bc2715afef59bde0275a6829edc62eede07cd/python/postfiat_rpc/basis_policy.py (fetched, sha256 matches the archived copy; archived as basis_policy_after.py)
+  staked_qty 5.893341625 SOL | staked_value 884.001243750 | nav 5884.001243750 | hedge_gap_bp 0.0000 | hedge_within_band True | strategy_pass True
+  balance 0 with delegation 5892461134: refused, ValueError: solana observation '2oZ8LtZeDqRfr4f1L9BTxPP25bEXzZSVnmsZ68szqa51': delegated_lamports 5892461134 exceeds balance_lamports 0
+
+Checks:
+  PASS  both reads are the same stake account (owner Stake111..., delegation <= balance)
+  PASS  before: staked_qty = balance + delegation (11.785802759 SOL)
+  PASS  after: staked_qty = balance once (5.893341625 SOL)
+  PASS  before: the 1:1 hedged book fails the 500 bp band; after: it passes
+  PASS  before: delegation above balance is valued; after: it is refused with ValueError
+
+5 PASS, 0 FAIL

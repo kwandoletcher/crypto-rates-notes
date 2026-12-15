@@ -1,0 +1,67 @@
+Focused tests for postfiatorg/postfiatl1v2#757, Python 3.13.14, standard-library unittest, from the repository root.
+Fork commit: 8c9bc2715afef59bde0275a6829edc62eede07cd 2026-12-15T02:52:56Z
+
+$ PYTHONPATH=python python -m unittest -v tests.test_basis_policy
+test_delegation_above_balance_is_refused (tests.test_basis_policy.StakeAccountCountedOnceTest.test_delegation_above_balance_is_refused) ... ok
+test_double_size_short_fails_the_band (tests.test_basis_policy.StakeAccountCountedOnceTest.test_double_size_short_fails_the_band) ... ok
+test_mainnet_stake_account (tests.test_basis_policy.StakeAccountCountedOnceTest.test_mainnet_stake_account) ... ok
+test_one_to_one_hedge_passes (tests.test_basis_policy.StakeAccountCountedOnceTest.test_one_to_one_hedge_passes) ... ok
+test_plain_wallet_is_unchanged (tests.test_basis_policy.StakeAccountCountedOnceTest.test_plain_wallet_is_unchanged) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK
+(exit code 0)
+
+$ PYTHONPATH=python python -c "import tests.test_navcoin as t; t.test_basis_policy_nav_and_invariants(); print('pass')"
+pass
+(exit code 0)
+
+Same new tests against upstream basis_policy.py at 63184dc (before the fix):
+$ git show 63184dc:python/postfiat_rpc/basis_policy.py > python/postfiat_rpc/basis_policy.py
+$ PYTHONPATH=python python -m unittest tests.test_basis_policy
+FFFF.
+======================================================================
+FAIL: test_delegation_above_balance_is_refused (tests.test_basis_policy.StakeAccountCountedOnceTest.test_delegation_above_balance_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "python/tests/test_basis_policy.py", line 85, in test_delegation_above_balance_is_refused
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_double_size_short_fails_the_band (tests.test_basis_policy.StakeAccountCountedOnceTest.test_double_size_short_fails_the_band)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "python/tests/test_basis_policy.py", line 80, in test_double_size_short_fails_the_band
+    self.assertFalse(result["invariants"]["hedge_within_band"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_mainnet_stake_account (tests.test_basis_policy.StakeAccountCountedOnceTest.test_mainnet_stake_account)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "python/tests/test_basis_policy.py", line 62, in test_mainnet_stake_account
+    self.assertEqual(Decimal(result["staked_qty"]), Decimal("5.893341625"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Decimal('11.785802759') != Decimal('5.893341625')
+
+======================================================================
+FAIL: test_one_to_one_hedge_passes (tests.test_basis_policy.StakeAccountCountedOnceTest.test_one_to_one_hedge_passes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "python/tests/test_basis_policy.py", line 71, in test_one_to_one_hedge_passes
+    self.assertEqual(Decimal(result["staked_qty"]), Decimal(100))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Decimal('199.99771712') != Decimal('100')
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+FAILED (failures=4)
+(exit code 1)
+
+Working tree restored to the PR commit: clean

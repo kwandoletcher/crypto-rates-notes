@@ -1,0 +1,179 @@
+From 8c9bc2715afef59bde0275a6829edc62eede07cd Mon Sep 17 00:00:00 2001
+From: kwandoletcher <24406456+kwandoletcher@users.noreply.github.com>
+Date: Tue, 15 Dec 2026 02:52:56 +0000
+Subject: [PATCH] basis_policy: count a Solana stake account once, at its
+ balance
+
+A stake account's balance already includes its delegated stake. evaluate() added the delegation to the balance, so a staked SOL leg counted about twice and the hedge check inverted. Value each observation at its balance and refuse delegation above balance, as solana-stake-reader does. Corrects the impossible fixture in test_navcoin.py and adds regression tests from a mainnet stake account.
+---
+ python/postfiat_rpc/basis_policy.py |  23 +++++--
+ python/tests/test_basis_policy.py   | 100 ++++++++++++++++++++++++++++
+ python/tests/test_navcoin.py        |   6 +-
+ 3 files changed, 123 insertions(+), 6 deletions(-)
+ create mode 100644 python/tests/test_basis_policy.py
+
+diff --git a/python/postfiat_rpc/basis_policy.py b/python/postfiat_rpc/basis_policy.py
+index ac08c6759..6930baa81 100644
+--- a/python/postfiat_rpc/basis_policy.py
++++ b/python/postfiat_rpc/basis_policy.py
+@@ -73,6 +73,24 @@ def _position_for(hl_observation: dict[str, Any], symbol: str) -> dict[str, Any]
+     return None
+ 
+ 
++def _account_lamports(obs: dict[str, Any]) -> Decimal:
++    """Lamports held by one observed Solana account.
++
++    A stake account's delegated stake is part of its balance, so the account
++    is valued at its balance once. An observation whose delegation exceeds
++    its balance is refused, as tools/nav-reserve-proof/contracts/
++    solana-stake-reader does.
++    """
++    balance = Decimal(obs["balance_lamports"])
++    delegated = Decimal(obs["stake"]["delegated_lamports"])
++    if delegated > balance:
++        raise ValueError(
++            f"solana observation {obs.get('address', '')!r}: delegated_lamports "
++            f"{delegated} exceeds balance_lamports {balance}"
++        )
++    return balance
++
++
+ def evaluate(
+     descriptor: dict[str, Any],
+     solana_observations: list[dict[str, Any]],
+@@ -85,10 +103,7 @@ def evaluate(
+     symbol = descriptor["asset_symbol"]
+     haircut = Decimal(1) - Decimal(descriptor["stake_haircut_bp"]) / Decimal(10_000)
+ 
+-    staked_lamports = sum(
+-        Decimal(obs["balance_lamports"]) + Decimal(obs["stake"]["delegated_lamports"])
+-        for obs in solana_observations
+-    )
++    staked_lamports = sum(_account_lamports(obs) for obs in solana_observations)
+     staked_qty = staked_lamports / LAMPORTS_PER_SOL
+     staked_value = staked_qty * mark * haircut
+ 
+diff --git a/python/tests/test_basis_policy.py b/python/tests/test_basis_policy.py
+new file mode 100644
+index 000000000..4c40e7461
+--- /dev/null
++++ b/python/tests/test_basis_policy.py
+@@ -0,0 +1,100 @@
++"""basis_policy counts a Solana stake account once, at its balance.
++
++A stake account's delegated stake is part of its balance, so adding the
++delegation to the balance double-counts the staked leg.
++"""
++
++import unittest
++from decimal import Decimal
++
++from postfiat_rpc.basis_policy import evaluate, policy_descriptor
++
++LAMPORTS_PER_SOL = 1_000_000_000
++RENT_EXEMPT_RESERVE = 2_282_880
++
++
++def _descriptor():
++    return policy_descriptor(
++        "SOL",
++        solana_accounts=["StakeAcc1"],
++        hyperliquid_accounts=["0xabc"],
++        hedge_band_bp=500,
++        min_margin_ratio_bp=20000,
++    )
++
++
++def _hyperliquid(short_sol: str):
++    return {
++        "perp": {
++            "account_value": "5000.0",
++            "total_margin_used": "1500.0",
++            "positions": [
++                {"coin": "SOL", "szi": f"-{short_sol}", "entry_px": "150.0",
++                 "position_value": "0", "unrealized_pnl": "0.0",
++                 "margin_used": "1500.0"},
++            ],
++        }
++    }
++
++
++def _stake_account(balance_lamports, delegated_lamports, address="StakeAcc1"):
++    return {
++        "address": address,
++        "balance_lamports": balance_lamports,
++        "stake": {
++            "delegated_lamports": delegated_lamports,
++            "rent_exempt_reserve_lamports": RENT_EXEMPT_RESERVE,
++            "voter": "",
++        },
++    }
++
++
++class StakeAccountCountedOnceTest(unittest.TestCase):
++    def test_mainnet_stake_account(self):
++        # 2oZ8LtZeDqRfr4f1L9BTxPP25bEXzZSVnmsZ68szqa51, finalized:
++        # getBalance (slot 481646624) = 5893341625 lamports;
++        # getAccountInfo jsonParsed (slot 481646629) delegation.stake = 5892461134.
++        # Balance plus delegation valued it at 11.785802759 SOL.
++        account = _stake_account(
++            5_893_341_625, 5_892_461_134, "2oZ8LtZeDqRfr4f1L9BTxPP25bEXzZSVnmsZ68szqa51"
++        )
++        result = evaluate(_descriptor(), [account], _hyperliquid("5.893341625"), Decimal("150"))
++        self.assertEqual(Decimal(result["staked_qty"]), Decimal("5.893341625"))
++        self.assertEqual(Decimal(result["hedge_gap_bp"]), 0)
++        self.assertTrue(result["strategy_pass"])
++
++    def test_one_to_one_hedge_passes(self):
++        account = _stake_account(
++            100 * LAMPORTS_PER_SOL, 100 * LAMPORTS_PER_SOL - RENT_EXEMPT_RESERVE
++        )
++        result = evaluate(_descriptor(), [account], _hyperliquid("100.0"), Decimal("150"))
++        self.assertEqual(Decimal(result["staked_qty"]), Decimal(100))
++        self.assertEqual(Decimal(result["nav"]), Decimal(100 * 150 + 5000))
++        self.assertTrue(result["invariants"]["hedge_within_band"])
++
++    def test_double_size_short_fails_the_band(self):
++        account = _stake_account(
++            100 * LAMPORTS_PER_SOL, 100 * LAMPORTS_PER_SOL - RENT_EXEMPT_RESERVE
++        )
++        result = evaluate(_descriptor(), [account], _hyperliquid("200.0"), Decimal("150"))
++        self.assertFalse(result["invariants"]["hedge_within_band"])
++        self.assertFalse(result["strategy_pass"])
++
++    def test_delegation_above_balance_is_refused(self):
++        account = _stake_account(0, 100 * LAMPORTS_PER_SOL)
++        with self.assertRaises(ValueError):
++            evaluate(_descriptor(), [account], _hyperliquid("100.0"), Decimal("150"))
++
++    def test_plain_wallet_is_unchanged(self):
++        wallet = {
++            "address": "Wallet1",
++            "balance_lamports": 7 * LAMPORTS_PER_SOL,
++            "stake": {"delegated_lamports": 0, "rent_exempt_reserve_lamports": 0, "voter": ""},
++        }
++        result = evaluate(_descriptor(), [wallet], _hyperliquid("7.0"), Decimal("150"))
++        self.assertEqual(Decimal(result["staked_qty"]), Decimal(7))
++        self.assertEqual(Decimal(result["nav"]), Decimal(7 * 150 + 5000))
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/python/tests/test_navcoin.py b/python/tests/test_navcoin.py
+index e2001e490..0d197a669 100644
+--- a/python/tests/test_navcoin.py
++++ b/python/tests/test_navcoin.py
+@@ -309,9 +309,11 @@ def test_basis_policy_nav_and_invariants():
+     )
+     assert len(policy_hash(descriptor)) == 96
+ 
++    # A stake account's delegation is part of its balance: 100 SOL in the
++    # account, 100 SOL less 2,282,880 lamports of it delegated.
+     sol_obs = {
+-        "balance_lamports": 0,
+-        "stake": {"delegated_lamports": 100_000_000_000},  # 100 SOL staked
++        "balance_lamports": 100_000_000_000,
++        "stake": {"delegated_lamports": 100_000_000_000 - 2_282_880},
+     }
+     hl_obs = {
+         "perp": {

@@ -1,0 +1,91 @@
+[
+ {
+  "body": {
+   "id": 1,
+   "jsonrpc": "2.0",
+   "method": "getBalance",
+   "params": [
+    "2oZ8LtZeDqRfr4f1L9BTxPP25bEXzZSVnmsZ68szqa51",
+    {
+     "commitment": "finalized"
+    }
+   ]
+  },
+  "pulled_utc": "2026-12-15T02:46:21Z",
+  "response": {
+   "id": 1,
+   "jsonrpc": "2.0",
+   "result": {
+    "context": {
+     "apiVersion": "4.5.0-rc.1",
+     "slot": 481646624
+    },
+    "value": 5893341625
+   }
+  },
+  "url": "https://api.mainnet-beta.solana.com"
+ },
+ {
+  "body": {
+   "id": 1,
+   "jsonrpc": "2.0",
+   "method": "getAccountInfo",
+   "params": [
+    "2oZ8LtZeDqRfr4f1L9BTxPP25bEXzZSVnmsZ68szqa51",
+    {
+     "commitment": "finalized",
+     "encoding": "jsonParsed"
+    }
+   ]
+  },
+  "pulled_utc": "2026-12-15T02:46:23Z",
+  "response": {
+   "id": 1,
+   "jsonrpc": "2.0",
+   "result": {
+    "context": {
+     "apiVersion": "4.5.0-rc.1",
+     "slot": 481646629
+    },
+    "value": {
+     "data": {
+      "parsed": {
+       "info": {
+        "meta": {
+         "authorized": {
+          "staker": "Hv37Z2ZSWD7zao4X1kJRvHAso25KMQhvi78TvHcHZLGy",
+          "withdrawer": "Hv37Z2ZSWD7zao4X1kJRvHAso25KMQhvi78TvHcHZLGy"
+         },
+         "lockup": {
+          "custodian": "11111111111111111111111111111111",
+          "epoch": 0,
+          "unixTimestamp": 0
+         },
+         "rentExemptReserve": "2282880"
+        },
+        "stake": {
+         "creditsObserved": 206984691253,
+         "delegation": {
+          "activationEpoch": "1110",
+          "deactivationEpoch": "18446744073709551615",
+          "stake": "5892461134",
+          "voter": "9QFvZhLvpbcFJTPkKq5wTWR2DGTXqrsP8z9igPgjSsZ1"
+         }
+        }
+       },
+       "type": "delegated"
+      },
+      "program": "stake",
+      "space": 200
+     },
+     "executable": false,
+     "lamports": 5893341625,
+     "owner": "Stake11111111111111111111111111111111111111",
+     "rentEpoch": 18446744073709551615,
+     "space": 200
+    }
+   }
+  },
+  "url": "https://api.mainnet-beta.solana.com"
+ }
+]
