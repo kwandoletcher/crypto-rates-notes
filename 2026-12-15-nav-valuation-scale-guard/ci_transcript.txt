@@ -1,0 +1,99 @@
+CI transcript: GitHub Actions run 49487095089 on kwandoletcher/postfiatl1v2, workflow nav-valuation-scale-tests, branch ci/nav-valuation-scale-tests at d2871a38.
+d2871a38 = fix/nav-valuation-scale 6d40281a8af1cbedbf15cab9655d1c3b2e88ecad (the PR head) plus the test-only workflow file; `git diff fix/nav-valuation-scale ci/nav-valuation-scale-tests -- tools/` is empty.
+Run page: https://github.com/kwandoletcher/postfiatl1v2/actions/runs/49487095089
+Workflow: https://github.com/kwandoletcher/postfiatl1v2/blob/d2871a38ee2b9344305f4220a96119ae86bd456e/.github/workflows/nav-valuation-scale-tests.yml
+`gh run view 49487095089 --json conclusion,headSha,jobs`: run conclusion: success; head d2871a38ee2b9344305f4220a96119ae86bd456e; job fixed: success (2026-12-15T07:20:30Z to 2026-12-15T07:23:26Z); job unfixed: success (2026-12-15T07:20:30Z to 2026-12-15T07:21:36Z)
+Job 'fixed', in tools/nav-reserve-proof: cargo test --locked -p reserve-proof-types -- valuation_scale_1e (the four new tests); then cargo test --locked -p reserve-proof-types; cargo test --locked; cargo fmt --all -- --check (a step fails if any command fails; all succeeded).
+Job 'unfixed': prints the diff stat against upstream main 95e4ca6, restores crates/reserve-proof-types/src/lib.rs from 95e4ca6 (no guard), keeps the new tests (upstream has none), runs the four tests, and requires the two 1e6 refusal tests to FAIL and the two 1e8 acceptance tests to pass.
+cargo fmt prints nothing on success. Step conclusions from `gh api repos/kwandoletcher/postfiatl1v2/actions/runs/49487095089/jobs`: fixed / 'The four valuation-scale tests pass with the guard': success; fixed / 'Test and format-check the open proof kit, as product-security-ci does': success; unfixed / 'Without the guard the 1e6 refusal tests fail and the 1e8 acceptance tests pass': success.
+Log lines 568-691 are `cargo test --locked -p reserve-proof-types`; 946-1163 are the full `cargo test --locked`.
+The diff stat's 241 insertions = 195 in the PR + the 46-line fork-only workflow file.
+Below: every log line (from `gh run view 49487095089 --log`) that names a job, a step, the diff stat, a test result, a valuation-scale or dispatch test, a panic or an error, plus the test commands and status checks of both jobs, verbatim except ANSI colour codes and byte-order marks, with its log line number.
+
+32: fixed	Set up job	2026-12-15T07:20:31.6575466Z Complete job name: fixed
+33: fixed	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-15T07:20:31.7380108Z ##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+106: fixed	The four valuation-scale tests pass with the guard	2026-12-15T07:20:40.2962422Z ##[group]Run cargo test --locked -p reserve-proof-types -- valuation_scale_1e
+107: fixed	The four valuation-scale tests pass with the guard	2026-12-15T07:20:40.2964498Z cargo test --locked -p reserve-proof-types -- valuation_scale_1e
+533: fixed	The four valuation-scale tests pass with the guard	2026-12-15T07:21:53.7701489Z      Running unittests src/lib.rs (target/debug/deps/reserve_proof_types-282f0dc6366cbd56)
+536: fixed	The four valuation-scale tests pass with the guard	2026-12-15T07:21:54.0011681Z test aave_v3::tests::guest_dispatch_refuses_aave_evidence_at_valuation_scale_1e6 ... ok
+537: fixed	The four valuation-scale tests pass with the guard	2026-12-15T07:21:54.0028424Z test hyperliquid_receipt::tests::guest_dispatch_refuses_hyperliquid_evidence_at_valuation_scale_1e6 ... ok
+538: fixed	The four valuation-scale tests pass with the guard	2026-12-15T07:21:54.0646571Z test aave_v3::tests::guest_dispatch_accepts_aave_evidence_at_valuation_scale_1e8 ... ok
+539: fixed	The four valuation-scale tests pass with the guard	2026-12-15T07:21:54.0727901Z test hyperliquid_receipt::tests::guest_dispatch_accepts_hyperliquid_evidence_at_valuation_scale_1e8 ... ok
+541: fixed	The four valuation-scale tests pass with the guard	2026-12-15T07:21:54.0728584Z test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 90 filtered out; finished in 0.30s
+547: fixed	The four valuation-scale tests pass with the guard	2026-12-15T07:21:54.0751131Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+553: fixed	The four valuation-scale tests pass with the guard	2026-12-15T07:21:54.0767946Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+559: fixed	The four valuation-scale tests pass with the guard	2026-12-15T07:21:54.7508494Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+561: fixed	Test and format-check the open proof kit, as product-security-ci does	2026-12-15T07:21:54.7789566Z ##[group]Run cargo test --locked -p reserve-proof-types
+562: fixed	Test and format-check the open proof kit, as product-security-ci does	2026-12-15T07:21:54.7789972Z cargo test --locked -p reserve-proof-types
+563: fixed	Test and format-check the open proof kit, as product-security-ci does	2026-12-15T07:21:54.7790230Z cargo test --locked
+564: fixed	Test and format-check the open proof kit, as product-security-ci does	2026-12-15T07:21:54.7790437Z cargo fmt --all -- --check
+568: fixed	Test and format-check the open proof kit, as product-security-ci does	2026-12-15T07:21:55.0365962Z      Running unittests src/lib.rs (target/debug/deps/reserve_proof_types-282f0dc6366cbd56)
+573: fixed	Test and format-check the open proof kit, as product-security-ci does	2026-12-15T07:21:55.2603884Z test aave_v3::tests::guest_dispatch_refuses_aave_evidence_at_valuation_scale_1e6 ... ok
+575: fixed	Test and format-check the open proof kit, as product-security-ci does	2026-12-15T07:21:55.4403626Z test aave_v3::tests::guest_dispatch_accepts_aave_evidence_at_valuation_scale_1e8 ... ok
+577: fixed	Test and format-check the open proof kit, as product-security-ci does	2026-12-15T07:21:55.6777989Z test aave_v3::tests::verifies_full_aave_checkpoint_state_owner_and_guest_dispatch ... ok
+593: fixed	Test and format-check the open proof kit, as product-security-ci does	2026-12-15T07:21:56.7174927Z test hyperliquid_receipt::tests::guest_dispatch_refuses_hyperliquid_evidence_at_valuation_scale_1e6 ... ok
+594: fixed	Test and format-check the open proof kit, as product-security-ci does	2026-12-15T07:21:56.7683746Z test hyperliquid_receipt::tests::guest_dispatch_accepts_hyperliquid_evidence_at_valuation_scale_1e8 ... ok
+600: fixed	Test and format-check the open proof kit, as product-security-ci does	2026-12-15T07:21:57.0613871Z test hyperliquid_receipt::tests::registered_guest_dispatch_executes_hyperliquid_verifier ... ok
+666: fixed	Test and format-check the open proof kit, as product-security-ci does	2026-12-15T07:22:02.0277323Z test result: ok. 94 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.99s
+675: fixed	Test and format-check the open proof kit, as product-security-ci does	2026-12-15T07:22:03.0073021Z test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.98s
+685: fixed	Test and format-check the open proof kit, as product-security-ci does	2026-12-15T07:22:06.9121891Z test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.90s
+691: fixed	Test and format-check the open proof kit, as product-security-ci does	2026-12-15T07:22:07.5585387Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+950: fixed	Test and format-check the open proof kit, as product-security-ci does	2026-12-15T07:23:06.0484222Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+987: fixed	Test and format-check the open proof kit, as product-security-ci does	2026-12-15T07:23:07.4719642Z test result: ok. 28 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in 1.42s
+1002: fixed	Test and format-check the open proof kit, as product-security-ci does	2026-12-15T07:23:07.4846195Z test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+1008: fixed	Test and format-check the open proof kit, as product-security-ci does	2026-12-15T07:23:07.4858202Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+1014: fixed	Test and format-check the open proof kit, as product-security-ci does	2026-12-15T07:23:07.4868831Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+1020: fixed	Test and format-check the open proof kit, as product-security-ci does	2026-12-15T07:23:07.4879066Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+1026: fixed	Test and format-check the open proof kit, as product-security-ci does	2026-12-15T07:23:07.4889743Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+1032: fixed	Test and format-check the open proof kit, as product-security-ci does	2026-12-15T07:23:07.4900363Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+1034: fixed	Test and format-check the open proof kit, as product-security-ci does	2026-12-15T07:23:07.4903281Z      Running unittests src/lib.rs (target/debug/deps/reserve_proof_types-42a6c11a5bf4ffa0)
+1039: fixed	Test and format-check the open proof kit, as product-security-ci does	2026-12-15T07:23:07.7146919Z test aave_v3::tests::guest_dispatch_refuses_aave_evidence_at_valuation_scale_1e6 ... ok
+1041: fixed	Test and format-check the open proof kit, as product-security-ci does	2026-12-15T07:23:07.8313370Z test aave_v3::tests::guest_dispatch_accepts_aave_evidence_at_valuation_scale_1e8 ... ok
+1043: fixed	Test and format-check the open proof kit, as product-security-ci does	2026-12-15T07:23:08.1063247Z test aave_v3::tests::verifies_full_aave_checkpoint_state_owner_and_guest_dispatch ... ok
+1059: fixed	Test and format-check the open proof kit, as product-security-ci does	2026-12-15T07:23:09.1453319Z test hyperliquid_receipt::tests::guest_dispatch_refuses_hyperliquid_evidence_at_valuation_scale_1e6 ... ok
+1060: fixed	Test and format-check the open proof kit, as product-security-ci does	2026-12-15T07:23:09.1713305Z test hyperliquid_receipt::tests::guest_dispatch_accepts_hyperliquid_evidence_at_valuation_scale_1e8 ... ok
+1066: fixed	Test and format-check the open proof kit, as product-security-ci does	2026-12-15T07:23:09.4793965Z test hyperliquid_receipt::tests::registered_guest_dispatch_executes_hyperliquid_verifier ... ok
+1132: fixed	Test and format-check the open proof kit, as product-security-ci does	2026-12-15T07:23:14.4665427Z test result: ok. 94 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.97s
+1141: fixed	Test and format-check the open proof kit, as product-security-ci does	2026-12-15T07:23:15.4256947Z test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.96s
+1151: fixed	Test and format-check the open proof kit, as product-security-ci does	2026-12-15T07:23:19.3019231Z test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.87s
+1157: fixed	Test and format-check the open proof kit, as product-security-ci does	2026-12-15T07:23:19.8763787Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+1163: fixed	Test and format-check the open proof kit, as product-security-ci does	2026-12-15T07:23:20.4671423Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+1385: fixed	Complete job	2026-12-15T07:23:24.7295365Z Cleaning up orphan processes
+1418: unfixed	Set up job	2026-12-15T07:20:30.9014232Z Complete job name: unfixed
+1419: unfixed	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-15T07:20:30.9595516Z ##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+1496: unfixed	Changes against upstream main 95e4ca6 (non-test code changes only in lib.rs)	2026-12-15T07:20:43.1416099Z ##[group]Run git diff --stat 95e4ca6066e778f879a30d51b3b551742c8d67de HEAD
+1500: unfixed	Changes against upstream main 95e4ca6 (non-test code changes only in lib.rs)	2026-12-15T07:20:43.1528020Z  .github/workflows/nav-valuation-scale-tests.yml    | 46 ++++++++++++
+1501: unfixed	Changes against upstream main 95e4ca6 (non-test code changes only in lib.rs)	2026-12-15T07:20:43.1528530Z  .../crates/reserve-proof-types/src/aave_v3.rs      | 85 ++++++++++++++++++++++
+1502: unfixed	Changes against upstream main 95e4ca6 (non-test code changes only in lib.rs)	2026-12-15T07:20:43.1528863Z  .../reserve-proof-types/src/hyperliquid_receipt.rs | 85 ++++++++++++++++++++++
+1503: unfixed	Changes against upstream main 95e4ca6 (non-test code changes only in lib.rs)	2026-12-15T07:20:43.1529151Z  .../crates/reserve-proof-types/src/lib.rs          | 25 +++++++
+1504: unfixed	Changes against upstream main 95e4ca6 (non-test code changes only in lib.rs)	2026-12-15T07:20:43.1529396Z  4 files changed, 241 insertions(+)
+1505: unfixed	Restore the dispatch from upstream main 95e4ca6, keeping the new tests	2026-12-15T07:20:43.1554317Z ##[group]Run git checkout 95e4ca6066e778f879a30d51b3b551742c8d67de -- tools/nav-reserve-proof/crates/reserve-proof-types/src/lib.rs
+1509: unfixed	Without the guard the 1e6 refusal tests fail and the 1e8 acceptance tests pass	2026-12-15T07:20:43.2168526Z ##[group]Run set +e
+1510: unfixed	Without the guard the 1e6 refusal tests fail and the 1e8 acceptance tests pass	2026-12-15T07:20:43.2168735Z set +e
+1511: unfixed	Without the guard the 1e6 refusal tests fail and the 1e8 acceptance tests pass	2026-12-15T07:20:43.2168978Z cargo test --locked -p reserve-proof-types -- valuation_scale_1e 2>&1 | tee out.txt
+1512: unfixed	Without the guard the 1e6 refusal tests fail and the 1e8 acceptance tests pass	2026-12-15T07:20:43.2169253Z status=${PIPESTATUS[0]}
+1513: unfixed	Without the guard the 1e6 refusal tests fail and the 1e8 acceptance tests pass	2026-12-15T07:20:43.2169417Z set -e
+1514: unfixed	Without the guard the 1e6 refusal tests fail and the 1e8 acceptance tests pass	2026-12-15T07:20:43.2169562Z test "$status" -ne 0
+1515: unfixed	Without the guard the 1e6 refusal tests fail and the 1e8 acceptance tests pass	2026-12-15T07:20:43.2169818Z grep -E "guest_dispatch_refuses_aave_evidence_at_valuation_scale_1e6 \.\.\. FAILED" out.txt
+1516: unfixed	Without the guard the 1e6 refusal tests fail and the 1e8 acceptance tests pass	2026-12-15T07:20:43.2170190Z grep -E "guest_dispatch_refuses_hyperliquid_evidence_at_valuation_scale_1e6 \.\.\. FAILED" out.txt
+1517: unfixed	Without the guard the 1e6 refusal tests fail and the 1e8 acceptance tests pass	2026-12-15T07:20:43.2170550Z grep -E "guest_dispatch_accepts_aave_evidence_at_valuation_scale_1e8 \.\.\. ok" out.txt
+1518: unfixed	Without the guard the 1e6 refusal tests fail and the 1e8 acceptance tests pass	2026-12-15T07:20:43.2170918Z grep -E "guest_dispatch_accepts_hyperliquid_evidence_at_valuation_scale_1e8 \.\.\. ok" out.txt
+1944: unfixed	Without the guard the 1e6 refusal tests fail and the 1e8 acceptance tests pass	2026-12-15T07:21:34.3923902Z      Running unittests src/lib.rs (target/debug/deps/reserve_proof_types-282f0dc6366cbd56)
+1947: unfixed	Without the guard the 1e6 refusal tests fail and the 1e8 acceptance tests pass	2026-12-15T07:21:34.5614168Z test aave_v3::tests::guest_dispatch_refuses_aave_evidence_at_valuation_scale_1e6 ... FAILED
+1948: unfixed	Without the guard the 1e6 refusal tests fail and the 1e8 acceptance tests pass	2026-12-15T07:21:34.5629632Z test hyperliquid_receipt::tests::guest_dispatch_refuses_hyperliquid_evidence_at_valuation_scale_1e6 ... FAILED
+1949: unfixed	Without the guard the 1e6 refusal tests fail and the 1e8 acceptance tests pass	2026-12-15T07:21:34.5837752Z test aave_v3::tests::guest_dispatch_accepts_aave_evidence_at_valuation_scale_1e8 ... ok
+1950: unfixed	Without the guard the 1e6 refusal tests fail and the 1e8 acceptance tests pass	2026-12-15T07:21:34.5963601Z test hyperliquid_receipt::tests::guest_dispatch_accepts_hyperliquid_evidence_at_valuation_scale_1e8 ... ok
+1954: unfixed	Without the guard the 1e6 refusal tests fail and the 1e8 acceptance tests pass	2026-12-15T07:21:34.5964357Z ---- aave_v3::tests::guest_dispatch_refuses_aave_evidence_at_valuation_scale_1e6 stdout ----
+1956: unfixed	Without the guard the 1e6 refusal tests fail and the 1e8 acceptance tests pass	2026-12-15T07:21:34.5965137Z thread 'aave_v3::tests::guest_dispatch_refuses_aave_evidence_at_valuation_scale_1e6' (5559) panicked at crates/reserve-proof-types/src/aave_v3.rs:1992:22:
+1957: unfixed	Without the guard the 1e6 refusal tests fail and the 1e8 acceptance tests pass	2026-12-15T07:21:34.5965714Z called `Result::unwrap_err()` on an `Ok` value: ()
+1960: unfixed	Without the guard the 1e6 refusal tests fail and the 1e8 acceptance tests pass	2026-12-15T07:21:34.5966585Z ---- hyperliquid_receipt::tests::guest_dispatch_refuses_hyperliquid_evidence_at_valuation_scale_1e6 stdout ----
+1962: unfixed	Without the guard the 1e6 refusal tests fail and the 1e8 acceptance tests pass	2026-12-15T07:21:34.5967363Z thread 'hyperliquid_receipt::tests::guest_dispatch_refuses_hyperliquid_evidence_at_valuation_scale_1e6' (5561) panicked at crates/reserve-proof-types/src/hyperliquid_receipt.rs:1727:22:
+1963: unfixed	Without the guard the 1e6 refusal tests fail and the 1e8 acceptance tests pass	2026-12-15T07:21:34.5968016Z called `Result::unwrap_err()` on an `Ok` value: ()
+1967: unfixed	Without the guard the 1e6 refusal tests fail and the 1e8 acceptance tests pass	2026-12-15T07:21:34.5968462Z     aave_v3::tests::guest_dispatch_refuses_aave_evidence_at_valuation_scale_1e6
+1968: unfixed	Without the guard the 1e6 refusal tests fail and the 1e8 acceptance tests pass	2026-12-15T07:21:34.5968755Z     hyperliquid_receipt::tests::guest_dispatch_refuses_hyperliquid_evidence_at_valuation_scale_1e6
+1970: unfixed	Without the guard the 1e6 refusal tests fail and the 1e8 acceptance tests pass	2026-12-15T07:21:34.5969085Z test result: FAILED. 2 passed; 2 failed; 0 ignored; 0 measured; 90 filtered out; finished in 0.20s
+1973: unfixed	Without the guard the 1e6 refusal tests fail and the 1e8 acceptance tests pass	2026-12-15T07:21:34.6192176Z test aave_v3::tests::guest_dispatch_refuses_aave_evidence_at_valuation_scale_1e6 ... FAILED
+1974: unfixed	Without the guard the 1e6 refusal tests fail and the 1e8 acceptance tests pass	2026-12-15T07:21:34.6203090Z test hyperliquid_receipt::tests::guest_dispatch_refuses_hyperliquid_evidence_at_valuation_scale_1e6 ... FAILED
+1975: unfixed	Without the guard the 1e6 refusal tests fail and the 1e8 acceptance tests pass	2026-12-15T07:21:34.6213349Z test aave_v3::tests::guest_dispatch_accepts_aave_evidence_at_valuation_scale_1e8 ... ok
+1976: unfixed	Without the guard the 1e6 refusal tests fail and the 1e8 acceptance tests pass	2026-12-15T07:21:34.6223662Z test hyperliquid_receipt::tests::guest_dispatch_accepts_hyperliquid_evidence_at_valuation_scale_1e8 ... ok
+1989: unfixed	Complete job	2026-12-15T07:21:34.8562667Z Cleaning up orphan processes

@@ -30,5 +30,6 @@ Each folder is one dated snapshot at a stated close. It holds the note (`README.
 | 2026-12-14 | [Shorting BMNR, MSTR, COIN, HOOD or CRCL: option-implied stock borrow bands vs Hyperliquid xyz perp funding at the close; MSTR and COIN bounded at 3.74% and 3.48% but flagged at spot +0.1%, and no perp has room for $1M](2026-12-14-implied-borrow/) |
 | 2026-12-14 | [What the white paper's 50/5 bp primary spread earns at real bill-fund turnover on Ethereum, 365 days: OUSG 84.75 bp, BUIDL 39.35 bp, USTB 33.72 bp and USYC 14.27 bp of assets a year on holder flows (upper bounds 384.02 and 108.36 bp, about 76% unclassified), and the assets needed to cover $36K to $500K of yearly costs](2026-12-14-navcoin-spread-turnover/) |
 | 2026-12-15 | [BMNRC with two-sided margin reset bands vs the one-sided gate, Sep 4 to Dec 14: under rules fixed first, the 20% band recovers +284.4 bp a year of funding after fees and stock costs, but came within 18.46% of liquidation](2026-12-15-bmnrc-reset-bands/) |
+| 2026-12-15 | [Post Fiat NAV reserve-proof kit: a guard so Aave v3 and Hyperliquid legs, valued in USD at 1e8, are refused under any other valuation_scale (at 1e6, $2 of collateral would count as $200); tests and CI transcript](2026-12-15-nav-valuation-scale-guard/) |
 
 Built with AI assistance and checked by hand. Not trade recommendations.
