@@ -1,0 +1,143 @@
+Close block 26631068 at 2026-12-14T20:59:59Z (4:00 PM ET = 21:00 UTC, Dec 14 2026)
+
+syrupUSDC: share price 1.198055679162, exit price 1.198055679162, total assets $602,585,282.22, cash $23,953.22, delegate cover $0.00
+   7d from 2026-12-07: 4.868%  bill 4.17% (4 weeks, 2026-12-04 row) spread +69.8 bp  [tenor mismatch]; Aave USDC 3.259%, Aave USDT 2.830%
+  30d from 2026-11-14: 5.055%  bill 4.02% (4 weeks, 2026-11-13 row) spread +103.5 bp; Aave USDC 3.357%, Aave USDT 2.933%
+  90d from 2026-09-15: 5.067%  bill 4.07% (13 weeks, 2026-09-14 row) spread +99.7 bp; Aave USDC 3.922%, Aave USDT 3.643%
+  losses: 0 down days, 0 blocks with unrealized losses or exit < price
+  cash share: close 0.0040%, min 0.0000% (2026-12-07), median 1.1918%
+  queue: close $0.00, deepest $18,578,410.98 on 2026-11-01 (1.996% of assets); requests 90d created 2392, processed 2392, busiest day 98 created / 100 processed
+  exit time: 2326 requests measured (+0 created before the pulled range): median 0.06 h (3.4 min), 90th pct (added after the rules) 4.71 h, max 51.68 h; events: 3177 created, 3076 processed in the pulled range
+  longest wait: request 19402 created block 26311186 at 2026-10-31T07:15:11Z, processed block 26326635 at 2026-11-02T10:55:47Z (51.68 h)
+  total assets: 90 days back $952,530,070.37, peak $1,061,293,643.68 on 2026-10-15, 30 days back $887,301,452.07, close $602,585,282.22; change from peak -43.22%, 30 days -32.09%, 90 days -36.74%
+  shares outstanding: peak 893,193,039.87 on 2026-10-15, close 502,969,346.67 (-43.69%); open-term loans: 90 days back $942,782,370.11, peak $1,038,633,841.78, close $467,692,105.51
+  ladder: T0 $23,953 (0.00%), T0+T1 $37,855,476 (6.28%), T0+T1+T2 $132,893,181 (22.05%); Aave USDC available $567,061,487
+  tiers: T0 $23,953 (0.00%), T1 $37,831,522 (6.28%), T2 $95,037,705 (15.77%), T3 $2,000,002 (0.33%), T4 $467,692,106 (77.61%), unlabelled $0 (0.00%)
+  uncovered share, close_queue_full_ladder: $1M 0.0%, $10M 0.0%, $50M 0.0%, $100M 0.0%
+  uncovered share, exit25_T0_T1: $1M 100.0%, $10M 100.0%, $50M 100.0%, $100M 100.0%
+
+syrupUSDT: share price 1.157200833053, exit price 1.157200833053, total assets $210,519,772.27, cash $1,186,873.03, delegate cover $0.00
+   7d from 2026-12-07: 4.403%  bill 4.17% (4 weeks, 2026-12-04 row) spread +23.3 bp  [tenor mismatch]; Aave USDC 3.259%, Aave USDT 2.830%
+  30d from 2026-11-14: 4.652%  bill 4.02% (4 weeks, 2026-11-13 row) spread +63.2 bp; Aave USDC 3.357%, Aave USDT 2.933%
+  90d from 2026-09-15: 4.914%  bill 4.07% (13 weeks, 2026-09-14 row) spread +84.4 bp; Aave USDC 3.922%, Aave USDT 3.643%
+  losses: 0 down days, 0 blocks with unrealized losses or exit < price
+  cash share: close 0.5638%, min 0.0000% (2026-12-02), median 1.9657%
+  queue: close $0.00, deepest $34,484,336.96 on 2026-09-16 (10.240% of assets); requests 90d created 1061, processed 1064, busiest day 46 created / 71 processed
+  exit time: 1021 requests measured (+0 created before the pulled range): median 0.06 h (3.4 min), 90th pct (added after the rules) 11.74 h, max 86.50 h; events: 1427 created, 1356 processed in the pulled range
+  longest wait: request 7260 created block 26302043 at 2026-10-30T00:40:23Z, processed block 26327902 at 2026-11-02T15:10:11Z (86.50 h)
+  total assets: 90 days back $336,257,567.03, peak $336,751,393.06 on 2026-09-16, 30 days back $255,113,372.50, close $210,519,772.27; change from peak -37.49%, 30 days -17.48%, 90 days -37.39%
+  shares outstanding: peak 294,496,279.52 on 2026-09-16, close 181,921,552.64 (-38.23%); open-term loans: 90 days back $336,074,288.14, peak $336,114,311.44, close $109,329,795.70
+  ladder: T0 $1,186,873 (0.56%), T0+T1 $86,189,978 (40.94%), T0+T1+T2 $101,189,981 (48.07%); Aave USDT available $618,068,951
+  tiers: T0 $1,186,873 (0.56%), T1 $85,003,105 (40.38%), T2 $15,000,003 (7.13%), T3 $3 (0.00%), T4 $109,329,796 (51.93%), unlabelled $0 (0.00%)
+  uncovered share, close_queue_full_ladder: $1M 0.0%, $10M 0.0%, $50M 0.0%, $100M 0.0%
+  uncovered share, exit25_T0_T1: $1M 0.0%, $10M 0.0%, $50M 32.9%, $100M 66.4%
+
+Checks:
+  PASS  SHA256SUMS: archived inputs match (all match)
+  PASS  k= 0 2026-12-14: block 26631068 at 2026-12-14T20:59:59Z <= close 2026-12-14T21:00:00Z < next block 2026-12-14T21:00:11Z
+  PASS  k= 1 2026-12-13: block 26623886 at 2026-12-13T20:59:59Z <= close 2026-12-13T21:00:00Z < next block 2026-12-13T21:00:11Z
+  PASS  k= 2 2026-12-12: block 26616706 at 2026-12-12T20:59:59Z <= close 2026-12-12T21:00:00Z < next block 2026-12-12T21:00:11Z
+  PASS  k= 3 2026-12-11: block 26609525 at 2026-12-11T20:59:59Z <= close 2026-12-11T21:00:00Z < next block 2026-12-11T21:00:11Z
+  PASS  k= 4 2026-12-10: block 26602351 at 2026-12-10T20:59:59Z <= close 2026-12-10T21:00:00Z < next block 2026-12-10T21:00:11Z
+  PASS  k= 5 2026-12-09: block 26595172 at 2026-12-09T20:59:59Z <= close 2026-12-09T21:00:00Z < next block 2026-12-09T21:00:11Z
+  PASS  k= 6 2026-12-08: block 26588012 at 2026-12-08T20:59:59Z <= close 2026-12-08T21:00:00Z < next block 2026-12-08T21:00:11Z
+  PASS  k= 7 2026-12-07: block 26580892 at 2026-12-07T20:59:59Z <= close 2026-12-07T21:00:00Z < next block 2026-12-07T21:00:11Z
+  PASS  k= 8 2026-12-06: block 26573709 at 2026-12-06T20:59:59Z <= close 2026-12-06T21:00:00Z < next block 2026-12-06T21:00:11Z
+  PASS  k= 9 2026-12-05: block 26566527 at 2026-12-05T20:59:59Z <= close 2026-12-05T21:00:00Z < next block 2026-12-05T21:00:11Z
+  PASS  k=10 2026-12-04: block 26559341 at 2026-12-04T20:59:59Z <= close 2026-12-04T21:00:00Z < next block 2026-12-04T21:00:11Z
+  PASS  k=11 2026-12-03: block 26552166 at 2026-12-03T20:59:59Z <= close 2026-12-03T21:00:00Z < next block 2026-12-03T21:00:11Z
+  PASS  k=12 2026-12-02: block 26544984 at 2026-12-02T20:59:59Z <= close 2026-12-02T21:00:00Z < next block 2026-12-02T21:00:11Z
+  PASS  k=13 2026-12-01: block 26537810 at 2026-12-01T20:59:59Z <= close 2026-12-01T21:00:00Z < next block 2026-12-01T21:00:11Z
+  PASS  k=14 2026-11-30: block 26530644 at 2026-11-30T20:59:59Z <= close 2026-11-30T21:00:00Z < next block 2026-11-30T21:00:11Z
+  PASS  k=15 2026-11-29: block 26523463 at 2026-11-29T20:59:59Z <= close 2026-11-29T21:00:00Z < next block 2026-11-29T21:00:11Z
+  PASS  k=16 2026-11-28: block 26516283 at 2026-11-28T20:59:59Z <= close 2026-11-28T21:00:00Z < next block 2026-11-28T21:00:11Z
+  PASS  k=17 2026-11-27: block 26509097 at 2026-11-27T20:59:59Z <= close 2026-11-27T21:00:00Z < next block 2026-11-27T21:00:11Z
+  PASS  k=18 2026-11-26: block 26501920 at 2026-11-26T20:59:59Z <= close 2026-11-26T21:00:00Z < next block 2026-11-26T21:00:11Z
+  PASS  k=19 2026-11-25: block 26494743 at 2026-11-25T20:59:59Z <= close 2026-11-25T21:00:00Z < next block 2026-11-25T21:00:11Z
+  PASS  k=20 2026-11-24: block 26487568 at 2026-11-24T20:59:59Z <= close 2026-11-24T21:00:00Z < next block 2026-11-24T21:00:11Z
+  PASS  k=21 2026-11-23: block 26480383 at 2026-11-23T20:59:59Z <= close 2026-11-23T21:00:00Z < next block 2026-11-23T21:00:11Z
+  PASS  k=22 2026-11-22: block 26473209 at 2026-11-22T20:59:59Z <= close 2026-11-22T21:00:00Z < next block 2026-11-22T21:00:11Z
+  PASS  k=23 2026-11-21: block 26466026 at 2026-11-21T20:59:59Z <= close 2026-11-21T21:00:00Z < next block 2026-11-21T21:00:11Z
+  PASS  k=24 2026-11-20: block 26458851 at 2026-11-20T20:59:59Z <= close 2026-11-20T21:00:00Z < next block 2026-11-20T21:00:11Z
+  PASS  k=25 2026-11-19: block 26451682 at 2026-11-19T20:59:59Z <= close 2026-11-19T21:00:00Z < next block 2026-11-19T21:00:11Z
+  PASS  k=26 2026-11-18: block 26444501 at 2026-11-18T20:59:59Z <= close 2026-11-18T21:00:00Z < next block 2026-11-18T21:00:11Z
+  PASS  k=27 2026-11-17: block 26437314 at 2026-11-17T20:59:59Z <= close 2026-11-17T21:00:00Z < next block 2026-11-17T21:00:11Z
+  PASS  k=28 2026-11-16: block 26430140 at 2026-11-16T20:59:59Z <= close 2026-11-16T21:00:00Z < next block 2026-11-16T21:00:11Z
+  PASS  k=29 2026-11-15: block 26422957 at 2026-11-15T20:59:59Z <= close 2026-11-15T21:00:00Z < next block 2026-11-15T21:00:11Z
+  PASS  k=30 2026-11-14: block 26415770 at 2026-11-14T20:59:59Z <= close 2026-11-14T21:00:00Z < next block 2026-11-14T21:00:11Z
+  PASS  k=31 2026-11-13: block 26408592 at 2026-11-13T20:59:59Z <= close 2026-11-13T21:00:00Z < next block 2026-11-13T21:00:11Z
+  PASS  k=32 2026-11-12: block 26401413 at 2026-11-12T20:59:59Z <= close 2026-11-12T21:00:00Z < next block 2026-11-12T21:00:11Z
+  PASS  k=33 2026-11-11: block 26394233 at 2026-11-11T20:59:59Z <= close 2026-11-11T21:00:00Z < next block 2026-11-11T21:00:11Z
+  PASS  k=34 2026-11-10: block 26387061 at 2026-11-10T20:59:59Z <= close 2026-11-10T21:00:00Z < next block 2026-11-10T21:00:11Z
+  PASS  k=35 2026-11-09: block 26379884 at 2026-11-09T20:59:59Z <= close 2026-11-09T21:00:00Z < next block 2026-11-09T21:00:11Z
+  PASS  k=36 2026-11-08: block 26372705 at 2026-11-08T20:59:59Z <= close 2026-11-08T21:00:00Z < next block 2026-11-08T21:00:11Z
+  PASS  k=37 2026-11-07: block 26365528 at 2026-11-07T20:59:59Z <= close 2026-11-07T21:00:00Z < next block 2026-11-07T21:00:11Z
+  PASS  k=38 2026-11-06: block 26358357 at 2026-11-06T20:59:59Z <= close 2026-11-06T21:00:00Z < next block 2026-11-06T21:00:11Z
+  PASS  k=39 2026-11-05: block 26351182 at 2026-11-05T20:59:59Z <= close 2026-11-05T21:00:00Z < next block 2026-11-05T21:00:11Z
+  PASS  k=40 2026-11-04: block 26343999 at 2026-11-04T20:59:59Z <= close 2026-11-04T21:00:00Z < next block 2026-11-04T21:00:11Z
+  PASS  k=41 2026-11-03: block 26336824 at 2026-11-03T20:59:59Z <= close 2026-11-03T21:00:00Z < next block 2026-11-03T21:00:11Z
+  PASS  k=42 2026-11-02: block 26329642 at 2026-11-02T20:59:59Z <= close 2026-11-02T21:00:00Z < next block 2026-11-02T21:00:11Z
+  PASS  k=43 2026-11-01: block 26322468 at 2026-11-01T20:59:59Z <= close 2026-11-01T21:00:00Z < next block 2026-11-01T21:00:11Z
+  PASS  k=44 2026-10-31: block 26314994 at 2026-10-31T19:59:59Z <= close 2026-10-31T20:00:00Z < next block 2026-10-31T20:00:11Z
+  PASS  k=45 2026-10-30: block 26307823 at 2026-10-30T19:59:59Z <= close 2026-10-30T20:00:00Z < next block 2026-10-30T20:00:11Z
+  PASS  k=46 2026-10-29: block 26300648 at 2026-10-29T19:59:59Z <= close 2026-10-29T20:00:00Z < next block 2026-10-29T20:00:11Z
+  PASS  k=47 2026-10-28: block 26293481 at 2026-10-28T19:59:59Z <= close 2026-10-28T20:00:00Z < next block 2026-10-28T20:00:11Z
+  PASS  k=48 2026-10-27: block 26286300 at 2026-10-27T19:59:59Z <= close 2026-10-27T20:00:00Z < next block 2026-10-27T20:00:11Z
+  PASS  k=49 2026-10-26: block 26279113 at 2026-10-26T19:59:59Z <= close 2026-10-26T20:00:00Z < next block 2026-10-26T20:00:11Z
+  PASS  k=50 2026-10-25: block 26271941 at 2026-10-25T19:59:59Z <= close 2026-10-25T20:00:00Z < next block 2026-10-25T20:00:11Z
+  PASS  k=51 2026-10-24: block 26264760 at 2026-10-24T19:59:59Z <= close 2026-10-24T20:00:00Z < next block 2026-10-24T20:00:11Z
+  PASS  k=52 2026-10-23: block 26257577 at 2026-10-23T19:59:59Z <= close 2026-10-23T20:00:00Z < next block 2026-10-23T20:00:11Z
+  PASS  k=53 2026-10-22: block 26250408 at 2026-10-22T19:59:59Z <= close 2026-10-22T20:00:00Z < next block 2026-10-22T20:00:11Z
+  PASS  k=54 2026-10-21: block 26243230 at 2026-10-21T19:59:59Z <= close 2026-10-21T20:00:00Z < next block 2026-10-21T20:00:11Z
+  PASS  k=55 2026-10-20: block 26236044 at 2026-10-20T19:59:59Z <= close 2026-10-20T20:00:00Z < next block 2026-10-20T20:00:11Z
+  PASS  k=56 2026-10-19: block 26228873 at 2026-10-19T19:59:59Z <= close 2026-10-19T20:00:00Z < next block 2026-10-19T20:00:11Z
+  PASS  k=57 2026-10-18: block 26221698 at 2026-10-18T19:59:59Z <= close 2026-10-18T20:00:00Z < next block 2026-10-18T20:00:11Z
+  PASS  k=58 2026-10-17: block 26214523 at 2026-10-17T19:59:59Z <= close 2026-10-17T20:00:00Z < next block 2026-10-17T20:00:11Z
+  PASS  k=59 2026-10-16: block 26207350 at 2026-10-16T19:59:59Z <= close 2026-10-16T20:00:00Z < next block 2026-10-16T20:00:11Z
+  PASS  k=60 2026-10-15: block 26200169 at 2026-10-15T19:59:59Z <= close 2026-10-15T20:00:00Z < next block 2026-10-15T20:00:11Z
+  PASS  k=61 2026-10-14: block 26192992 at 2026-10-14T19:59:59Z <= close 2026-10-14T20:00:00Z < next block 2026-10-14T20:00:11Z
+  PASS  k=62 2026-10-13: block 26185819 at 2026-10-13T19:59:59Z <= close 2026-10-13T20:00:00Z < next block 2026-10-13T20:00:11Z
+  PASS  k=63 2026-10-12: block 26178645 at 2026-10-12T19:59:59Z <= close 2026-10-12T20:00:00Z < next block 2026-10-12T20:00:11Z
+  PASS  k=64 2026-10-11: block 26171460 at 2026-10-11T19:59:59Z <= close 2026-10-11T20:00:00Z < next block 2026-10-11T20:00:11Z
+  PASS  k=65 2026-10-10: block 26164283 at 2026-10-10T19:59:59Z <= close 2026-10-10T20:00:00Z < next block 2026-10-10T20:00:11Z
+  PASS  k=66 2026-10-09: block 26157103 at 2026-10-09T19:59:59Z <= close 2026-10-09T20:00:00Z < next block 2026-10-09T20:00:11Z
+  PASS  k=67 2026-10-08: block 26149928 at 2026-10-08T19:59:59Z <= close 2026-10-08T20:00:00Z < next block 2026-10-08T20:00:11Z
+  PASS  k=68 2026-10-07: block 26142759 at 2026-10-07T19:59:59Z <= close 2026-10-07T20:00:00Z < next block 2026-10-07T20:00:11Z
+  PASS  k=69 2026-10-06: block 26135584 at 2026-10-06T19:59:59Z <= close 2026-10-06T20:00:00Z < next block 2026-10-06T20:00:11Z
+  PASS  k=70 2026-10-05: block 26128417 at 2026-10-05T19:59:59Z <= close 2026-10-05T20:00:00Z < next block 2026-10-05T20:00:11Z
+  PASS  k=71 2026-10-04: block 26121242 at 2026-10-04T19:59:59Z <= close 2026-10-04T20:00:00Z < next block 2026-10-04T20:00:11Z
+  PASS  k=72 2026-10-03: block 26114062 at 2026-10-03T19:59:59Z <= close 2026-10-03T20:00:00Z < next block 2026-10-03T20:00:11Z
+  PASS  k=73 2026-10-02: block 26106885 at 2026-10-02T19:59:59Z <= close 2026-10-02T20:00:00Z < next block 2026-10-02T20:00:11Z
+  PASS  k=74 2026-10-01: block 26099716 at 2026-10-01T19:59:59Z <= close 2026-10-01T20:00:00Z < next block 2026-10-01T20:00:11Z
+  PASS  k=75 2026-09-30: block 26092544 at 2026-09-30T19:59:59Z <= close 2026-09-30T20:00:00Z < next block 2026-09-30T20:00:11Z
+  PASS  k=76 2026-09-29: block 26085372 at 2026-09-29T19:59:59Z <= close 2026-09-29T20:00:00Z < next block 2026-09-29T20:00:11Z
+  PASS  k=77 2026-09-28: block 26078202 at 2026-09-28T19:59:59Z <= close 2026-09-28T20:00:00Z < next block 2026-09-28T20:00:11Z
+  PASS  k=78 2026-09-27: block 26071034 at 2026-09-27T19:59:59Z <= close 2026-09-27T20:00:00Z < next block 2026-09-27T20:00:11Z
+  PASS  k=79 2026-09-26: block 26063876 at 2026-09-26T19:59:59Z <= close 2026-09-26T20:00:00Z < next block 2026-09-26T20:00:11Z
+  PASS  k=80 2026-09-25: block 26056711 at 2026-09-25T19:59:59Z <= close 2026-09-25T20:00:00Z < next block 2026-09-25T20:00:11Z
+  PASS  k=81 2026-09-24: block 26049558 at 2026-09-24T19:59:59Z <= close 2026-09-24T20:00:00Z < next block 2026-09-24T20:00:11Z
+  PASS  k=82 2026-09-23: block 26042418 at 2026-09-23T19:59:59Z <= close 2026-09-23T20:00:00Z < next block 2026-09-23T20:00:11Z
+  PASS  k=83 2026-09-22: block 26035271 at 2026-09-22T19:59:59Z <= close 2026-09-22T20:00:00Z < next block 2026-09-22T20:00:11Z
+  PASS  k=84 2026-09-21: block 26028123 at 2026-09-21T19:59:59Z <= close 2026-09-21T20:00:00Z < next block 2026-09-21T20:00:11Z
+  PASS  k=85 2026-09-20: block 26020976 at 2026-09-20T19:59:59Z <= close 2026-09-20T20:00:00Z < next block 2026-09-20T20:00:11Z
+  PASS  k=86 2026-09-19: block 26013804 at 2026-09-19T19:59:59Z <= close 2026-09-19T20:00:00Z < next block 2026-09-19T20:00:11Z
+  PASS  k=87 2026-09-18: block 26006638 at 2026-09-18T19:59:59Z <= close 2026-09-18T20:00:00Z < next block 2026-09-18T20:00:11Z
+  PASS  k=88 2026-09-17: block 25999461 at 2026-09-17T19:59:59Z <= close 2026-09-17T20:00:00Z < next block 2026-09-17T20:00:11Z
+  PASS  k=89 2026-09-16: block 25992285 at 2026-09-16T19:59:59Z <= close 2026-09-16T20:00:00Z < next block 2026-09-16T20:00:11Z
+  PASS  k=90 2026-09-15: block 25985110 at 2026-09-15T19:59:59Z <= close 2026-09-15T20:00:00Z < next block 2026-09-15T20:00:11Z
+  FAIL  syrupUSDC: strategies' AUM + pool cash = totalAssets within $1 at the close (+6.313737)
+  PASS  syrupUSDC: direct close-block reads equal the multicall values (totalAssets, pool cash, Aave strategy and loan manager AUM)
+  PASS  syrupUSDC (diagnostic, added after the failure above): cash + assetsOf(poolManager) for strategy managers + assetsUnderManagement() otherwise = totalAssets (+0.000000)
+  PASS  syrupUSDC: pool.balanceOf(withdrawalManager) >= totalShares at all 91 blocks (largest difference 0.000000 shares)
+  PASS  syrupUSDC: 90-day yield recomputes from the two direct raw reads (5.067092%)
+  PASS  syrupUSDC k=0: second keyless node returns the same share-price hex
+  PASS  syrupUSDC k=90: second keyless node returns the same share-price hex
+  FAIL  syrupUSDT: strategies' AUM + pool cash = totalAssets within $1 at the close (+7.004335)
+  PASS  syrupUSDT: direct close-block reads equal the multicall values (totalAssets, pool cash, Aave strategy and loan manager AUM)
+  PASS  syrupUSDT (diagnostic, added after the failure above): cash + assetsOf(poolManager) for strategy managers + assetsUnderManagement() otherwise = totalAssets (+0.000000)
+  PASS  syrupUSDT: pool.balanceOf(withdrawalManager) >= totalShares at all 91 blocks (largest difference 0.000000 shares)
+  PASS  syrupUSDT: 90-day yield recomputes from the two direct raw reads (4.914228%)
+  PASS  syrupUSDT k=0: second keyless node returns the same share-price hex
+  PASS  syrupUSDT k=90: second keyless node returns the same share-price hex
+
+104 PASS, 2 FAIL

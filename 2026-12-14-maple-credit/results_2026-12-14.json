@@ -1,0 +1,597 @@
+{
+ "close_block": 26631068,
+ "close_block_time": "2026-12-14T20:59:59Z",
+ "pools": {
+  "syrupUSDC": {
+   "asset_path": {
+    "change_30d": -0.3208787376484,
+    "change_90d": -0.36738450473974793,
+    "change_from_peak": -0.4322162524907195,
+    "close": 602585282.218341,
+    "d30": 887301452.073173,
+    "d90": 952530070.371487,
+    "loans_close": 467692105.507601,
+    "loans_d90": 942782370.110565,
+    "loans_peak": 1038633841.783327,
+    "peak": 1061293643.683402,
+    "peak_day": "2026-10-15",
+    "supply_change_from_peak": -0.43688617777149263,
+    "supply_close": 502969346.666394,
+    "supply_peak": 893193039.865203,
+    "supply_peak_day": "2026-10-15"
+   },
+   "cash_share": {
+    "close": 3.975075038643374e-05,
+    "median": 0.01191821779258589,
+    "min": 0.0,
+    "min_day": "2026-12-07"
+   },
+   "close": {
+    "cash": 23953.21714,
+    "cover": 0.0,
+    "exit_price": 1.198055679162,
+    "price": 1.198055679162,
+    "queue_last": 20635,
+    "queue_next": 20636,
+    "queue_shares": 0.0,
+    "supply": 502969346.666394,
+    "total_assets": 602585282.218341,
+    "unrealized_losses": 0.0,
+    "wm_pool_shares": 0.0
+   },
+   "cover_max_91": 0.0,
+   "cover_share_close": 0.0,
+   "exit_time": {
+    "created_before_pulled_range": 0,
+    "created_events": 3177,
+    "longest": {
+     "created_block": 26311186,
+     "created_time": "2026-10-31T07:15:11Z",
+     "hours": 51.67666666666667,
+     "processed_block": 26326635,
+     "processed_time": "2026-11-02T10:55:47Z",
+     "request_id": 19402
+    },
+    "max_hours": 51.67666666666667,
+    "measured": 2326,
+    "median_hours": 0.056666666666666664,
+    "p90_hours_added_after_rules": 4.706666666666667,
+    "processed_events": 3076,
+    "processed_in_window": 2326
+   },
+   "headline": {
+    "close_queue_full_ladder": [
+     {
+      "E_usd": 1000000.0,
+      "L_usd": 132893180.71716401,
+      "Q_case": "queue at close",
+      "Q_usd": 0.0,
+      "ladder": "T0+T1+T2",
+      "uncovered_share": 0.0
+     },
+     {
+      "E_usd": 10000000.0,
+      "L_usd": 132893180.71716401,
+      "Q_case": "queue at close",
+      "Q_usd": 0.0,
+      "ladder": "T0+T1+T2",
+      "uncovered_share": 0.0
+     },
+     {
+      "E_usd": 50000000.0,
+      "L_usd": 132893180.71716401,
+      "Q_case": "queue at close",
+      "Q_usd": 0.0,
+      "ladder": "T0+T1+T2",
+      "uncovered_share": 0.0
+     },
+     {
+      "E_usd": 100000000.0,
+      "L_usd": 132893180.71716401,
+      "Q_case": "queue at close",
+      "Q_usd": 0.0,
+      "ladder": "T0+T1+T2",
+      "uncovered_share": 0.0
+     }
+    ],
+    "exit25_T0_T1": [
+     {
+      "E_usd": 1000000.0,
+      "L_usd": 37855475.601858,
+      "Q_case": "25% of totalAssets exits first",
+      "Q_usd": 150646320.55458525,
+      "ladder": "T0+T1",
+      "uncovered_share": 1.0
+     },
+     {
+      "E_usd": 10000000.0,
+      "L_usd": 37855475.601858,
+      "Q_case": "25% of totalAssets exits first",
+      "Q_usd": 150646320.55458525,
+      "ladder": "T0+T1",
+      "uncovered_share": 1.0
+     },
+     {
+      "E_usd": 50000000.0,
+      "L_usd": 37855475.601858,
+      "Q_case": "25% of totalAssets exits first",
+      "Q_usd": 150646320.55458525,
+      "ladder": "T0+T1",
+      "uncovered_share": 1.0
+     },
+     {
+      "E_usd": 100000000.0,
+      "L_usd": 37855475.601858,
+      "Q_case": "25% of totalAssets exits first",
+      "Q_usd": 150646320.55458525,
+      "ladder": "T0+T1",
+      "uncovered_share": 1.0
+     }
+    ]
+   },
+   "ladder": {
+    "T0": {
+     "share": 3.975075038643374e-05,
+     "usd": 23953.21714
+    },
+    "T0+T1": {
+     "share": 0.0628217726501681,
+     "usd": 37855475.601858
+    },
+    "T0+T1+T2": {
+     "share": 0.22053837795031217,
+     "usd": 132893180.71716401
+    }
+   },
+   "losses": {
+    "down_days": [],
+    "largest_decline": 0.0,
+    "loss_blocks": []
+   },
+   "queue": {
+    "close_usd": 0.0,
+    "deepest_day": "2026-11-01",
+    "deepest_share": 0.019964488476590797,
+    "deepest_usd": 18578410.976761892,
+    "pending_close": 0
+   },
+   "reconcile_pm_rule_gap": 0.0,
+   "requests": {
+    "created_90d": 2392,
+    "days_with_requests": 90,
+    "max_created_day": 98,
+    "max_processed_day": 100,
+    "processed_90d": 2392
+   },
+   "strategies_close": [
+    {
+     "addr": "0x6aceb4caba81fa6a8065059f3a944fb066a10fac",
+     "assets_of_pool_manager": null,
+     "aum": 467692105.507601,
+     "is_strategy_manager": false,
+     "label": "OpenTermLoanManager",
+     "losses": 0.0,
+     "tier": "T4"
+    },
+    {
+     "addr": "0x32b84210deab0a44e48e4da8c98f82620df9bec2",
+     "assets_of_pool_manager": 2000000.0,
+     "aum": 2000001.0,
+     "is_strategy_manager": true,
+     "label": "StrategyManager (DEX LP)",
+     "losses": 0.0,
+     "tier": "T3"
+    },
+    {
+     "addr": "0x019b109329fb69047d2f7420b641b103306f0d4e",
+     "assets_of_pool_manager": 8.997765,
+     "aum": 10.0,
+     "is_strategy_manager": true,
+     "label": "StrategyManager (PYUSD)",
+     "losses": 0.0,
+     "tier": "T2"
+    },
+    {
+     "addr": "0xfd0c3501be98a21be893fffc288fa267b41a1acc",
+     "assets_of_pool_manager": 0.0,
+     "aum": 1.0,
+     "is_strategy_manager": true,
+     "label": "StrategyManager (USDtb)",
+     "losses": 0.0,
+     "tier": "T2"
+    },
+    {
+     "addr": "0xe8c04874b1332a95ba15961c5e4a13f28ba65c3c",
+     "assets_of_pool_manager": 95037693.114909,
+     "aum": 95037694.115306,
+     "is_strategy_manager": true,
+     "label": "StrategyManager (USTB)",
+     "losses": 0.0,
+     "tier": "T2"
+    },
+    {
+     "addr": "0x0ba365b4059db87dda04575ebeca5ae1a9881180",
+     "assets_of_pool_manager": 0.0,
+     "aum": 1.307313,
+     "is_strategy_manager": true,
+     "label": "StrategyManager (DeFi)",
+     "losses": 0.0,
+     "tier": "T3"
+    },
+    {
+     "addr": "0x083ae322f060777bcf5a2801c5c13a8e3ec54ec1",
+     "assets_of_pool_manager": 37831521.380926,
+     "aum": 37831522.384718,
+     "is_strategy_manager": true,
+     "label": "StrategyManager (Aave V3)",
+     "losses": 0.0,
+     "tier": "T1"
+    }
+   ],
+   "tiers": {
+    "T0": {
+     "share": 3.975075038643374e-05,
+     "usd": 23953.21714
+    },
+    "T1": {
+     "share": 0.06278202189978167,
+     "usd": 37831522.384718
+    },
+    "T2": {
+     "share": 0.15771660530014406,
+     "usd": 95037705.115306
+    },
+    "T3": {
+     "share": 0.0033190361038196057,
+     "usd": 2000002.307313
+    },
+    "T4": {
+     "share": 0.7761425964236167,
+     "usd": 467692105.507601
+    },
+    "unlabelled": {
+     "share": 0.0,
+     "usd": 0.0
+    }
+   },
+   "yields": {
+    "7": {
+     "aave_usdc": 0.03258513387979461,
+     "aave_usdt": 0.028295952856687925,
+     "bill": 0.0417,
+     "bill_col": "4 WEEKS COUPON EQUIVALENT",
+     "bill_row": "2026-12-04",
+     "spread_bp": 69.82850010345015,
+     "start_day": "2026-12-07",
+     "start_price": 1.196938165386,
+     "tenor_mismatch": true,
+     "yield": 0.048682850010345016
+    },
+    "30": {
+     "aave_usdc": 0.03356896255280569,
+     "aave_usdt": 0.029332810845806006,
+     "bill": 0.04019999999999999,
+     "bill_col": "4 WEEKS COUPON EQUIVALENT",
+     "bill_row": "2026-11-13",
+     "spread_bp": 103.49734917035003,
+     "start_day": "2026-11-14",
+     "start_price": 1.193098625525,
+     "tenor_mismatch": false,
+     "yield": 0.050549734917034995
+    },
+    "90": {
+     "aave_usdc": 0.03922076743020932,
+     "aave_usdt": 0.03643159316236226,
+     "bill": 0.0407,
+     "bill_col": "13 WEEKS COUPON EQUIVALENT",
+     "bill_row": "2026-09-14",
+     "spread_bp": 99.70921953643443,
+     "start_day": "2026-09-15",
+     "start_price": 1.183271646633,
+     "tenor_mismatch": false,
+     "yield": 0.05067092195364344
+    }
+   }
+  },
+  "syrupUSDT": {
+   "asset_path": {
+    "change_30d": -0.1747991482895368,
+    "change_90d": -0.37393298200422764,
+    "change_from_peak": -0.37485107230420955,
+    "close": 210519772.270388,
+    "d30": 255113372.500799,
+    "d90": 336257567.03224,
+    "loans_close": 109329795.702053,
+    "loans_d90": 336074288.142263,
+    "loans_peak": 336114311.438471,
+    "peak": 336751393.058185,
+    "peak_day": "2026-09-16",
+    "supply_change_from_peak": -0.3822619662984269,
+    "supply_close": 181921552.644393,
+    "supply_peak": 294496279.522071,
+    "supply_peak_day": "2026-09-16"
+   },
+   "cash_share": {
+    "close": 0.005637822127992807,
+    "median": 0.019657112337303793,
+    "min": 2.105615518143617e-08,
+    "min_day": "2026-12-02"
+   },
+   "close": {
+    "cash": 1186873.030486,
+    "cover": 0.0,
+    "exit_price": 1.157200833053,
+    "price": 1.157200833053,
+    "queue_last": 7862,
+    "queue_next": 7863,
+    "queue_shares": 0.0,
+    "supply": 181921552.644393,
+    "total_assets": 210519772.270388,
+    "unrealized_losses": 0.0,
+    "wm_pool_shares": 0.0
+   },
+   "cover_max_91": 0.0,
+   "cover_share_close": 0.0,
+   "exit_time": {
+    "created_before_pulled_range": 0,
+    "created_events": 1427,
+    "longest": {
+     "created_block": 26302043,
+     "created_time": "2026-10-30T00:40:23Z",
+     "hours": 86.49666666666667,
+     "processed_block": 26327902,
+     "processed_time": "2026-11-02T15:10:11Z",
+     "request_id": 7260
+    },
+    "max_hours": 86.49666666666667,
+    "measured": 1021,
+    "median_hours": 0.056666666666666664,
+    "p90_hours_added_after_rules": 11.74,
+    "processed_events": 1356,
+    "processed_in_window": 1021
+   },
+   "headline": {
+    "close_queue_full_ladder": [
+     {
+      "E_usd": 1000000.0,
+      "L_usd": 101189980.571841,
+      "Q_case": "queue at close",
+      "Q_usd": 0.0,
+      "ladder": "T0+T1+T2",
+      "uncovered_share": 0.0
+     },
+     {
+      "E_usd": 10000000.0,
+      "L_usd": 101189980.571841,
+      "Q_case": "queue at close",
+      "Q_usd": 0.0,
+      "ladder": "T0+T1+T2",
+      "uncovered_share": 0.0
+     },
+     {
+      "E_usd": 50000000.0,
+      "L_usd": 101189980.571841,
+      "Q_case": "queue at close",
+      "Q_usd": 0.0,
+      "ladder": "T0+T1+T2",
+      "uncovered_share": 0.0
+     },
+     {
+      "E_usd": 100000000.0,
+      "L_usd": 101189980.571841,
+      "Q_case": "queue at close",
+      "Q_usd": 0.0,
+      "ladder": "T0+T1+T2",
+      "uncovered_share": 0.0
+     }
+    ],
+    "exit25_T0_T1": [
+     {
+      "E_usd": 1000000.0,
+      "L_usd": 86189977.571841,
+      "Q_case": "25% of totalAssets exits first",
+      "Q_usd": 52629943.067597,
+      "ladder": "T0+T1",
+      "uncovered_share": 0.0
+     },
+     {
+      "E_usd": 10000000.0,
+      "L_usd": 86189977.571841,
+      "Q_case": "25% of totalAssets exits first",
+      "Q_usd": 52629943.067597,
+      "ladder": "T0+T1",
+      "uncovered_share": 0.0
+     },
+     {
+      "E_usd": 50000000.0,
+      "L_usd": 86189977.571841,
+      "Q_case": "25% of totalAssets exits first",
+      "Q_usd": 52629943.067597,
+      "ladder": "T0+T1",
+      "uncovered_share": 0.32879930991511996
+     },
+     {
+      "E_usd": 100000000.0,
+      "L_usd": 86189977.571841,
+      "Q_case": "25% of totalAssets exits first",
+      "Q_usd": 52629943.067597,
+      "ladder": "T0+T1",
+      "uncovered_share": 0.6643996549575599
+     }
+    ]
+   },
+   "ladder": {
+    "T0": {
+     "share": 0.005637822127992807,
+     "usd": 1186873.030486
+    },
+    "T0+T1": {
+     "share": 0.40941511879055265,
+     "usd": 86189977.571841
+    },
+    "T0+T1+T2": {
+     "share": 0.480667347682071,
+     "usd": 101189980.571841
+    }
+   },
+   "losses": {
+    "down_days": [],
+    "largest_decline": 0.0,
+    "loss_blocks": []
+   },
+   "queue": {
+    "close_usd": 0.0,
+    "deepest_day": "2026-09-16",
+    "deepest_share": 0.1024029526632477,
+    "deepest_usd": 34484336.962620035,
+    "pending_close": 0
+   },
+   "reconcile_pm_rule_gap": 0.0,
+   "requests": {
+    "created_90d": 1061,
+    "days_with_requests": 90,
+    "max_created_day": 46,
+    "max_processed_day": 71,
+    "processed_90d": 1064
+   },
+   "strategies_close": [
+    {
+     "addr": "0x616022e54324ef9c13b99c229dac8ea69af4faff",
+     "assets_of_pool_manager": null,
+     "aum": 109329795.702053,
+     "is_strategy_manager": false,
+     "label": "OpenTermLoanManager",
+     "losses": 0.0,
+     "tier": "T4"
+    },
+    {
+     "addr": "0xa3f2a26f3fdfb0ea456271fd13792b976921c69a",
+     "assets_of_pool_manager": 0.0,
+     "aum": 1.0,
+     "is_strategy_manager": true,
+     "label": "StrategyManager (DEX LP)",
+     "losses": 0.0,
+     "tier": "T3"
+    },
+    {
+     "addr": "0x68706d21b0cbe66873d2a9f19f273fc53e784f83",
+     "assets_of_pool_manager": 0.0,
+     "aum": 1.0,
+     "is_strategy_manager": true,
+     "label": "StrategyManager (Basis)",
+     "losses": 0.0,
+     "tier": "T3"
+    },
+    {
+     "addr": "0x4c6fc026df8042cb71d46558ea221d5c42bb0024",
+     "assets_of_pool_manager": 15000000.0,
+     "aum": 15000001.0,
+     "is_strategy_manager": true,
+     "label": "StrategyManager (PYUSD)",
+     "losses": 0.0,
+     "tier": "T2"
+    },
+    {
+     "addr": "0x433d0fbadc48334e99f269cff0a3800fb15251a5",
+     "assets_of_pool_manager": 0.0,
+     "aum": 1.0,
+     "is_strategy_manager": true,
+     "label": "StrategyManager (USDtb)",
+     "losses": 0.0,
+     "tier": "T2"
+    },
+    {
+     "addr": "0x5ddc47bde674d4c137650e61c8193a215949c811",
+     "assets_of_pool_manager": 0.0,
+     "aum": 1.0,
+     "is_strategy_manager": true,
+     "label": "StrategyManager (USTB)",
+     "losses": 0.0,
+     "tier": "T2"
+    },
+    {
+     "addr": "0x38d09539bfafd373507f92917552648cc47b6555",
+     "assets_of_pool_manager": 0.0,
+     "aum": 1.000829,
+     "is_strategy_manager": true,
+     "label": "StrategyManager (DeFi)",
+     "losses": 0.0,
+     "tier": "T3"
+    },
+    {
+     "addr": "0x029f491a17a52a8d052f711a037c1d88c9330692",
+     "assets_of_pool_manager": 85003103.537849,
+     "aum": 85003104.541355,
+     "is_strategy_manager": true,
+     "label": "StrategyManager (Aave V3)",
+     "losses": 0.0,
+     "tier": "T1"
+    }
+   ],
+   "tiers": {
+    "T0": {
+     "share": 0.005637822127992807,
+     "usd": 1186873.030486
+    },
+    "T1": {
+     "share": 0.40377729666255985,
+     "usd": 85003104.541355
+    },
+    "T2": {
+     "share": 0.07125222889151833,
+     "usd": 15000003.0
+    },
+    "T3": {
+     "share": 1.4254380800610911e-08,
+     "usd": 3.000829
+    },
+    "T4": {
+     "share": 0.5193326713351736,
+     "usd": 109329795.702053
+    },
+    "unlabelled": {
+     "share": 0.0,
+     "usd": 0.0
+    }
+   },
+   "yields": {
+    "7": {
+     "aave_usdc": 0.03258513387979461,
+     "aave_usdt": 0.028295952856687925,
+     "bill": 0.0417,
+     "bill_col": "4 WEEKS COUPON EQUIVALENT",
+     "bill_row": "2026-12-04",
+     "spread_bp": 23.279911283442882,
+     "start_day": "2026-12-07",
+     "start_price": 1.156224548918,
+     "tenor_mismatch": true,
+     "yield": 0.04402799112834429
+    },
+    "30": {
+     "aave_usdc": 0.03356896255280569,
+     "aave_usdt": 0.029332810845806006,
+     "bill": 0.04019999999999999,
+     "bill_col": "4 WEEKS COUPON EQUIVALENT",
+     "bill_row": "2026-11-13",
+     "spread_bp": 63.157521766818434,
+     "start_day": "2026-11-14",
+     "start_price": 1.152793458683,
+     "tenor_mismatch": false,
+     "yield": 0.046515752176681836
+    },
+    "90": {
+     "aave_usdc": 0.03922076743020932,
+     "aave_usdt": 0.03643159316236226,
+     "bill": 0.0407,
+     "bill_col": "13 WEEKS COUPON EQUIVALENT",
+     "bill_row": "2026-09-14",
+     "spread_bp": 84.42276568605169,
+     "start_day": "2026-09-15",
+     "start_price": 1.143346589523,
+     "tenor_mismatch": false,
+     "yield": 0.04914227656860517
+    }
+   }
+  }
+ }
+}
