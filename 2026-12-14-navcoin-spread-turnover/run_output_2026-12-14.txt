@@ -1,0 +1,131 @@
+Close block 26631068 (2026-12-14T21:00:00Z); window start blocks {30: 26415770, 90: 25985110, 365: 24013387}; logs pulled from block 23797387
+
+OUSG  token 0x1b19c19393e2d034d8ff31ff34c81252fcbbee92  supply at close 1,090,412.88  NAV 117.586663  logs in 365 days 395
+  365-day raw: minted 3,594,618.66, burned 8,752,180.12 (units)
+    holder           minted         3,594,618.66  burned         8,752,180.12
+  30-day window (blocks 26415771-26631068): 32 logs, supply denominator $127,786,907, unclassified share 0.000000%
+    lower: subs $12,212,121, reds $11,454,234; turnover 0.1852x, annualized 2.2533x (subs 1.1627x, reds 1.0906x); income $812,584/yr (subs $742,904, reds $69,680) = 63.59 bp of assets; break-even assets $36K $5,661,358, $100K $15,725,995, $250K $39,314,987, $500K $78,629,974
+    upper: subs $12,212,121, reds $11,454,234; turnover 0.1852x, annualized 2.2533x (subs 1.1627x, reds 1.0906x); income $812,584/yr (subs $742,904, reds $69,680) = 63.59 bp of assets; break-even assets $36K $5,661,358, $100K $15,725,995, $250K $39,314,987, $500K $78,629,974
+  90-day window (blocks 25985111-26631068): 85 logs, supply denominator $130,928,795, unclassified share 0.000000%
+    lower: subs $45,644,881, reds $58,092,787; turnover 0.7923x, annualized 3.2133x (subs 1.4139x, reds 1.7994x); income $1,043,376/yr (subs $925,577, reds $117,799) = 79.69 bp of assets; break-even assets $36K $4,517,486, $100K $12,548,572, $250K $31,371,431, $500K $62,742,862
+    upper: subs $45,644,881, reds $58,092,787; turnover 0.7923x, annualized 3.2133x (subs 1.4139x, reds 1.7994x); income $1,043,376/yr (subs $925,577, reds $117,799) = 79.69 bp of assets; break-even assets $36K $4,517,486, $100K $12,548,572, $250K $31,371,431, $500K $62,742,862
+  365-day window (blocks 24013388-26631068): 395 logs, supply denominator $303,650,794, unclassified share 0.000000%
+    lower: subs $414,101,216, reds $1,006,084,828; turnover 4.6770x, annualized 4.6770x (subs 1.3637x, reds 3.3133x); income $2,573,548/yr (subs $2,070,506, reds $503,042) = 84.75 bp of assets; break-even assets $36K $4,247,609, $100K $11,798,915, $250K $29,497,287, $500K $58,994,574
+    upper: subs $414,101,216, reds $1,006,084,828; turnover 4.6770x, annualized 4.6770x (subs 1.3637x, reds 3.3133x); income $2,573,548/yr (subs $2,070,506, reds $503,042) = 84.75 bp of assets; break-even assets $36K $4,247,609, $100K $11,798,915, $250K $29,497,287, $500K $58,994,574
+  supply 365 days back 6,247,974.35 units, at the close 1,090,412.88
+  holder class, 365 days, top subscribers of $414,101,216: 0x0b07ccdd68c8332ccf8f15fef0480cca6ff66238 (no code) $127,639,077; 0xa1b40f6b5c590de820bbdca10ae8359ba7e33d60 (no code) $66,628,723
+  holder class, 365 days, top redeemers of $1,006,084,828: 0x72be8c14b7564f7a61ba2f6b7e50d18dc1d4b63d (GnosisSafeProxy|GnosisSafe) $595,053,047; 0x93358db73b6cd4b98d89c8f5f230e81a95c2643a (OUSG_InstantManager) $411,031,781
+
+USTB  token 0x43415eb6ff9db7e26a15b704e7a3edce97d31c4e  supply at close 49,353,308.90  NAV 11.314065  logs in 365 days 11342
+  365-day raw: minted 408,569,906.39, burned 412,717,689.87 (units)
+    bridge           minted                 0.00  burned           243,817.95
+    issuer_internal  minted                 0.00  burned               167.41
+    churn            minted           146,785.57  burned           146,785.57
+    unclassified     minted       386,718,809.31  burned       234,049,761.00
+    holder           minted        21,704,311.51  burned       178,277,157.94
+  30-day window (blocks 26415771-26631068): 1095 logs, supply denominator $499,774,806, unclassified share 79.406600%
+    lower: subs $6,824,634, reds $85,990,340; turnover 0.1857x, annualized 2.2595x (subs 0.1661x, reds 2.0934x); income $938,273/yr (subs $415,165, reds $523,108) = 18.77 bp of assets; break-even assets $36K $19,175,540, $100K $53,265,388, $250K $133,163,469, $500K $266,326,938
+    upper: subs $279,741,386, reds $170,960,806; turnover 0.9018x, annualized 10.9720x (subs 6.8101x, reds 4.1619x); income $18,057,613/yr (subs $17,017,601, reds $1,040,012) = 361.32 bp of assets; break-even assets $36K $996,361, $100K $2,767,668, $250K $6,919,171, $500K $13,838,341
+  90-day window (blocks 25985111-26631068): 3790 logs, supply denominator $516,373,362, unclassified share 72.021100%
+    lower: subs $40,758,724, reds $390,167,760; turnover 0.8345x, annualized 3.3845x (subs 0.3201x, reds 3.0643x); income $1,617,670/yr (subs $826,496, reds $791,174) = 31.33 bp of assets; break-even assets $36K $11,491,493, $100K $31,920,813, $250K $79,802,031, $500K $159,604,063
+    upper: subs $779,462,367, reds $760,720,834; turnover 2.9827x, annualized 12.0965x (subs 6.1218x, reds 5.9746x); income $17,348,337/yr (subs $15,805,765, reds $1,542,573) = 335.96 bp of assets; break-even assets $36K $1,071,540, $100K $2,976,501, $250K $7,441,251, $500K $14,882,503
+  365-day window (blocks 24013388-26631068): 11342 logs, supply denominator $650,020,842, unclassified share 75.653600%
+    lower: subs $240,441,042, reds $1,978,704,283; turnover 3.4140x, annualized 3.4140x (subs 0.3699x, reds 3.0441x); income $2,191,557/yr (subs $1,202,205, reds $989,352) = 33.72 bp of assets; break-even assets $36K $10,677,681, $100K $29,660,225, $250K $74,150,563, $500K $148,301,125
+    upper: subs $4,534,388,259, reds $4,580,480,839; turnover 14.0224x, annualized 14.0224x (subs 6.9758x, reds 7.0467x); income $24,962,182/yr (subs $22,671,941, reds $2,290,240) = 384.02 bp of assets; break-even assets $36K $937,448, $100K $2,604,023, $250K $6,510,056, $500K $13,020,113
+  supply 365 days back 53,501,092.38 units, at the close 49,353,308.90
+  holder class, 365 days, top subscribers of $240,441,042: 0x5fbaa3a3b489199338fbd85f7e3d444dc0504f33 (TransparentUpgradeableProxy|FrxUSDCustodianWithOracle) $143,018,617; 0xbb50bf72fa9f301478befb8c4f021b22b7315b31 (contract) $92,473,116
+  holder class, 365 days, top redeemers of $1,978,704,283: 0x4c21b7577c8fe8b0b0669165ee7c8f67fa1454cf (TransparentUpgradeableProxy|RedemptionIdle) $992,697,351; 0x802e28e166c3f19983e0cf7688dca0c2e70176a6 (SafeProxy|Safe) $690,398,678
+  bridge, 365 days: 0xe72fe64840f4ef80e3ec73a1c749491b5c938cb9 BoringVault: 2 logs, minted 0.00, burned 192,697.60 (units)
+  bridge, 365 days: 0x94559e9c77945a34495e3892cc2093068c9ca5c6 unnamed (bridge event in the transaction): 1 logs, minted 0.00, burned 31,646.73 (units)
+  bridge, 365 days: 0x7b6f1dcdb65f7eb069a972db8e930332d71f4bc0 unnamed (bridge event in the transaction): 2 logs, minted 0.00, burned 11,845.01 (units)
+  bridge, 365 days: 0xe849c68da85c43bf3a84df4a416e8d333e136c3a unnamed (bridge event in the transaction): 1 logs, minted 0.00, burned 4,865.43 (units)
+  unclassified, 365 days:0x1fcc47ee0f19ca0f07f8b987f0ad32ac204c03a7 no code: 97 logs, minted $1,387,937,411, burned $1,394,121,413
+  unclassified, 365 days:0xb677a382df95060fcf0f4fe6e43736f86c23d045 no code: 1101 logs, minted $565,286,251, burned $62,282,270
+  unclassified, 365 days:0x0a4956a93fa13c34b84f5720b5499da9193fcf0d no code: 139 logs, minted $453,895,658, burned $141,570,484
+
+USYC  token 0x136471a34f6ef19fe571effc1ca711fdb8e49f2b  supply at close 15,602,144.12  NAV 1.146962888047181383  logs in 365 days 869
+  365-day raw: minted 3,783,686,089.68, burned 3,876,895,871.86 (units)
+    bridge           minted     3,644,519,625.75  burned     3,644,519,625.75
+    churn            minted             1,912.15  burned             1,912.15
+    unclassified     minted       125,130,570.68  burned       158,267,806.88
+    holder           minted        14,033,981.10  burned        74,106,527.08
+  30-day window (blocks 26415771-26631068): 67 logs, supply denominator $29,966,857, unclassified share 22.344900%
+    lower: subs $0, reds $15,011,528; turnover 0.5009x, annualized 6.0947x (subs 0.0000x, reds 6.0947x); income $91,320/yr (subs $0, reds $91,320) = 30.47 bp of assets; break-even assets $36K $11,813,461, $100K $32,815,171, $250K $82,037,927, $500K $164,075,854
+    upper: subs $729,053, reds $18,601,979; turnover 0.6451x, annualized 7.8485x (subs 0.2960x, reds 7.5525x); income $157,513/yr (subs $44,351, reds $113,162) = 52.56 bp of assets; break-even assets $36K $6,849,012, $100K $19,025,035, $250K $47,562,586, $500K $95,125,173
+  90-day window (blocks 25985111-26631068): 156 logs, supply denominator $36,200,256, unclassified share 38.215600%
+    lower: subs $99,991, reds $18,558,903; turnover 0.5154x, annualized 2.0904x (subs 0.0112x, reds 2.0792x); income $39,661/yr (subs $2,028, reds $37,633) = 10.96 bp of assets; break-even assets $36K $32,858,762, $100K $91,274,338, $250K $228,185,845, $500K $456,371,690
+    upper: subs $2,741,176, reds $27,458,840; turnover 0.8342x, annualized 3.3833x (subs 0.3071x, reds 3.0762x); income $111,265/yr (subs $55,585, reds $55,680) = 30.74 bp of assets; break-even assets $36K $11,712,621, $100K $32,535,059, $250K $81,337,647, $500K $162,675,294
+  365-day window (blocks 24013388-26631068): 869 logs, supply denominator $84,059,000, unclassified share 76.275900%
+    lower: subs $15,647,654, reds $83,434,200; turnover 1.1787x, annualized 1.1787x (subs 0.1862x, reds 0.9926x); income $119,955/yr (subs $78,238, reds $41,717) = 14.27 bp of assets; break-even assets $36K $25,227,083, $100K $70,075,230, $250K $175,188,076, $500K $350,376,152
+    upper: subs $156,018,232, reds $261,624,747; turnover 4.9684x, annualized 4.9684x (subs 1.8561x, reds 3.1124x); income $910,904/yr (subs $780,091, reds $130,812) = 108.36 bp of assets; break-even assets $36K $3,322,112, $100K $9,228,090, $250K $23,070,226, $500K $46,140,451
+  supply 365 days back 108,811,926.30 units, at the close 15,602,144.12
+  holder class, 365 days, top subscribers of $15,647,654: 0xb1a6ac52a21435c744b5b4129b07e6c44bcd629b (SafeProxy|Safe) $15,435,304; 0x72fa53e74f96a7ffb78b644d113ed878acb7bf63 (no code) $111,259
+  holder class, 365 days, top redeemers of $83,434,200: 0x34dc124e0ea6e0cdac7605ec3c5153dca17b6ba1 (GnosisSafeProxy|GnosisSafe) $64,676,236; 0xb1a6ac52a21435c744b5b4129b07e6c44bcd629b (SafeProxy|Safe) $14,004,519
+  bridge, 365 days: 0x231d51f23dad8a58b867c47884e88e6e122f3f12 CrossChainTeller: 202 logs, minted 3,623,621,080.89, burned 1,263,000,019.68 (units)
+  bridge, 365 days: 0xfd78ee919681417d192449715b2594ab58f5d002 TokenMinterV2: 106 logs, minted 0.00, burned 2,361,070,333.24 (units)
+  bridge, 365 days: 0x5dbeccecebcdc2ce3258f6e638373d2923560c7d CrossChainTeller: 20 logs, minted 20,898,544.85, burned 20,449,272.83 (units)
+  unclassified, 365 days:0x60fc831d4b7086c3cd52a9e91db5eb77e80cf967 no code: 20 logs, minted $82,597,757, burned $83,361,216
+  unclassified, 365 days:0x5c024c3092f70194bfe73f34024a9f715a8c448b no code: 23 logs, minted $25,393,676, burned $56,058,967
+  unclassified, 365 days:0xea9767f5aded872de492541aa2021d06238a5de8 no code: 5 logs, minted $11,635,804, burned $11,705,643
+  USYC probe blocks 26431068-26631068 by class: bridge minted 449,441,266.76 burned 449,441,266.76; churn minted 1.05 burned 1.05; unclassified minted 578,461.29 burned 3,138,163.11; holder minted 0.00 burned 13,096,199.62
+
+BUIDL  token 0x7712c34205737192402172409a8f7ccef8aa2aec  supply at close 165,351,609.05  NAV 1  logs in 365 days 7780
+  365-day raw: minted 134,702,163.93, burned 132,698,456.32 (units)
+    dividend         minted         5,894,482.33  burned                 0.00
+    unclassified     minted                 6.60  burned               515.60
+    holder           minted       128,807,675.00  burned       132,697,940.72
+  30-day window (blocks 26415771-26631068): 587 logs, supply denominator $167,685,094, unclassified share 0.000000%
+    lower: subs $0, reds $5,428,093; turnover 0.0324x, annualized 0.3938x (subs 0.0000x, reds 0.3938x); income $33,021/yr (subs $0, reds $33,021) = 1.97 bp of assets; break-even assets $36K $182,813,408, $100K $507,815,022, $250K $1,269,537,554, $500K $2,539,075,109
+    upper: subs $0, reds $5,428,093; turnover 0.0324x, annualized 0.3938x (subs 0.0000x, reds 0.3938x); income $33,021/yr (subs $0, reds $33,021) = 1.97 bp of assets; break-even assets $36K $182,813,408, $100K $507,815,022, $250K $1,269,537,554, $500K $2,539,075,109
+  90-day window (blocks 25985111-26631068): 1879 logs, supply denominator $182,391,674, unclassified share 0.000700%
+    lower: subs $10,700,000, reds $59,050,000; turnover 0.3824x, annualized 1.5509x (subs 0.2379x, reds 1.3130x); income $336,712/yr (subs $216,972, reds $119,740) = 18.46 bp of assets; break-even assets $36K $19,500,613, $100K $54,168,370, $250K $135,420,926, $500K $270,841,852
+    upper: subs $10,700,007, reds $59,050,506; turnover 0.3824x, annualized 1.5509x (subs 0.2379x, reds 1.3130x); income $336,714/yr (subs $216,972, reds $119,741) = 18.46 bp of assets; break-even assets $36K $19,500,546, $100K $54,168,184, $250K $135,420,460, $500K $270,840,920
+  365-day window (blocks 24013388-26631068): 7780 logs, supply denominator $180,535,636, unclassified share 0.000200%
+    lower: subs $128,807,675, reds $132,697,941; turnover 1.4485x, annualized 1.4485x (subs 0.7135x, reds 0.7350x); income $710,387/yr (subs $644,038, reds $66,349) = 39.35 bp of assets; break-even assets $36K $9,148,928, $100K $25,413,690, $250K $63,534,225, $500K $127,068,449
+    upper: subs $128,807,682, reds $132,698,456; turnover 1.4485x, annualized 1.4485x (subs 0.7135x, reds 0.7350x); income $710,388/yr (subs $644,038, reds $66,349) = 39.35 bp of assets; break-even assets $36K $9,148,925, $100K $25,413,679, $250K $63,534,199, $500K $127,068,397
+  supply 365 days back 163,347,901.44 units, at the close 165,351,609.05
+  holder class, 365 days, top subscribers of $128,807,675: 0x713742701e5aec2e31c272705d85aa8c3a51a258 (no code) $66,000,000; 0xb48cfe40ab635f6875b570d391dff805cf3acc32 (no code) $20,500,000
+  holder class, 365 days, top redeemers of $132,697,941: 0x8780dd016171b91e4df47075da0a947959c34200 (no code) $132,697,916; 0x8e2dbe8cfc821e36be5d95b7eb5a08f4d909ef45 (no code) $25
+  unclassified, 365 days:0xc26a6c6b61199a570a98344105802b731482367d no code: 2 logs, minted $0, burned $499
+  unclassified, 365 days:0x568430c66f9a256f609ac07190d70c2c2573e065 no code: 8 logs, minted $7, burned $7
+  unclassified, 365 days:0x4838273660118842441261996093c9507d3390a4 no code: 1 logs, minted $0, burned $10
+
+Bridge-named counterparties (Blockscout name) cross-checked on Sourcify:
+  0x231d51f23dad8a58b867c47884e88e6e122f3f12 CrossChainTeller: Sourcify: not found (HTTP 404)
+  0x33722009708c52c9c3701a62245b306932554a63 CrossChainTeller: Sourcify: exact_match
+  0x5dbeccecebcdc2ce3258f6e638373d2923560c7d CrossChainTeller: Sourcify: exact_match
+  0xfd78ee919681417d192449715b2594ab58f5d002 TokenMinterV2: Sourcify: exact_match
+
+BUIDL dividend mints / mean supply, 365 days: 3.265%
+USTB NAV at the close block: SuperstateOracle 11.314065, Chainlink 11.310897
+
+Checks:
+  PASS  every archived input matches SHA256SUMS (all match)
+  PASS  each of the 366 daily blocks is the last at or before 4:00 PM New York time (block ts <= close < next ts)
+  PASS  close block 26631068 is 26631068
+  PASS  NAV read at every daily block, no carried values (carried: {'OUSG': 0, 'USTB': 0, 'USYC': 0, 'BUIDL': 0})
+  PASS  every mint and burn log lies in the pulled span 23797387-26631068
+  PASS  code and a Blockscout read archived for each of the 238 counterparties
+  PASS  a Sourcify read archived for each of the 4 bridge-named counterparties
+  PASS  each of the 21868 logs has exactly one class out of 6
+  PASS  OUSG: 365-day mints minus burns = change in totalSupply, raw units (-5157561464307824705396318 vs -5157561464307824705396318)
+  PASS  OUSG: class totals add up to the raw totals (mint 3594618660121617192049032, burn 8752180124429441897445350)
+  PASS  OUSG: probe blocks 26431068-26631068 reproduced: mints 99,208.31 (probe 99,208.31), burns 97,505.84 (probe 97,505.84)
+  PASS  OUSG: every 365-day log valued at a daily NAV (0 unvalued)
+  PASS  USTB: 365-day mints minus burns = change in totalSupply, raw units (-4147783474642 vs -4147783474642)
+  PASS  USTB: class totals add up to the raw totals (mint 408569906393361, burn 412717689868003)
+  PASS  USTB: probe blocks 26431068-26631068 reproduced: mints 23,423,806.58 (probe 23,423,806.58), burns 14,693,889.01 (probe 14,693,889.01)
+  PASS  USTB: every 365-day log valued at a daily NAV (0 unvalued)
+  PASS  USYC: 365-day mints minus burns = change in totalSupply, raw units (-93209782179982 vs -93209782179982)
+  PASS  USYC: class totals add up to the raw totals (mint 3783686089681656, burn 3876895871861638)
+  PASS  USYC: probe blocks 26431068-26631068 reproduced: mints 450,019,729.10 (probe 450,019,729.10), burns 465,675,630.54 (probe 465,675,630.54)
+  PASS  USYC: every 365-day log valued at a daily NAV (0 unvalued)
+  PASS  BUIDL: 365-day mints minus burns = change in totalSupply, raw units (2003707607200 vs 2003707607200)
+  PASS  BUIDL: class totals add up to the raw totals (mint 134702163930011, burn 132698456322811)
+  PASS  BUIDL: probe blocks 26431068-26631068 reproduced: mints 455,713.79 (probe 455,713.79), burns 5,428,093.26 (probe 5,428,093.26)
+  PASS  BUIDL: every 365-day log valued at a daily NAV (0 unvalued)
+  PASS  BUIDL dividend mints over 365 days / mean supply = 3.265%, between 2% and 6%
+  PASS  USTB SuperstateOracle 11.314065 vs Chainlink 11.310897 at the close block: within 0.1%
+  PASS  a second build from the archive gives byte-identical outputs, the per-log CSV included (3 of 3 files)
+
+27 PASS, 0 FAIL
