@@ -43,7 +43,7 @@ python3 wa666_policy_windows.py run      # fetches the pinned inputs, checks the
 python3 -m unittest discover -v -s . -p test_market_policy.py
 python3 compare_tests.py
 sha256sum -c SHA256SUMS
-git status --short                       # empty: the rerun reproduced every committed byte
+git status --short --untracked-files=no   # empty: the rerun reproduced every committed byte
 ```
 
 Standard-library Python 3, no keys.
