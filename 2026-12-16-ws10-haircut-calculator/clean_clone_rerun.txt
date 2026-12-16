@@ -1,0 +1,39 @@
+# 2026-12-16T01:57:20Z fresh clone from GitHub, Linux (WSL), Python 3.14.4, git version 2.53.0
+$ git clone -q https://github.com/kwandoletcher/crypto-rates-notes.git cc
+[exit 0]
+$ git -C cc checkout -q b9817a52ce84fe2fff9ecd04ed52750fa3b511dc && git -C cc log -1 --format=%H
+b9817a52ce84fe2fff9ecd04ed52750fa3b511dc
+[exit 0]
+$ cd cc/2026-12-16-ws10-haircut-calculator && python3 -m unittest -v test_ws10_calc 2>&1; cd /tmp/ccws
+test_errors_match_the_rust_function (test_ws10_calc.ChainFormulaTests.test_errors_match_the_rust_function) ... ok
+test_floor_formula (test_ws10_calc.ChainFormulaTests.test_floor_formula) ... ok
+test_bool_word_is_strict (test_ws10_calc.DecodeTests.test_bool_word_is_strict) ... ok
+test_readback_states (test_ws10_calc.DecodeTests.test_readback_states) ... ok
+test_eff_bps_reproduces_the_counted_value (test_ws10_calc.EffectiveBpsTests.test_eff_bps_reproduces_the_counted_value) ... ok
+test_fixed_point_cuts_cascade_to_another_issuer (test_ws10_calc.ReadingTests.test_fixed_point_cuts_cascade_to_another_issuer) ... ok
+test_frozen_leg_counts_zero_before_any_limit (test_ws10_calc.ReadingTests.test_frozen_leg_counts_zero_before_any_limit) ... ok
+test_issuer_breach_fixed_point_matches_closed_form (test_ws10_calc.ReadingTests.test_issuer_breach_fixed_point_matches_closed_form) ... ok
+test_one_leg_reserve (test_ws10_calc.ReadingTests.test_one_leg_reserve) ... ok
+test_single_chain_reserve_counts_zero_under_fixed_point (test_ws10_calc.ReadingTests.test_single_chain_reserve_counts_zero_under_fixed_point) ... ok
+test_two_issuer_reserve_at_70_30_breaches_nothing (test_ws10_calc.ReadingTests.test_two_issuer_reserve_at_70_30_breaches_nothing) ... ok
+test_report_is_deterministic_and_names_every_card_fixture (test_ws10_calc.ReportTests.test_report_is_deterministic_and_names_every_card_fixture) ... ok
+test_unknown_issuer_rank_is_refused (test_ws10_calc.TierTests.test_unknown_issuer_rank_is_refused) ... ok
+test_ws10_tiers (test_ws10_calc.TierTests.test_ws10_tiers) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.007s
+
+OK
+[exit 0]
+$ cd cc/2026-12-16-ws10-haircut-calculator && python3 ws10_calc.py run > rerun_1.txt && python3 ws10_calc.py run > rerun_2.txt; cd /tmp/ccws
+[exit 0]
+$ cd cc/2026-12-16-ws10-haircut-calculator && python3 -c "import sys; a, b, c = (open(p, 'rb').read() for p in sys.argv[1:4]); print('rerun_1 == rerun_2:', a == b, '| rerun_1 == committed run_output:', a == c)" rerun_1.txt rerun_2.txt run_output_2026-12-16.txt; cd /tmp/ccws
+rerun_1 == rerun_2: True | rerun_1 == committed run_output: True
+[exit 0]
+$ cd cc/2026-12-16-ws10-haircut-calculator && tail -1 rerun_1.txt; cd /tmp/ccws
+9 PASS, 0 FAIL
+[exit 0]
+$ cd cc/2026-12-16-ws10-haircut-calculator && sha256sum ws10_calc.py EVIDENCE.md; cd /tmp/ccws
+855e7d3c33e056dbb28240de026b3e0d6849bb2d6d8412a6f68610bde3cafdc0  ws10_calc.py
+c15499c0e9e5c9d377915d1081aaa574e5e6fee48a4c298fc2ba36ef78cf4bea  EVIDENCE.md
+[exit 0]
