@@ -1,0 +1,36 @@
+# 2026-12-16T17:15:13Z fresh clone from GitHub, Linux x86_64, Python 3.14.4
+$ git clone -q https://github.com/kwandoletcher/crypto-rates-notes.git cc-i
+[exit 0]
+$ git log -1 --format='%H %s' | cut -c1-120
+a5023b63e2546b508b9b4b2665addee6519089df wA666 market-policy windows: README rerun line checks tracked files only (Pytho
+[exit 0]
+$ python3 wa666_policy_windows.py run > /tmp/rerun_i.txt
+[exit 0]
+$ tail -1 /tmp/rerun_i.txt
+67 PASS, 0 FAIL
+[exit 0]
+$ cmp /tmp/rerun_i.txt run_output_2026-12-14.txt && echo 'run output byte-identical to the committed run_output_2026-12-14.txt'
+run output byte-identical to the committed run_output_2026-12-14.txt
+[exit 0]
+$ python3 -m unittest discover -v -s . -p test_market_policy.py 2>&1 | tail -4
+----------------------------------------------------------------------
+Ran 7 tests in 0.001s
+
+OK
+[exit 0]
+$ python3 compare_tests.py | tail -1
+7 tests, 59 recorded assertions, 59 same, failures 0, errors 0
+[exit 0]
+$ sha256sum -c SHA256SUMS
+market_policy.py: OK
+test_market_policy.py: OK
+compare_tests.py: OK
+wa666_policy_windows.py: OK
+reads_windows.jsonl: OK
+windows.csv: OK
+observations.csv: OK
+run_output_2026-12-14.txt: OK
+[exit 0]
+$ git status --short --untracked-files=no; test -z "$(git status --short --untracked-files=no)" && echo "no tracked file changed: the rerun rewrote windows.csv and observations.csv byte for byte"
+no tracked file changed: the rerun rewrote windows.csv and observations.csv byte for byte
+[exit 0]
