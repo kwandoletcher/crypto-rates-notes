@@ -1,0 +1,48 @@
+# WS10 grep on postfiatorg/postfiatl1v2 main, fresh shallow clone in WSL (Linux), for card G's verification.
+# Commands are the '$ ' lines; output follows each verbatim, except the three cut lines marked [CUT ...].
+# 2026-12-16T01:27:19Z git version 2.53.0
+$ git clone -q --depth 1 https://github.com/postfiatorg/postfiatl1v2.git main && cd main && git rev-parse HEAD
+2449b304bb087eac56c1e31291bc5eea5d4d7a68
+$ git grep -n -i -e WS10 -e 'frozen vault' | wc -l
+18
+$ git grep -n -i -e WS10 -e 'frozen vault' -- tools/nav-proof-watch; echo "[exit $?]"
+[exit 1]
+$ git grep -n -i -e WS10 -e 'frozen vault'
+benchmarks/cobalt-handoff-rehearsal/packet-authoritative-v4/forward-rollback-result.json:234:[CUT: line is 215949 chars of base64; 'WS10' matched by chance at col 139124] ...2QTAC8V6qVq6FNYgfS57FUajPgwf34D8L/s0pRnlWS105Sfz/1CUKpOSREUAn4W0Tsp3E+6hQTnCn+VRj+ow...
+benchmarks/cobalt-handoff-rehearsal/packet-authoritative-v4/validator-trust-update-certified.json:9:[CUT: line is 215943 chars of base64; 'WS10' matched by chance at col 139118] ...2QTAC8V6qVq6FNYgfS57FUajPgwf34D8L/s0pRnlWS105Sfz/1CUKpOSREUAn4W0Tsp3E+6hQTnCn+VRj+ow...
+benchmarks/cobalt-handoff-rehearsal/packet-authoritative-v4/validator-update-result.json:159:[CUT: line is 215949 chars of base64; 'WS10' matched by chance at col 139124] ...2QTAC8V6qVq6FNYgfS57FUajPgwf34D8L/s0pRnlWS105Sfz/1CUKpOSREUAn4W0Tsp3E+6hQTnCn+VRj+ow...
+deployments/combined-release-20260915/logs/docs-build-final-corrected.log:102:  - policies/ws10-issuer-freeze-and-reserve-concentration-policy.md
+deployments/combined-release-20260915/logs/docs-packet-corrected.log:100:  - policies/ws10-issuer-freeze-and-reserve-concentration-policy.md
+deployments/release-repair-20260916/logs/docs-build.log:102:  - policies/ws10-issuer-freeze-and-reserve-concentration-policy.md
+deployments/release-repair-20260918/logs/fix-strict-docs.stderr:102:  - policies/ws10-issuer-freeze-and-reserve-concentration-policy.md
+deployments/release-repair-20260918/logs/strict-docs.stdout:102:  - policies/ws10-issuer-freeze-and-reserve-concentration-policy.md
+deployments/release-repair-20260922/logs/fix-strict-docs.stderr:102:  - policies/ws10-issuer-freeze-and-reserve-concentration-policy.md
+deployments/release-repair-20260922/logs/strict-docs.stderr:102:  - policies/ws10-issuer-freeze-and-reserve-concentration-policy.md
+deployments/release-repair-20260925/canary-backup-1036/logs/gate-strict-docs.stdout:103:  - policies/ws10-issuer-freeze-and-reserve-concentration-policy.md
+deployments/release-repair-20260925/logs/checkpoint-strict-docs.stderr:103:  - policies/ws10-issuer-freeze-and-reserve-concentration-policy.md
+deployments/release-repair-20260925/logs/strict-docs.stderr:103:  - policies/ws10-issuer-freeze-and-reserve-concentration-policy.md
+deployments/release-repair-20260928/logs/checkpoint-strict-docs.stderr:103:  - policies/ws10-issuer-freeze-and-reserve-concentration-policy.md
+deployments/release-repair-20260928/logs/strict-docs.stderr:103:  - policies/ws10-issuer-freeze-and-reserve-concentration-policy.md
+docs/policies/ws10-issuer-freeze-and-reserve-concentration-policy.md:1:# WS10 — Issuer-freeze and reserve-concentration policy
+docs/policies/ws10-issuer-freeze-and-reserve-concentration-policy.md:5:Governing spec: `docs/plans/A666-MAINNET-TRUSTLESS-MINT-SPEC-20260725.md`, WS10
+scripts/a666-mainnet-pfusdc-withdraw.py:2:"""Withdraw an exact proof-native pfUSDC redemption from a frozen vault lane."""
+$ git rev-parse HEAD
+2449b304bb087eac56c1e31291bc5eea5d4d7a68
+$ grep -n -i "frozen\|freeze\|blacklist" scripts/a666-mainnet-pfusdc-withdraw.py
+2:"""Withdraw an exact proof-native pfUSDC redemption from a frozen vault lane."""
+284:            f"deployment manifest digest {manifest_digest} does not match frozen digest"
+$ awk 'NR==1||NR==3||NR==10||NR==50||(NR>=52&&NR<=56)||(NR>=87&&NR<=91){print NR": "$0}' docs/policies/ws10-issuer-freeze-and-reserve-concentration-policy.md
+1: # WS10 — Issuer-freeze and reserve-concentration policy
+3: Status: **policy documentation only**, authored 2026-07-25 by Ghash [orc] under
+10: Every numeric limit below is a **proposal requiring explicit user sign-off before
+50: | Issuer freeze itself | operator readback of the issuer's own blacklist view for the vault address on each chain where a reserve asset is held |
+52: Requirement: the issuer-freeze readback runs on the same cadence as NAV epoch
+53: publication, once per epoch minimum, for every vault address in the backing set,
+54: and its result is recorded in the epoch evidence bundle. A missing or failed
+55: readback is treated as an unknown, and an unknown is treated as a freeze for
+56: haircut and halt purposes (fail-closed).
+87: | Reserve state | Counted value |
+88: | --- | --- |
+89: | Fiat-backed stablecoin, healthy, fresh proof, freeze readback clean | 100 % less the standing issuer haircut (proposed 0.5 % for the primary issuer, 1.5 % for the secondary) |
+90: | Freeze readback unavailable or stale beyond `max_snapshot_age_blocks` | 50 % |
+91: | Issuer freeze confirmed for the vault address | **0 %** |
