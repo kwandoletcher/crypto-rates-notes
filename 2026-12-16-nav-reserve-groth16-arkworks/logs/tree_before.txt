@@ -1,0 +1,231 @@
+addchain v0.2.2
+addr2line v0.27.1
+adler2 v2.0.1
+ahash v0.8.12
+allocator-api2 v0.2.21
+ansi_term v0.12.1
+archery v1.2.3
+arrayref v0.3.9
+arrayvec v0.7.8
+autocfg v1.5.1
+backtrace v0.3.77
+base64 v0.22.1
+bincode v1.3.3
+bitvec v1.1.1
+blake3 v1.8.7
+block-buffer v0.10.4
+block-buffer v0.12.1
+block-buffer v0.9.0
+bls12_381 v0.8.0
+bs58 v0.5.1
+bytemuck v1.25.2
+bytemuck_derive v1.12.1 (proc-macro)
+byteorder v1.5.0
+cc v1.11.3
+cfg-if v1.0.5
+const-oid v0.10.3
+constant_time_eq v0.4.2
+cpufeatures v0.2.17
+cpufeatures v0.3.1
+crossbeam v0.8.5
+crossbeam-channel v0.5.17
+crossbeam-deque v0.8.8
+crossbeam-epoch v0.9.21
+crossbeam-queue v0.3.14
+crossbeam-utils v0.8.23
+crunchy v0.2.4
+crypto-common v0.1.7
+crypto-common v0.2.2
+curve25519-dalek v4.1.3
+curve25519-dalek-derive v0.1.1 (proc-macro)
+deepsize2 v0.1.0
+deepsize_derive2 v0.1.0 (proc-macro)
+derive-where v1.7.0 (proc-macro)
+digest v0.10.7
+digest v0.11.3
+digest v0.9.0
+ed25519 v2.2.3
+ed25519-dalek v2.2.0
+either v1.19.0
+elf v0.7.4
+equivalent v1.0.3
+ff v0.13.1
+ff_derive v0.13.1 (proc-macro)
+find-msvc-tools v0.1.15
+fips204 v0.4.6 (<work>/pf/third_party/fips204)
+funty v2.0.0
+futures v0.3.34
+futures-channel v0.3.34
+futures-core v0.3.34
+futures-executor v0.3.34
+futures-io v0.3.34
+futures-macro v0.3.34 (proc-macro)
+futures-sink v0.3.34
+futures-task v0.3.34
+futures-util v0.3.34
+gcd v2.3.0
+gen_ops v0.4.0
+generic-array v0.14.7
+getrandom v0.2.17
+gimli v0.34.0
+group v0.13.0
+half v1.8.3
+hashbrown v0.14.5
+heck v0.5.0
+hex v0.4.3
+hybrid-array v0.4.15
+imbl v7.0.2
+imbl-sized-chunks v0.2.0 (<work>/pf/third_party/imbl-sized-chunks)
+itertools v0.12.1
+itertools v0.14.0
+itoa v1.0.19
+keccak v0.1.6
+keccak v0.2.2
+lazy_static v1.5.1
+libc v0.2.191
+log v0.4.35
+matchers v0.2.0
+memchr v2.8.3
+miniz_oxide v0.9.1
+nu-ansi-term v0.50.3
+num-bigint v0.3.3
+num-bigint v0.4.8
+num-integer v0.1.47
+num-traits v0.2.19
+num_cpus v1.17.0
+object v0.40.0
+once_cell v1.21.4
+opaque-debug v0.3.1
+p3-air v0.4.3-succinct
+p3-baby-bear v0.4.3-succinct
+p3-bn254-fr v0.4.3-succinct
+p3-challenger v0.4.3-succinct
+p3-commit v0.4.3-succinct
+p3-dft v0.4.3-succinct
+p3-field v0.4.3-succinct
+p3-fri v0.4.3-succinct
+p3-interpolation v0.4.3-succinct
+p3-koala-bear v0.4.3-succinct
+p3-matrix v0.4.3-succinct
+p3-maybe-rayon v0.4.3-succinct
+p3-mds v0.4.3-succinct
+p3-merkle-tree v0.4.3-succinct
+p3-poseidon2 v0.4.3-succinct
+p3-symmetric v0.4.3-succinct
+p3-uni-stark v0.4.3-succinct
+p3-util v0.4.3-succinct
+pairing v0.23.0
+pfusdc-sol-ingress-program v0.1.0 (<work>/pf/programs/pfusdc-sol-ingress)
+pin-project v1.1.13
+pin-project-internal v1.1.13 (proc-macro)
+pin-project-lite v0.2.18
+postfiat-bridge v0.1.0 (<work>/pf/crates/bridge)
+postfiat-crypto-provider v0.1.0 (<work>/pf/crates/crypto_provider)
+postfiat-execution v0.1.0 (<work>/pf/crates/execution)
+postfiat-nav-reserve-protocol v0.1.0 (<work>/pf/crates/nav_reserve_protocol)
+postfiat-types v0.1.0 (<work>/pf/crates/types)
+ppv-lite86 v0.2.21
+proc-macro2 v1.0.107
+quote v1.0.47
+radium v0.7.0
+rand v0.8.8
+rand_chacha v0.3.1
+rand_core v0.6.4
+rand_core v0.9.5
+rand_xoshiro v0.7.0
+range-set-blaze v0.1.16
+rayon v1.12.0
+rayon-core v1.13.0
+rayon-scan v0.1.1
+regex-automata v0.4.19
+regex-syntax v0.8.12
+rustc-demangle v0.1.28
+rustc-hex v2.1.0
+rustc_version v0.4.1
+safe_arch v0.7.4
+semver v1.0.28
+serde v1.0.229
+serde_cbor v0.11.2
+serde_core v1.0.229
+serde_derive v1.0.229 (proc-macro)
+serde_json v1.0.157
+sha2 v0.10.9
+sha2 v0.9.9
+sha3 v0.10.9
+sha3 v0.11.0
+sharded-slab v0.1.7
+shlex v2.0.1
+signature v2.2.0
+slab v0.4.12
+slop-air v6.10.0
+slop-algebra v6.10.0
+slop-alloc v6.10.0
+slop-baby-bear v6.10.0
+slop-basefold v6.10.0
+slop-basefold-prover v6.10.0
+slop-bn254 v6.10.0
+slop-challenger v6.10.0
+slop-commit v6.10.0
+slop-dft v6.10.0
+slop-fri v6.10.0
+slop-futures v6.10.0
+slop-jagged v6.10.0
+slop-koala-bear v6.10.0
+slop-matrix v6.10.0
+slop-maybe-rayon v6.10.0
+slop-merkle-tree v6.10.0
+slop-multilinear v6.10.0
+slop-poseidon2 v6.10.0
+slop-primitives v6.10.0
+slop-stacked v6.10.0
+slop-sumcheck v6.10.0
+slop-symmetric v6.10.0
+slop-tensor v6.10.0
+slop-uni-stark v6.10.0
+slop-utils v6.10.0
+slop-whir v6.10.0
+smallvec v1.16.6
+solana-epoch-schedule v3.4.0
+solana-sdk-macro v3.0.1 (proc-macro)
+sp1-derive v6.10.0 (proc-macro)
+sp1-hypercube v6.10.0
+sp1-primitives v6.10.0
+sp1-recursion-executor v6.10.0
+sp1-recursion-machine v6.10.0
+sp1-verifier v6.10.0
+spin v0.9.9
+static_assertions v1.1.0
+strength_reduce v0.2.4
+struct-reflection v0.1.0
+struct-reflection-derive v0.1.0 (proc-macro)
+strum v0.27.2
+strum_macros v0.27.2 (proc-macro)
+substrate-bn-succinct-rs v0.6.1
+subtle v2.6.1
+syn v1.0.109
+syn v2.0.119
+syn v3.0.10
+tap v1.0.1
+thiserror v1.0.69
+thiserror v2.0.21
+thiserror-impl v1.0.69 (proc-macro)
+thiserror-impl v2.0.21 (proc-macro)
+thousands v0.2.0
+thread_local v1.1.10
+tokio v1.54.1
+tracing v0.1.44
+tracing-attributes v0.1.31 (proc-macro)
+tracing-core v0.1.36
+tracing-forest v0.1.6
+tracing-log v0.2.0
+tracing-subscriber v0.3.23
+transpose v0.2.3
+typenum v1.20.1
+unicode-ident v1.0.27
+version_check v0.9.5
+wide v0.7.33
+wyz v0.5.1
+zerocopy v0.8.65
+zeroize v1.9.2
+zeroize_derive v1.5.0 (proc-macro)
+zmij v1.0.23

@@ -1,0 +1,270 @@
+$ cargo deny --locked check --hide-inclusion-graph advisories licenses bans   (cargo-deny 0.20.2)
+warning[duplicate]: found 2 duplicate entries for crate 'aead'
+  ┌─ <work>/pf/Cargo.lock:4:1
+  │  
+4 │ ╭ aead 0.5.2 registry+https://github.com/rust-lang/crates.io-index
+5 │ │ aead 0.6.1 registry+https://github.com/rust-lang/crates.io-index
+  │ ╰────────────────────────────────────────────────────────────────┘ lock entries
+
+warning[duplicate]: found 2 duplicate entries for crate 'base64'
+   ┌─ <work>/pf/Cargo.lock:30:1
+   │  
+30 │ ╭ base64 0.22.1 registry+https://github.com/rust-lang/crates.io-index
+31 │ │ base64 0.23.1 registry+https://github.com/rust-lang/crates.io-index
+   │ ╰───────────────────────────────────────────────────────────────────┘ lock entries
+
+warning[duplicate]: found 2 duplicate entries for crate 'bitflags'
+   ┌─ <work>/pf/Cargo.lock:38:1
+   │  
+38 │ ╭ bitflags 1.3.2 registry+https://github.com/rust-lang/crates.io-index
+39 │ │ bitflags 2.13.2 registry+https://github.com/rust-lang/crates.io-index
+   │ ╰─────────────────────────────────────────────────────────────────────┘ lock entries
+
+warning[duplicate]: found 3 duplicate entries for crate 'block-buffer'
+   ┌─ <work>/pf/Cargo.lock:43:1
+   │  
+43 │ ╭ block-buffer 0.9.0 registry+https://github.com/rust-lang/crates.io-index
+44 │ │ block-buffer 0.10.4 registry+https://github.com/rust-lang/crates.io-index
+45 │ │ block-buffer 0.12.1 registry+https://github.com/rust-lang/crates.io-index
+   │ ╰─────────────────────────────────────────────────────────────────────────┘ lock entries
+
+warning[duplicate]: found 2 duplicate entries for crate 'chacha20'
+   ┌─ <work>/pf/Cargo.lock:56:1
+   │  
+56 │ ╭ chacha20 0.9.1 registry+https://github.com/rust-lang/crates.io-index
+57 │ │ chacha20 0.10.2 registry+https://github.com/rust-lang/crates.io-index
+   │ ╰─────────────────────────────────────────────────────────────────────┘ lock entries
+
+warning[duplicate]: found 2 duplicate entries for crate 'chacha20poly1305'
+   ┌─ <work>/pf/Cargo.lock:58:1
+   │  
+58 │ ╭ chacha20poly1305 0.10.1 registry+https://github.com/rust-lang/crates.io-index
+59 │ │ chacha20poly1305 0.11.0 registry+https://github.com/rust-lang/crates.io-index
+   │ ╰─────────────────────────────────────────────────────────────────────────────┘ lock entries
+
+warning[duplicate]: found 2 duplicate entries for crate 'cipher'
+   ┌─ <work>/pf/Cargo.lock:61:1
+   │  
+61 │ ╭ cipher 0.4.4 registry+https://github.com/rust-lang/crates.io-index
+62 │ │ cipher 0.5.2 registry+https://github.com/rust-lang/crates.io-index
+   │ ╰──────────────────────────────────────────────────────────────────┘ lock entries
+
+warning[duplicate]: found 2 duplicate entries for crate 'const-oid'
+   ┌─ <work>/pf/Cargo.lock:67:1
+   │  
+67 │ ╭ const-oid 0.9.6 registry+https://github.com/rust-lang/crates.io-index
+68 │ │ const-oid 0.10.3 registry+https://github.com/rust-lang/crates.io-index
+   │ ╰──────────────────────────────────────────────────────────────────────┘ lock entries
+
+warning[duplicate]: found 2 duplicate entries for crate 'cpufeatures'
+   ┌─ <work>/pf/Cargo.lock:72:1
+   │  
+72 │ ╭ cpufeatures 0.2.17 registry+https://github.com/rust-lang/crates.io-index
+73 │ │ cpufeatures 0.3.1 registry+https://github.com/rust-lang/crates.io-index
+   │ ╰───────────────────────────────────────────────────────────────────────┘ lock entries
+
+warning[duplicate]: found 2 duplicate entries for crate 'crypto-common'
+   ┌─ <work>/pf/Cargo.lock:84:1
+   │  
+84 │ ╭ crypto-common 0.1.7 registry+https://github.com/rust-lang/crates.io-index
+85 │ │ crypto-common 0.2.2 registry+https://github.com/rust-lang/crates.io-index
+   │ ╰─────────────────────────────────────────────────────────────────────────┘ lock entries
+
+warning[duplicate]: found 2 duplicate entries for crate 'curve25519-dalek'
+   ┌─ <work>/pf/Cargo.lock:88:1
+   │  
+88 │ ╭ curve25519-dalek 4.1.3 registry+https://github.com/rust-lang/crates.io-index
+89 │ │ curve25519-dalek 5.1.0 registry+https://github.com/rust-lang/crates.io-index
+   │ ╰────────────────────────────────────────────────────────────────────────────┘ lock entries
+
+warning[duplicate]: found 3 duplicate entries for crate 'digest'
+   ┌─ <work>/pf/Cargo.lock:97:1
+   │  
+97 │ ╭ digest 0.9.0 registry+https://github.com/rust-lang/crates.io-index
+98 │ │ digest 0.10.7 registry+https://github.com/rust-lang/crates.io-index
+99 │ │ digest 0.11.3 registry+https://github.com/rust-lang/crates.io-index
+   │ ╰───────────────────────────────────────────────────────────────────┘ lock entries
+
+warning[duplicate]: found 2 duplicate entries for crate 'fips204'
+    ┌─ <work>/pf/Cargo.lock:116:1
+    │  
+116 │ ╭ fips204 0.4.6 <work>/pf/third_party/fips204
+117 │ │ fips204 0.4.6 registry+https://github.com/rust-lang/crates.io-index
+    │ ╰───────────────────────────────────────────────────────────────────┘ lock entries
+
+warning[duplicate]: found 3 duplicate entries for crate 'getrandom'
+    ┌─ <work>/pf/Cargo.lock:138:1
+    │  
+138 │ ╭ getrandom 0.2.17 registry+https://github.com/rust-lang/crates.io-index
+139 │ │ getrandom 0.3.4 registry+https://github.com/rust-lang/crates.io-index
+140 │ │ getrandom 0.4.3 registry+https://github.com/rust-lang/crates.io-index
+    │ ╰─────────────────────────────────────────────────────────────────────┘ lock entries
+
+warning[duplicate]: found 4 duplicate entries for crate 'hashbrown'
+    ┌─ <work>/pf/Cargo.lock:150:1
+    │  
+150 │ ╭ hashbrown 0.12.3 registry+https://github.com/rust-lang/crates.io-index
+151 │ │ hashbrown 0.14.5 registry+https://github.com/rust-lang/crates.io-index
+152 │ │ hashbrown 0.16.1 registry+https://github.com/rust-lang/crates.io-index
+153 │ │ hashbrown 0.17.1 registry+https://github.com/rust-lang/crates.io-index
+    │ ╰──────────────────────────────────────────────────────────────────────┘ lock entries
+
+warning[duplicate]: found 2 duplicate entries for crate 'hmac'
+    ┌─ <work>/pf/Cargo.lock:158:1
+    │  
+158 │ ╭ hmac 0.12.1 registry+https://github.com/rust-lang/crates.io-index
+159 │ │ hmac 0.13.0 registry+https://github.com/rust-lang/crates.io-index
+    │ ╰─────────────────────────────────────────────────────────────────┘ lock entries
+
+warning[duplicate]: found 2 duplicate entries for crate 'indexmap'
+    ┌─ <work>/pf/Cargo.lock:180:1
+    │  
+180 │ ╭ indexmap 1.9.3 registry+https://github.com/rust-lang/crates.io-index
+181 │ │ indexmap 2.14.2 registry+https://github.com/rust-lang/crates.io-index
+    │ ╰─────────────────────────────────────────────────────────────────────┘ lock entries
+
+warning[duplicate]: found 2 duplicate entries for crate 'inout'
+    ┌─ <work>/pf/Cargo.lock:182:1
+    │  
+182 │ ╭ inout 0.1.4 registry+https://github.com/rust-lang/crates.io-index
+183 │ │ inout 0.2.6 registry+https://github.com/rust-lang/crates.io-index
+    │ ╰─────────────────────────────────────────────────────────────────┘ lock entries
+
+warning[duplicate]: found 2 duplicate entries for crate 'itertools'
+    ┌─ <work>/pf/Cargo.lock:186:1
+    │  
+186 │ ╭ itertools 0.12.1 registry+https://github.com/rust-lang/crates.io-index
+187 │ │ itertools 0.14.0 registry+https://github.com/rust-lang/crates.io-index
+    │ ╰──────────────────────────────────────────────────────────────────────┘ lock entries
+
+warning[duplicate]: found 2 duplicate entries for crate 'keccak'
+    ┌─ <work>/pf/Cargo.lock:193:1
+    │  
+193 │ ╭ keccak 0.1.6 registry+https://github.com/rust-lang/crates.io-index
+194 │ │ keccak 0.2.2 registry+https://github.com/rust-lang/crates.io-index
+    │ ╰──────────────────────────────────────────────────────────────────┘ lock entries
+
+warning[duplicate]: found 2 duplicate entries for crate 'num-bigint'
+    ┌─ <work>/pf/Cargo.lock:211:1
+    │  
+211 │ ╭ num-bigint 0.3.3 registry+https://github.com/rust-lang/crates.io-index
+212 │ │ num-bigint 0.4.8 registry+https://github.com/rust-lang/crates.io-index
+    │ ╰──────────────────────────────────────────────────────────────────────┘ lock entries
+
+warning[duplicate]: found 2 duplicate entries for crate 'poly1305'
+    ┌─ <work>/pf/Cargo.lock:250:1
+    │  
+250 │ ╭ poly1305 0.8.0 registry+https://github.com/rust-lang/crates.io-index
+251 │ │ poly1305 0.9.1 registry+https://github.com/rust-lang/crates.io-index
+    │ ╰────────────────────────────────────────────────────────────────────┘ lock entries
+
+warning[duplicate]: found 2 duplicate entries for crate 'rand_core'
+    ┌─ <work>/pf/Cargo.lock:297:1
+    │  
+297 │ ╭ rand_core 0.6.4 registry+https://github.com/rust-lang/crates.io-index
+298 │ │ rand_core 0.9.5 registry+https://github.com/rust-lang/crates.io-index
+    │ ╰─────────────────────────────────────────────────────────────────────┘ lock entries
+
+warning[duplicate]: found 3 duplicate entries for crate 'sha2'
+    ┌─ <work>/pf/Cargo.lock:336:1
+    │  
+336 │ ╭ sha2 0.9.9 registry+https://github.com/rust-lang/crates.io-index
+337 │ │ sha2 0.10.9 registry+https://github.com/rust-lang/crates.io-index
+338 │ │ sha2 0.11.3 registry+https://github.com/rust-lang/crates.io-index
+    │ ╰─────────────────────────────────────────────────────────────────┘ lock entries
+
+warning[duplicate]: found 2 duplicate entries for crate 'sha3'
+    ┌─ <work>/pf/Cargo.lock:339:1
+    │  
+339 │ ╭ sha3 0.10.9 registry+https://github.com/rust-lang/crates.io-index
+340 │ │ sha3 0.11.0 registry+https://github.com/rust-lang/crates.io-index
+    │ ╰─────────────────────────────────────────────────────────────────┘ lock entries
+
+warning[duplicate]: found 2 duplicate entries for crate 'socket2'
+    ┌─ <work>/pf/Cargo.lock:376:1
+    │  
+376 │ ╭ socket2 0.4.10 registry+https://github.com/rust-lang/crates.io-index
+377 │ │ socket2 0.6.5 registry+https://github.com/rust-lang/crates.io-index
+    │ ╰───────────────────────────────────────────────────────────────────┘ lock entries
+
+warning[duplicate]: found 3 duplicate entries for crate 'syn'
+    ┌─ <work>/pf/Cargo.lock:399:1
+    │  
+399 │ ╭ syn 1.0.109 registry+https://github.com/rust-lang/crates.io-index
+400 │ │ syn 2.0.119 registry+https://github.com/rust-lang/crates.io-index
+401 │ │ syn 3.0.10 registry+https://github.com/rust-lang/crates.io-index
+    │ ╰────────────────────────────────────────────────────────────────┘ lock entries
+
+warning[duplicate]: found 2 duplicate entries for crate 'thiserror'
+    ┌─ <work>/pf/Cargo.lock:407:1
+    │  
+407 │ ╭ thiserror 1.0.69 registry+https://github.com/rust-lang/crates.io-index
+408 │ │ thiserror 2.0.21 registry+https://github.com/rust-lang/crates.io-index
+    │ ╰──────────────────────────────────────────────────────────────────────┘ lock entries
+
+warning[duplicate]: found 2 duplicate entries for crate 'thiserror-impl'
+    ┌─ <work>/pf/Cargo.lock:409:1
+    │  
+409 │ ╭ thiserror-impl 1.0.69 registry+https://github.com/rust-lang/crates.io-index
+410 │ │ thiserror-impl 2.0.21 registry+https://github.com/rust-lang/crates.io-index
+    │ ╰───────────────────────────────────────────────────────────────────────────┘ lock entries
+
+warning[duplicate]: found 2 duplicate entries for crate 'universal-hash'
+    ┌─ <work>/pf/Cargo.lock:437:1
+    │  
+437 │ ╭ universal-hash 0.5.1 registry+https://github.com/rust-lang/crates.io-index
+438 │ │ universal-hash 0.6.1 registry+https://github.com/rust-lang/crates.io-index
+    │ ╰──────────────────────────────────────────────────────────────────────────┘ lock entries
+
+warning[duplicate]: found 2 duplicate entries for crate 'untrusted'
+    ┌─ <work>/pf/Cargo.lock:439:1
+    │  
+439 │ ╭ untrusted 0.7.1 registry+https://github.com/rust-lang/crates.io-index
+440 │ │ untrusted 0.9.0 registry+https://github.com/rust-lang/crates.io-index
+    │ ╰─────────────────────────────────────────────────────────────────────┘ lock entries
+
+error[vulnerability]: Possible 32-bit overflow in ML-DSA verification; no triggering input known
+    ┌─ <work>/pf/Cargo.lock:117:1
+    │
+117 │ fips204 0.4.6 registry+https://github.com/rust-lang/crates.io-index
+    │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ security vulnerability detected
+    │
+    ├ ID: RUSTSEC-2026-0682
+    ├ Advisory: https://rustsec.org/advisories/RUSTSEC-2026-0682
+    ├ Before 0.5.1, unreduced values were passed to the inverse NTT, so a 32-bit sum could in
+      principle overflow when verifying an attacker-chosen public key and signature, or when calling
+      `get_public_key` on an attacker-chosen private key. No triggering input is known.
+      
+      If one exists, the call panics when built with overflow checks, and otherwise may return a
+      result that differs from FIPS 204. It is not known to help forge a signature under an honest key.
+      
+      Fixed in 0.5.1, where the inverse NTT reduces its inputs.
+    ├ Announcement: https://github.com/integritychain/fips204/commit/b8fe6709a2ddd0e45890a3990c066c73d03cbe68
+    ├ Solution: Upgrade to >=0.5.1 (try `cargo update -p fips204`)
+
+warning[yanked]: detected yanked crate (try `cargo update -p pin-project-lite`)
+    ┌─ <work>/pf/Cargo.lock:248:1
+    │
+248 │ pin-project-lite 0.2.18 registry+https://github.com/rust-lang/crates.io-index
+    │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ yanked version
+
+warning[yanked]: detected yanked crate (try `cargo update -p serde`)
+    ┌─ <work>/pf/Cargo.lock:329:1
+    │
+329 │ serde 1.0.229 registry+https://github.com/rust-lang/crates.io-index
+    │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ yanked version
+
+warning[yanked]: detected yanked crate (try `cargo update -p serde_core`)
+    ┌─ <work>/pf/Cargo.lock:332:1
+    │
+332 │ serde_core 1.0.229 registry+https://github.com/rust-lang/crates.io-index
+    │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ yanked version
+
+warning[yanked]: detected yanked crate (try `cargo update -p serde_derive`)
+    ┌─ <work>/pf/Cargo.lock:333:1
+    │
+333 │ serde_derive 1.0.229 registry+https://github.com/rust-lang/crates.io-index
+    │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ yanked version
+
+advisories FAILED, bans ok, licenses ok
+EXIT=1

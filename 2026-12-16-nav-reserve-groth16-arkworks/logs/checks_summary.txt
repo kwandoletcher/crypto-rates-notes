@@ -1,0 +1,16 @@
+== checks before
+crates in postfiat-execution's normal and build graph: 231
+cargo fmt --check: EXIT=0
+cargo clippy -p postfiat-execution --all-targets -D warnings: EXIT=0
+cargo deny: advisories FAILED, bans ok, licenses ok EXIT=1
+error[vulnerability]: Possible 32-bit overflow in ML-DSA verification; no triggering input known
+    ├ ID: RUSTSEC-2026-0682
+== checks after
+crates in postfiat-execution's normal and build graph: 254
+cargo fmt --check: EXIT=0
+cargo clippy -p postfiat-execution --all-targets -D warnings: EXIT=0
+cargo deny: advisories FAILED, bans ok, licenses ok EXIT=1
+error[unmaintained]: `derivative` is unmaintained; consider using an alternative
+    ├ ID: RUSTSEC-2024-0388
+error[vulnerability]: Possible 32-bit overflow in ML-DSA verification; no triggering input known
+    ├ ID: RUSTSEC-2026-0682

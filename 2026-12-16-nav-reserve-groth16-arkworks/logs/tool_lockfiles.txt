@@ -1,0 +1,10 @@
+$ cargo metadata --locked --format-version 1 --manifest-path <tool>/Cargo.toml   (at 5119754, then with the patch applied)
+tools/b23-nav-canary before: FAIL
+error: cannot update the lock file <work>/tools/b23-nav-canary/Cargo.lock because --locked was passed to prevent this
+tools/new-navcoin-canary before: FAIL
+error: cannot update the lock file <work>/tools/new-navcoin-canary/Cargo.lock because --locked was passed to prevent this
+tools/b23-nav-canary after: FAIL
+error: cannot update the lock file <work>/tools/b23-nav-canary/Cargo.lock because --locked was passed to prevent this
+tools/new-navcoin-canary after: FAIL
+error: cannot update the lock file <work>/tools/new-navcoin-canary/Cargo.lock because --locked was passed to prevent this
+Both tools depend on postfiat-execution by path (Cargo.toml line 13) and keep their own Cargo.lock with sp1-verifier 6.3.1.

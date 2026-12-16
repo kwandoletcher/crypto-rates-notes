@@ -1,0 +1,38 @@
+== before_fee
+nft_mint      p50    0.164556  cpu_p50    0.165696
+nft_offer     p50    0.167005  cpu_p50    0.168210
+transparent   p50    0.159572  cpu_p50    0.160681
+nav_reserve   p50  184.249893  cpu_p50  184.122263
+everyday      p50    0.223161  cpu_p50    0.224323
+root_payment  p50    1.176740  cpu_p50    1.180976
+transparent   p50    0.154602  cpu_p50    0.155715
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 511 filtered out; finished in 27.18s
+EXIT=0
+== after_fee
+nft_mint      p50    0.171496  cpu_p50    0.172623
+nft_offer     p50    0.165769  cpu_p50    0.166968
+transparent   p50    0.162187  cpu_p50    0.163322
+nav_reserve   p50    1.353871  cpu_p50    1.355261
+everyday      p50    0.219724  cpu_p50    0.220835
+root_payment  p50    1.189586  cpu_p50    1.193713
+transparent   p50    0.164294  cpu_p50    0.165491
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 512 filtered out; finished in 18.84s
+EXIT=0
+== before_lib_tests
+test result: ok. 500 passed; 0 failed; 15 ignored; 0 measured; 0 filtered out; finished in 12.54s
+EXIT=0
+== after_lib_tests
+test result: ok. 501 passed; 0 failed; 15 ignored; 0 measured; 0 filtered out; finished in 10.71s
+EXIT=0
+structured: ark mismatches 3, ark+guard mismatches 0
+accepted: sp1/substrate 0, ark 3, ark+guard 0
+exhaustive: ark mismatches 3, ark+guard mismatches 0
+accepted: sp1/substrate 0, ark 0
+mismatches: ark 0, ark+guard 0
+RESULT structured_mismatches=3 structured_guarded_mismatches=0 random_mismatches=0 random_guarded_mismatches=0
+structured: ark mismatches 3, ark+guard mismatches 0
+accepted: sp1/substrate 0, ark 3, ark+guard 0
+exhaustive: ark mismatches 3, ark+guard mismatches 0
+accepted: sp1/substrate 0, ark 0
+mismatches: ark 0, ark+guard 0
+RESULT structured_mismatches=3 structured_guarded_mismatches=0 random_mismatches=0 random_guarded_mismatches=0

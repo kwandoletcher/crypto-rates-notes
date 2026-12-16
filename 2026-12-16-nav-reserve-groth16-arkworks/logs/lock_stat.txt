@@ -1,0 +1,14 @@
+ Cargo.lock | 169 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 167 insertions(+), 2 deletions(-)
++name = "ark-bn254"
++name = "ark-crypto-primitives"
++name = "ark-crypto-primitives-macros"
++name = "ark-ec"
++name = "ark-groth16"
++name = "ark-poly"
++name = "ark-relations"
++name = "ark-serialize-derive"
++name = "ark-snark"
++name = "blake2"
++name = "hashbrown"
++name = "merlin"

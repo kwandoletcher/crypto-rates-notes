@@ -1,0 +1,5 @@
+$ cargo tree -p postfiat-execution -e normal,build -i derivative
+derivative v2.2.0 (proc-macro)
+└── ark-crypto-primitives v0.5.1
+    └── ark-groth16 v0.5.0
+        └── postfiat-execution v0.1.0 (<work>/pf/crates/execution)

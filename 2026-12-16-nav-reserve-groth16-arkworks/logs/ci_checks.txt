@@ -1,0 +1,132 @@
+CI run 49869684706 (https://github.com/kwandoletcher/postfiatl1v2/actions/runs/49869684706), job `checks`: result steps, lines verbatim without timestamps
+[Tools (cargo-deny 0.20.2, the version Post Fiat's product-security CI pins)] rustc 1.95.0 (59807616e 2026-04-14)
+[Tools (cargo-deny 0.20.2, the version Post Fiat's product-security CI pins)] cargo 1.95.0 (f2d3ce0bd 2026-03-21)
+[Tools (cargo-deny 0.20.2, the version Post Fiat's product-security CI pins)]     Finished `release` profile [optimized] target(s) in 1m 44s
+[Tools (cargo-deny 0.20.2, the version Post Fiat's product-security CI pins)]    Installed package `cargo-deny v0.20.2` (executable `cargo-deny`)
+[Tools (cargo-deny 0.20.2, the version Post Fiat's product-security CI pins)] cargo-deny 0.20.2
+[cargo deny, both sides] == before
+[cargo deny, both sides] warning[duplicate]: found 2 duplicate entries for crate 'aead'
+[cargo deny, both sides] warning[duplicate]: found 2 duplicate entries for crate 'base64'
+[cargo deny, both sides] warning[duplicate]: found 2 duplicate entries for crate 'bitflags'
+[cargo deny, both sides] warning[duplicate]: found 3 duplicate entries for crate 'block-buffer'
+[cargo deny, both sides] warning[duplicate]: found 2 duplicate entries for crate 'chacha20'
+[cargo deny, both sides] warning[duplicate]: found 2 duplicate entries for crate 'chacha20poly1305'
+[cargo deny, both sides] warning[duplicate]: found 2 duplicate entries for crate 'cipher'
+[cargo deny, both sides] warning[duplicate]: found 2 duplicate entries for crate 'const-oid'
+[cargo deny, both sides] warning[duplicate]: found 2 duplicate entries for crate 'cpufeatures'
+[cargo deny, both sides] warning[duplicate]: found 2 duplicate entries for crate 'crypto-common'
+[cargo deny, both sides] warning[duplicate]: found 2 duplicate entries for crate 'curve25519-dalek'
+[cargo deny, both sides] warning[duplicate]: found 3 duplicate entries for crate 'digest'
+[cargo deny, both sides] warning[duplicate]: found 2 duplicate entries for crate 'fips204'
+[cargo deny, both sides] warning[duplicate]: found 3 duplicate entries for crate 'getrandom'
+[cargo deny, both sides] warning[duplicate]: found 4 duplicate entries for crate 'hashbrown'
+[cargo deny, both sides] warning[duplicate]: found 2 duplicate entries for crate 'hmac'
+[cargo deny, both sides] warning[duplicate]: found 2 duplicate entries for crate 'indexmap'
+[cargo deny, both sides] warning[duplicate]: found 2 duplicate entries for crate 'inout'
+[cargo deny, both sides] warning[duplicate]: found 2 duplicate entries for crate 'itertools'
+[cargo deny, both sides] warning[duplicate]: found 2 duplicate entries for crate 'keccak'
+[cargo deny, both sides] warning[duplicate]: found 2 duplicate entries for crate 'num-bigint'
+[cargo deny, both sides] warning[duplicate]: found 2 duplicate entries for crate 'poly1305'
+[cargo deny, both sides] warning[duplicate]: found 2 duplicate entries for crate 'rand_core'
+[cargo deny, both sides] warning[duplicate]: found 3 duplicate entries for crate 'sha2'
+[cargo deny, both sides] warning[duplicate]: found 2 duplicate entries for crate 'sha3'
+[cargo deny, both sides] warning[duplicate]: found 2 duplicate entries for crate 'socket2'
+[cargo deny, both sides] warning[duplicate]: found 3 duplicate entries for crate 'syn'
+[cargo deny, both sides] warning[duplicate]: found 2 duplicate entries for crate 'thiserror'
+[cargo deny, both sides] warning[duplicate]: found 2 duplicate entries for crate 'thiserror-impl'
+[cargo deny, both sides] warning[duplicate]: found 2 duplicate entries for crate 'universal-hash'
+[cargo deny, both sides] warning[duplicate]: found 2 duplicate entries for crate 'untrusted'
+[cargo deny, both sides] error[vulnerability]: Possible 32-bit overflow in ML-DSA verification; no triggering input known
+[cargo deny, both sides]     ├ ID: RUSTSEC-2026-0682
+[cargo deny, both sides] warning[yanked]: detected yanked crate (try `cargo update -p pin-project-lite`)
+[cargo deny, both sides] warning[yanked]: detected yanked crate (try `cargo update -p serde`)
+[cargo deny, both sides] warning[yanked]: detected yanked crate (try `cargo update -p serde_core`)
+[cargo deny, both sides] warning[yanked]: detected yanked crate (try `cargo update -p serde_derive`)
+[cargo deny, both sides] advisories FAILED, bans ok, licenses ok
+[cargo deny, both sides] EXIT=1
+[cargo deny, both sides] == after
+[cargo deny, both sides] warning[duplicate]: found 2 duplicate entries for crate 'aead'
+[cargo deny, both sides] warning[duplicate]: found 2 duplicate entries for crate 'base64'
+[cargo deny, both sides] warning[duplicate]: found 2 duplicate entries for crate 'bitflags'
+[cargo deny, both sides] warning[duplicate]: found 3 duplicate entries for crate 'block-buffer'
+[cargo deny, both sides] warning[duplicate]: found 2 duplicate entries for crate 'chacha20'
+[cargo deny, both sides] warning[duplicate]: found 2 duplicate entries for crate 'chacha20poly1305'
+[cargo deny, both sides] warning[duplicate]: found 2 duplicate entries for crate 'cipher'
+[cargo deny, both sides] warning[duplicate]: found 2 duplicate entries for crate 'const-oid'
+[cargo deny, both sides] warning[duplicate]: found 2 duplicate entries for crate 'cpufeatures'
+[cargo deny, both sides] warning[duplicate]: found 2 duplicate entries for crate 'crypto-common'
+[cargo deny, both sides] warning[duplicate]: found 2 duplicate entries for crate 'curve25519-dalek'
+[cargo deny, both sides] warning[duplicate]: found 3 duplicate entries for crate 'digest'
+[cargo deny, both sides] warning[duplicate]: found 2 duplicate entries for crate 'fips204'
+[cargo deny, both sides] warning[duplicate]: found 3 duplicate entries for crate 'getrandom'
+[cargo deny, both sides] warning[duplicate]: found 5 duplicate entries for crate 'hashbrown'
+[cargo deny, both sides] warning[duplicate]: found 2 duplicate entries for crate 'hmac'
+[cargo deny, both sides] warning[duplicate]: found 2 duplicate entries for crate 'indexmap'
+[cargo deny, both sides] warning[duplicate]: found 2 duplicate entries for crate 'inout'
+[cargo deny, both sides] warning[duplicate]: found 3 duplicate entries for crate 'itertools'
+[cargo deny, both sides] warning[duplicate]: found 2 duplicate entries for crate 'keccak'
+[cargo deny, both sides] warning[duplicate]: found 2 duplicate entries for crate 'num-bigint'
+[cargo deny, both sides] warning[duplicate]: found 2 duplicate entries for crate 'poly1305'
+[cargo deny, both sides] warning[duplicate]: found 2 duplicate entries for crate 'rand_core'
+[cargo deny, both sides] warning[duplicate]: found 3 duplicate entries for crate 'sha2'
+[cargo deny, both sides] warning[duplicate]: found 2 duplicate entries for crate 'sha3'
+[cargo deny, both sides] warning[duplicate]: found 2 duplicate entries for crate 'socket2'
+[cargo deny, both sides] warning[duplicate]: found 3 duplicate entries for crate 'syn'
+[cargo deny, both sides] warning[duplicate]: found 2 duplicate entries for crate 'thiserror'
+[cargo deny, both sides] warning[duplicate]: found 2 duplicate entries for crate 'thiserror-impl'
+[cargo deny, both sides] warning[duplicate]: found 2 duplicate entries for crate 'universal-hash'
+[cargo deny, both sides] warning[duplicate]: found 2 duplicate entries for crate 'untrusted'
+[cargo deny, both sides] error[unmaintained]: `derivative` is unmaintained; consider using an alternative
+[cargo deny, both sides]     ├ ID: RUSTSEC-2024-0388
+[cargo deny, both sides] error[vulnerability]: Possible 32-bit overflow in ML-DSA verification; no triggering input known
+[cargo deny, both sides]     ├ ID: RUSTSEC-2026-0682
+[cargo deny, both sides] warning[yanked]: detected yanked crate (try `cargo update -p pin-project-lite`)
+[cargo deny, both sides] warning[yanked]: detected yanked crate (try `cargo update -p serde`)
+[cargo deny, both sides] warning[yanked]: detected yanked crate (try `cargo update -p serde_core`)
+[cargo deny, both sides] warning[yanked]: detected yanked crate (try `cargo update -p serde_derive`)
+[cargo deny, both sides] advisories FAILED, bans ok, licenses ok
+[cargo deny, both sides] EXIT=1
+[cargo fmt --check, both sides] == before
+[cargo fmt --check, both sides] EXIT=0
+[cargo fmt --check, both sides] == after
+[cargo fmt --check, both sides] EXIT=0
+[cargo clippy on postfiat-execution, both sides] == before
+[cargo clippy on postfiat-execution, both sides]     Finished `dev` profile [unoptimized + debuginfo] target(s) in 56.15s
+[cargo clippy on postfiat-execution, both sides] EXIT=0
+[cargo clippy on postfiat-execution, both sides] == after
+[cargo clippy on postfiat-execution, both sides]     Finished `dev` profile [unoptimized + debuginfo] target(s) in 59.69s
+[cargo clippy on postfiat-execution, both sides] EXIT=0
+[Crates new to postfiat-execution's normal and build graph]   231 ../tree_before.txt
+[Crates new to postfiat-execution's normal and build graph]   254 ../tree_after.txt
+[Crates new to postfiat-execution's normal and build graph] 7a8,21
+[Crates new to postfiat-execution's normal and build graph] > ark-bn254 v0.5.0
+[Crates new to postfiat-execution's normal and build graph] > ark-crypto-primitives v0.5.1
+[Crates new to postfiat-execution's normal and build graph] > ark-crypto-primitives-macros v0.5.0 (proc-macro)
+[Crates new to postfiat-execution's normal and build graph] > ark-ec v0.5.0
+[Crates new to postfiat-execution's normal and build graph] > ark-ff v0.5.0
+[Crates new to postfiat-execution's normal and build graph] > ark-ff-asm v0.5.0 (proc-macro)
+[Crates new to postfiat-execution's normal and build graph] > ark-ff-macros v0.5.0 (proc-macro)
+[Crates new to postfiat-execution's normal and build graph] > ark-groth16 v0.5.0
+[Crates new to postfiat-execution's normal and build graph] > ark-poly v0.5.0
+[Crates new to postfiat-execution's normal and build graph] > ark-relations v0.5.1
+[Crates new to postfiat-execution's normal and build graph] > ark-serialize v0.5.0
+[Crates new to postfiat-execution's normal and build graph] > ark-serialize-derive v0.5.0 (proc-macro)
+[Crates new to postfiat-execution's normal and build graph] > ark-snark v0.5.1
+[Crates new to postfiat-execution's normal and build graph] > ark-std v0.5.0
+[Crates new to postfiat-execution's normal and build graph] 14a29
+[Crates new to postfiat-execution's normal and build graph] > blake2 v0.10.6
+[Crates new to postfiat-execution's normal and build graph] 42a58
+[Crates new to postfiat-execution's normal and build graph] > derivative v2.2.0 (proc-macro)
+[Crates new to postfiat-execution's normal and build graph] 48a65
+[Crates new to postfiat-execution's normal and build graph] > educe v0.6.0 (proc-macro)
+[Crates new to postfiat-execution's normal and build graph] 50a68,69
+[Crates new to postfiat-execution's normal and build graph] > enum-ordinalize v4.4.2
+[Crates new to postfiat-execution's normal and build graph] > enum-ordinalize-derive v4.4.2 (proc-macro)
+[Crates new to postfiat-execution's normal and build graph] 73a93
+[Crates new to postfiat-execution's normal and build graph] > hashbrown v0.15.5
+[Crates new to postfiat-execution's normal and build graph] 79a100
+[Crates new to postfiat-execution's normal and build graph] > itertools v0.13.0
+[Crates new to postfiat-execution's normal and build graph] 88a110
+[Crates new to postfiat-execution's normal and build graph] > merlin v3.0.0
+[Crates new to postfiat-execution's normal and build graph] 117a140
+[Crates new to postfiat-execution's normal and build graph] > paste v1.0.15 (proc-macro)

@@ -1,0 +1,673 @@
+diff --git a/Cargo.lock b/Cargo.lock
+index 59d72953..7c01a966 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -292,6 +292,71 @@ version = "1.2.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "33ca55ee147b1926dbea904f50fe4902494e97bc742205abbbf10c709e43815f"
+ 
++[[package]]
++name = "ark-bn254"
++version = "0.5.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "d69eab57e8d2663efa5c63135b2af4f396d66424f88954c21104125ab6b3e6bc"
++dependencies = [
++ "ark-ec",
++ "ark-ff 0.5.0",
++ "ark-std 0.5.0",
++]
++
++[[package]]
++name = "ark-crypto-primitives"
++version = "0.5.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "5fbaeff96386f38fbee45bddc45fac97dcecba26a2b900304d3f1ab9e03728c7"
++dependencies = [
++ "ahash",
++ "ark-crypto-primitives-macros",
++ "ark-ec",
++ "ark-ff 0.5.0",
++ "ark-relations",
++ "ark-serialize 0.5.0",
++ "ark-snark",
++ "ark-std 0.5.0",
++ "blake2 0.10.6",
++ "derivative",
++ "digest 0.10.7",
++ "fnv",
++ "merlin",
++ "sha2 0.10.9",
++]
++
++[[package]]
++name = "ark-crypto-primitives-macros"
++version = "0.5.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "e7e89fe77d1f0f4fe5b96dfc940923d88d17b6a773808124f21e764dfb063c6a"
++dependencies = [
++ "proc-macro2",
++ "quote",
++ "syn 2.0.119",
++]
++
++[[package]]
++name = "ark-ec"
++version = "0.5.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "43d68f2d516162846c1238e755a7c4d131b892b70cc70c471a8e3ca3ed818fce"
++dependencies = [
++ "ahash",
++ "ark-ff 0.5.0",
++ "ark-poly",
++ "ark-serialize 0.5.0",
++ "ark-std 0.5.0",
++ "educe",
++ "fnv",
++ "hashbrown 0.15.5",
++ "itertools 0.13.0",
++ "num-bigint 0.4.8",
++ "num-integer",
++ "num-traits",
++ "zeroize",
++]
++
+ [[package]]
+ name = "ark-ff"
+ version = "0.3.0"
+@@ -458,6 +523,47 @@ dependencies = [
+  "syn 2.0.119",
+ ]
+ 
++[[package]]
++name = "ark-groth16"
++version = "0.5.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "88f1d0f3a534bb54188b8dcc104307db6c56cdae574ddc3212aec0625740fc7e"
++dependencies = [
++ "ark-crypto-primitives",
++ "ark-ec",
++ "ark-ff 0.5.0",
++ "ark-poly",
++ "ark-relations",
++ "ark-serialize 0.5.0",
++ "ark-std 0.5.0",
++]
++
++[[package]]
++name = "ark-poly"
++version = "0.5.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "579305839da207f02b89cd1679e50e67b4331e2f9294a57693e5051b7703fe27"
++dependencies = [
++ "ahash",
++ "ark-ff 0.5.0",
++ "ark-serialize 0.5.0",
++ "ark-std 0.5.0",
++ "educe",
++ "fnv",
++ "hashbrown 0.15.5",
++]
++
++[[package]]
++name = "ark-relations"
++version = "0.5.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "ec46ddc93e7af44bcab5230937635b06fb5744464dd6a7e7b083e80ebd274384"
++dependencies = [
++ "ark-ff 0.5.0",
++ "ark-std 0.5.0",
++ "tracing",
++]
++
+ [[package]]
+ name = "ark-serialize"
+ version = "0.3.0"
+@@ -485,6 +591,7 @@ version = "0.5.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "3f4d068aaf107ebcd7dfb52bc748f8030e0fc930ac8e360146ca54c1203088f7"
+ dependencies = [
++ "ark-serialize-derive 0.5.0",
+  "ark-std 0.5.0",
+  "arrayvec",
+  "digest 0.10.7",
+@@ -497,13 +604,24 @@ version = "0.6.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "a74dd304fd536fb95d0a328e72be759209cc496a9da094c5bc56e5fea4f9e86b"
+ dependencies = [
+- "ark-serialize-derive",
++ "ark-serialize-derive 0.6.0",
+  "ark-std 0.6.0",
+  "digest 0.10.7",
+  "num-bigint 0.4.8",
+  "serde_with",
+ ]
+ 
++[[package]]
++name = "ark-serialize-derive"
++version = "0.5.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "213888f660fddcca0d257e88e54ac05bca01885f258ccdf695bafd77031bb69d"
++dependencies = [
++ "proc-macro2",
++ "quote",
++ "syn 2.0.119",
++]
++
+ [[package]]
+ name = "ark-serialize-derive"
+ version = "0.6.0"
+@@ -515,6 +633,18 @@ dependencies = [
+  "syn 2.0.119",
+ ]
+ 
++[[package]]
++name = "ark-snark"
++version = "0.5.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "d368e2848c2d4c129ce7679a7d0d2d612b6a274d3ea6a13bad4445d61b381b88"
++dependencies = [
++ "ark-ff 0.5.0",
++ "ark-relations",
++ "ark-serialize 0.5.0",
++ "ark-std 0.5.0",
++]
++
+ [[package]]
+ name = "ark-std"
+ version = "0.3.0"
+@@ -733,6 +863,15 @@ dependencies = [
+  "wyz",
+ ]
+ 
++[[package]]
++name = "blake2"
++version = "0.10.6"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "46502ad458c9a52b69d4d4d32775c788b7a1b85e8bc9d482d92250fc0e3f8efe"
++dependencies = [
++ "digest 0.10.7",
++]
++
+ [[package]]
+ name = "blake2"
+ version = "0.11.0"
+@@ -2074,6 +2213,15 @@ dependencies = [
+  "serde",
+ ]
+ 
++[[package]]
++name = "hashbrown"
++version = "0.15.5"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "9229cfe53dfd69f0609a49f65461bd93001ea1ef889cd5529dd176593f5338a1"
++dependencies = [
++ "allocator-api2",
++]
++
+ [[package]]
+ name = "hashbrown"
+ version = "0.16.1"
+@@ -2777,6 +2925,18 @@ version = "0.2.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "3d97bbf43eb4f088f8ca469930cde17fa036207c9a5e02ccc5107c4e8b17c964"
+ 
++[[package]]
++name = "merlin"
++version = "3.0.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "58c38e2799fc0978b65dfff8023ec7843e2330bb462f19198840b34b6582397d"
++dependencies = [
++ "byteorder",
++ "keccak 0.1.6",
++ "rand_core 0.6.4",
++ "zeroize",
++]
++
+ [[package]]
+ name = "miniz_oxide"
+ version = "0.9.1"
+@@ -3531,6 +3691,11 @@ dependencies = [
+ name = "postfiat-execution"
+ version = "0.1.0"
+ dependencies = [
++ "ark-bn254",
++ "ark-ec",
++ "ark-ff 0.5.0",
++ "ark-groth16",
++ "ark-serialize 0.5.0",
+  "curve25519-dalek 4.1.3",
+  "ed25519-dalek",
+  "pfusdc-sol-ingress-program",
+@@ -5265,7 +5430,7 @@ version = "0.10.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "9cdc2f454d9ede9afabf52b058a4b871c856df58efb1ffa8ea1e67e32c40c42f"
+ dependencies = [
+- "blake2",
++ "blake2 0.11.0",
+  "blake3",
+  "chacha20poly1305 0.11.0",
+  "curve25519-dalek 5.1.0",
+diff --git a/crates/execution/Cargo.toml b/crates/execution/Cargo.toml
+index ac4bf1c3..151fc640 100644
+--- a/crates/execution/Cargo.toml
++++ b/crates/execution/Cargo.toml
+@@ -26,6 +26,11 @@ postfiat-crypto-provider = { path = "../crypto_provider" }
+ postfiat-nav-reserve-protocol = { path = "../nav_reserve_protocol" }
+ postfiat-types = { path = "../types" }
+ sp1-verifier = "6.3.1"
++ark-bn254 = { version = "0.5.0", default-features = false, features = ["curve"] }
++ark-ec = { version = "0.5.0", default-features = false }
++ark-ff = { version = "0.5.0", default-features = false }
++ark-groth16 = { version = "0.5.0", default-features = false }
++ark-serialize = { version = "0.5.0", default-features = false }
+ 
+ [dev-dependencies]
+ postfiat-state-engine = { path = "../state_engine" }
+diff --git a/crates/execution/src/lib.rs b/crates/execution/src/lib.rs
+index 8e735e86..b990619a 100644
+--- a/crates/execution/src/lib.rs
++++ b/crates/execution/src/lib.rs
+@@ -10,6 +10,7 @@ pub mod root_accounts;
+ 
+ mod deposit_authority;
+ mod input_commitment;
++mod sp1_groth16_ark;
+ mod verification;
+ pub use input_commitment::fastpay_input_commitment;
+ pub use verification::with_transaction_verification;
+diff --git a/crates/execution/src/nav_sp1_verifier.rs b/crates/execution/src/nav_sp1_verifier.rs
+index eff81511..bd65e462 100644
+--- a/crates/execution/src/nav_sp1_verifier.rs
++++ b/crates/execution/src/nav_sp1_verifier.rs
+@@ -6,7 +6,80 @@ use postfiat_types::{
+ };
+ #[cfg(test)]
+ use postfiat_types::NAV_SP1_POLICY_HASH_HEX_LEN;
+-use sp1_verifier::{Groth16Verifier, GROTH16_VK_BYTES};
++use ark_bn254::Bn254;
++use ark_groth16::{prepare_verifying_key, Groth16, PreparedVerifyingKey};
++use crate::sp1_groth16_ark::{
++    load_ark_groth16_verifying_key_from_bytes, load_ark_proof_from_bytes,
++    load_ark_public_inputs_from_bytes,
++};
++use sp1_verifier::{
++    blake3_hash, decode_sp1_vkey_hash, hash_public_inputs, hash_public_inputs_with_fn,
++    sha256_hash, GROTH16_VK_BYTES, VK_ROOT_BYTES,
++};
++
++/// SP1's Groth16 verifying key, prepared once for arkworks.
++static SP1_GROTH16_PVK: std::sync::LazyLock<Option<PreparedVerifyingKey<Bn254>>> =
++    std::sync::LazyLock::new(|| {
++        load_ark_groth16_verifying_key_from_bytes(&GROTH16_VK_BYTES)
++            .ok()
++            .map(|vk| prepare_verifying_key(&vk))
++    });
++
++/// BN254 base-field modulus q, big-endian.
++const BN254_FQ_MODULUS_BE: [u8; 32] = [
++    0x30, 0x64, 0x4e, 0x72, 0xe1, 0x31, 0xa0, 0x29, 0xb8, 0x50, 0x45, 0xb6, 0x81, 0x81, 0x58, 0x5d,
++    0x97, 0x81, 0x6a, 0x91, 0x68, 0x71, 0xca, 0x8d, 0x3c, 0x20, 0x8c, 0x16, 0xd8, 0x7c, 0xfd, 0x47,
++];
++
++/// substrate-bn's loader rejects any coordinate >= q and the all-zero point.
++/// arkworks instead reads the top two bits of y as flags and loads all-zero as
++/// the identity, so both are refused here before arkworks sees the bytes.
++fn sp1_groth16_points_canonical(points: &[u8]) -> bool {
++    points.len() == 256
++        && points.chunks_exact(32).all(|c| c < &BN254_FQ_MODULUS_BE[..])
++        && [0..64, 64..192, 192..256]
++            .into_iter()
++            .all(|range| points[range].iter().any(|byte| *byte != 0))
++}
++
++/// The accept/reject rule of `sp1_verifier::Groth16Verifier::verify`, step for
++/// step, with the BN254 arithmetic done by arkworks instead of substrate-bn.
++fn sp1_groth16_accepts(proof: &[u8], public_values: &[u8], program_vkey: &str) -> bool {
++    let Some(pvk) = SP1_GROTH16_PVK.as_ref() else {
++        return false;
++    };
++    if proof.len() < 4 + 32 + 32 + 32 || sha256_hash(&GROTH16_VK_BYTES)[..4] != proof[..4] {
++        return false;
++    }
++    let Ok(vkey_hash) = decode_sp1_vkey_hash(program_vkey) else {
++        return false;
++    };
++    let (Ok(exit), Ok(root), Ok(nonce)) = (
++        <[u8; 32]>::try_from(&proof[4..36]),
++        <[u8; 32]>::try_from(&proof[36..68]),
++        <[u8; 32]>::try_from(&proof[68..100]),
++    ) else {
++        return false;
++    };
++    if root != *VK_ROOT_BYTES || exit != [0u8; 32] {
++        return false;
++    }
++    if !sp1_groth16_points_canonical(&proof[100..]) {
++        return false;
++    }
++    let Ok(groth16_proof) = load_ark_proof_from_bytes(&proof[100..]) else {
++        return false;
++    };
++    [
++        hash_public_inputs(public_values),
++        hash_public_inputs_with_fn(public_values, blake3_hash),
++    ]
++    .iter()
++    .any(|digest| {
++        let inputs = load_ark_public_inputs_from_bytes(&vkey_hash, digest, &exit, &root, &nonce);
++        Groth16::<Bn254>::verify_proof(pvk, &groth16_proof, &inputs).unwrap_or(false)
++    })
++}
+ 
+ /// Public values decoded from the SP1 aggregate proof after Groth16 verification.
+ ///
+@@ -141,13 +214,11 @@ pub fn verify_bounded_sp1_groth16_with_config(
+     if sp1_public_values.len() as u64 > max_public_values_bytes {
+         return Err(NavSp1VerifyError::PublicValuesTooLarge);
+     }
+-    Groth16Verifier::verify(
+-        sp1_proof_bytes,
+-        sp1_public_values,
+-        sp1_program_vkey,
+-        &GROTH16_VK_BYTES,
+-    )
+-    .map_err(|_| NavSp1VerifyError::Groth16Invalid)
++    if sp1_groth16_accepts(sp1_proof_bytes, sp1_public_values, sp1_program_vkey) {
++        Ok(())
++    } else {
++        Err(NavSp1VerifyError::Groth16Invalid)
++    }
+ }
+ 
+ impl NavSp1VerifyError {
+@@ -479,13 +550,9 @@ pub fn verify_sp1_groth16_with_options(
+         return Err(NavSp1VerifyError::PublicValuesTooLarge);
+     }
+ 
+-    Groth16Verifier::verify(
+-        sp1_proof_bytes,
+-        sp1_public_values,
+-        &profile.sp1_program_vkey,
+-        &GROTH16_VK_BYTES,
+-    )
+-    .map_err(|_| NavSp1VerifyError::Groth16Invalid)?;
++    if !sp1_groth16_accepts(sp1_proof_bytes, sp1_public_values, &profile.sp1_program_vkey) {
++        return Err(NavSp1VerifyError::Groth16Invalid);
++    }
+ 
+     let decoded = decode_aggregate_v2_totals(sp1_public_values)?;
+     let matches_cash_included = decoded.verified_net_assets == verified_net_assets;
+@@ -1229,3 +1296,43 @@ mod unit_tests {
+         );
+     }
+ }
++
++#[cfg(test)]
++mod sp1_groth16_guard_tests {
++    use super::*;
++
++    const VKEY: &str = "0x000c7271e0711abce0c61d293222fd4a144599a779db8cadadc4df35e31a4100";
++
++    fn reference(proof: &[u8], public_values: &[u8]) -> bool {
++        sp1_verifier::Groth16Verifier::verify(proof, public_values, VKEY, &GROTH16_VK_BYTES).is_ok()
++    }
++
++    #[test]
++    fn arkworks_path_matches_sp1_verifier_on_flag_bits_and_identity() {
++        let proof = postfiat_crypto_provider::hex_to_bytes(
++            include_str!("../testdata/nav-reserve-v1-qualified-proof-calldata.hex").trim(),
++        )
++        .expect("proof");
++        let public_values = postfiat_crypto_provider::hex_to_bytes(
++            include_str!("../testdata/nav-reserve-v1-qualified-public-values.hex").trim(),
++        )
++        .expect("public values");
++        assert!(reference(&proof, &public_values));
++        assert!(sp1_groth16_accepts(&proof, &public_values, VKEY));
++        // Most significant byte of A.y, B.y1 and C.y: arkworks treats bits 7 and 6 as flags.
++        for byte in [132usize, 228, 324] {
++            for mask in [0x80u8, 0x40, 0xc0] {
++                let mut changed = proof.clone();
++                changed[byte] |= mask;
++                assert!(!reference(&changed, &public_values), "{byte} {mask:#x}");
++                assert!(!sp1_groth16_accepts(&changed, &public_values, VKEY), "{byte} {mask:#x}");
++            }
++        }
++        for range in [100..164usize, 164..292, 292..356] {
++            let mut changed = proof.clone();
++            changed[range].fill(0);
++            assert!(!reference(&changed, &public_values));
++            assert!(!sp1_groth16_accepts(&changed, &public_values, VKEY));
++        }
++    }
++}
+diff --git a/crates/execution/src/sp1_groth16_ark.rs b/crates/execution/src/sp1_groth16_ark.rs
+new file mode 100644
+index 00000000..711eca7b
+--- /dev/null
++++ b/crates/execution/src/sp1_groth16_ark.rs
+@@ -0,0 +1,224 @@
++//! Copied from sp1-verifier 6.10.0 src/groth16/ark_converter.rs (MIT/Apache-2.0) for a single-threaded build.
++#![allow(dead_code)]
++use ark_bn254::{Bn254, Fr, G1Affine, G2Affine};
++use ark_ec::AffineRepr;
++use ark_ff::PrimeField;
++use ark_groth16::{Proof, VerifyingKey};
++use ark_serialize::{CanonicalDeserialize, Compress, Validate};
++
++const GNARK_MASK: u8 = 0b11 << 6;
++const GNARK_COMPRESSED_POSITIVE: u8 = 0b10 << 6;
++const GNARK_COMPRESSED_NEGATIVE: u8 = 0b11 << 6;
++const GNARK_COMPRESSED_INFINITY: u8 = 0b01 << 6;
++
++const ARK_MASK: u8 = 0b11 << 6;
++const ARK_COMPRESSED_POSITIVE: u8 = 0b00 << 6;
++const ARK_COMPRESSED_NEGATIVE: u8 = 0b10 << 6;
++const ARK_COMPRESSED_INFINITY: u8 = 0b01 << 6;
++
++#[derive(Debug)]
++pub enum ArkGroth16Error {
++    G1CompressionError,
++    G2CompressionError,
++    InvalidInput,
++}
++
++/// Convert the endianness of a byte array, chunk by chunk.
++///
++/// Taken from https://github.com/anza-xyz/agave/blob/c54d840/curves/bn254/src/compression.rs#L176-L189
++fn convert_endianness<const CHUNK_SIZE: usize, const ARRAY_SIZE: usize>(
++    bytes: &[u8; ARRAY_SIZE],
++) -> [u8; ARRAY_SIZE] {
++    let reversed: [_; ARRAY_SIZE] = bytes
++        .as_chunks::<CHUNK_SIZE>()
++        .0
++        .iter()
++        .flat_map(|chunk| chunk.iter().rev().copied())
++        .enumerate()
++        .fold([0u8; ARRAY_SIZE], |mut acc, (i, v)| {
++            acc[i] = v;
++            acc
++        });
++    reversed
++}
++
++/// Decompress a G1 point.
++///
++/// Taken from https://github.com/anza-xyz/agave/blob/c54d840/curves/bn254/src/compression.rs#L219
++fn decompress_g1(g1_bytes: &[u8; 32]) -> Result<G1Affine, ArkGroth16Error> {
++    let g1_bytes = gnark_compressed_x_to_ark_compressed_x(g1_bytes)?;
++    let g1_bytes = convert_endianness::<32, 32>(&g1_bytes.as_slice().try_into().unwrap());
++    let decompressed_g1 = G1Affine::deserialize_with_mode(
++        convert_endianness::<32, 32>(&g1_bytes).as_slice(),
++        Compress::Yes,
++        Validate::No,
++    )
++    .map_err(|_| ArkGroth16Error::G1CompressionError)?;
++    Ok(decompressed_g1)
++}
++
++/// Decompress a G2 point.
++///
++/// Adapted from https://github.com/anza-xyz/agave/blob/c54d840/curves/bn254/src/compression.rs#L255
++fn decompress_g2(g2_bytes: &[u8; 64]) -> Result<G2Affine, ArkGroth16Error> {
++    let g2_bytes = gnark_compressed_x_to_ark_compressed_x(g2_bytes)?;
++    let g2_bytes = convert_endianness::<64, 64>(&g2_bytes.as_slice().try_into().unwrap());
++    let decompressed_g2 = G2Affine::deserialize_with_mode(
++        convert_endianness::<64, 64>(&g2_bytes).as_slice(),
++        Compress::Yes,
++        Validate::No,
++    )
++    .map_err(|_| ArkGroth16Error::G2CompressionError)?;
++    Ok(decompressed_g2)
++}
++
++fn gnark_flag_to_ark_flag(msb: u8) -> Result<u8, ArkGroth16Error> {
++    let gnark_flag = msb & GNARK_MASK;
++
++    let ark_flag = match gnark_flag {
++        GNARK_COMPRESSED_POSITIVE => ARK_COMPRESSED_POSITIVE,
++        GNARK_COMPRESSED_NEGATIVE => ARK_COMPRESSED_NEGATIVE,
++        GNARK_COMPRESSED_INFINITY => ARK_COMPRESSED_INFINITY,
++        _ => {
++            return Err(ArkGroth16Error::InvalidInput);
++        }
++    };
++
++    Ok(msb & !ARK_MASK | ark_flag)
++}
++
++fn gnark_compressed_x_to_ark_compressed_x(x: &[u8]) -> Result<Vec<u8>, ArkGroth16Error> {
++    if x.len() != 32 && x.len() != 64 {
++        return Err(ArkGroth16Error::InvalidInput);
++    }
++    let mut x_copy = x.to_owned();
++
++    let msb = gnark_flag_to_ark_flag(x_copy[0])?;
++    x_copy[0] = msb;
++
++    x_copy.reverse();
++    Ok(x_copy)
++}
++
++/// Deserialize a gnark decompressed affine G1 point to an arkworks decompressed affine G1 point.
++fn gnark_decompressed_g1_to_ark_decompressed_g1(
++    buf: &[u8; 64],
++) -> Result<G1Affine, ArkGroth16Error> {
++    let buf = convert_endianness::<32, 64>(buf);
++    if buf == [0u8; 64] {
++        return Ok(G1Affine::zero());
++    }
++    let g1 = G1Affine::deserialize_with_mode(
++        &*[&buf[..], &[0u8][..]].concat(),
++        Compress::No,
++        Validate::Yes,
++    )
++    .map_err(|_| ArkGroth16Error::G1CompressionError)?;
++    Ok(g1)
++}
++
++/// Deserialize a gnark decompressed affine G2 point to an arkworks decompressed affine G2 point.
++fn gnark_decompressed_g2_to_ark_decompressed_g2(
++    buf: &[u8; 128],
++) -> Result<G2Affine, ArkGroth16Error> {
++    let buf = convert_endianness::<64, 128>(buf);
++    if buf == [0u8; 128] {
++        return Ok(G2Affine::zero());
++    }
++    let g2 = G2Affine::deserialize_with_mode(
++        &*[&buf[..], &[0u8][..]].concat(),
++        Compress::No,
++        Validate::Yes,
++    )
++    .map_err(|_| ArkGroth16Error::G2CompressionError)?;
++    Ok(g2)
++}
++
++/// Load a Groth16 proof from bytes in the arkworks format.
++pub fn load_ark_proof_from_bytes(buffer: &[u8]) -> Result<Proof<Bn254>, ArkGroth16Error> {
++    if buffer.len() != 256 {
++        return Err(ArkGroth16Error::InvalidInput);
++    }
++    Ok(Proof::<Bn254> {
++        a: gnark_decompressed_g1_to_ark_decompressed_g1(buffer[..64].try_into().unwrap())?,
++        b: gnark_decompressed_g2_to_ark_decompressed_g2(buffer[64..192].try_into().unwrap())?,
++        c: gnark_decompressed_g1_to_ark_decompressed_g1(&buffer[192..256].try_into().unwrap())?,
++    })
++}
++
++/// Load a Groth16 verifying key from bytes in the arkworks format.
++pub fn load_ark_groth16_verifying_key_from_bytes(
++    buffer: &[u8],
++) -> Result<VerifyingKey<Bn254>, ArkGroth16Error> {
++    if buffer.len() < 292 {
++        return Err(ArkGroth16Error::InvalidInput);
++    }
++    // Note that g1_beta and g1_delta are not used in the verification process.
++    let alpha_g1 = decompress_g1(buffer[..32].try_into().unwrap())?;
++    let beta_g2 = decompress_g2(buffer[64..128].try_into().unwrap())?;
++    let gamma_g2 = decompress_g2(buffer[128..192].try_into().unwrap())?;
++    let delta_g2 = decompress_g2(buffer[224..288].try_into().unwrap())?;
++
++    let num_k = u32::from_be_bytes([buffer[288], buffer[289], buffer[290], buffer[291]]);
++    let mut k = Vec::new();
++    let mut offset = 292;
++    if (buffer.len() as u64) < (num_k as u64) * 32 + (offset as u64) + 4 {
++        return Err(ArkGroth16Error::InvalidInput);
++    }
++    for _ in 0..num_k {
++        let point = decompress_g1(&buffer[offset..offset + 32].try_into().unwrap())?;
++        k.push(point);
++        offset += 32;
++    }
++
++    let num_of_array_of_public_and_commitment_committed = u32::from_be_bytes([
++        buffer[offset],
++        buffer[offset + 1],
++        buffer[offset + 2],
++        buffer[offset + 3],
++    ]);
++    offset += 4;
++
++    for _ in 0..num_of_array_of_public_and_commitment_committed {
++        if (buffer.len() as u64) < (offset as u64) + 4 {
++            return Err(ArkGroth16Error::InvalidInput);
++        }
++        let num = u32::from_be_bytes([
++            buffer[offset],
++            buffer[offset + 1],
++            buffer[offset + 2],
++            buffer[offset + 3],
++        ]);
++        offset += 4;
++        for _ in 0..num {
++            offset += 4;
++        }
++    }
++
++    Ok(VerifyingKey {
++        alpha_g1,
++        beta_g2,
++        gamma_g2,
++        delta_g2,
++        gamma_abc_g1: k,
++    })
++}
++
++/// Load the public inputs from the bytes in the arkworks format.
++///
++/// This reads the vkey hash and the committed values digest as big endian Fr elements.
++pub fn load_ark_public_inputs_from_bytes(
++    vkey_hash: &[u8; 32],
++    committed_values_digest: &[u8; 32],
++    exit_code: &[u8; 32],
++    vk_root: &[u8; 32],
++    proof_nonce: &[u8; 32],
++) -> [Fr; 5] {
++    [
++        Fr::from_be_bytes_mod_order(vkey_hash),
++        Fr::from_be_bytes_mod_order(committed_values_digest),
++        Fr::from_be_bytes_mod_order(exit_code),
++        Fr::from_be_bytes_mod_order(vk_root),
++        Fr::from_be_bytes_mod_order(proof_nonce),
++    ]
++}

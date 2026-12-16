@@ -1,0 +1,49 @@
+$ cargo clippy --locked -p postfiat-execution --all-targets -- -D warnings
+   Compiling syn v1.0.109
+   Compiling paste v1.0.15
+    Checking itertools v0.13.0
+   Compiling enum-ordinalize-derive v4.4.2
+   Compiling ark-serialize-derive v0.5.0
+   Compiling ark-ff-asm v0.5.0
+   Compiling num-bigint v0.4.8
+    Checking hashbrown v0.15.5
+    Checking ark-std v0.5.0
+    Checking blake2 v0.10.6
+    Checking merlin v3.0.0
+   Compiling ark-crypto-primitives-macros v0.5.0
+    Checking ark-serialize v0.5.0
+   Compiling enum-ordinalize v4.4.2
+   Compiling educe v0.6.0
+   Compiling ark-ff-macros v0.5.0
+    Checking ark-ff v0.5.0
+   Compiling ff_derive v0.13.1
+   Compiling sp1-derive v6.10.0
+   Compiling derivative v2.2.0
+    Checking ff v0.13.1
+    Checking p3-bn254-fr v0.4.3-succinct
+    Checking group v0.13.0
+    Checking pairing v0.23.0
+    Checking bls12_381 v0.8.0
+    Checking pfusdc-sol-ingress-program v0.1.0 (<work>/pf/programs/pfusdc-sol-ingress)
+    Checking ark-poly v0.5.0
+    Checking ark-relations v0.5.1
+    Checking ark-snark v0.5.1
+    Checking ark-ec v0.5.0
+    Checking slop-bn254 v6.10.0
+    Checking slop-merkle-tree v6.10.0
+    Checking sp1-primitives v6.10.0
+    Checking slop-basefold v6.10.0
+    Checking slop-basefold-prover v6.10.0
+    Checking slop-stacked v6.10.0
+    Checking ark-crypto-primitives v0.5.1
+    Checking ark-bn254 v0.5.0
+    Checking slop-jagged v6.10.0
+    Checking ark-groth16 v0.5.0
+    Checking slop-whir v6.10.0
+    Checking sp1-hypercube v6.10.0
+    Checking sp1-recursion-executor v6.10.0
+    Checking sp1-recursion-machine v6.10.0
+    Checking sp1-verifier v6.10.0
+    Checking postfiat-execution v0.1.0 (<work>/pf/crates/execution)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 13.22s
+EXIT=0

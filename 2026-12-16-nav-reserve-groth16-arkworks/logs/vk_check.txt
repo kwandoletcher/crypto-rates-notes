@@ -1,0 +1,12 @@
+proof 356 bytes, public values 584 bytes
+alpha    on curve true same as substrate true
+K[0]     on curve true same as substrate true
+K[1]     on curve true same as substrate true
+K[2]     on curve true same as substrate true
+K[3]     on curve true same as substrate true
+K[4]     on curve true same as substrate true
+K[5]     on curve true same as substrate true
+beta     on curve true in subgroup true same as substrate true
+gamma    on curve true in subgroup true same as substrate true
+delta    on curve true in subgroup true same as substrate true
+K points 6; RESULT vk_points_identical=true

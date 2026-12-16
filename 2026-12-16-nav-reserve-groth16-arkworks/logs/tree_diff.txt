@@ -1,0 +1,32 @@
+7a8,21
+> ark-bn254 v0.5.0
+> ark-crypto-primitives v0.5.1
+> ark-crypto-primitives-macros v0.5.0 (proc-macro)
+> ark-ec v0.5.0
+> ark-ff v0.5.0
+> ark-ff-asm v0.5.0 (proc-macro)
+> ark-ff-macros v0.5.0 (proc-macro)
+> ark-groth16 v0.5.0
+> ark-poly v0.5.0
+> ark-relations v0.5.1
+> ark-serialize v0.5.0
+> ark-serialize-derive v0.5.0 (proc-macro)
+> ark-snark v0.5.1
+> ark-std v0.5.0
+14a29
+> blake2 v0.10.6
+42a58
+> derivative v2.2.0 (proc-macro)
+48a65
+> educe v0.6.0 (proc-macro)
+50a68,69
+> enum-ordinalize v4.4.2
+> enum-ordinalize-derive v4.4.2 (proc-macro)
+73a93
+> hashbrown v0.15.5
+79a100
+> itertools v0.13.0
+88a110
+> merlin v3.0.0
+117a140
+> paste v1.0.15 (proc-macro)

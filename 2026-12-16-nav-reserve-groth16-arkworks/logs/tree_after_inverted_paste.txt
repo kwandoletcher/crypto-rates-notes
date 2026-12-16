@@ -1,0 +1,24 @@
+$ cargo tree -p postfiat-execution -e normal,build -i paste
+paste v1.0.15 (proc-macro)
+└── ark-ff v0.5.0
+    ├── ark-bn254 v0.5.0
+    │   └── postfiat-execution v0.1.0 (<work>/pf/crates/execution)
+    ├── ark-crypto-primitives v0.5.1
+    │   └── ark-groth16 v0.5.0
+    │       └── postfiat-execution v0.1.0 (<work>/pf/crates/execution)
+    ├── ark-ec v0.5.0
+    │   ├── ark-bn254 v0.5.0 (*)
+    │   ├── ark-crypto-primitives v0.5.1 (*)
+    │   ├── ark-groth16 v0.5.0 (*)
+    │   └── postfiat-execution v0.1.0 (<work>/pf/crates/execution)
+    ├── ark-groth16 v0.5.0 (*)
+    ├── ark-poly v0.5.0
+    │   ├── ark-ec v0.5.0 (*)
+    │   └── ark-groth16 v0.5.0 (*)
+    ├── ark-relations v0.5.1
+    │   ├── ark-crypto-primitives v0.5.1 (*)
+    │   ├── ark-groth16 v0.5.0 (*)
+    │   └── ark-snark v0.5.1
+    │       └── ark-crypto-primitives v0.5.1 (*)
+    ├── ark-snark v0.5.1 (*)
+    └── postfiat-execution v0.1.0 (<work>/pf/crates/execution)

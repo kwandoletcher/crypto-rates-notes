@@ -1,0 +1,109 @@
+proof 356 bytes, public values 584 bytes
+program vkey 0x000c7271e0711abce0c61d293222fd4a144599a779db8cadadc4df35e31a4100
+decoded proof points on curve: A true B true C true; B in subgroup true
+
+== structured cases (88)
+valid proof, unchanged                       sp1/substrate=true  ark=true  same     ark+guard=true  same
+A.x + q                                      sp1/substrate=false ark=false same     ark+guard=false same
+A.y + q                                      sp1/substrate=false ark=false same     ark+guard=false same
+B.x1 + q                                     sp1/substrate=false ark=false same     ark+guard=false same
+B.x0 + q                                     sp1/substrate=false ark=false same     ark+guard=false same
+B.y1 + q                                     sp1/substrate=false ark=false same     ark+guard=false same
+B.y0 + q                                     sp1/substrate=false ark=false same     ark+guard=false same
+C.x + q                                      sp1/substrate=false ark=false same     ark+guard=false same
+C.y + q                                      sp1/substrate=false ark=false same     ark+guard=false same
+A zero                                       sp1/substrate=false ark=false same     ark+guard=false same
+B zero                                       sp1/substrate=false ark=false same     ark+guard=false same
+C zero                                       sp1/substrate=false ark=false same     ark+guard=false same
+A,B,C zero                                   sp1/substrate=false ark=false same     ark+guard=false same
+A negated                                    sp1/substrate=false ark=false same     ark+guard=false same
+C negated                                    sp1/substrate=false ark=false same     ark+guard=false same
+B negated                                    sp1/substrate=false ark=false same     ark+guard=false same
+A := C                                       sp1/substrate=false ark=false same     ark+guard=false same
+A := generator                               sp1/substrate=false ark=false same     ark+guard=false same
+B := generator                               sp1/substrate=false ark=false same     ark+guard=false same
+B on curve, not in subgroup (x0=2)           sp1/substrate=false ark=false same     ark+guard=false same
+B on curve, not in subgroup (x0=3)           sp1/substrate=false ark=false same     ark+guard=false same
+B on curve, not in subgroup (x0=4)           sp1/substrate=false ark=false same     ark+guard=false same
+proof truncated by 1                         sp1/substrate=false ark=false same     ark+guard=false same
+proof extended by 1 zero byte                sp1/substrate=false ark=false same     ark+guard=false same
+public values empty                          sp1/substrate=false ark=false same     ark+guard=false same
+public values extended by 1                  sp1/substrate=false ark=false same     ark+guard=false same
+A.x msb |= 0x80                              sp1/substrate=false ark=false same     ark+guard=false same
+A.x msb |= 0x40                              sp1/substrate=false ark=false same     ark+guard=false same
+A.x msb |= 0xc0                              sp1/substrate=false ark=false same     ark+guard=false same
+A.y msb |= 0x80                              sp1/substrate=false ark=true  MISMATCH ark+guard=false same
+A.y msb |= 0x40                              sp1/substrate=false ark=false same     ark+guard=false same
+A.y msb |= 0xc0                              sp1/substrate=false ark=false same     ark+guard=false same
+B.x1 msb |= 0x80                             sp1/substrate=false ark=false same     ark+guard=false same
+B.x1 msb |= 0x40                             sp1/substrate=false ark=false same     ark+guard=false same
+B.x1 msb |= 0xc0                             sp1/substrate=false ark=false same     ark+guard=false same
+B.x0 msb |= 0x80                             sp1/substrate=false ark=false same     ark+guard=false same
+B.x0 msb |= 0x40                             sp1/substrate=false ark=false same     ark+guard=false same
+B.x0 msb |= 0xc0                             sp1/substrate=false ark=false same     ark+guard=false same
+B.y1 msb |= 0x80                             sp1/substrate=false ark=true  MISMATCH ark+guard=false same
+B.y1 msb |= 0x40                             sp1/substrate=false ark=false same     ark+guard=false same
+B.y1 msb |= 0xc0                             sp1/substrate=false ark=false same     ark+guard=false same
+B.y0 msb |= 0x80                             sp1/substrate=false ark=false same     ark+guard=false same
+B.y0 msb |= 0x40                             sp1/substrate=false ark=false same     ark+guard=false same
+B.y0 msb |= 0xc0                             sp1/substrate=false ark=false same     ark+guard=false same
+C.x msb |= 0x80                              sp1/substrate=false ark=false same     ark+guard=false same
+C.x msb |= 0x40                              sp1/substrate=false ark=false same     ark+guard=false same
+C.x msb |= 0xc0                              sp1/substrate=false ark=false same     ark+guard=false same
+C.y msb |= 0x80                              sp1/substrate=false ark=true  MISMATCH ark+guard=false same
+C.y msb |= 0x40                              sp1/substrate=false ark=false same     ark+guard=false same
+C.y msb |= 0xc0                              sp1/substrate=false ark=false same     ark+guard=false same
+A.x := q                                     sp1/substrate=false ark=false same     ark+guard=false same
+A.x := q - 1                                 sp1/substrate=false ark=false same     ark+guard=false same
+A.x := 0                                     sp1/substrate=false ark=false same     ark+guard=false same
+A.y := q                                     sp1/substrate=false ark=false same     ark+guard=false same
+A.y := q - 1                                 sp1/substrate=false ark=false same     ark+guard=false same
+A.y := 0                                     sp1/substrate=false ark=false same     ark+guard=false same
+B.x1 := q                                    sp1/substrate=false ark=false same     ark+guard=false same
+B.x1 := q - 1                                sp1/substrate=false ark=false same     ark+guard=false same
+B.x1 := 0                                    sp1/substrate=false ark=false same     ark+guard=false same
+B.x0 := q                                    sp1/substrate=false ark=false same     ark+guard=false same
+B.x0 := q - 1                                sp1/substrate=false ark=false same     ark+guard=false same
+B.x0 := 0                                    sp1/substrate=false ark=false same     ark+guard=false same
+B.y1 := q                                    sp1/substrate=false ark=false same     ark+guard=false same
+B.y1 := q - 1                                sp1/substrate=false ark=false same     ark+guard=false same
+B.y1 := 0                                    sp1/substrate=false ark=false same     ark+guard=false same
+B.y0 := q                                    sp1/substrate=false ark=false same     ark+guard=false same
+B.y0 := q - 1                                sp1/substrate=false ark=false same     ark+guard=false same
+B.y0 := 0                                    sp1/substrate=false ark=false same     ark+guard=false same
+C.x := q                                     sp1/substrate=false ark=false same     ark+guard=false same
+C.x := q - 1                                 sp1/substrate=false ark=false same     ark+guard=false same
+C.x := 0                                     sp1/substrate=false ark=false same     ark+guard=false same
+C.y := q                                     sp1/substrate=false ark=false same     ark+guard=false same
+C.y := q - 1                                 sp1/substrate=false ark=false same     ark+guard=false same
+C.y := 0                                     sp1/substrate=false ark=false same     ark+guard=false same
+A := (0, 1)                                  sp1/substrate=false ark=false same     ark+guard=false same
+A := (0, 0x40..00)                           sp1/substrate=false ark=false same     ark+guard=false same
+A := (x, 0x40..00)                           sp1/substrate=false ark=false same     ark+guard=false same
+C := (0, 1)                                  sp1/substrate=false ark=false same     ark+guard=false same
+C := (0, 0x40..00)                           sp1/substrate=false ark=false same     ark+guard=false same
+C := (x, 0x40..00)                           sp1/substrate=false ark=false same     ark+guard=false same
+B := (0, y1 = 0x40..00)                      sp1/substrate=false ark=false same     ark+guard=false same
+B := (x, y1 = 0x40..00, y0 = 0)              sp1/substrate=false ark=false same     ark+guard=false same
+exit_code := 1                               sp1/substrate=false ark=false same     ark+guard=false same
+groth16 vk hash prefix, 1 bit flipped        sp1/substrate=false ark=false same     ark+guard=false same
+proof = 99 bytes                             sp1/substrate=false ark=false same     ark+guard=false same
+proof = 100 bytes (no points)                sp1/substrate=false ark=false same     ark+guard=false same
+proof empty                                  sp1/substrate=false ark=false same     ark+guard=false same
+vkey wrong (last digit)                      sp1/substrate=false ark=false same     ark+guard=false same
+structured: ark mismatches 3, ark+guard mismatches 0
+
+== exhaustive single-bit flips (7520)
+accepted: sp1/substrate 0, ark 3, ark+guard 0
+  flip proof byte 132 bit 7: sp1/substrate=false ark=true ark+guard=false
+  flip proof byte 228 bit 7: sp1/substrate=false ark=true ark+guard=false
+  flip proof byte 324 bit 7: sp1/substrate=false ark=true ark+guard=false
+exhaustive: ark mismatches 3, ark+guard mismatches 0
+
+== random corruptions (4000, 1-3 bit flips each)
+regions hit: prefix (vk hash, exit code, vk root, nonce) 399, Groth16 proof points 2383, public values 1218
+accepted: sp1/substrate 0, ark 0
+inputs left unchanged (two flips of the same bit cancel): 0
+mismatches: ark 0, ark+guard 0
+
+RESULT structured_mismatches=3 structured_guarded_mismatches=0 random_mismatches=0 random_guarded_mismatches=0

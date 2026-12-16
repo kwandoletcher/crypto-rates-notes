@@ -1,0 +1,25 @@
+Dependency, advisory and licence findings for nav_reserve_arkworks.patch at 5119754, from the logs in this folder.
+
+1. Cargo.lock (lock_stat.txt): +167 and -2 lines, 12 new packages:
+   ark-bn254 0.5.0, ark-crypto-primitives 0.5.1, ark-crypto-primitives-macros 0.5.0, ark-ec 0.5.0, ark-groth16 0.5.0,
+   ark-poly 0.5.0, ark-relations 0.5.1, ark-serialize-derive 0.5.0, ark-snark 0.5.1, blake2 0.10.6, hashbrown 0.15.5,
+   merlin 3.0.0.
+
+2. postfiat-execution's normal and build graph (tree_before.txt, tree_after.txt, tree_diff.txt): 231 -> 254 crates.
+   The 23 new crates are the 12 above plus ark-ff 0.5.0, ark-ff-asm 0.5.0, ark-ff-macros 0.5.0, ark-serialize 0.5.0,
+   ark-std 0.5.0, educe 0.6.0, enum-ordinalize 4.4.2, enum-ordinalize-derive 4.4.2, itertools 0.13.0,
+   derivative 2.2.0 and paste 1.0.15. The lock already held these 11, but nothing in postfiat-execution's graph used them.
+   derivative: ark-groth16 -> ark-crypto-primitives -> derivative (tree_after_inverted_derivative.txt).
+   paste: ark-ff -> paste (tree_after_inverted_paste.txt).
+
+3. cargo deny check advisories licenses bans, cargo-deny 0.20.2 (deny_before.txt, deny_after.txt).
+   0.20.2 is the version product-security-ci.yml pins (EmbarkStudios/cargo-deny-action v2.1.1); cargo-deny 0.22.3
+   refuses this deny.toml (the "crate@=version" form on lines 48-49).
+     before: advisories FAILED (RUSTSEC-2026-0682, fips204 0.4.6), bans ok, licenses ok
+     after:  advisories FAILED (RUSTSEC-2026-0682, and RUSTSEC-2024-0388: derivative 2.2.0 unmaintained), bans ok, licenses ok
+   The only new error is RUSTSEC-2024-0388. Duplicate-version warnings (multiple-versions = "warn") go from
+   4 to 5 copies of hashbrown and 2 to 3 of itertools.
+   paste raises nothing: deny.toml ignores RUSTSEC-2024-0436 with a reason that says paste sits only in the
+   Arc conformance tool. With the patch it is also in postfiat-execution, so that reason would need rewording.
+
+4. Not checked here: the advisory database moves daily, so a later cargo deny run can differ.

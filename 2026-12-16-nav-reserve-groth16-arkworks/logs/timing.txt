@@ -1,0 +1,5 @@
+proof 356 bytes, public values 584 bytes
+sp1-verifier Groth16Verifier::verify (Post Fiat's call)    198.433 ms/call  ok=true  (n=30)
+arkworks + guard, key loaded and prepared every call         1.809 ms/call  ok=true  (n=30)
+arkworks + guard, prepared key cached (as the patch does)     1.024 ms/call  ok=true  (n=300)
+tampered proof (byte 110 bit 0): sp1-verifier ok=false, arkworks + guard ok=false
