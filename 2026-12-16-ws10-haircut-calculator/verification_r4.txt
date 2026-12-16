@@ -1,0 +1,31 @@
+# 2026-12-16T02:01:31Z card H verification, Linux (WSL). Files at a0a4e7c are unchanged since results commit b9817a5. Each $ line is the exact command; output follows verbatim.
+$ curl -s https://raw.githubusercontent.com/kwandoletcher/crypto-rates-notes/a0a4e7c85586b30a1d0d0ae8e8ac176d66f90817/2026-12-16-ws10-haircut-calculator/fixtures.json | sed -n '59,66p'
+  "R4 chain breach (all legs on Ethereum, issuers exactly 70/30)": [
+   {"leg_id": "r4-circle-eth-1", "issuer": "circle_usdc", "rank": "primary", "chain": "ethereum", "vault": "0x00000000000000000000000000000000000004a1", "amount": 3500000000,
+    "readback_response": "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":\"0x0000000000000000000000000000000000000000000000000000000000000000\"}"},
+   {"leg_id": "r4-circle-eth-2", "issuer": "circle_usdc", "rank": "primary", "chain": "ethereum", "vault": "0x00000000000000000000000000000000000004a2", "amount": 3500000000,
+    "readback_response": "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":\"0x0000000000000000000000000000000000000000000000000000000000000000\"}"},
+   {"leg_id": "r4-tether-eth", "issuer": "tether_usdt", "rank": "secondary", "chain": "ethereum", "vault": "0x00000000000000000000000000000000000004b1", "amount": 3030456853,
+    "readback_response": "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":\"0x0000000000000000000000000000000000000000000000000000000000000000\"}"}
+  ]
+[exit 0]
+$ curl -s https://raw.githubusercontent.com/kwandoletcher/crypto-rates-notes/a0a4e7c85586b30a1d0d0ae8e8ac176d66f90817/2026-12-16-ws10-haircut-calculator/run_output_2026-12-16.txt | sed -n '67,79p'
+== R4 chain breach (all legs on Ethereum, issuers exactly 70/30) ==
+  r4-circle-eth-1: circle_usdc primary, ethereum, vault 0x0000..04a1, amount 3500000000, readback clean (isBlacklisted=0), bps 50, counted 3482500000
+  r4-circle-eth-2: circle_usdc primary, ethereum, vault 0x0000..04a2, amount 3500000000, readback clean (isBlacklisted=0), bps 50, counted 3482500000
+  r4-tether-eth: tether_usdt secondary, ethereum, vault 0x0000..04b1, amount 3030456853, readback clean (isBlacklisted=0), bps 150, counted 2985000000
+  post-haircut total T0 9950000000; shares of T0 (bps, limit):
+    issuer circle_usdc: 7000 / 7000 ok
+    issuer tether_usdt: 3000 / 3000 ok
+    vault 0x0000..04a1: 3500 / 5000 ok
+    vault 0x0000..04a2: 3500 / 5000 ok
+    vault 0x0000..04b1: 3000 / 5000 ok
+    chain ethereum: 10000 / 8000 BREACH
+  reading A, single pass vs T0: r4-circle-eth-1 2786000000 (eff bps 2040); r4-circle-eth-2 2786000000 (eff bps 2040); r4-tether-eth 2388000000 (eff bps 2120); total 7960000000
+  reading B, fixed point (99 passes): r4-circle-eth-1 0 (eff bps 10000); r4-circle-eth-2 0 (eff bps 10000); r4-tether-eth 0 (eff bps 10000); total 0
+[exit 0]
+$ curl -s https://raw.githubusercontent.com/kwandoletcher/crypto-rates-notes/a0a4e7c85586b30a1d0d0ae8e8ac176d66f90817/2026-12-16-ws10-haircut-calculator/fixtures.json | python3 -c "import json, sys; legs = json.load(sys.stdin)['reserves']['R4 chain breach (all legs on Ethereum, issuers exactly 70/30)']; [print(l['leg_id'], l['issuer'], l['rank'], l['chain'], l['vault'], l['amount'], 'isBlacklisted word =', json.loads(l['readback_response'])['result']) for l in legs]"
+r4-circle-eth-1 circle_usdc primary ethereum 0x00000000000000000000000000000000000004a1 3500000000 isBlacklisted word = 0x0000000000000000000000000000000000000000000000000000000000000000
+r4-circle-eth-2 circle_usdc primary ethereum 0x00000000000000000000000000000000000004a2 3500000000 isBlacklisted word = 0x0000000000000000000000000000000000000000000000000000000000000000
+r4-tether-eth tether_usdt secondary ethereum 0x00000000000000000000000000000000000004b1 3030456853 isBlacklisted word = 0x0000000000000000000000000000000000000000000000000000000000000000
+[exit 0]
