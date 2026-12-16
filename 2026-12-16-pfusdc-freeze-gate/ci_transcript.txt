@@ -1,0 +1,96 @@
+# Fork CI run https://github.com/kwandoletcher/postfiatl1v2/actions/runs/49691324684
+# Lines of `gh run view 49691324684 -R kwandoletcher/postfiatl1v2 --log` that carry a test result, a failure detail or a step command: log line number, [job], the text after the log timestamp (ANSI colour codes removed). Branch ci/issuer-freeze-gate-tests at ae9de8ff19875bbf83405164ab79f4141b06f820.
+34 [unfixed] ##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+134 [unfixed] ##[group]Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+148 [unfixed] ##[group]Run git diff --stat 2449b304bb087eac56c1e31291bc5eea5d4d7a68 HEAD
+163 [unfixed]  4 files changed, 170 insertions(+), 4 deletions(-)
+164 [unfixed] ##[group]Run git checkout 2449b304bb087eac56c1e31291bc5eea5d4d7a68 -- tools/nav-proof-watch/exit_capacity.py
+175 [unfixed] ##[group]Run set +e
+198 [unfixed] test_first_sample_alone_is_not_a_gap_and_not_idle (test_nav_proof_watch.CadenceTests.test_first_sample_alone_is_not_a_gap_and_not_idle) ... ok
+354 [unfixed] test_route_that_appears_mid_window_has_no_gap_before_it (test_nav_proof_watch.CadenceTests.test_route_that_appears_mid_window_has_no_gap_before_it) ... ok
+355 [unfixed] test_terms_that_could_never_alarm_are_refused (test_nav_proof_watch.CadenceTests.test_terms_that_could_never_alarm_are_refused) ... ok
+356 [unfixed] test_evaluate_refuses_on_empty_log (test_nav_proof_watch.EvaluationTests.test_evaluate_refuses_on_empty_log) ... ok
+357 [unfixed] test_healthy_synthetic_window_passes (test_nav_proof_watch.EvaluationTests.test_healthy_synthetic_window_passes) ... ok
+437 [unfixed] test_stale_nav_alarms_when_observation_time_exists (test_nav_proof_watch.EvaluationTests.test_stale_nav_alarms_when_observation_time_exists) ... ok
+438 [unfixed] test_blacklisted_vault_fails_issuer_freeze_gate (test_nav_proof_watch.ExitCapacityGateTests.test_blacklisted_vault_fails_issuer_freeze_gate) ... FAIL
+439 [unfixed] test_missing_settlement_precision_is_a_read_error (test_nav_proof_watch.ExitCapacityGateTests.test_missing_settlement_precision_is_a_read_error) ... ok
+440 [unfixed] test_paused_usdc_token_fails_issuer_freeze_gate (test_nav_proof_watch.ExitCapacityGateTests.test_paused_usdc_token_fails_issuer_freeze_gate) ... FAIL
+441 [unfixed] test_paused_vault_alarms_even_without_lane_status (test_nav_proof_watch.ExitCapacityGateTests.test_paused_vault_alarms_even_without_lane_status) ... ok
+442 [unfixed] test_unfrozen_vault_passes_issuer_freeze_gate (test_nav_proof_watch.ExitCapacityGateTests.test_unfrozen_vault_passes_issuer_freeze_gate) ... ERROR
+444 [unfixed]   test_unreadable_freeze_answer_exits_4 (test_nav_proof_watch.ExitCapacityGateTests.test_unreadable_freeze_answer_exits_4) (answer='0x') ... FAIL
+445 [unfixed]   test_unreadable_freeze_answer_exits_4 (test_nav_proof_watch.ExitCapacityGateTests.test_unreadable_freeze_answer_exits_4) (answer='0x00000000000000000000000000000000000000000000000000000000000000') ... FAIL
+446 [unfixed]   test_unreadable_freeze_answer_exits_4 (test_nav_proof_watch.ExitCapacityGateTests.test_unreadable_freeze_answer_exits_4) (answer='0x0000000000000000000000000000000000000000000000000000000000000002') ... FAIL
+447 [unfixed]   test_unreadable_freeze_answer_exits_4 (test_nav_proof_watch.ExitCapacityGateTests.test_unreadable_freeze_answer_exits_4) (answer=ValueError('eth_call error: execution reverted')) ... FAIL
+449 [unfixed] Dated live state: the lane was operator-test-only on 2026-11-10, ... ok
+450 [unfixed] test_measured_live_capacity (test_nav_proof_watch.ExitCapacityTests.test_measured_live_capacity) ... ok
+451 [unfixed] test_refuses_without_operator_lane_status (test_nav_proof_watch.ExitCapacityTests.test_refuses_without_operator_lane_status) ... ok
+452 [unfixed] test_selectors_match_cast_derivation (test_nav_proof_watch.ExitCapacityTests.test_selectors_match_cast_derivation) ... ERROR
+453 [unfixed] test_synthetic_healthy_exit_verifies (test_nav_proof_watch.ExitCapacityTests.test_synthetic_healthy_exit_verifies) ... ok
+454 [unfixed] test_duplicate_key_is_refused (test_nav_proof_watch.LogIntegrityTests.test_duplicate_key_is_refused) ... ok
+455 [unfixed] test_malformed_api_answer_exits_4 (test_nav_proof_watch.LogIntegrityTests.test_malformed_api_answer_exits_4) ... ok
+456 [unfixed] test_observe_requires_an_endpoint (test_nav_proof_watch.LogIntegrityTests.test_observe_requires_an_endpoint) ... ok
+535 [unfixed] test_truncated_tail_is_detected (test_nav_proof_watch.LogIntegrityTests.test_truncated_tail_is_detected) ... ok
+536 [unfixed] test_observe_appends_hash_chained_records (test_nav_proof_watch.ObservationLogTests.test_observe_appends_hash_chained_records) ... ok
+537 [unfixed] test_sampler_stale_flag_raises_its_own_alarm (test_nav_proof_watch.ObservationLogTests.test_sampler_stale_flag_raises_its_own_alarm) ... ok
+538 [unfixed] test_verify_log_detects_tampering (test_nav_proof_watch.ObservationLogTests.test_verify_log_detects_tampering) ... ok
+539 [unfixed] test_no_terms_values_are_shipped (test_nav_proof_watch.PublicTreeTests.test_no_terms_values_are_shipped) ... ok
+540 [unfixed] test_tool_directory_has_no_private_references (test_nav_proof_watch.PublicTreeTests.test_tool_directory_has_no_private_references) ... ok
+541 [unfixed] test_log_that_stopped_days_ago_alarms (test_nav_proof_watch.StoppedLogTests.test_log_that_stopped_days_ago_alarms) ... ok
+542 [unfixed] test_one_missed_run_is_tolerated (test_nav_proof_watch.StoppedLogTests.test_one_missed_run_is_tolerated) ... ok
+543 [unfixed] test_evaluate_refuses_on_partial_or_zero_terms (test_nav_proof_watch.TermsRefusalTests.test_evaluate_refuses_on_partial_or_zero_terms) ... ok
+544 [unfixed] test_evaluate_refuses_without_terms_file (test_nav_proof_watch.TermsRefusalTests.test_evaluate_refuses_without_terms_file) ... ok
+545 [unfixed] test_terms_template_ships_unset (test_nav_proof_watch.TermsRefusalTests.test_terms_template_ships_unset) ... ok
+548 [unfixed] ERROR: test_unfrozen_vault_passes_issuer_freeze_gate (test_nav_proof_watch.ExitCapacityGateTests.test_unfrozen_vault_passes_issuer_freeze_gate)
+551 [unfixed]   File "/home/runner/work/postfiatl1v2/postfiatl1v2/tools/nav-proof-watch/test_nav_proof_watch.py", line 601, in test_unfrozen_vault_passes_issuer_freeze_gate
+554 [unfixed] KeyError: 'usdc_issuer_freeze'
+557 [unfixed] ERROR: test_selectors_match_cast_derivation (test_nav_proof_watch.ExitCapacityTests.test_selectors_match_cast_derivation)
+560 [unfixed]   File "/home/runner/work/postfiatl1v2/postfiatl1v2/tools/nav-proof-watch/test_nav_proof_watch.py", line 380, in test_selectors_match_cast_derivation
+568 [unfixed] FAIL: test_blacklisted_vault_fails_issuer_freeze_gate (test_nav_proof_watch.ExitCapacityGateTests.test_blacklisted_vault_fails_issuer_freeze_gate)
+571 [unfixed]   File "/home/runner/work/postfiatl1v2/postfiatl1v2/tools/nav-proof-watch/test_nav_proof_watch.py", line 568, in test_blacklisted_vault_fails_issuer_freeze_gate
+573 [unfixed] AssertionError: 0 != 2 : {
+655 [unfixed] FAIL: test_paused_usdc_token_fails_issuer_freeze_gate (test_nav_proof_watch.ExitCapacityGateTests.test_paused_usdc_token_fails_issuer_freeze_gate)
+658 [unfixed]   File "/home/runner/work/postfiatl1v2/postfiatl1v2/tools/nav-proof-watch/test_nav_proof_watch.py", line 574, in test_paused_usdc_token_fails_issuer_freeze_gate
+660 [unfixed] AssertionError: 0 != 2 : {
+742 [unfixed] FAIL: test_unreadable_freeze_answer_exits_4 (test_nav_proof_watch.ExitCapacityGateTests.test_unreadable_freeze_answer_exits_4) (answer='0x')
+745 [unfixed]   File "/home/runner/work/postfiatl1v2/postfiatl1v2/tools/nav-proof-watch/test_nav_proof_watch.py", line 593, in test_unreadable_freeze_answer_exits_4
+747 [unfixed] AssertionError: 0 != 4 : {
+829 [unfixed] FAIL: test_unreadable_freeze_answer_exits_4 (test_nav_proof_watch.ExitCapacityGateTests.test_unreadable_freeze_answer_exits_4) (answer='0x00000000000000000000000000000000000000000000000000000000000000')
+832 [unfixed]   File "/home/runner/work/postfiatl1v2/postfiatl1v2/tools/nav-proof-watch/test_nav_proof_watch.py", line 593, in test_unreadable_freeze_answer_exits_4
+834 [unfixed] AssertionError: 0 != 4 : {
+916 [unfixed] FAIL: test_unreadable_freeze_answer_exits_4 (test_nav_proof_watch.ExitCapacityGateTests.test_unreadable_freeze_answer_exits_4) (answer='0x0000000000000000000000000000000000000000000000000000000000000002')
+919 [unfixed]   File "/home/runner/work/postfiatl1v2/postfiatl1v2/tools/nav-proof-watch/test_nav_proof_watch.py", line 593, in test_unreadable_freeze_answer_exits_4
+921 [unfixed] AssertionError: 0 != 4 : {
+1003 [unfixed] FAIL: test_unreadable_freeze_answer_exits_4 (test_nav_proof_watch.ExitCapacityGateTests.test_unreadable_freeze_answer_exits_4) (answer=ValueError('eth_call error: execution reverted'))
+1006 [unfixed]   File "/home/runner/work/postfiatl1v2/postfiatl1v2/tools/nav-proof-watch/test_nav_proof_watch.py", line 593, in test_unreadable_freeze_answer_exits_4
+1008 [unfixed] AssertionError: 0 != 4 : {
+1090 [unfixed] Ran 34 tests in 1.575s
+1092 [unfixed] FAILED (failures=6, errors=2)
+1122 [unfixed] FAIL: test_blacklisted_vault_fails_issuer_freeze_gate (test_nav_proof_watch.ExitCapacityGateTests.test_blacklisted_vault_fails_issuer_freeze_gate)
+1123 [unfixed] FAIL: test_paused_usdc_token_fails_issuer_freeze_gate (test_nav_proof_watch.ExitCapacityGateTests.test_paused_usdc_token_fails_issuer_freeze_gate)
+1124 [unfixed] FAIL: test_unreadable_freeze_answer_exits_4 (test_nav_proof_watch.ExitCapacityGateTests.test_unreadable_freeze_answer_exits_4) (answer='0x')
+1125 [unfixed] FAIL: test_unreadable_freeze_answer_exits_4 (test_nav_proof_watch.ExitCapacityGateTests.test_unreadable_freeze_answer_exits_4) (answer='0x00000000000000000000000000000000000000000000000000000000000000')
+1126 [unfixed] FAIL: test_unreadable_freeze_answer_exits_4 (test_nav_proof_watch.ExitCapacityGateTests.test_unreadable_freeze_answer_exits_4) (answer='0x0000000000000000000000000000000000000000000000000000000000000002')
+1127 [unfixed] FAIL: test_unreadable_freeze_answer_exits_4 (test_nav_proof_watch.ExitCapacityGateTests.test_unreadable_freeze_answer_exits_4) (answer=ValueError('eth_call error: execution reverted'))
+1128 [unfixed] ERROR: test_unfrozen_vault_passes_issuer_freeze_gate (test_nav_proof_watch.ExitCapacityGateTests.test_unfrozen_vault_passes_issuer_freeze_gate)
+1129 [unfixed] ERROR: test_selectors_match_cast_derivation (test_nav_proof_watch.ExitCapacityTests.test_selectors_match_cast_derivation)
+1130 [unfixed] Ran 34 tests in 1.575s
+1131 [unfixed] FAILED (failures=6, errors=2)
+1182 [fixed] ##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+1255 [fixed] ##[group]Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+1269 [fixed] ##[group]Run python -m unittest -v test_nav_proof_watch.ExitCapacityGateTests test_nav_proof_watch.ExitCapacityTests
+1280 [fixed] test_blacklisted_vault_fails_issuer_freeze_gate (test_nav_proof_watch.ExitCapacityGateTests.test_blacklisted_vault_fails_issuer_freeze_gate) ... ok
+1281 [fixed] test_missing_settlement_precision_is_a_read_error (test_nav_proof_watch.ExitCapacityGateTests.test_missing_settlement_precision_is_a_read_error) ... ok
+1282 [fixed] test_paused_usdc_token_fails_issuer_freeze_gate (test_nav_proof_watch.ExitCapacityGateTests.test_paused_usdc_token_fails_issuer_freeze_gate) ... ok
+1283 [fixed] test_paused_vault_alarms_even_without_lane_status (test_nav_proof_watch.ExitCapacityGateTests.test_paused_vault_alarms_even_without_lane_status) ... ok
+1284 [fixed] test_unfrozen_vault_passes_issuer_freeze_gate (test_nav_proof_watch.ExitCapacityGateTests.test_unfrozen_vault_passes_issuer_freeze_gate) ... ok
+1285 [fixed] test_unreadable_freeze_answer_exits_4 (test_nav_proof_watch.ExitCapacityGateTests.test_unreadable_freeze_answer_exits_4) ... ok
+1287 [fixed] Dated live state: the lane was operator-test-only on 2026-11-10, ... ok
+1288 [fixed] test_measured_live_capacity (test_nav_proof_watch.ExitCapacityTests.test_measured_live_capacity) ... ok
+1289 [fixed] test_refuses_without_operator_lane_status (test_nav_proof_watch.ExitCapacityTests.test_refuses_without_operator_lane_status) ... ok
+1290 [fixed] test_selectors_match_cast_derivation (test_nav_proof_watch.ExitCapacityTests.test_selectors_match_cast_derivation) ... ok
+1291 [fixed] test_synthetic_healthy_exit_verifies (test_nav_proof_watch.ExitCapacityTests.test_synthetic_healthy_exit_verifies) ... ok
+1294 [fixed] Ran 11 tests in 0.019s
+1296 [fixed] OK
+1297 [fixed] ##[group]Run (cd tools/nav-proof-watch && python -m unittest test_nav_proof_watch)
+1617 [fixed] Ran 34 tests in 1.461s
+1619 [fixed] OK

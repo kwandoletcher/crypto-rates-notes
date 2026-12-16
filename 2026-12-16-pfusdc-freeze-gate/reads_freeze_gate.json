@@ -1,0 +1,96 @@
+{
+ "schema": "freeze-gate.pinned-reads.v1",
+ "pulled_at_utc": "2026-12-16T01:09:54Z",
+ "pinned_block": 26639500,
+ "pinned_block_time_utc": "2026-12-16T01:09:47Z",
+ "reads": [
+  {
+   "label": "usdc_isBlacklisted_vault",
+   "block": 26639500,
+   "block_time_unix": 1797383387,
+   "block_time_utc": "2026-12-16T01:09:47Z",
+   "block_hash": "0x1e28dd469824c6fe61470dce5f390f335e8be43efd832eac6735bd114f732c10",
+   "node": "https://gateway.tenderly.co/public/mainnet",
+   "to": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+   "calldata": "0xfe575a87000000000000000000000000e7a432a28b20621a70e845c7f202004cf98e7a2c",
+   "raw": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "decoded": 0
+  },
+  {
+   "label": "usdc_paused",
+   "block": 26639500,
+   "block_time_unix": 1797383387,
+   "block_time_utc": "2026-12-16T01:09:47Z",
+   "block_hash": "0x1e28dd469824c6fe61470dce5f390f335e8be43efd832eac6735bd114f732c10",
+   "node": "https://gateway.tenderly.co/public/mainnet",
+   "to": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+   "calldata": "0x5c975abb",
+   "raw": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "decoded": 0
+  },
+  {
+   "label": "usdc_isBlacklisted_control",
+   "block": 26639500,
+   "block_time_unix": 1797383387,
+   "block_time_utc": "2026-12-16T01:09:47Z",
+   "block_hash": "0x1e28dd469824c6fe61470dce5f390f335e8be43efd832eac6735bd114f732c10",
+   "node": "https://gateway.tenderly.co/public/mainnet",
+   "to": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+   "calldata": "0xfe575a870000000000000000000000002b2a970c3c9bf0b7721564abb76b324d497df448",
+   "raw": "0x0000000000000000000000000000000000000000000000000000000000000001",
+   "decoded": 1
+  },
+  {
+   "label": "usdc_balanceOf_vault",
+   "block": 26639500,
+   "block_time_unix": 1797383387,
+   "block_time_utc": "2026-12-16T01:09:47Z",
+   "block_hash": "0x1e28dd469824c6fe61470dce5f390f335e8be43efd832eac6735bd114f732c10",
+   "node": "https://gateway.tenderly.co/public/mainnet",
+   "to": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+   "calldata": "0x70a08231000000000000000000000000e7a432a28b20621a70e845c7f202004cf98e7a2c",
+   "raw": "0x000000000000000000000000000000000000000000000000000000001afa51ac",
+   "decoded": 452612524
+  },
+  {
+   "label": "vault_totalObligations",
+   "block": 26639500,
+   "block_time_unix": 1797383387,
+   "block_time_utc": "2026-12-16T01:09:47Z",
+   "block_hash": "0x1e28dd469824c6fe61470dce5f390f335e8be43efd832eac6735bd114f732c10",
+   "node": "https://gateway.tenderly.co/public/mainnet",
+   "to": "0xe7a432a28b20621a70e845c7f202004cf98e7a2c",
+   "calldata": "0xfbe1f9eb",
+   "raw": "0x000000000000000000000000000000000000000000000000000000001afa51ac",
+   "decoded": 452612524
+  },
+  {
+   "label": "vault_paused",
+   "block": 26639500,
+   "block_time_unix": 1797383387,
+   "block_time_utc": "2026-12-16T01:09:47Z",
+   "block_hash": "0x1e28dd469824c6fe61470dce5f390f335e8be43efd832eac6735bd114f732c10",
+   "node": "https://gateway.tenderly.co/public/mainnet",
+   "to": "0xe7a432a28b20621a70e845c7f202004cf98e7a2c",
+   "calldata": "0x5c975abb",
+   "raw": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "decoded": 0
+  }
+ ],
+ "events": {
+  "control_blacklisted_event": [
+   {
+    "blockNumber": "0x1965e69",
+    "transactionHash": "0xb1f638095ac0a13dbc81f0ba2cd07a6815cdb23bed186e04679258c021cf0a5f",
+    "logIndex": "0x6",
+    "topics": [
+     "0xffa4e6181777692565cf28528fc88fd1516ea86b56da075235fa575af6a4b855",
+     "0x0000000000000000000000002b2a970c3c9bf0b7721564abb76b324d497df448"
+    ],
+    "data": ""
+   }
+  ],
+  "control_unblacklisted_events_through_pinned_block": [],
+  "logs_source": "https://api.routescan.io/v2/network/mainnet/evm/1/etherscan/api"
+ }
+}

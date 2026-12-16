@@ -32,5 +32,6 @@ Each folder is one dated snapshot at a stated close. It holds the note (`README.
 | 2026-12-15 | [BMNRC with two-sided margin reset bands vs the one-sided gate, Sep 4 to Dec 14: under rules fixed first, the 20% band recovers +284.4 bp a year of funding after fees and stock costs, but came within 18.46% of liquidation](2026-12-15-bmnrc-reset-bands/) |
 | 2026-12-15 | [Post Fiat NAV reserve-proof kit: a guard so Aave v3 and Hyperliquid legs, valued in USD at 1e8, are refused under any other valuation_scale (at 1e6, $2 of collateral would count as $200); tests and CI transcript](2026-12-15-nav-valuation-scale-guard/) |
 | 2026-12-15 | [wA666's Uniswap v4 pool 43.50% under its published NAV at the Dec 14 close: all 90 swaps recomputed exactly from the pool's logs, our PASS verdict on review item E1, and the exit haircut by size (45.03% at 100 wA666)](2026-12-15-wa666-pool-discount/) |
+| 2026-12-16 | [pfUSDC exit check: a gate that fails when Circle has blacklisted the vault or paused USDC (Post Fiat nav-proof-watch, issue #774, PR #777), with tests, fork CI and pinned mainnet reads](2026-12-16-pfusdc-freeze-gate/) |
 
 Built with AI assistance and checked by hand. Not trade recommendations.
