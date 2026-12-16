@@ -1,0 +1,139 @@
+Clean-clone rerun of run_all.sh, for Task Node card task_a3ffe2a00c2a202df85a276b517e9626 (step 5: check the packet from the pinned instructions).
+Fresh git clone of this repo into an empty directory (/var/tmp/ccj), Ubuntu under WSL2, the same machine as logs/env.txt (the rerun left env.txt unchanged).
+No CARGO_TARGET_DIR or RUSTC_WRAPPER was set, so both builds used new target folders inside the clone (bench/target, work/pf/target).
+Timings differ from run to run. Every count and check result below matches the committed logs at 8ba5e15; the logs are not byte-identical (section 4).
+
+== 1. Clone and checkout
+$ date -u
+2026-12-16T22:30:21Z
+$ git clone https://github.com/kwandoletcher/crypto-rates-notes.git
+EXIT=0
+$ git checkout --detach 8ba5e15f498c0410ce17f7f9d141335912058bea
+EXIT=0
+$ git rev-parse HEAD
+8ba5e15f498c0410ce17f7f9d141335912058bea
+$ git status --short --untracked-files=no   (before the run)
+(end)
+$ bash run_all.sh
+
+== 2. run_all.sh output, verbatim
+    Finished `release` profile [optimized] target(s) in 8.31s
+== before_fee
+nft_mint      p50    0.172648  cpu_p50    0.173828
+nft_offer     p50    0.166033  cpu_p50    0.167198
+transparent   p50    0.162058  cpu_p50    0.163286
+nav_reserve   p50  195.893329  cpu_p50  195.679362
+everyday      p50    0.222695  cpu_p50    0.223883
+root_payment  p50    1.155688  cpu_p50    1.158843
+transparent   p50    0.152870  cpu_p50    0.153991
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 511 filtered out; finished in 27.04s
+EXIT=0
+== after_fee
+nft_mint      p50    0.177920  cpu_p50    0.179172
+nft_offer     p50    0.166697  cpu_p50    0.167835
+transparent   p50    0.162645  cpu_p50    0.164134
+nav_reserve   p50    1.351109  cpu_p50    1.352923
+everyday      p50    0.223484  cpu_p50    0.224881
+root_payment  p50    1.170445  cpu_p50    1.174951
+transparent   p50    0.159826  cpu_p50    0.160962
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 512 filtered out; finished in 18.37s
+EXIT=0
+== before_lib_tests
+test result: ok. 500 passed; 0 failed; 15 ignored; 0 measured; 0 filtered out; finished in 11.33s
+EXIT=0
+== after_lib_tests
+test result: ok. 501 passed; 0 failed; 15 ignored; 0 measured; 0 filtered out; finished in 12.77s
+EXIT=0
+structured: ark mismatches 3, ark+guard mismatches 0
+accepted: sp1/substrate 0, ark 3, ark+guard 0
+exhaustive: ark mismatches 3, ark+guard mismatches 0
+accepted: sp1/substrate 0, ark 0
+mismatches: ark 0, ark+guard 0
+RESULT structured_mismatches=3 structured_guarded_mismatches=0 random_mismatches=0 random_guarded_mismatches=0
+structured: ark mismatches 3, ark+guard mismatches 0
+accepted: sp1/substrate 0, ark 3, ark+guard 0
+exhaustive: ark mismatches 3, ark+guard mismatches 0
+accepted: sp1/substrate 0, ark 0
+mismatches: ark 0, ark+guard 0
+RESULT structured_mismatches=3 structured_guarded_mismatches=0 random_mismatches=0 random_guarded_mismatches=0
+== checks before
+crates in postfiat-execution's normal and build graph: 231
+cargo fmt --check: EXIT=0
+cargo clippy -p postfiat-execution --all-targets -D warnings: EXIT=0
+cargo deny: advisories FAILED, bans ok, licenses ok EXIT=1
+error[vulnerability]: Possible 32-bit overflow in ML-DSA verification; no triggering input known
+    ├ ID: RUSTSEC-2026-0682
+== checks after
+crates in postfiat-execution's normal and build graph: 254
+cargo fmt --check: EXIT=0
+cargo clippy -p postfiat-execution --all-targets -D warnings: EXIT=0
+cargo deny: advisories FAILED, bans ok, licenses ok EXIT=1
+error[unmaintained]: `derivative` is unmaintained; consider using an alternative
+    ├ ID: RUSTSEC-2024-0388
+error[vulnerability]: Possible 32-bit overflow in ML-DSA verification; no triggering input known
+    ├ ID: RUSTSEC-2026-0682
+run_all.sh EXIT=0
+
+== 3. After the run
+$ date -u
+2026-12-16T22:40:33Z
+$ git status --short --untracked-files=no   (after the run)
+ M logs/after_fee.log
+ M logs/after_lib_tests.log
+ M logs/before_fee.log
+ M logs/before_lib_tests.log
+ M logs/clippy_after.txt
+ M logs/clippy_before.txt
+ M logs/fee_summary.txt
+ M logs/timing.txt
+(end)
+$ git diff --stat -- logs
+ .../logs/after_fee.log                             |  20 +-
+ .../logs/after_lib_tests.log                       | 378 +++++------
+ .../logs/before_fee.log                            |  18 +-
+ .../logs/before_lib_tests.log                      | 720 ++++++++++-----------
+ .../logs/clippy_after.txt                          |   6 +-
+ .../logs/clippy_before.txt                         | 140 ++--
+ .../logs/fee_summary.txt                           |  36 +-
+ .../logs/timing.txt                                |   6 +-
+ 8 files changed, 662 insertions(+), 662 deletions(-)
+
+== 4. Rerun logs against the committed logs at 8ba5e15 (run inside logs/)
+$ git diff --no-color -U0 -- fee_summary.txt | grep '^[-+]nav_reserve\|^[-+]test result'
+-nav_reserve   p50  184.249893  cpu_p50  184.122263
+-test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 511 filtered out; finished in 27.18s
++nav_reserve   p50  195.893329  cpu_p50  195.679362
++test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 511 filtered out; finished in 27.04s
+-nav_reserve   p50    1.353871  cpu_p50    1.355261
+-test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 512 filtered out; finished in 18.84s
++nav_reserve   p50    1.351109  cpu_p50    1.352923
++test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 512 filtered out; finished in 18.37s
+-test result: ok. 500 passed; 0 failed; 15 ignored; 0 measured; 0 filtered out; finished in 12.54s
++test result: ok. 500 passed; 0 failed; 15 ignored; 0 measured; 0 filtered out; finished in 11.33s
+-test result: ok. 501 passed; 0 failed; 15 ignored; 0 measured; 0 filtered out; finished in 10.71s
++test result: ok. 501 passed; 0 failed; 15 ignored; 0 measured; 0 filtered out; finished in 12.77s
+$ diff <(git show HEAD:./before_lib_tests.log | grep -E '^test ' | sed -E 's/ finished in [0-9.]+s//' | sort) <(grep -E '^test ' before_lib_tests.log | sed -E 's/ finished in [0-9.]+s//' | sort) && echo IDENTICAL
+IDENTICAL
+$ diff <(git show HEAD:./after_lib_tests.log | grep -E '^test ' | sed -E 's/ finished in [0-9.]+s//' | sort) <(grep -E '^test ' after_lib_tests.log | sed -E 's/ finished in [0-9.]+s//' | sort) && echo IDENTICAL
+IDENTICAL
+$ diff <(git show HEAD:./before_fee.log | grep -v '"family"' | grep -vE 'Compiling|Finished|Running|finished in') <(grep -v '"family"' before_fee.log | grep -vE 'Compiling|Finished|Running|finished in') && echo IDENTICAL
+IDENTICAL
+$ diff <(git show HEAD:./before_fee.log | grep -o '"family":"[a-z_]*"') <(grep -o '"family":"[a-z_]*"' before_fee.log) && echo IDENTICAL
+IDENTICAL
+$ diff <(git show HEAD:./after_fee.log | grep -v '"family"' | grep -vE 'Compiling|Finished|Running|finished in') <(grep -v '"family"' after_fee.log | grep -vE 'Compiling|Finished|Running|finished in') && echo IDENTICAL
+IDENTICAL
+$ diff <(git show HEAD:./after_fee.log | grep -o '"family":"[a-z_]*"') <(grep -o '"family":"[a-z_]*"' after_fee.log) && echo IDENTICAL
+IDENTICAL
+$ diff <(git show HEAD:./clippy_before.txt | grep -vE '^\s*(Compiling|Checking|Finished|Fresh)') <(grep -vE '^\s*(Compiling|Checking|Finished|Fresh)' clippy_before.txt) && echo IDENTICAL
+IDENTICAL
+$ diff <(git show HEAD:./clippy_after.txt | grep -vE '^\s*(Compiling|Checking|Finished|Fresh)') <(grep -vE '^\s*(Compiling|Checking|Finished|Fresh)' clippy_after.txt) && echo IDENTICAL
+IDENTICAL
+$ git diff --no-color -U0 -- timing.txt | grep '^[-+]sp1\|^[-+]arkworks'
+-sp1-verifier Groth16Verifier::verify (Post Fiat's call)    198.433 ms/call  ok=true  (n=30)
+-arkworks + guard, key loaded and prepared every call         1.809 ms/call  ok=true  (n=30)
+-arkworks + guard, prepared key cached (as the patch does)     1.024 ms/call  ok=true  (n=300)
++sp1-verifier Groth16Verifier::verify (Post Fiat's call)    201.726 ms/call  ok=true  (n=30)
++arkworks + guard, key loaded and prepared every call         1.942 ms/call  ok=true  (n=30)
++arkworks + guard, prepared key cached (as the patch does)     1.053 ms/call  ok=true  (n=300)
+Files the rerun left byte-identical to the commit include diff_fixture1.txt, diff_fixture2.txt, checks_summary.txt, deny_before.txt, deny_after.txt, fmt_before.txt, fmt_after.txt, tree_before.txt, tree_after.txt, tree_diff.txt, vk_check.txt, fixtures.sha256, pf_commit.txt, lock_stat.txt and env.txt (section 3 lists every file that changed).
+Links for this packet: upstream issue https://github.com/postfiatorg/postfiatl1v2/issues/791 (its body links this folder); patch = nav_reserve_arkworks.patch in this folder, byte-identical to fork commit https://github.com/kwandoletcher/postfiatl1v2/commit/7dc2f62d998742c89d33123a1a45d327804f168f on Post Fiat main 5119754781f4fbdc0f1d84fe2acfde0b76fee4fb. Tested, not proven.
