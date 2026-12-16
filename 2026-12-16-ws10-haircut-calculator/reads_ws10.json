@@ -1,0 +1,42 @@
+{
+ "schema": "ws10-calc.reads.v1",
+ "pulled_at_utc": "2026-12-16T01:46:00Z",
+ "block": 26639680,
+ "block_hash": "0x1c1e0adf4c109440eaf789f24e200afe223ff02317775b2d5a400525eac77fc1",
+ "block_time_utc": "2026-12-16T01:45:47Z",
+ "node": "https://gateway.tenderly.co/public/mainnet",
+ "reads": [
+  {
+   "label": "usdc_isBlacklisted_pfusdc_vault",
+   "block": 26639680,
+   "node": "https://gateway.tenderly.co/public/mainnet",
+   "http_status": 200,
+   "request": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_call\",\"params\":[{\"to\":\"0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48\",\"data\":\"0xfe575a87000000000000000000000000e7a432a28b20621a70e845c7f202004cf98e7a2c\"},\"0x1967d40\"]}",
+   "response": "{\"id\":1,\"jsonrpc\":\"2.0\",\"result\":\"0x0000000000000000000000000000000000000000000000000000000000000000\"}"
+  },
+  {
+   "label": "usdc_balanceOf_pfusdc_vault",
+   "block": 26639680,
+   "node": "https://gateway.tenderly.co/public/mainnet",
+   "http_status": 200,
+   "request": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_call\",\"params\":[{\"to\":\"0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48\",\"data\":\"0x70a08231000000000000000000000000e7a432a28b20621a70e845c7f202004cf98e7a2c\"},\"0x1967d40\"]}",
+   "response": "{\"id\":1,\"jsonrpc\":\"2.0\",\"result\":\"0x000000000000000000000000000000000000000000000000000000001afa51ac\"}"
+  },
+  {
+   "label": "usdc_isBlacklisted_control",
+   "block": 26639680,
+   "node": "https://gateway.tenderly.co/public/mainnet",
+   "http_status": 200,
+   "request": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_call\",\"params\":[{\"to\":\"0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48\",\"data\":\"0xfe575a870000000000000000000000002b2a970c3c9bf0b7721564abb76b324d497df448\"},\"0x1967d40\"]}",
+   "response": "{\"id\":1,\"jsonrpc\":\"2.0\",\"result\":\"0x0000000000000000000000000000000000000000000000000000000000000001\"}"
+  },
+  {
+   "label": "usdc_balanceOf_control",
+   "block": 26639680,
+   "node": "https://gateway.tenderly.co/public/mainnet",
+   "http_status": 200,
+   "request": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_call\",\"params\":[{\"to\":\"0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48\",\"data\":\"0x70a082310000000000000000000000002b2a970c3c9bf0b7721564abb76b324d497df448\"},\"0x1967d40\"]}",
+   "response": "{\"id\":1,\"jsonrpc\":\"2.0\",\"result\":\"0x0000000000000000000000000000000000000000000000000000000e709ed6c0\"}"
+  }
+ ]
+}

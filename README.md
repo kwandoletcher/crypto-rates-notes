@@ -33,5 +33,6 @@ Each folder is one dated snapshot at a stated close. It holds the note (`README.
 | 2026-12-15 | [Post Fiat NAV reserve-proof kit: a guard so Aave v3 and Hyperliquid legs, valued in USD at 1e8, are refused under any other valuation_scale (at 1e6, $2 of collateral would count as $200); tests and CI transcript](2026-12-15-nav-valuation-scale-guard/) |
 | 2026-12-15 | [wA666's Uniswap v4 pool 43.50% under its published NAV at the Dec 14 close: all 90 swaps recomputed exactly from the pool's logs, our PASS verdict on review item E1, and the exit haircut by size (45.03% at 100 wA666)](2026-12-15-wa666-pool-discount/) |
 | 2026-12-16 | [pfUSDC exit check: a gate that fails when Circle has blacklisted the vault or paused USDC (Post Fiat nav-proof-watch, issue #774, PR #777), with tests, fork CI and pinned mainnet reads](2026-12-16-pfusdc-freeze-gate/) |
+| 2026-12-16 | [WS10 issuer haircuts and concentration limits as numbers: a calculator using the chain's counted-value formula; if WS10 applied to it, the pfUSDC vault alone would count at a 5025 bp haircut on a single pass of the limits and at 0 at the fixed point, with tier fixtures and four reserve cases](2026-12-16-ws10-haircut-calculator/) |
 
 Built with AI assistance and checked by hand. Not trade recommendations.

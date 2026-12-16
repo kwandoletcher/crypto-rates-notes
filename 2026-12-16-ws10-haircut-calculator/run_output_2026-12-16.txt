@@ -1,0 +1,91 @@
+WS10 haircut calculator. WS10 is an unsigned proposal and is not claimed to govern the pfUSDC vault.
+live reads: block 26639680 (2026-12-16T01:45:47Z), hash 0x1c1e0adf4c109440eaf789f24e200afe223ff02317775b2d5a400525eac77fc1, node https://gateway.tenderly.co/public/mainnet
+
+== pfUSDC vault (live, one leg) ==
+  pfusdc-vault: circle_usdc primary, ethereum, vault 0xe7a4..7a2c, amount 452612524, readback clean (isBlacklisted=0), bps 50, counted 450349461
+  post-haircut total T0 450349461; shares of T0 (bps, limit):
+    issuer circle_usdc: 10000 / 7000 BREACH
+    vault 0xe7a4..7a2c: 10000 / 5000 BREACH
+    chain ethereum: 10000 / 8000 BREACH
+  reading A, single pass vs T0: pfusdc-vault 225174730 (eff bps 5025); total 225174730
+  reading B, fixed point (30 passes): pfusdc-vault 0 (eff bps 10000); total 0
+
+== tier rows (one leg each; concentration not applied) ==
+  tier-99.5pct-primary-clean: circle_usdc primary, ethereum, vault 0x0000..00a1, amount 1000000000, readback clean (isBlacklisted=0), bps 50, counted 995000000
+  tier-98.5pct-secondary-clean: tether_usdt secondary, ethereum, vault 0x0000..00b1, amount 1000000000, readback clean (isBlacklisted=0), bps 150, counted 985000000
+  tier-50pct-unavailable-empty-answer: circle_usdc primary, ethereum, vault 0x0000..00a2, amount 1000000000, readback unavailable (result '0x' is not one 32-byte 0/1 word), bps 5000, counted 500000000
+  tier-50pct-unavailable-rpc-error: circle_usdc primary, ethereum, vault 0x0000..00a3, amount 1000000000, readback unavailable (eth_call error), bps 5000, counted 500000000
+  tier-50pct-unavailable-no-readback: circle_usdc primary, ethereum, vault 0x0000..00a4, amount 1000000000, readback unavailable (no readback), bps 5000, counted 500000000
+  tier-0pct-frozen-synthetic: circle_usdc primary, ethereum, vault 0x0000..00a5, amount 1000000000, readback frozen (isBlacklisted=1), bps 10000, counted 0
+  tier-0pct-frozen-control: circle_usdc primary, ethereum, vault 0x2b2a..f448, amount 62019000000, readback frozen (isBlacklisted=1), bps 10000, counted 0
+
+== R1 two-issuer reserve inside every limit (counted split exactly 70/30) ==
+  r1-circle-eth: circle_usdc primary, ethereum, vault 0x0000..01a1, amount 3500000000, readback clean (isBlacklisted=0), bps 50, counted 3482500000
+  r1-circle-base: circle_usdc primary, base, vault 0x0000..01a2, amount 3500000000, readback clean (isBlacklisted=0), bps 50, counted 3482500000
+  r1-tether-eth: tether_usdt secondary, ethereum, vault 0x0000..01b1, amount 3030456853, readback clean (isBlacklisted=0), bps 150, counted 2985000000
+  post-haircut total T0 9950000000; shares of T0 (bps, limit):
+    issuer circle_usdc: 7000 / 7000 ok
+    issuer tether_usdt: 3000 / 3000 ok
+    vault 0x0000..01a1: 3500 / 5000 ok
+    vault 0x0000..01a2: 3500 / 5000 ok
+    vault 0x0000..01b1: 3000 / 5000 ok
+    chain base: 3500 / 8000 ok
+    chain ethereum: 6500 / 8000 ok
+  reading A, single pass vs T0: r1-circle-eth 3482500000 (eff bps 50); r1-circle-base 3482500000 (eff bps 50); r1-tether-eth 2985000000 (eff bps 150); total 9950000000
+  reading B, fixed point (1 pass): r1-circle-eth 3482500000 (eff bps 50); r1-circle-base 3482500000 (eff bps 50); r1-tether-eth 2985000000 (eff bps 150); total 9950000000
+
+== R2 issuer breach (Circle 80% of counted) ==
+  r2-circle-eth: circle_usdc primary, ethereum, vault 0x0000..02a1, amount 4000000000, readback clean (isBlacklisted=0), bps 50, counted 3980000000
+  r2-circle-base: circle_usdc primary, base, vault 0x0000..02a2, amount 4000000000, readback clean (isBlacklisted=0), bps 50, counted 3980000000
+  r2-tether-eth: tether_usdt secondary, ethereum, vault 0x0000..02b1, amount 2000000000, readback clean (isBlacklisted=0), bps 150, counted 1970000000
+  post-haircut total T0 9930000000; shares of T0 (bps, limit):
+    issuer circle_usdc: 8016 / 7000 BREACH
+    issuer tether_usdt: 1983 / 3000 ok
+    vault 0x0000..02a1: 4008 / 5000 ok
+    vault 0x0000..02a2: 4008 / 5000 ok
+    vault 0x0000..02b1: 1983 / 5000 ok
+    chain base: 4008 / 8000 ok
+    chain ethereum: 5991 / 8000 ok
+  reading A, single pass vs T0: r2-circle-eth 3475500000 (eff bps 1312); r2-circle-base 3475500000 (eff bps 1312); r2-tether-eth 1970000000 (eff bps 150); total 8921000000
+  reading B, fixed point (68 passes): r2-circle-eth 2298333315 (eff bps 4255); r2-circle-base 2298333347 (eff bps 4255); r2-tether-eth 1969999998 (eff bps 151); total 6566666660
+
+== R3 vault breach (one Circle vault 55% of counted, issuers exactly 70/30) ==
+  r3-circle-eth: circle_usdc primary, ethereum, vault 0x0000..03a1, amount 5500000000, readback clean (isBlacklisted=0), bps 50, counted 5472500000
+  r3-circle-base: circle_usdc primary, base, vault 0x0000..03a2, amount 1500000000, readback clean (isBlacklisted=0), bps 50, counted 1492500000
+  r3-tether-base: tether_usdt secondary, base, vault 0x0000..03b1, amount 3030456853, readback clean (isBlacklisted=0), bps 150, counted 2985000000
+  post-haircut total T0 9950000000; shares of T0 (bps, limit):
+    issuer circle_usdc: 7000 / 7000 ok
+    issuer tether_usdt: 3000 / 3000 ok
+    vault 0x0000..03a1: 5500 / 5000 BREACH
+    vault 0x0000..03a2: 1500 / 5000 ok
+    vault 0x0000..03b1: 3000 / 5000 ok
+    chain base: 4500 / 8000 ok
+    chain ethereum: 5500 / 8000 ok
+  reading A, single pass vs T0: r3-circle-eth 4975000000 (eff bps 955); r3-circle-base 1492500000 (eff bps 50); r3-tether-base 2985000000 (eff bps 150); total 9452500000
+  reading B, fixed point (92 passes): r3-circle-eth 3731250000 (eff bps 3216); r3-circle-base 1492500000 (eff bps 50); r3-tether-base 2238750000 (eff bps 2613); total 7462500000
+
+== R4 chain breach (all legs on Ethereum, issuers exactly 70/30) ==
+  r4-circle-eth-1: circle_usdc primary, ethereum, vault 0x0000..04a1, amount 3500000000, readback clean (isBlacklisted=0), bps 50, counted 3482500000
+  r4-circle-eth-2: circle_usdc primary, ethereum, vault 0x0000..04a2, amount 3500000000, readback clean (isBlacklisted=0), bps 50, counted 3482500000
+  r4-tether-eth: tether_usdt secondary, ethereum, vault 0x0000..04b1, amount 3030456853, readback clean (isBlacklisted=0), bps 150, counted 2985000000
+  post-haircut total T0 9950000000; shares of T0 (bps, limit):
+    issuer circle_usdc: 7000 / 7000 ok
+    issuer tether_usdt: 3000 / 3000 ok
+    vault 0x0000..04a1: 3500 / 5000 ok
+    vault 0x0000..04a2: 3500 / 5000 ok
+    vault 0x0000..04b1: 3000 / 5000 ok
+    chain ethereum: 10000 / 8000 BREACH
+  reading A, single pass vs T0: r4-circle-eth-1 2786000000 (eff bps 2040); r4-circle-eth-2 2786000000 (eff bps 2040); r4-tether-eth 2388000000 (eff bps 2120); total 7960000000
+  reading B, fixed point (99 passes): r4-circle-eth-1 0 (eff bps 10000); r4-circle-eth-2 0 (eff bps 10000); r4-tether-eth 0 (eff bps 10000); total 0
+
+Checks:
+PASS every leg's counted value = floor(amount x (10000 - bps) / 10000) (20 legs)
+PASS every leg's bps is its WS10 tier: 50 primary / 150 secondary clean, 5000 unavailable, 10000 frozen
+PASS all 4 live reads at block 26639680
+PASS every printed eff bps is the smallest bps whose chain-formula value does not exceed the leg's counted value, and equals the tier bps where no limit cut the leg (26 values)
+PASS reading A: every issuer, vault and chain bucket is within its cap on T0
+PASS reading B: every bucket is within its cap on its own total, and one more pass changes nothing
+PASS for every reserve, reading B total <= reading A total <= T0
+PASS each printed reading total equals the sum of its printed legs (10 lines)
+PASS the report renders byte-identically twice in one run
+9 PASS, 0 FAIL

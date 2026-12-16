@@ -1,0 +1,68 @@
+{
+ "_note": "Legs for ws10_calc.py. 'live' legs take their amount and freeze readback from reads_ws10.json; every other leg is SYNTHETIC (synthetic vault addresses 0x00..a1 etc., synthetic RPC answers). Amounts are USDC/USDT atoms (6 decimals).",
+ "live": {
+  "pfusdc_reserve": [
+   {"leg_id": "pfusdc-vault", "issuer": "circle_usdc", "rank": "primary", "chain": "ethereum",
+    "vault": "0xe7a432a28b20621a70e845c7f202004cf98e7a2c",
+    "amount_read": "usdc_balanceOf_pfusdc_vault", "readback_read": "usdc_isBlacklisted_pfusdc_vault"}
+  ],
+  "control_tier": [
+   {"leg_id": "tier-0pct-frozen-control", "issuer": "circle_usdc", "rank": "primary", "chain": "ethereum",
+    "vault": "0x2b2a970c3c9bf0b7721564abb76b324d497df448",
+    "amount_read": "usdc_balanceOf_control", "readback_read": "usdc_isBlacklisted_control"}
+  ]
+ },
+ "tiers": [
+  {"leg_id": "tier-99.5pct-primary-clean", "issuer": "circle_usdc", "rank": "primary", "chain": "ethereum",
+   "vault": "0x00000000000000000000000000000000000000a1", "amount": 1000000000,
+   "readback_response": "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":\"0x0000000000000000000000000000000000000000000000000000000000000000\"}"},
+  {"leg_id": "tier-98.5pct-secondary-clean", "issuer": "tether_usdt", "rank": "secondary", "chain": "ethereum",
+   "vault": "0x00000000000000000000000000000000000000b1", "amount": 1000000000,
+   "readback_response": "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":\"0x0000000000000000000000000000000000000000000000000000000000000000\"}"},
+  {"leg_id": "tier-50pct-unavailable-empty-answer", "issuer": "circle_usdc", "rank": "primary", "chain": "ethereum",
+   "vault": "0x00000000000000000000000000000000000000a2", "amount": 1000000000,
+   "readback_response": "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":\"0x\"}"},
+  {"leg_id": "tier-50pct-unavailable-rpc-error", "issuer": "circle_usdc", "rank": "primary", "chain": "ethereum",
+   "vault": "0x00000000000000000000000000000000000000a3", "amount": 1000000000,
+   "readback_response": "{\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32000,\"message\":\"execution reverted\"}}"},
+  {"leg_id": "tier-50pct-unavailable-no-readback", "issuer": "circle_usdc", "rank": "primary", "chain": "ethereum",
+   "vault": "0x00000000000000000000000000000000000000a4", "amount": 1000000000},
+  {"leg_id": "tier-0pct-frozen-synthetic", "issuer": "circle_usdc", "rank": "primary", "chain": "ethereum",
+   "vault": "0x00000000000000000000000000000000000000a5", "amount": 1000000000,
+   "readback_response": "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":\"0x0000000000000000000000000000000000000000000000000000000000000001\"}"}
+ ],
+ "reserves": {
+  "R1 two-issuer reserve inside every limit (counted split exactly 70/30)": [
+   {"leg_id": "r1-circle-eth", "issuer": "circle_usdc", "rank": "primary", "chain": "ethereum", "vault": "0x00000000000000000000000000000000000001a1", "amount": 3500000000,
+    "readback_response": "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":\"0x0000000000000000000000000000000000000000000000000000000000000000\"}"},
+   {"leg_id": "r1-circle-base", "issuer": "circle_usdc", "rank": "primary", "chain": "base", "vault": "0x00000000000000000000000000000000000001a2", "amount": 3500000000,
+    "readback_response": "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":\"0x0000000000000000000000000000000000000000000000000000000000000000\"}"},
+   {"leg_id": "r1-tether-eth", "issuer": "tether_usdt", "rank": "secondary", "chain": "ethereum", "vault": "0x00000000000000000000000000000000000001b1", "amount": 3030456853,
+    "readback_response": "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":\"0x0000000000000000000000000000000000000000000000000000000000000000\"}"}
+  ],
+  "R2 issuer breach (Circle 80% of counted)": [
+   {"leg_id": "r2-circle-eth", "issuer": "circle_usdc", "rank": "primary", "chain": "ethereum", "vault": "0x00000000000000000000000000000000000002a1", "amount": 4000000000,
+    "readback_response": "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":\"0x0000000000000000000000000000000000000000000000000000000000000000\"}"},
+   {"leg_id": "r2-circle-base", "issuer": "circle_usdc", "rank": "primary", "chain": "base", "vault": "0x00000000000000000000000000000000000002a2", "amount": 4000000000,
+    "readback_response": "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":\"0x0000000000000000000000000000000000000000000000000000000000000000\"}"},
+   {"leg_id": "r2-tether-eth", "issuer": "tether_usdt", "rank": "secondary", "chain": "ethereum", "vault": "0x00000000000000000000000000000000000002b1", "amount": 2000000000,
+    "readback_response": "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":\"0x0000000000000000000000000000000000000000000000000000000000000000\"}"}
+  ],
+  "R3 vault breach (one Circle vault 55% of counted, issuers exactly 70/30)": [
+   {"leg_id": "r3-circle-eth", "issuer": "circle_usdc", "rank": "primary", "chain": "ethereum", "vault": "0x00000000000000000000000000000000000003a1", "amount": 5500000000,
+    "readback_response": "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":\"0x0000000000000000000000000000000000000000000000000000000000000000\"}"},
+   {"leg_id": "r3-circle-base", "issuer": "circle_usdc", "rank": "primary", "chain": "base", "vault": "0x00000000000000000000000000000000000003a2", "amount": 1500000000,
+    "readback_response": "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":\"0x0000000000000000000000000000000000000000000000000000000000000000\"}"},
+   {"leg_id": "r3-tether-base", "issuer": "tether_usdt", "rank": "secondary", "chain": "base", "vault": "0x00000000000000000000000000000000000003b1", "amount": 3030456853,
+    "readback_response": "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":\"0x0000000000000000000000000000000000000000000000000000000000000000\"}"}
+  ],
+  "R4 chain breach (all legs on Ethereum, issuers exactly 70/30)": [
+   {"leg_id": "r4-circle-eth-1", "issuer": "circle_usdc", "rank": "primary", "chain": "ethereum", "vault": "0x00000000000000000000000000000000000004a1", "amount": 3500000000,
+    "readback_response": "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":\"0x0000000000000000000000000000000000000000000000000000000000000000\"}"},
+   {"leg_id": "r4-circle-eth-2", "issuer": "circle_usdc", "rank": "primary", "chain": "ethereum", "vault": "0x00000000000000000000000000000000000004a2", "amount": 3500000000,
+    "readback_response": "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":\"0x0000000000000000000000000000000000000000000000000000000000000000\"}"},
+   {"leg_id": "r4-tether-eth", "issuer": "tether_usdt", "rank": "secondary", "chain": "ethereum", "vault": "0x00000000000000000000000000000000000004b1", "amount": 3030456853,
+    "readback_response": "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":\"0x0000000000000000000000000000000000000000000000000000000000000000\"}"}
+  ]
+ }
+}
