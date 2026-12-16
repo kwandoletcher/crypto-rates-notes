@@ -1,0 +1,242 @@
+wA666 market-policy windows (what-if: example parameters, observe_only)
+
+== pinned inputs
+  PASS  pinned rust: sha256 9103b3607f4582d5..: https://raw.githubusercontent.com/postfiatorg/postfiatl1v2/2449b304bb087eac56c1e31291bc5eea5d4d7a68/crates/execution/src/market_policy.rs
+  PASS  pinned params: sha256 ee9feb60c31fcbf1..: https://raw.githubusercontent.com/postfiatorg/postfiatl1v2/2449b304bb087eac56c1e31291bc5eea5d4d7a68/docs/examples/navcoin-market-ops-initial-parameters.json
+  PASS  pinned routes: sha256 435dab6ec4d60d8b..: https://raw.githubusercontent.com/postfiatorg/postfiatl1v2/2449b304bb087eac56c1e31291bc5eea5d4d7a68/tools/nav-proof-watch/fixtures/routes-live-20261110T1950Z.json
+  PASS  pinned reads: sha256 ba6a67342d8efdeb..: https://raw.githubusercontent.com/kwandoletcher/crypto-rates-notes/4da24d1f70ad3f4e7b25e285ab8cca416e0452bb/2026-12-15-wa666-pool-discount/reads_key.jsonl
+  PASS  pinned swaps: sha256 27adc52da64079f6..: https://raw.githubusercontent.com/kwandoletcher/crypto-rates-notes/4da24d1f70ad3f4e7b25e285ab8cca416e0452bb/2026-12-15-wa666-pool-discount/swaps_2026-12-14.csv
+  reads_windows.jsonl sha256 d511b7d8cc821938a4ec78abf5d491b1d869c894d430713b037fc1be3d072012
+
+== example parameters (docs/examples/navcoin-market-ops-initial-parameters.json @2449b304)
+  PASS  mode is observe_only: observe_only
+  PASS  observation window 1,209,600 s (14 days)
+  PASS  JSON discount weights and cap equal the Rust bootstrap weights (25/15/150, 2,500 bps)
+  PASS  per-epoch cap = 1,000 bps of the funded reserve: 2,500.00
+  discount trigger 300 bps, premium trigger 1000 bps, slippage limit 100 bps, floor factor 10000 bps; funded reserve $25,000.00, per-epoch cap $2,500.00, cooldown 3600 s
+  venue: kind uniswap_v4, nav_guard_hook_required True, hook_code_hash_required True
+
+== NAV floor per published epoch (routes-live-20261110T1950Z.json, A666 packets)
+  PASS  route 0 is A666: A666
+  epoch 1: verified_net_assets 3138619745591, circulating_supply 31386197455 -> nav_floor_usd_e8 100000000 (published nav_per_unit 100000000)
+  epoch 2: verified_net_assets 2846375143580, circulating_supply 31590197455 -> nav_floor_usd_e8 90103113 (published nav_per_unit 90103113)
+  epoch 3: verified_net_assets 2837672662306, circulating_supply 31489197455 -> nav_floor_usd_e8 90115750 (published nav_per_unit 90115750)
+  epoch 4: verified_net_assets 2846684237306, circulating_supply 31589197455 -> nav_floor_usd_e8 90115750 (published nav_per_unit 90115750)
+  epoch 5: verified_net_assets 2850787131092, circulating_supply 31593197455 -> nav_floor_usd_e8 90234207 (published nav_per_unit 90234207)
+  epoch 6: verified_net_assets 2854917567674, circulating_supply 31597197455 -> nav_floor_usd_e8 90353505 (published nav_per_unit 90353505)
+  epoch 7: verified_net_assets 2845377338474, circulating_supply 31528425350 -> nav_floor_usd_e8 90248000 (published nav_per_unit 90248000)
+  epoch 8: verified_net_assets 3262800417390, circulating_supply 31517426515 -> nav_floor_usd_e8 103523693 (published nav_per_unit 103523693)
+  epoch 9: verified_net_assets 3679481931346, circulating_supply 31519438511 -> nav_floor_usd_e8 116736912 (published nav_per_unit 116736912)
+  PASS  every recomputed floor equals the published nav_per_unit
+  case lowest: epoch 2, NAV floor 90103113 (USD 0.90103113); discount boundary 87400019, premium boundary 99113424
+  case latest: epoch 9, NAV floor 116736912 (USD 1.16736912); discount boundary 113234804, premium boundary 128410603
+
+== raw trace (reads_key.jsonl @4da24d1)
+  PASS  wA666 decimals = 6 (L129)
+  PASS  one Initialize log, hooks 0x0, sqrtPrice 2^96 (L12)
+  PASS  90 Swap logs (L19) and 3 ModifyLiquidity logs (L18)
+  PASS  each Swap log matches its row in swaps_2026-12-14.csv (block, log index, tx, sqrtPriceX96, tick): 90 rows
+  PASS  liquidity after every block = the one full-range position (-887270..887270), 3,000,000,000
+  Initialize 2026-07-27T21:55:11Z (block 25626970); first liquidity 2026-07-28T00:17:59Z (block 25627679); no liquidity for 8568 s in between, so the observations start at the first liquidity
+  82 block-end states from 90 swaps and 1 seed (7 blocks hold more than one swap; each such block is one state with the summed USDC volume)
+
+== window-end reads (reads_windows.jsonl)
+  PASS  window 1 end 2026-08-10T21:00:00Z: block 25727145 (2026-08-10T20:59:59Z; next 2026-08-10T21:00:11Z) is the last at or before the end, and getSlot0/getLiquidity (L3, L4) equal the trace's state after block 25726708
+  PASS  window 2 end 2026-08-24T21:00:00Z: block 25827590 (2026-08-24T20:59:59Z; next 2026-08-24T21:00:11Z) is the last at or before the end, and getSlot0/getLiquidity (L7, L8) equal the trace's state after block 25735921
+  PASS  window 3 end 2026-09-07T21:00:00Z: block 25928023 (2026-09-07T20:59:59Z; next 2026-09-07T21:00:11Z) is the last at or before the end, and getSlot0/getLiquidity (L11, L12) equal the trace's state after block 25923620
+  PASS  window 4 end 2026-09-21T21:00:00Z: block 26028422 (2026-09-21T20:59:59Z; next 2026-09-21T21:00:11Z) is the last at or before the end, and getSlot0/getLiquidity (L15, L16) equal the trace's state after block 25923620
+  PASS  window 5 end 2026-10-05T21:00:00Z: block 26128717 (2026-10-05T20:59:59Z; next 2026-10-05T21:00:11Z) is the last at or before the end, and getSlot0/getLiquidity (L19, L20) equal the trace's state after block 25923620
+  PASS  window 6 end 2026-10-19T21:00:00Z: block 26229167 (2026-10-19T20:59:59Z; next 2026-10-19T21:00:11Z) is the last at or before the end, and getSlot0/getLiquidity (L23, L24) equal the trace's state after block 25923620
+  PASS  window 7 end 2026-11-02T21:00:00Z: block 26329642 (2026-11-02T20:59:59Z; next 2026-11-02T21:00:11Z) is the last at or before the end, and getSlot0/getLiquidity (L27, L28) equal the trace's state after block 25923620
+  PASS  window 8 end 2026-11-16T21:00:00Z: block 26430140 (2026-11-16T20:59:59Z; next 2026-11-16T21:00:11Z) is the last at or before the end, and getSlot0/getLiquidity (L31, L32) equal the trace's state after block 26417823
+  PASS  window 9 end 2026-11-30T21:00:00Z: block 26530644 (2026-11-30T20:59:59Z; next 2026-11-30T21:00:11Z) is the last at or before the end, and getSlot0/getLiquidity (L35, L36) equal the trace's state after block 26447772
+  PASS  window 10 end 2026-12-14T21:00:00Z: block 26631068 (2026-12-14T20:59:59Z; next 2026-12-14T21:00:11Z) is the last at or before the end, and getSlot0/getLiquidity (L39, L40) equal the trace's state after block 26447772
+
+== observations (our mapping; full table in observations.csv)
+  one observation per block-end pool state: dt = seconds until the next state or the window end;
+  price_usd_e8 = constant_product_spot_price_usd_e8 of the full-range position's virtual reserves
+  (base = L*sqrtP/2^96 wA666 atoms, quote = L*2^96/sqrtP USDC atoms x 100); volume = USDC swapped in
+  that block x 100; the state carried into a window counts with volume 0. USDC is taken at 1 USD.
+  PASS  window 1: sum of dt = 1197721 s = end - max(start, first liquidity), <= 1209600
+  PASS  window 2: sum of dt = 1209600 s = end - max(start, first liquidity), <= 1209600
+  PASS  window 3: sum of dt = 1209600 s = end - max(start, first liquidity), <= 1209600
+  PASS  window 4: sum of dt = 1209600 s = end - max(start, first liquidity), <= 1209600
+  PASS  window 5: sum of dt = 1209600 s = end - max(start, first liquidity), <= 1209600
+  PASS  window 6: sum of dt = 1209600 s = end - max(start, first liquidity), <= 1209600
+  PASS  window 7: sum of dt = 1209600 s = end - max(start, first liquidity), <= 1209600
+  PASS  window 8: sum of dt = 1209600 s = end - max(start, first liquidity), <= 1209600
+  PASS  window 9: sum of dt = 1209600 s = end - max(start, first liquidity), <= 1209600
+  PASS  window 10: sum of dt = 1209600 s = end - max(start, first liquidity), <= 1209600
+  PASS  reserve-based price vs exact sqrtPrice price: largest gap over every observation (USD 1e-8 units): 1
+
+== per window and NAV case
+  PASS  window 1: last observation's price is the window-end read's price
+  PASS  window 1 lowest: Rust depth formula (no fee, limit lifted) 23524749040 vs v4 23524749100 USD 1e-8 before fee: within one USDC atom (100)
+  PASS  window 1 latest: Rust depth formula (no fee, limit lifted) 62296347103 vs v4 62296347100 USD 1e-8 before fee: within one USDC atom (100)
+  PASS  window 2: last observation's price is the window-end read's price
+  PASS  window 2 lowest: Rust depth formula (no fee, limit lifted) 17529025724 vs v4 17529025800 USD 1e-8 before fee: within one USDC atom (100)
+  PASS  window 2 latest: Rust depth formula (no fee, limit lifted) 56300623784 vs v4 56300623800 USD 1e-8 before fee: within one USDC atom (100)
+  PASS  window 3: last observation's price is the window-end read's price
+  PASS  window 3 lowest: Rust depth formula (no fee, limit lifted) 17529485664 vs v4 17529485700 USD 1e-8 before fee: within one USDC atom (100)
+  PASS  window 3 latest: Rust depth formula (no fee, limit lifted) 56301083730 vs v4 56301083800 USD 1e-8 before fee: within one USDC atom (100)
+  PASS  window 4: last observation's price is the window-end read's price
+  PASS  window 4 lowest: Rust depth formula (no fee, limit lifted) 17529485664 vs v4 17529485700 USD 1e-8 before fee: within one USDC atom (100)
+  PASS  window 4 latest: Rust depth formula (no fee, limit lifted) 56301083730 vs v4 56301083800 USD 1e-8 before fee: within one USDC atom (100)
+  PASS  window 5: last observation's price is the window-end read's price
+  PASS  window 5 lowest: Rust depth formula (no fee, limit lifted) 17529485664 vs v4 17529485700 USD 1e-8 before fee: within one USDC atom (100)
+  PASS  window 5 latest: Rust depth formula (no fee, limit lifted) 56301083730 vs v4 56301083800 USD 1e-8 before fee: within one USDC atom (100)
+  PASS  window 6: last observation's price is the window-end read's price
+  PASS  window 6 lowest: Rust depth formula (no fee, limit lifted) 17529485664 vs v4 17529485700 USD 1e-8 before fee: within one USDC atom (100)
+  PASS  window 6 latest: Rust depth formula (no fee, limit lifted) 56301083730 vs v4 56301083800 USD 1e-8 before fee: within one USDC atom (100)
+  PASS  window 7: last observation's price is the window-end read's price
+  PASS  window 7 lowest: Rust depth formula (no fee, limit lifted) 17529485664 vs v4 17529485700 USD 1e-8 before fee: within one USDC atom (100)
+  PASS  window 7 latest: Rust depth formula (no fee, limit lifted) 56301083730 vs v4 56301083800 USD 1e-8 before fee: within one USDC atom (100)
+  PASS  window 8: last observation's price is the window-end read's price
+  PASS  window 8 lowest: Rust depth formula (no fee, limit lifted) 36850873070 vs v4 36850873100 USD 1e-8 before fee: within one USDC atom (100)
+  PASS  window 8 latest: Rust depth formula (no fee, limit lifted) 75622471137 vs v4 75622471200 USD 1e-8 before fee: within one USDC atom (100)
+  PASS  window 9: last observation's price is the window-end read's price
+  PASS  window 9 lowest: Rust depth formula (no fee, limit lifted) 36832523156 vs v4 36832523200 USD 1e-8 before fee: within one USDC atom (100)
+  PASS  window 9 latest: Rust depth formula (no fee, limit lifted) 75604121220 vs v4 75604121300 USD 1e-8 before fee: within one USDC atom (100)
+  PASS  window 10: last observation's price is the window-end read's price
+  PASS  window 10 lowest: Rust depth formula (no fee, limit lifted) 36832523156 vs v4 36832523200 USD 1e-8 before fee: within one USDC atom (100)
+  PASS  window 10 latest: Rust depth formula (no fee, limit lifted) 75604121220 vs v4 75604121300 USD 1e-8 before fee: within one USDC atom (100)
+
+== reading A (node envelope recompute path: every observation, no slippage gate)
+win end (UTC)          swaps obs NAV case          end price  ft_bps fv_bps sev_bps uncapped resp   response cap  depth (v4+fee)  deploy cap  binding
+  1 2026-08-10T21:00:00Z    82  74 lowest (epoch 2)    0.733530   9402    649    1476     4661  2500     6,250.00          235.39      235.39  depth_limited_cap
+  1 2026-08-10T21:00:00Z    82  74 latest (epoch 9)    0.733530   9798   2329    3258     7685  2500     6,250.00          623.35      623.35  depth_limited_cap
+  2 2026-08-24T21:00:00Z     4   5 lowest (epoch 2)    0.768164  10000  10000    1187     5780  2500     6,250.00          175.40      175.40  depth_limited_cap
+  2 2026-08-24T21:00:00Z     4   5 latest (epoch 9)    0.768164  10000  10000    3129     8693  2500     6,250.00          563.36      563.36  depth_limited_cap
+  3 2026-09-07T21:00:00Z     2   3 lowest (epoch 2)    0.768161  10000  10000    1174     5761  2500     6,250.00          175.40      175.40  depth_limited_cap
+  3 2026-09-07T21:00:00Z     2   3 latest (epoch 9)    0.768161  10000  10000    3119     8678  2500     6,250.00          563.36      563.36  depth_limited_cap
+  4 2026-09-21T21:00:00Z     0   1 lowest (epoch 2)    0.768161  10000      0    1174     4261  2500     6,250.00          175.40      175.40  depth_limited_cap
+  4 2026-09-21T21:00:00Z     0   1 latest (epoch 9)    0.768161  10000      0    3119     7178  2500     6,250.00          563.36      563.36  depth_limited_cap
+  5 2026-10-05T21:00:00Z     0   1 lowest (epoch 2)    0.768161  10000      0    1174     4261  2500     6,250.00          175.40      175.40  depth_limited_cap
+  5 2026-10-05T21:00:00Z     0   1 latest (epoch 9)    0.768161  10000      0    3119     7178  2500     6,250.00          563.36      563.36  depth_limited_cap
+  6 2026-10-19T21:00:00Z     0   1 lowest (epoch 2)    0.768161  10000      0    1174     4261  2500     6,250.00          175.40      175.40  depth_limited_cap
+  6 2026-10-19T21:00:00Z     0   1 latest (epoch 9)    0.768161  10000      0    3119     7178  2500     6,250.00          563.36      563.36  depth_limited_cap
+  7 2026-11-02T21:00:00Z     0   1 lowest (epoch 2)    0.768161  10000      0    1174     4261  2500     6,250.00          175.40      175.40  depth_limited_cap
+  7 2026-11-02T21:00:00Z     0   1 latest (epoch 9)    0.768161  10000      0    3119     7178  2500     6,250.00          563.36      563.36  depth_limited_cap
+  8 2026-11-16T21:00:00Z     1   2 lowest (epoch 2)    0.659415  10000  10000    1321     5981  2500     6,250.00          368.74      368.74  depth_limited_cap
+  8 2026-11-16T21:00:00Z     1   2 latest (epoch 9)    0.659415  10000  10000    3233     8849  2500     6,250.00          756.70      756.70  depth_limited_cap
+  9 2026-11-30T21:00:00Z     1   2 lowest (epoch 2)    0.659514  10000  10000    2380     7570  2500     6,250.00          368.56      368.56  depth_limited_cap
+  9 2026-11-30T21:00:00Z     1   2 latest (epoch 9)    0.659514  10000  10000    4050    10075  2500     6,250.00          756.51      756.51  depth_limited_cap
+ 10 2026-12-14T21:00:00Z     0   1 lowest (epoch 2)    0.659514  10000      0    2380     6070  2500     6,250.00          368.56      368.56  depth_limited_cap
+ 10 2026-12-14T21:00:00Z     0   1 latest (epoch 9)    0.659514  10000      0    4050     8575  2500     6,250.00          756.51      756.51  depth_limited_cap
+
+== reading B (replay_evm_venue_evidence L261-278: an observation more than the slippage limit from a
+   boundary is ineligible; any Err from quote_cost_to_reach_price_usd_e8 excludes it)
+  1 lowest (epoch 2)  eligible 5/74; response 0 bps; cap $0.00; excluded: 69 SlippageLimitExceeded
+  1 latest (epoch 9)  eligible 4/74; response 469 bps; cap $0.00; excluded: 70 SlippageLimitExceeded
+  2 lowest (epoch 2)  eligible 0/5: IneligibleEvidence (market_policy.rs lines 292-294), no automatic cap; excluded: 5 SlippageLimitExceeded
+  2 latest (epoch 9)  eligible 0/5: IneligibleEvidence (market_policy.rs lines 292-294), no automatic cap; excluded: 5 SlippageLimitExceeded
+  3 lowest (epoch 2)  eligible 0/3: IneligibleEvidence (market_policy.rs lines 292-294), no automatic cap; excluded: 3 SlippageLimitExceeded
+  3 latest (epoch 9)  eligible 0/3: IneligibleEvidence (market_policy.rs lines 292-294), no automatic cap; excluded: 3 SlippageLimitExceeded
+  4 lowest (epoch 2)  eligible 0/1: IneligibleEvidence (market_policy.rs lines 292-294), no automatic cap; excluded: 1 SlippageLimitExceeded
+  4 latest (epoch 9)  eligible 0/1: IneligibleEvidence (market_policy.rs lines 292-294), no automatic cap; excluded: 1 SlippageLimitExceeded
+  5 lowest (epoch 2)  eligible 0/1: IneligibleEvidence (market_policy.rs lines 292-294), no automatic cap; excluded: 1 SlippageLimitExceeded
+  5 latest (epoch 9)  eligible 0/1: IneligibleEvidence (market_policy.rs lines 292-294), no automatic cap; excluded: 1 SlippageLimitExceeded
+  6 lowest (epoch 2)  eligible 0/1: IneligibleEvidence (market_policy.rs lines 292-294), no automatic cap; excluded: 1 SlippageLimitExceeded
+  6 latest (epoch 9)  eligible 0/1: IneligibleEvidence (market_policy.rs lines 292-294), no automatic cap; excluded: 1 SlippageLimitExceeded
+  7 lowest (epoch 2)  eligible 0/1: IneligibleEvidence (market_policy.rs lines 292-294), no automatic cap; excluded: 1 SlippageLimitExceeded
+  7 latest (epoch 9)  eligible 0/1: IneligibleEvidence (market_policy.rs lines 292-294), no automatic cap; excluded: 1 SlippageLimitExceeded
+  8 lowest (epoch 2)  eligible 0/2: IneligibleEvidence (market_policy.rs lines 292-294), no automatic cap; excluded: 2 SlippageLimitExceeded
+  8 latest (epoch 9)  eligible 0/2: IneligibleEvidence (market_policy.rs lines 292-294), no automatic cap; excluded: 2 SlippageLimitExceeded
+  9 lowest (epoch 2)  eligible 0/2: IneligibleEvidence (market_policy.rs lines 292-294), no automatic cap; excluded: 2 SlippageLimitExceeded
+  9 latest (epoch 9)  eligible 0/2: IneligibleEvidence (market_policy.rs lines 292-294), no automatic cap; excluded: 2 SlippageLimitExceeded
+ 10 lowest (epoch 2)  eligible 0/1: IneligibleEvidence (market_policy.rs lines 292-294), no automatic cap; excluded: 1 SlippageLimitExceeded
+ 10 latest (epoch 9)  eligible 0/1: IneligibleEvidence (market_policy.rs lines 292-294), no automatic cap; excluded: 1 SlippageLimitExceeded
+
+== Rust depth function on each window-end state (fee 0, slippage limit lifted) vs v4 before fee
+  1 lowest (epoch 2)  rust 23524749040  v4 23524749100  with the 100 bps limit: SlippageLimitExceeded
+  1 latest (epoch 9)  rust 62296347103  v4 62296347100  with the 100 bps limit: SlippageLimitExceeded
+  2 lowest (epoch 2)  rust 17529025724  v4 17529025800  with the 100 bps limit: SlippageLimitExceeded
+  2 latest (epoch 9)  rust 56300623784  v4 56300623800  with the 100 bps limit: SlippageLimitExceeded
+  3 lowest (epoch 2)  rust 17529485664  v4 17529485700  with the 100 bps limit: SlippageLimitExceeded
+  3 latest (epoch 9)  rust 56301083730  v4 56301083800  with the 100 bps limit: SlippageLimitExceeded
+  4 lowest (epoch 2)  rust 17529485664  v4 17529485700  with the 100 bps limit: SlippageLimitExceeded
+  4 latest (epoch 9)  rust 56301083730  v4 56301083800  with the 100 bps limit: SlippageLimitExceeded
+  5 lowest (epoch 2)  rust 17529485664  v4 17529485700  with the 100 bps limit: SlippageLimitExceeded
+  5 latest (epoch 9)  rust 56301083730  v4 56301083800  with the 100 bps limit: SlippageLimitExceeded
+  6 lowest (epoch 2)  rust 17529485664  v4 17529485700  with the 100 bps limit: SlippageLimitExceeded
+  6 latest (epoch 9)  rust 56301083730  v4 56301083800  with the 100 bps limit: SlippageLimitExceeded
+  7 lowest (epoch 2)  rust 17529485664  v4 17529485700  with the 100 bps limit: SlippageLimitExceeded
+  7 latest (epoch 9)  rust 56301083730  v4 56301083800  with the 100 bps limit: SlippageLimitExceeded
+  8 lowest (epoch 2)  rust 36850873070  v4 36850873100  with the 100 bps limit: SlippageLimitExceeded
+  8 latest (epoch 9)  rust 75622471137  v4 75622471200  with the 100 bps limit: SlippageLimitExceeded
+  9 lowest (epoch 2)  rust 36832523156  v4 36832523200  with the 100 bps limit: SlippageLimitExceeded
+  9 latest (epoch 9)  rust 75604121220  v4 75604121300  with the 100 bps limit: SlippageLimitExceeded
+ 10 lowest (epoch 2)  rust 36832523156  v4 36832523200  with the 100 bps limit: SlippageLimitExceeded
+ 10 latest (epoch 9)  rust 75604121220  v4 75604121300  with the 100 bps limit: SlippageLimitExceeded
+
+wrote windows.csv (20 rows) and observations.csv (91 rows)
+
+Checks:
+- PASS  pinned rust: sha256 9103b3607f4582d5..: https://raw.githubusercontent.com/postfiatorg/postfiatl1v2/2449b304bb087eac56c1e31291bc5eea5d4d7a68/crates/execution/src/market_policy.rs
+- PASS  pinned params: sha256 ee9feb60c31fcbf1..: https://raw.githubusercontent.com/postfiatorg/postfiatl1v2/2449b304bb087eac56c1e31291bc5eea5d4d7a68/docs/examples/navcoin-market-ops-initial-parameters.json
+- PASS  pinned routes: sha256 435dab6ec4d60d8b..: https://raw.githubusercontent.com/postfiatorg/postfiatl1v2/2449b304bb087eac56c1e31291bc5eea5d4d7a68/tools/nav-proof-watch/fixtures/routes-live-20261110T1950Z.json
+- PASS  pinned reads: sha256 ba6a67342d8efdeb..: https://raw.githubusercontent.com/kwandoletcher/crypto-rates-notes/4da24d1f70ad3f4e7b25e285ab8cca416e0452bb/2026-12-15-wa666-pool-discount/reads_key.jsonl
+- PASS  pinned swaps: sha256 27adc52da64079f6..: https://raw.githubusercontent.com/kwandoletcher/crypto-rates-notes/4da24d1f70ad3f4e7b25e285ab8cca416e0452bb/2026-12-15-wa666-pool-discount/swaps_2026-12-14.csv
+- PASS  mode is observe_only: observe_only
+- PASS  observation window 1,209,600 s (14 days)
+- PASS  JSON discount weights and cap equal the Rust bootstrap weights (25/15/150, 2,500 bps)
+- PASS  per-epoch cap = 1,000 bps of the funded reserve: 2,500.00
+- PASS  route 0 is A666: A666
+- PASS  every recomputed floor equals the published nav_per_unit
+- PASS  wA666 decimals = 6 (L129)
+- PASS  one Initialize log, hooks 0x0, sqrtPrice 2^96 (L12)
+- PASS  90 Swap logs (L19) and 3 ModifyLiquidity logs (L18)
+- PASS  each Swap log matches its row in swaps_2026-12-14.csv (block, log index, tx, sqrtPriceX96, tick): 90 rows
+- PASS  liquidity after every block = the one full-range position (-887270..887270), 3,000,000,000
+- PASS  window 1 end 2026-08-10T21:00:00Z: block 25727145 (2026-08-10T20:59:59Z; next 2026-08-10T21:00:11Z) is the last at or before the end, and getSlot0/getLiquidity (L3, L4) equal the trace's state after block 25726708
+- PASS  window 2 end 2026-08-24T21:00:00Z: block 25827590 (2026-08-24T20:59:59Z; next 2026-08-24T21:00:11Z) is the last at or before the end, and getSlot0/getLiquidity (L7, L8) equal the trace's state after block 25735921
+- PASS  window 3 end 2026-09-07T21:00:00Z: block 25928023 (2026-09-07T20:59:59Z; next 2026-09-07T21:00:11Z) is the last at or before the end, and getSlot0/getLiquidity (L11, L12) equal the trace's state after block 25923620
+- PASS  window 4 end 2026-09-21T21:00:00Z: block 26028422 (2026-09-21T20:59:59Z; next 2026-09-21T21:00:11Z) is the last at or before the end, and getSlot0/getLiquidity (L15, L16) equal the trace's state after block 25923620
+- PASS  window 5 end 2026-10-05T21:00:00Z: block 26128717 (2026-10-05T20:59:59Z; next 2026-10-05T21:00:11Z) is the last at or before the end, and getSlot0/getLiquidity (L19, L20) equal the trace's state after block 25923620
+- PASS  window 6 end 2026-10-19T21:00:00Z: block 26229167 (2026-10-19T20:59:59Z; next 2026-10-19T21:00:11Z) is the last at or before the end, and getSlot0/getLiquidity (L23, L24) equal the trace's state after block 25923620
+- PASS  window 7 end 2026-11-02T21:00:00Z: block 26329642 (2026-11-02T20:59:59Z; next 2026-11-02T21:00:11Z) is the last at or before the end, and getSlot0/getLiquidity (L27, L28) equal the trace's state after block 25923620
+- PASS  window 8 end 2026-11-16T21:00:00Z: block 26430140 (2026-11-16T20:59:59Z; next 2026-11-16T21:00:11Z) is the last at or before the end, and getSlot0/getLiquidity (L31, L32) equal the trace's state after block 26417823
+- PASS  window 9 end 2026-11-30T21:00:00Z: block 26530644 (2026-11-30T20:59:59Z; next 2026-11-30T21:00:11Z) is the last at or before the end, and getSlot0/getLiquidity (L35, L36) equal the trace's state after block 26447772
+- PASS  window 10 end 2026-12-14T21:00:00Z: block 26631068 (2026-12-14T20:59:59Z; next 2026-12-14T21:00:11Z) is the last at or before the end, and getSlot0/getLiquidity (L39, L40) equal the trace's state after block 26447772
+- PASS  window 1: sum of dt = 1197721 s = end - max(start, first liquidity), <= 1209600
+- PASS  window 2: sum of dt = 1209600 s = end - max(start, first liquidity), <= 1209600
+- PASS  window 3: sum of dt = 1209600 s = end - max(start, first liquidity), <= 1209600
+- PASS  window 4: sum of dt = 1209600 s = end - max(start, first liquidity), <= 1209600
+- PASS  window 5: sum of dt = 1209600 s = end - max(start, first liquidity), <= 1209600
+- PASS  window 6: sum of dt = 1209600 s = end - max(start, first liquidity), <= 1209600
+- PASS  window 7: sum of dt = 1209600 s = end - max(start, first liquidity), <= 1209600
+- PASS  window 8: sum of dt = 1209600 s = end - max(start, first liquidity), <= 1209600
+- PASS  window 9: sum of dt = 1209600 s = end - max(start, first liquidity), <= 1209600
+- PASS  window 10: sum of dt = 1209600 s = end - max(start, first liquidity), <= 1209600
+- PASS  reserve-based price vs exact sqrtPrice price: largest gap over every observation (USD 1e-8 units): 1
+- PASS  window 1: last observation's price is the window-end read's price
+- PASS  window 1 lowest: Rust depth formula (no fee, limit lifted) 23524749040 vs v4 23524749100 USD 1e-8 before fee: within one USDC atom (100)
+- PASS  window 1 latest: Rust depth formula (no fee, limit lifted) 62296347103 vs v4 62296347100 USD 1e-8 before fee: within one USDC atom (100)
+- PASS  window 2: last observation's price is the window-end read's price
+- PASS  window 2 lowest: Rust depth formula (no fee, limit lifted) 17529025724 vs v4 17529025800 USD 1e-8 before fee: within one USDC atom (100)
+- PASS  window 2 latest: Rust depth formula (no fee, limit lifted) 56300623784 vs v4 56300623800 USD 1e-8 before fee: within one USDC atom (100)
+- PASS  window 3: last observation's price is the window-end read's price
+- PASS  window 3 lowest: Rust depth formula (no fee, limit lifted) 17529485664 vs v4 17529485700 USD 1e-8 before fee: within one USDC atom (100)
+- PASS  window 3 latest: Rust depth formula (no fee, limit lifted) 56301083730 vs v4 56301083800 USD 1e-8 before fee: within one USDC atom (100)
+- PASS  window 4: last observation's price is the window-end read's price
+- PASS  window 4 lowest: Rust depth formula (no fee, limit lifted) 17529485664 vs v4 17529485700 USD 1e-8 before fee: within one USDC atom (100)
+- PASS  window 4 latest: Rust depth formula (no fee, limit lifted) 56301083730 vs v4 56301083800 USD 1e-8 before fee: within one USDC atom (100)
+- PASS  window 5: last observation's price is the window-end read's price
+- PASS  window 5 lowest: Rust depth formula (no fee, limit lifted) 17529485664 vs v4 17529485700 USD 1e-8 before fee: within one USDC atom (100)
+- PASS  window 5 latest: Rust depth formula (no fee, limit lifted) 56301083730 vs v4 56301083800 USD 1e-8 before fee: within one USDC atom (100)
+- PASS  window 6: last observation's price is the window-end read's price
+- PASS  window 6 lowest: Rust depth formula (no fee, limit lifted) 17529485664 vs v4 17529485700 USD 1e-8 before fee: within one USDC atom (100)
+- PASS  window 6 latest: Rust depth formula (no fee, limit lifted) 56301083730 vs v4 56301083800 USD 1e-8 before fee: within one USDC atom (100)
+- PASS  window 7: last observation's price is the window-end read's price
+- PASS  window 7 lowest: Rust depth formula (no fee, limit lifted) 17529485664 vs v4 17529485700 USD 1e-8 before fee: within one USDC atom (100)
+- PASS  window 7 latest: Rust depth formula (no fee, limit lifted) 56301083730 vs v4 56301083800 USD 1e-8 before fee: within one USDC atom (100)
+- PASS  window 8: last observation's price is the window-end read's price
+- PASS  window 8 lowest: Rust depth formula (no fee, limit lifted) 36850873070 vs v4 36850873100 USD 1e-8 before fee: within one USDC atom (100)
+- PASS  window 8 latest: Rust depth formula (no fee, limit lifted) 75622471137 vs v4 75622471200 USD 1e-8 before fee: within one USDC atom (100)
+- PASS  window 9: last observation's price is the window-end read's price
+- PASS  window 9 lowest: Rust depth formula (no fee, limit lifted) 36832523156 vs v4 36832523200 USD 1e-8 before fee: within one USDC atom (100)
+- PASS  window 9 latest: Rust depth formula (no fee, limit lifted) 75604121220 vs v4 75604121300 USD 1e-8 before fee: within one USDC atom (100)
+- PASS  window 10: last observation's price is the window-end read's price
+- PASS  window 10 lowest: Rust depth formula (no fee, limit lifted) 36832523156 vs v4 36832523200 USD 1e-8 before fee: within one USDC atom (100)
+- PASS  window 10 latest: Rust depth formula (no fee, limit lifted) 75604121220 vs v4 75604121300 USD 1e-8 before fee: within one USDC atom (100)
+67 PASS, 0 FAIL

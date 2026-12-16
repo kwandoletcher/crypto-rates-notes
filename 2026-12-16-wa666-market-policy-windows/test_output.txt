@@ -1,0 +1,90 @@
+$ python3 -m unittest discover -v -s . -p test_market_policy.py
+nominal_example_reproduces_bootstrap_caps (test_market_policy.MarketPolicyRustTests.nominal_example_reproduces_bootstrap_caps) ... ok
+venue_observations_reproduce_bootstrap_responses (test_market_policy.MarketPolicyRustTests.venue_observations_reproduce_bootstrap_responses) ... ok
+adversarial_sustained_discount_increases_cap_only_within_policy_bounds (test_market_policy.MarketPolicyRustTests.adversarial_sustained_discount_increases_cap_only_within_policy_bounds) ... ok
+adversarial_operator_non_funding_drives_reserve_cap_to_zero (test_market_policy.MarketPolicyRustTests.adversarial_operator_non_funding_drives_reserve_cap_to_zero) ... ok
+arithmetic_errors_fail_closed (test_market_policy.MarketPolicyRustTests.arithmetic_errors_fail_closed) ... ok
+compute_backing_capacity_never_violates_post_mint_invariant (test_market_policy.MarketPolicyRustTests.compute_backing_capacity_never_violates_post_mint_invariant) ... ok
+alignment_reserve_requirement_rounds_up_from_vault_safety_v1 (test_market_policy.MarketPolicyRustTests.alignment_reserve_requirement_rounds_up_from_vault_safety_v1) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.001s
+
+OK
+
+$ python3 compare_tests.py
+
+nominal_example_reproduces_bootstrap_caps
+  L1068        eq                                   500000000 | 500000000                                same
+  L1076        eq                             500000000000000 | 500000000000000                          same
+  L1077        eq                              20000000000000 | 20000000000000                           same
+  L1078        eq                     40000000000000000000000 | 40000000000000000000000                  same
+  L1095        eq                               5000000000000 | 5000000000000                            same
+  L1096        eq                              13500000000000 | 13500000000000                           same
+  L1097        eq                              12000000000000 | 12000000000000                           same
+  L1098        eq                               4500000000000 | 4500000000000                            same
+  L1099-1102   eq                              13500000000000 | 13500000000000                           same
+  L1110        eq                                        1725 | 1725                                     same
+  L1123        eq                               2587500000000 | 2587500000000                            same
+  L1124        eq                               2587500000000 | 2587500000000                            same
+  L1132        eq                                          83 | 83                                       same
+  L1145        eq                      8300000000000000000000 | 8300000000000000000000                   same
+  L1146        eq                      8300000000000000000000 | 8300000000000000000000                   same
+
+venue_observations_reproduce_bootstrap_responses
+  L1172        eq                                        4200 | 4200                                     same
+  L1173        eq                                        4200 | 4200                                     same
+  L1174        eq                                        2500 | 2500                                     same
+  L1175        eq                                         200 | 200                                      same
+  L1176-1185   eq                                        4200 | 4200                                     same
+  L1186-1195   eq                                        2500 | 2500                                     same
+  L1196-1205   eq                                         200 | 200                                      same
+  L1206-1210   eq                                        1725 | 1725                                     same
+  L1231        eq                                        1800 | 1800                                     same
+  L1232        eq                                        1800 | 1800                                     same
+  L1233        eq                                        2200 | 2200                                     same
+  L1234        eq                                         250 | 250                                      same
+  L1235-1244   eq                                        1800 | 1800                                     same
+  L1245-1254   eq                                        2200 | 2200                                     same
+  L1255-1264   eq                                         250 | 250                                      same
+  L1265-1269   eq                                          83 | 83                                       same
+
+adversarial_sustained_discount_increases_cap_only_within_policy_bounds
+  L1403        eq                                        2500 | 2500                                     same
+  L1415        eq                               3750000000000 | 3750000000000                            same
+  L1416        eq                               2000000000000 | 2000000000000                            same
+
+adversarial_operator_non_funding_drives_reserve_cap_to_zero
+  L1433        eq                                           0 | 0                                        same
+
+arithmetic_errors_fail_closed
+  L1438-1441   err                        Err(DivisionByZero) | Err(DivisionByZero)                      same
+  L1442-1445   err                              Err(Overflow) | Err(Overflow)                            same
+  L1446        err                           Err(EmptyValues) | Err(EmptyValues)                         same
+  L1447-1450   err                            Err(InvalidBps) | Err(InvalidBps)                          same
+  L1451-1463   err                         Err(InvalidWindow) | Err(InvalidWindow)                       same
+
+compute_backing_capacity_never_violates_post_mint_invariant
+  L1592-1597   true                                      True | True                                     same
+  L1600        eq                                   100000000 | 100000000                                same
+  L1601        eq                                           0 | 0                                        same
+  L1602        eq                                           0 | 0                                        same
+  L1603-1608   true                                      True | True                                     same
+  L1620        eq                                    99999999 | 99999999                                 same
+  L1621        eq                                 10000000000 | 10000000000                              same
+  L1622-1627   false                                    False | False                                    same
+  L1642-1648   true                                      True | True                                     same
+  L1642-1648   true                                      True | True                                     same
+  L1642-1648   true                                      True | True                                     same
+
+alignment_reserve_requirement_rounds_up_from_vault_safety_v1
+  L1661-1664   eq                                        3330 | 3330                                     same
+  L1665-1668   eq                                           0 | 0                                        same
+  L1686        eq                                       10000 | 10000                                    same
+  L1687        eq                                      899999 | 899999                                   same
+  L1661-1664   eq                                        3330 | 3330                                     same
+  L1665-1668   eq                                           1 | 1                                        same
+  L1686        eq                                       10001 | 10001                                    same
+  L1687        eq                                      900000 | 900000                                   same
+
+7 tests, 59 recorded assertions, 59 same, failures 0, errors 0
