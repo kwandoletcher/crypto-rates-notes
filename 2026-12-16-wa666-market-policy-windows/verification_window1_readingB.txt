@@ -1,0 +1,41 @@
+# 2026-12-16T17:21:50Z keyless replay from GitHub at e5068ba, Linux x86_64, Python 3.14.4
+$ mkdir w1 && cd w1 && for f in market_policy.py verify_window1_readingB.py observations.csv run_output_2026-12-14.txt; do curl -sO https://raw.githubusercontent.com/kwandoletcher/crypto-rates-notes/e5068bae9ec4fd04fabd40ed290682ecaf972b03/2026-12-16-wa666-market-policy-windows/$f; done && sha256sum *
+edc6f3c5aadbe9ddea6a8ee21301fdea8456c534b43667585ca6852474feccb6  market_policy.py
+42fb302b6216939d1f6c0ece438539640b946177221b675337db66203ba84e27  observations.csv
+52569667ff81af9247bc8e33bca9aaa0427c3252e213c1f3d58a66a2e7d6886c  run_output_2026-12-14.txt
+b2a921c00201876299f5d4cc47a51c4406cb1c762b38313668ac2efcccbcf311  verify_window1_readingB.py
+[exit 0]
+$ python3 verify_window1_readingB.py
+window 1: 74 observations from observations.csv
+
+== lowest (epoch 2): NAV floor 90103113, discount boundary 87400019, premium boundary 99113424
+run_output_2026-12-14.txt line 129:   1 lowest (epoch 2)  eligible 5/74; response 0 bps; cap $0.00; excluded: 69 SlippageLimitExceeded
+  eligible: 2026-07-28T00:17:59Z block 25627679 price 100000000 dt 36 s, over the premium boundary, 89 bps from it; depth after this observation 0
+  eligible: 2026-07-28T00:18:59Z block 25627684 price 100007374 dt 24 s, over the premium boundary, 90 bps from it; depth after this observation 0
+  eligible: 2026-07-28T09:43:11Z block 25630495 price 93617446 dt 14280 s, between the boundaries; depth after this observation 0
+  eligible: 2026-07-28T13:41:11Z block 25631683 price 99711076 dt 48 s, over the premium boundary, 60 bps from it; depth after this observation 0
+  eligible: 2026-07-28T16:21:35Z block 25632481 price 90337380 dt 3312 s, between the boundaries; depth after this observation 0
+  discount metrics on the eligible set: breach_time 0 s, frequency_time 0 bps, frequency_volume 0 bps, severity 0 bps -> response 0 bps
+  available_alignment_reserve_usd_e8        2500000000000  $25,000.00
+  venue_policy_cap_usd_e8 (per-epoch)        250000000000  $2,500.00
+  response_cap_usd_e8                                   0  $0.00
+  depth_limited_cap_usd_e8                              0  $0.00
+  cooldown_limited_cap_usd_e8               2500000000000  $25,000.00
+  reserve_deploy_cap_usd_e8 = min(...) = 0 ($0.00); first limit at the minimum, in Rust's min order: response_cap_usd_e8
+  PASS  matches run_output line 129
+
+== latest (epoch 9): NAV floor 116736912, discount boundary 113234804, premium boundary 128410603
+run_output_2026-12-14.txt line 130:   1 latest (epoch 9)  eligible 4/74; response 469 bps; cap $0.00; excluded: 70 SlippageLimitExceeded
+  eligible: 2026-07-28T00:18:35Z block 25627682 price 112930716 dt 24 s, under the discount boundary, 27 bps from it; depth after this observation 429192711
+  eligible: 2026-07-28T00:19:35Z block 25627687 price 115503663 dt 12 s, between the boundaries; depth after this observation 0
+  eligible: 2026-07-28T00:19:47Z block 25627688 price 129264230 dt 36 s, over the premium boundary, 67 bps from it; depth after this observation 0
+  eligible: 2026-07-28T00:20:23Z block 25627691 price 115511564 dt 12 s, between the boundaries; depth after this observation 0
+  discount metrics on the eligible set: breach_time 24 s, frequency_time 0 bps, frequency_volume 2870 bps, severity 26 bps -> response 469 bps
+  available_alignment_reserve_usd_e8        2500000000000  $25,000.00
+  venue_policy_cap_usd_e8 (per-epoch)        250000000000  $2,500.00
+  response_cap_usd_e8                        117250000000  $1,172.50
+  depth_limited_cap_usd_e8                              0  $0.00
+  cooldown_limited_cap_usd_e8               2500000000000  $25,000.00
+  reserve_deploy_cap_usd_e8 = min(...) = 0 ($0.00); first limit at the minimum, in Rust's min order: depth_limited_cap_usd_e8
+  PASS  matches run_output line 130
+[exit 0]
