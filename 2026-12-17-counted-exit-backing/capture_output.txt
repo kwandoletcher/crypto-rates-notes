@@ -1,0 +1,15 @@
+== before: exit_capacity.py from 32ba6859
+$ python3 capture.py <checkout>/tools/nav-proof-watch reads_counted_exit.json
+frozen: usdc_issuer_freeze pass=False vault_usdc=76.06714
+frozen: measured_capacity {"redemption_at_nav_pfusdc_total": 140.344262, "usdc_exit_backing_usdc": 76.06714}
+pinned block 26646750: usdc_issuer_freeze pass=True vault_usdc=452.612524
+pinned block 26646750: measured_capacity {"redemption_at_nav_pfusdc_total": 140.344262, "usdc_exit_backing_usdc": 452.612524}
+EXIT=0
+
+== after: exit_capacity.py from 6866f78
+$ python3 capture.py <checkout>/tools/nav-proof-watch reads_counted_exit.json
+frozen: usdc_issuer_freeze pass=False vault_usdc=76.06714
+frozen: measured_capacity {"redemption_at_nav_pfusdc_total": 140.344262, "usdc_exit_backing_counted_pct": 0, "usdc_exit_backing_usdc": 0.0, "vault_usdc_on_chain_label": "on chain but NOT counted as exit backing: the USDC issuer has frozen it (gate usdc_issuer_freeze)", "vault_usdc_on_chain_usdc": 76.06714}
+pinned block 26646750: usdc_issuer_freeze pass=True vault_usdc=452.612524
+pinned block 26646750: measured_capacity {"redemption_at_nav_pfusdc_total": 140.344262, "usdc_exit_backing_counted_pct": 100, "usdc_exit_backing_usdc": 452.612524, "vault_usdc_on_chain_label": "on chain and counted as exit backing", "vault_usdc_on_chain_usdc": 452.612524}
+EXIT=0

@@ -1,0 +1,1206 @@
+$ git clone --filter=blob:none --no-checkout --branch ci/counted-exit-backing https://github.com/kwandoletcher/postfiatl1v2.git repo
+EXIT=0
+$ git checkout --detach 6866f7818e735fb81e6c1b9de4fe61236f4d7574
+EXIT=0
+$ git log -2 --format='%H %s'
+6866f7818e735fb81e6c1b9de4fe61236f4d7574 nav-proof-watch: count a frozen pfUSDC vault's USDC at 0% exit backing
+32ba6859ad2a6409b9b1c7bdee79bf939ee5cc98 nav-proof-watch: fail the exit check when the USDC issuer has frozen the pfUSDC vault
+$ python3 --version
+Python 3.14.4
+
+== after: this commit (6866f78)
+$ python3 -m unittest -v test_nav_proof_watch
+test_first_sample_alone_is_not_a_gap_and_not_idle (test_nav_proof_watch.CadenceTests.test_first_sample_alone_is_not_a_gap_and_not_idle) ... ok
+test_old_epoch_displayed_all_window_alarms (test_nav_proof_watch.CadenceTests.test_old_epoch_displayed_all_window_alarms)
+Dated live shape: the October epoch shown for the whole window. ... ok
+test_route_that_appears_mid_window_has_no_gap_before_it (test_nav_proof_watch.CadenceTests.test_route_that_appears_mid_window_has_no_gap_before_it) ... ok
+test_terms_that_could_never_alarm_are_refused (test_nav_proof_watch.CadenceTests.test_terms_that_could_never_alarm_are_refused) ... ok
+test_evaluate_refuses_on_empty_log (test_nav_proof_watch.EvaluationTests.test_evaluate_refuses_on_empty_log) ... ok
+test_healthy_synthetic_window_passes (test_nav_proof_watch.EvaluationTests.test_healthy_synthetic_window_passes) ... ok
+test_live_state_alarms (test_nav_proof_watch.EvaluationTests.test_live_state_alarms)
+The dated live capture must alarm: no observation time, one stale ... ok
+test_stale_nav_alarms_when_observation_time_exists (test_nav_proof_watch.EvaluationTests.test_stale_nav_alarms_when_observation_time_exists) ... ok
+test_blacklisted_vault_fails_issuer_freeze_gate (test_nav_proof_watch.ExitCapacityGateTests.test_blacklisted_vault_fails_issuer_freeze_gate) ... ok
+test_frozen_vault_counts_zero_exit_backing (test_nav_proof_watch.ExitCapacityGateTests.test_frozen_vault_counts_zero_exit_backing) ... ok
+test_is_blacklisted_asks_usdc_about_the_vault (test_nav_proof_watch.ExitCapacityGateTests.test_is_blacklisted_asks_usdc_about_the_vault) ... ok
+test_missing_settlement_precision_is_a_read_error (test_nav_proof_watch.ExitCapacityGateTests.test_missing_settlement_precision_is_a_read_error) ... ok
+test_paused_usdc_token_fails_issuer_freeze_gate (test_nav_proof_watch.ExitCapacityGateTests.test_paused_usdc_token_fails_issuer_freeze_gate) ... ok
+test_paused_vault_alarms_even_without_lane_status (test_nav_proof_watch.ExitCapacityGateTests.test_paused_vault_alarms_even_without_lane_status) ... ok
+test_unfrozen_vault_counts_full_exit_backing (test_nav_proof_watch.ExitCapacityGateTests.test_unfrozen_vault_counts_full_exit_backing) ... ok
+test_unfrozen_vault_passes_issuer_freeze_gate (test_nav_proof_watch.ExitCapacityGateTests.test_unfrozen_vault_passes_issuer_freeze_gate) ... ok
+test_unreadable_freeze_answer_exits_4 (test_nav_proof_watch.ExitCapacityGateTests.test_unreadable_freeze_answer_exits_4) ... ok
+test_live_state_not_verified_operator_test_only (test_nav_proof_watch.ExitCapacityTests.test_live_state_not_verified_operator_test_only)
+Dated live state: the lane was operator-test-only on 2026-11-10, ... ok
+test_measured_live_capacity (test_nav_proof_watch.ExitCapacityTests.test_measured_live_capacity) ... ok
+test_refuses_without_operator_lane_status (test_nav_proof_watch.ExitCapacityTests.test_refuses_without_operator_lane_status) ... ok
+test_selectors_match_cast_derivation (test_nav_proof_watch.ExitCapacityTests.test_selectors_match_cast_derivation) ... ok
+test_synthetic_healthy_exit_verifies (test_nav_proof_watch.ExitCapacityTests.test_synthetic_healthy_exit_verifies) ... ok
+test_duplicate_key_is_refused (test_nav_proof_watch.LogIntegrityTests.test_duplicate_key_is_refused) ... ok
+test_malformed_api_answer_exits_4 (test_nav_proof_watch.LogIntegrityTests.test_malformed_api_answer_exits_4) ... ok
+test_observe_requires_an_endpoint (test_nav_proof_watch.LogIntegrityTests.test_observe_requires_an_endpoint) ... ok
+test_torn_last_line_is_reported_and_repairable (test_nav_proof_watch.LogIntegrityTests.test_torn_last_line_is_reported_and_repairable) ... ok
+test_truncated_tail_is_detected (test_nav_proof_watch.LogIntegrityTests.test_truncated_tail_is_detected) ... ok
+test_observe_appends_hash_chained_records (test_nav_proof_watch.ObservationLogTests.test_observe_appends_hash_chained_records) ... ok
+test_sampler_stale_flag_raises_its_own_alarm (test_nav_proof_watch.ObservationLogTests.test_sampler_stale_flag_raises_its_own_alarm) ... ok
+test_verify_log_detects_tampering (test_nav_proof_watch.ObservationLogTests.test_verify_log_detects_tampering) ... ok
+test_no_terms_values_are_shipped (test_nav_proof_watch.PublicTreeTests.test_no_terms_values_are_shipped) ... ok
+test_tool_directory_has_no_private_references (test_nav_proof_watch.PublicTreeTests.test_tool_directory_has_no_private_references) ... ok
+test_log_that_stopped_days_ago_alarms (test_nav_proof_watch.StoppedLogTests.test_log_that_stopped_days_ago_alarms) ... ok
+test_one_missed_run_is_tolerated (test_nav_proof_watch.StoppedLogTests.test_one_missed_run_is_tolerated) ... ok
+test_evaluate_refuses_on_partial_or_zero_terms (test_nav_proof_watch.TermsRefusalTests.test_evaluate_refuses_on_partial_or_zero_terms) ... ok
+test_evaluate_refuses_without_terms_file (test_nav_proof_watch.TermsRefusalTests.test_evaluate_refuses_without_terms_file) ... ok
+test_terms_template_ships_unset (test_nav_proof_watch.TermsRefusalTests.test_terms_template_ships_unset) ... ok
+
+----------------------------------------------------------------------
+Ran 37 tests in 0.403s
+
+OK
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=True chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=True chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+EXIT=0
+
+== before: exit_capacity.py from 32ba6859, tests from this commit
+$ git checkout 32ba6859ad2a6409b9b1c7bdee79bf939ee5cc98 -- exit_capacity.py
+EXIT=0
+$ python3 -m unittest -v test_nav_proof_watch
+test_first_sample_alone_is_not_a_gap_and_not_idle (test_nav_proof_watch.CadenceTests.test_first_sample_alone_is_not_a_gap_and_not_idle) ... ok
+test_old_epoch_displayed_all_window_alarms (test_nav_proof_watch.CadenceTests.test_old_epoch_displayed_all_window_alarms)
+Dated live shape: the October epoch shown for the whole window. ... ok
+test_route_that_appears_mid_window_has_no_gap_before_it (test_nav_proof_watch.CadenceTests.test_route_that_appears_mid_window_has_no_gap_before_it) ... ok
+test_terms_that_could_never_alarm_are_refused (test_nav_proof_watch.CadenceTests.test_terms_that_could_never_alarm_are_refused) ... ok
+test_evaluate_refuses_on_empty_log (test_nav_proof_watch.EvaluationTests.test_evaluate_refuses_on_empty_log) ... ok
+test_healthy_synthetic_window_passes (test_nav_proof_watch.EvaluationTests.test_healthy_synthetic_window_passes) ... ok
+test_live_state_alarms (test_nav_proof_watch.EvaluationTests.test_live_state_alarms)
+The dated live capture must alarm: no observation time, one stale ... ok
+test_stale_nav_alarms_when_observation_time_exists (test_nav_proof_watch.EvaluationTests.test_stale_nav_alarms_when_observation_time_exists) ... ok
+test_blacklisted_vault_fails_issuer_freeze_gate (test_nav_proof_watch.ExitCapacityGateTests.test_blacklisted_vault_fails_issuer_freeze_gate) ... ok
+test_frozen_vault_counts_zero_exit_backing (test_nav_proof_watch.ExitCapacityGateTests.test_frozen_vault_counts_zero_exit_backing) ... 
+  test_frozen_vault_counts_zero_exit_backing (test_nav_proof_watch.ExitCapacityGateTests.test_frozen_vault_counts_zero_exit_backing) (freeze={'blacklisted': 1}) ... FAIL
+  test_frozen_vault_counts_zero_exit_backing (test_nav_proof_watch.ExitCapacityGateTests.test_frozen_vault_counts_zero_exit_backing) (freeze={'usdc_paused': 1}) ... FAIL
+test_is_blacklisted_asks_usdc_about_the_vault (test_nav_proof_watch.ExitCapacityGateTests.test_is_blacklisted_asks_usdc_about_the_vault) ... ok
+test_missing_settlement_precision_is_a_read_error (test_nav_proof_watch.ExitCapacityGateTests.test_missing_settlement_precision_is_a_read_error) ... ok
+test_paused_usdc_token_fails_issuer_freeze_gate (test_nav_proof_watch.ExitCapacityGateTests.test_paused_usdc_token_fails_issuer_freeze_gate) ... ok
+test_paused_vault_alarms_even_without_lane_status (test_nav_proof_watch.ExitCapacityGateTests.test_paused_vault_alarms_even_without_lane_status) ... ok
+test_unfrozen_vault_counts_full_exit_backing (test_nav_proof_watch.ExitCapacityGateTests.test_unfrozen_vault_counts_full_exit_backing) ... ERROR
+test_unfrozen_vault_passes_issuer_freeze_gate (test_nav_proof_watch.ExitCapacityGateTests.test_unfrozen_vault_passes_issuer_freeze_gate) ... ok
+test_unreadable_freeze_answer_exits_4 (test_nav_proof_watch.ExitCapacityGateTests.test_unreadable_freeze_answer_exits_4) ... 
+  test_unreadable_freeze_answer_exits_4 (test_nav_proof_watch.ExitCapacityGateTests.test_unreadable_freeze_answer_exits_4) (call='isBlacklisted(vault)', answer='0x000000000000000000000000000000000000000000000000000000000000000 ') ... FAIL
+  test_unreadable_freeze_answer_exits_4 (test_nav_proof_watch.ExitCapacityGateTests.test_unreadable_freeze_answer_exits_4) (call='isBlacklisted(vault)', answer='0x0000000000000000000000000000000000000000000000000000000000000_01') ... FAIL
+  test_unreadable_freeze_answer_exits_4 (test_nav_proof_watch.ExitCapacityGateTests.test_unreadable_freeze_answer_exits_4) (call='USDC paused()', answer='0x000000000000000000000000000000000000000000000000000000000000000 ') ... FAIL
+  test_unreadable_freeze_answer_exits_4 (test_nav_proof_watch.ExitCapacityGateTests.test_unreadable_freeze_answer_exits_4) (call='USDC paused()', answer='0x0000000000000000000000000000000000000000000000000000000000000_01') ... FAIL
+test_live_state_not_verified_operator_test_only (test_nav_proof_watch.ExitCapacityTests.test_live_state_not_verified_operator_test_only)
+Dated live state: the lane was operator-test-only on 2026-11-10, ... ok
+test_measured_live_capacity (test_nav_proof_watch.ExitCapacityTests.test_measured_live_capacity) ... ok
+test_refuses_without_operator_lane_status (test_nav_proof_watch.ExitCapacityTests.test_refuses_without_operator_lane_status) ... ok
+test_selectors_match_cast_derivation (test_nav_proof_watch.ExitCapacityTests.test_selectors_match_cast_derivation) ... ok
+test_synthetic_healthy_exit_verifies (test_nav_proof_watch.ExitCapacityTests.test_synthetic_healthy_exit_verifies) ... ok
+test_duplicate_key_is_refused (test_nav_proof_watch.LogIntegrityTests.test_duplicate_key_is_refused) ... ok
+test_malformed_api_answer_exits_4 (test_nav_proof_watch.LogIntegrityTests.test_malformed_api_answer_exits_4) ... ok
+test_observe_requires_an_endpoint (test_nav_proof_watch.LogIntegrityTests.test_observe_requires_an_endpoint) ... ok
+test_torn_last_line_is_reported_and_repairable (test_nav_proof_watch.LogIntegrityTests.test_torn_last_line_is_reported_and_repairable) ... ok
+test_truncated_tail_is_detected (test_nav_proof_watch.LogIntegrityTests.test_truncated_tail_is_detected) ... ok
+test_observe_appends_hash_chained_records (test_nav_proof_watch.ObservationLogTests.test_observe_appends_hash_chained_records) ... ok
+test_sampler_stale_flag_raises_its_own_alarm (test_nav_proof_watch.ObservationLogTests.test_sampler_stale_flag_raises_its_own_alarm) ... ok
+test_verify_log_detects_tampering (test_nav_proof_watch.ObservationLogTests.test_verify_log_detects_tampering) ... ok
+test_no_terms_values_are_shipped (test_nav_proof_watch.PublicTreeTests.test_no_terms_values_are_shipped) ... ok
+test_tool_directory_has_no_private_references (test_nav_proof_watch.PublicTreeTests.test_tool_directory_has_no_private_references) ... ok
+test_log_that_stopped_days_ago_alarms (test_nav_proof_watch.StoppedLogTests.test_log_that_stopped_days_ago_alarms) ... ok
+test_one_missed_run_is_tolerated (test_nav_proof_watch.StoppedLogTests.test_one_missed_run_is_tolerated) ... ok
+test_evaluate_refuses_on_partial_or_zero_terms (test_nav_proof_watch.TermsRefusalTests.test_evaluate_refuses_on_partial_or_zero_terms) ... ok
+test_evaluate_refuses_without_terms_file (test_nav_proof_watch.TermsRefusalTests.test_evaluate_refuses_without_terms_file) ... ok
+test_terms_template_ships_unset (test_nav_proof_watch.TermsRefusalTests.test_terms_template_ships_unset) ... ok
+
+======================================================================
+ERROR: test_unfrozen_vault_counts_full_exit_backing (test_nav_proof_watch.ExitCapacityGateTests.test_unfrozen_vault_counts_full_exit_backing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<work>/repo/tools/nav-proof-watch/test_nav_proof_watch.py", line 644, in test_unfrozen_vault_counts_full_exit_backing
+    self.assertEqual(capacity["usdc_exit_backing_counted_pct"], 100)
+                     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'usdc_exit_backing_counted_pct'
+
+======================================================================
+FAIL: test_frozen_vault_counts_zero_exit_backing (test_nav_proof_watch.ExitCapacityGateTests.test_frozen_vault_counts_zero_exit_backing) (freeze={'blacklisted': 1})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<work>/repo/tools/nav-proof-watch/test_nav_proof_watch.py", line 632, in test_frozen_vault_counts_zero_exit_backing
+    self.assertEqual(capacity["usdc_exit_backing_usdc"], 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 76.06714 != 0
+
+======================================================================
+FAIL: test_frozen_vault_counts_zero_exit_backing (test_nav_proof_watch.ExitCapacityGateTests.test_frozen_vault_counts_zero_exit_backing) (freeze={'usdc_paused': 1})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<work>/repo/tools/nav-proof-watch/test_nav_proof_watch.py", line 632, in test_frozen_vault_counts_zero_exit_backing
+    self.assertEqual(capacity["usdc_exit_backing_usdc"], 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 76.06714 != 0
+
+======================================================================
+FAIL: test_unreadable_freeze_answer_exits_4 (test_nav_proof_watch.ExitCapacityGateTests.test_unreadable_freeze_answer_exits_4) (call='isBlacklisted(vault)', answer='0x000000000000000000000000000000000000000000000000000000000000000 ')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<work>/repo/tools/nav-proof-watch/test_nav_proof_watch.py", line 604, in test_unreadable_freeze_answer_exits_4
+    self.assertEqual(code, 4, out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 4 : {
+  "buyer_exit_verified": true,
+  "evaluated_at_unix_ms": 1797470889883,
+  "gates": {
+    "route_redemption_lane": {
+      "measured": [
+        {
+          "capacity_pfusdc": 50.0,
+          "route_id": "pftl-a666-ethereum-wA666-usdc-v1",
+          "state_reason": null
+        },
+        {
+          "capacity_pfusdc": 50.0,
+          "route_id": "pftl-bmnrc-ethereum-wBMNRC-usdc-v1",
+          "state_reason": null
+        }
+      ],
+      "pass": true,
+      "why": "sell lane open with measured reserve"
+    },
+    "usdc_exit_lane": {
+      "measured": {
+        "live_value_enabled": true,
+        "observed_at_unix_ms": 1794340224000,
+        "operator_test_only": false,
+        "source": "synthetic test"
+      },
+      "pass": true,
+      "why": "lane reports live for users"
+    },
+    "usdc_issuer_freeze": {
+      "measured": {
+        "pfusdc_vault": "0xe7a432a28b20621a70e845c7f202004cf98e7a2c",
+        "usdc_paused": false,
+        "usdc_token": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+        "vault_blacklisted": false
+      },
+      "pass": true,
+      "why": "the USDC issuer must not have blacklisted the vault or paused USDC; either freezes the vault's USDC, so it cannot pay exits"
+    },
+    "vault_usdc_coverage": {
+      "measured": {
+        "obligations_covered": true,
+        "pfusdc_vault": "0xe7a432a28b20621a70e845c7f202004cf98e7a2c",
+        "rpc": "file://eth",
+        "vault_paused": false,
+        "vault_total_obligations_usdc": 76.06714,
+        "vault_usdc": 76.06714
+      },
+      "pass": true,
+      "why": "the vault must hold at least its obligations in physical USDC and not be paused"
+    }
+  },
+  "measured_capacity": {
+    "note": "measured facts only: route settlement reserves and vault USDC. Any stated capacity above these comes from the product owner's settlement terms; this tool reports what the chain actually pays.",
+    "redemption_at_nav_pfusdc_total": 100.0,
+    "usdc_exit_backing_usdc": 76.06714
+  },
+  "routes": [
+    {
+      "buy_allowed": true,
+      "name": "Post Fiat NAVCoin a666",
+      "redemption_capacity_pfusdc": 50.0,
+      "reserve_backed_redeem_atoms": "120222695",
+      "reserve_backed_redeem_pfusdc": 120.222695,
+      "route_id": "pftl-a666-ethereum-wA666-usdc-v1",
+      "sell_allowed": true,
+      "settlement_asset_code": "PFUSDC",
+      "settlement_reserve_atoms": "50000000",
+      "state_label": "Open",
+      "state_reason": null
+    },
+    {
+      "buy_allowed": true,
+      "name": "BMNR Carry NAVCoin",
+      "redemption_capacity_pfusdc": 50.0,
+      "reserve_backed_redeem_atoms": "0",
+      "reserve_backed_redeem_pfusdc": 0.0,
+      "route_id": "pftl-bmnrc-ethereum-wBMNRC-usdc-v1",
+      "sell_allowed": true,
+      "settlement_asset_code": "PFUSDC",
+      "settlement_reserve_atoms": "50000000",
+      "state_label": "Open",
+      "state_reason": null
+    }
+  ],
+  "schema": "postfiat.nav-proof-watch.exit-capacity.v1"
+}
+VERDICT: buyer exit VERIFIED within measured capacity
+
+
+======================================================================
+FAIL: test_unreadable_freeze_answer_exits_4 (test_nav_proof_watch.ExitCapacityGateTests.test_unreadable_freeze_answer_exits_4) (call='isBlacklisted(vault)', answer='0x0000000000000000000000000000000000000000000000000000000000000_01')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<work>/repo/tools/nav-proof-watch/test_nav_proof_watch.py", line 604, in test_unreadable_freeze_answer_exits_4
+    self.assertEqual(code, 4, out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 4 : {
+  "buyer_exit_verified": false,
+  "evaluated_at_unix_ms": 1797470889884,
+  "gates": {
+    "route_redemption_lane": {
+      "measured": [
+        {
+          "capacity_pfusdc": 50.0,
+          "route_id": "pftl-a666-ethereum-wA666-usdc-v1",
+          "state_reason": null
+        },
+        {
+          "capacity_pfusdc": 50.0,
+          "route_id": "pftl-bmnrc-ethereum-wBMNRC-usdc-v1",
+          "state_reason": null
+        }
+      ],
+      "pass": true,
+      "why": "sell lane open with measured reserve"
+    },
+    "usdc_exit_lane": {
+      "measured": {
+        "live_value_enabled": true,
+        "observed_at_unix_ms": 1794340224000,
+        "operator_test_only": false,
+        "source": "synthetic test"
+      },
+      "pass": true,
+      "why": "lane reports live for users"
+    },
+    "usdc_issuer_freeze": {
+      "measured": {
+        "pfusdc_vault": "0xe7a432a28b20621a70e845c7f202004cf98e7a2c",
+        "usdc_paused": false,
+        "usdc_token": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+        "vault_blacklisted": true
+      },
+      "pass": false,
+      "why": "the USDC issuer must not have blacklisted the vault or paused USDC; either freezes the vault's USDC, so it cannot pay exits"
+    },
+    "vault_usdc_coverage": {
+      "measured": {
+        "obligations_covered": true,
+        "pfusdc_vault": "0xe7a432a28b20621a70e845c7f202004cf98e7a2c",
+        "rpc": "file://eth",
+        "vault_paused": false,
+        "vault_total_obligations_usdc": 76.06714,
+        "vault_usdc": 76.06714
+      },
+      "pass": true,
+      "why": "the vault must hold at least its obligations in physical USDC and not be paused"
+    }
+  },
+  "measured_capacity": {
+    "note": "measured facts only: route settlement reserves and vault USDC. Any stated capacity above these comes from the product owner's settlement terms; this tool reports what the chain actually pays.",
+    "redemption_at_nav_pfusdc_total": 100.0,
+    "usdc_exit_backing_usdc": 76.06714
+  },
+  "routes": [
+    {
+      "buy_allowed": true,
+      "name": "Post Fiat NAVCoin a666",
+      "redemption_capacity_pfusdc": 50.0,
+      "reserve_backed_redeem_atoms": "120222695",
+      "reserve_backed_redeem_pfusdc": 120.222695,
+      "route_id": "pftl-a666-ethereum-wA666-usdc-v1",
+      "sell_allowed": true,
+      "settlement_asset_code": "PFUSDC",
+      "settlement_reserve_atoms": "50000000",
+      "state_label": "Open",
+      "state_reason": null
+    },
+    {
+      "buy_allowed": true,
+      "name": "BMNR Carry NAVCoin",
+      "redemption_capacity_pfusdc": 50.0,
+      "reserve_backed_redeem_atoms": "0",
+      "reserve_backed_redeem_pfusdc": 0.0,
+      "route_id": "pftl-bmnrc-ethereum-wBMNRC-usdc-v1",
+      "sell_allowed": true,
+      "settlement_asset_code": "PFUSDC",
+      "settlement_reserve_atoms": "50000000",
+      "state_label": "Open",
+      "state_reason": null
+    }
+  ],
+  "schema": "postfiat.nav-proof-watch.exit-capacity.v1"
+}
+VERDICT: buyer exit NOT VERIFIED; failed gates: usdc_issuer_freeze
+
+
+======================================================================
+FAIL: test_unreadable_freeze_answer_exits_4 (test_nav_proof_watch.ExitCapacityGateTests.test_unreadable_freeze_answer_exits_4) (call='USDC paused()', answer='0x000000000000000000000000000000000000000000000000000000000000000 ')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<work>/repo/tools/nav-proof-watch/test_nav_proof_watch.py", line 604, in test_unreadable_freeze_answer_exits_4
+    self.assertEqual(code, 4, out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 4 : {
+  "buyer_exit_verified": true,
+  "evaluated_at_unix_ms": 1797470889889,
+  "gates": {
+    "route_redemption_lane": {
+      "measured": [
+        {
+          "capacity_pfusdc": 50.0,
+          "route_id": "pftl-a666-ethereum-wA666-usdc-v1",
+          "state_reason": null
+        },
+        {
+          "capacity_pfusdc": 50.0,
+          "route_id": "pftl-bmnrc-ethereum-wBMNRC-usdc-v1",
+          "state_reason": null
+        }
+      ],
+      "pass": true,
+      "why": "sell lane open with measured reserve"
+    },
+    "usdc_exit_lane": {
+      "measured": {
+        "live_value_enabled": true,
+        "observed_at_unix_ms": 1794340224000,
+        "operator_test_only": false,
+        "source": "synthetic test"
+      },
+      "pass": true,
+      "why": "lane reports live for users"
+    },
+    "usdc_issuer_freeze": {
+      "measured": {
+        "pfusdc_vault": "0xe7a432a28b20621a70e845c7f202004cf98e7a2c",
+        "usdc_paused": false,
+        "usdc_token": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+        "vault_blacklisted": false
+      },
+      "pass": true,
+      "why": "the USDC issuer must not have blacklisted the vault or paused USDC; either freezes the vault's USDC, so it cannot pay exits"
+    },
+    "vault_usdc_coverage": {
+      "measured": {
+        "obligations_covered": true,
+        "pfusdc_vault": "0xe7a432a28b20621a70e845c7f202004cf98e7a2c",
+        "rpc": "file://eth",
+        "vault_paused": false,
+        "vault_total_obligations_usdc": 76.06714,
+        "vault_usdc": 76.06714
+      },
+      "pass": true,
+      "why": "the vault must hold at least its obligations in physical USDC and not be paused"
+    }
+  },
+  "measured_capacity": {
+    "note": "measured facts only: route settlement reserves and vault USDC. Any stated capacity above these comes from the product owner's settlement terms; this tool reports what the chain actually pays.",
+    "redemption_at_nav_pfusdc_total": 100.0,
+    "usdc_exit_backing_usdc": 76.06714
+  },
+  "routes": [
+    {
+      "buy_allowed": true,
+      "name": "Post Fiat NAVCoin a666",
+      "redemption_capacity_pfusdc": 50.0,
+      "reserve_backed_redeem_atoms": "120222695",
+      "reserve_backed_redeem_pfusdc": 120.222695,
+      "route_id": "pftl-a666-ethereum-wA666-usdc-v1",
+      "sell_allowed": true,
+      "settlement_asset_code": "PFUSDC",
+      "settlement_reserve_atoms": "50000000",
+      "state_label": "Open",
+      "state_reason": null
+    },
+    {
+      "buy_allowed": true,
+      "name": "BMNR Carry NAVCoin",
+      "redemption_capacity_pfusdc": 50.0,
+      "reserve_backed_redeem_atoms": "0",
+      "reserve_backed_redeem_pfusdc": 0.0,
+      "route_id": "pftl-bmnrc-ethereum-wBMNRC-usdc-v1",
+      "sell_allowed": true,
+      "settlement_asset_code": "PFUSDC",
+      "settlement_reserve_atoms": "50000000",
+      "state_label": "Open",
+      "state_reason": null
+    }
+  ],
+  "schema": "postfiat.nav-proof-watch.exit-capacity.v1"
+}
+VERDICT: buyer exit VERIFIED within measured capacity
+
+
+======================================================================
+FAIL: test_unreadable_freeze_answer_exits_4 (test_nav_proof_watch.ExitCapacityGateTests.test_unreadable_freeze_answer_exits_4) (call='USDC paused()', answer='0x0000000000000000000000000000000000000000000000000000000000000_01')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<work>/repo/tools/nav-proof-watch/test_nav_proof_watch.py", line 604, in test_unreadable_freeze_answer_exits_4
+    self.assertEqual(code, 4, out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 4 : {
+  "buyer_exit_verified": false,
+  "evaluated_at_unix_ms": 1797470889890,
+  "gates": {
+    "route_redemption_lane": {
+      "measured": [
+        {
+          "capacity_pfusdc": 50.0,
+          "route_id": "pftl-a666-ethereum-wA666-usdc-v1",
+          "state_reason": null
+        },
+        {
+          "capacity_pfusdc": 50.0,
+          "route_id": "pftl-bmnrc-ethereum-wBMNRC-usdc-v1",
+          "state_reason": null
+        }
+      ],
+      "pass": true,
+      "why": "sell lane open with measured reserve"
+    },
+    "usdc_exit_lane": {
+      "measured": {
+        "live_value_enabled": true,
+        "observed_at_unix_ms": 1794340224000,
+        "operator_test_only": false,
+        "source": "synthetic test"
+      },
+      "pass": true,
+      "why": "lane reports live for users"
+    },
+    "usdc_issuer_freeze": {
+      "measured": {
+        "pfusdc_vault": "0xe7a432a28b20621a70e845c7f202004cf98e7a2c",
+        "usdc_paused": true,
+        "usdc_token": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+        "vault_blacklisted": false
+      },
+      "pass": false,
+      "why": "the USDC issuer must not have blacklisted the vault or paused USDC; either freezes the vault's USDC, so it cannot pay exits"
+    },
+    "vault_usdc_coverage": {
+      "measured": {
+        "obligations_covered": true,
+        "pfusdc_vault": "0xe7a432a28b20621a70e845c7f202004cf98e7a2c",
+        "rpc": "file://eth",
+        "vault_paused": false,
+        "vault_total_obligations_usdc": 76.06714,
+        "vault_usdc": 76.06714
+      },
+      "pass": true,
+      "why": "the vault must hold at least its obligations in physical USDC and not be paused"
+    }
+  },
+  "measured_capacity": {
+    "note": "measured facts only: route settlement reserves and vault USDC. Any stated capacity above these comes from the product owner's settlement terms; this tool reports what the chain actually pays.",
+    "redemption_at_nav_pfusdc_total": 100.0,
+    "usdc_exit_backing_usdc": 76.06714
+  },
+  "routes": [
+    {
+      "buy_allowed": true,
+      "name": "Post Fiat NAVCoin a666",
+      "redemption_capacity_pfusdc": 50.0,
+      "reserve_backed_redeem_atoms": "120222695",
+      "reserve_backed_redeem_pfusdc": 120.222695,
+      "route_id": "pftl-a666-ethereum-wA666-usdc-v1",
+      "sell_allowed": true,
+      "settlement_asset_code": "PFUSDC",
+      "settlement_reserve_atoms": "50000000",
+      "state_label": "Open",
+      "state_reason": null
+    },
+    {
+      "buy_allowed": true,
+      "name": "BMNR Carry NAVCoin",
+      "redemption_capacity_pfusdc": 50.0,
+      "reserve_backed_redeem_atoms": "0",
+      "reserve_backed_redeem_pfusdc": 0.0,
+      "route_id": "pftl-bmnrc-ethereum-wBMNRC-usdc-v1",
+      "sell_allowed": true,
+      "settlement_asset_code": "PFUSDC",
+      "settlement_reserve_atoms": "50000000",
+      "state_label": "Open",
+      "state_reason": null
+    }
+  ],
+  "schema": "postfiat.nav-proof-watch.exit-capacity.v1"
+}
+VERDICT: buyer exit NOT VERIFIED; failed gates: usdc_issuer_freeze
+
+
+----------------------------------------------------------------------
+Ran 37 tests in 0.412s
+
+FAILED (failures=6, errors=1)
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=True chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=True chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+recorded route=pftl-a666-ethereum-wA666-usdc-v1 epoch=9 age_blocks=62 observation_time=None sampler_stale=False chain_height=1170
+recorded route=pftl-bmnrc-ethereum-wBMNRC-usdc-v1 epoch=1 age_blocks=71 observation_time=None sampler_stale=False chain_height=1170
+appended 2 record(s) to /tmp/<tmp>/observations.jsonl
+EXIT=1
