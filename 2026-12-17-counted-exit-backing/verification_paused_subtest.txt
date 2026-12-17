@@ -1,0 +1,43 @@
+Run at 2026-12-17T01:38:10Z: the three replay commands of the task_d655fa3f verification answer, each followed by its output.
+
+$ curl -s https://raw.githubusercontent.com/postfiatorg/postfiatl1v2/6866f7818e735fb81e6c1b9de4fe61236f4d7574/tools/nav-proof-watch/test_nav_proof_watch.py | sed -n '275,290p;624,637p'
+    def fake_eth(self, vault_usdc=76_067_140, obligations=76_067_140,
+                 paused=0, blacklisted=0, usdc_paused=0):
+        usdc = ec.DEFAULT_CONFIG["usdc_token"].lower()
+
+        def fake_call(rpc, to, data, timeout=20.0):
+            if data.startswith("0x70a08231"):
+                return "0x" + hex(vault_usdc)[2:].rjust(64, "0")
+            if data.startswith("0xfbe1f9eb"):
+                return "0x" + hex(obligations)[2:].rjust(64, "0")
+            if data.startswith("0xfe575a87"):
+                return "0x" + hex(blacklisted)[2:].rjust(64, "0")
+            if data.startswith("0x5c975abb"):
+                value = usdc_paused if to.lower() == usdc else paused
+                return "0x" + hex(value)[2:].rjust(64, "0")
+            raise AssertionError(f"unexpected call {data}")
+        return fake_call
+    def test_frozen_vault_counts_zero_exit_backing(self):
+        for freeze in ({"blacklisted": 1}, {"usdc_paused": 1}):
+            with self.subTest(freeze=freeze):
+                code, out, _ = self.healthy_exit(
+                    ExitCapacityTests.fake_eth(None, **freeze))
+                self.assertEqual(code, 2, out)
+                verdict = json.loads(out[:out.rindex("\nVERDICT")])
+                capacity = verdict["measured_capacity"]
+                self.assertEqual(capacity["usdc_exit_backing_usdc"], 0)
+                self.assertEqual(capacity["usdc_exit_backing_counted_pct"], 0)
+                self.assertEqual(capacity["vault_usdc_on_chain_usdc"], 76.06714)
+                self.assertIn("NOT counted", capacity["vault_usdc_on_chain_label"])
+                self.assertEqual(verdict["gates"]["vault_usdc_coverage"]
+                                 ["measured"]["vault_usdc"], 76.06714)
+
+$ curl -s https://raw.githubusercontent.com/kwandoletcher/crypto-rates-notes/9f6f832547a41216248a6d6010e6ee5d1d6e4740/2026-12-17-counted-exit-backing/test_runs.txt | sed -n '466p;469p;472p'
+FAIL: test_frozen_vault_counts_zero_exit_backing (test_nav_proof_watch.ExitCapacityGateTests.test_frozen_vault_counts_zero_exit_backing) (freeze={'usdc_paused': 1})
+  File "<work>/repo/tools/nav-proof-watch/test_nav_proof_watch.py", line 632, in test_frozen_vault_counts_zero_exit_backing
+AssertionError: 76.06714 != 0
+
+$ curl -s https://raw.githubusercontent.com/kwandoletcher/crypto-rates-notes/9f6f832547a41216248a6d6010e6ee5d1d6e4740/2026-12-17-counted-exit-backing/ci_results.txt | sed -n '11p;77p;78p'
+[unfixed] [Without the change the new tests fail and every other test passes]   test_frozen_vault_counts_zero_exit_backing (test_nav_proof_watch.ExitCapacityGateTests.test_frozen_vault_counts_zero_exit_backing) (freeze={'usdc_paused': 1}) ... FAIL
+[fixed] [The nav-proof-watch suite passes, as product-security-ci runs it] Ran 37 tests in 1.489s
+[fixed] [The nav-proof-watch suite passes, as product-security-ci runs it] OK
