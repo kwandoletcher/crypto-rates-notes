@@ -1,0 +1,24 @@
+[The test commit adds one file to the base; this workflow is the only later change] 6170883e1c3c08966371a83313e9755dbcf8f37b ci: run the market-policy replay characterization tests (this fork branch only)
+[The test commit adds one file to the base; this workflow is the only later change] 4524fbfb72954f2b3b166e54cf2b1a1d5ea153ad execution: characterization tests for the market-policy venue-evidence replay
+[The test commit adds one file to the base; this workflow is the only later change] 8df902e9c1a1bbdfd8d298290a5a68b0d1153a1c Make validator placement a design rule in the payment latency spec (#792)
+[The test commit adds one file to the base; this workflow is the only later change]  .../tests/market_policy_replay_findings.rs         | 293 +++++++++++++++++++++
+[The test commit adds one file to the base; this workflow is the only later change]  1 file changed, 293 insertions(+)
+[The test commit adds one file to the base; this workflow is the only later change] .github/workflows/market-policy-replay-findings.yml
+[No caller of the replay outside market_policy.rs at the base] == git grep -n -I replay_evm_venue_evidence 8df902e9c1a1bbdfd8d298290a5a68b0d1153a1c -- . ':!crates/execution/src/market_policy.rs'
+[No caller of the replay outside market_policy.rs at the base] (no match)
+[No caller of the replay outside market_policy.rs at the base] == git grep -n -I VenueEvidenceReplayConfig 8df902e9c1a1bbdfd8d298290a5a68b0d1153a1c -- . ':!crates/execution/src/market_policy.rs'
+[No caller of the replay outside market_policy.rs at the base] (no match)
+[No caller of the replay outside market_policy.rs at the base] == git grep -n -I quote_cost_to_reach_price_usd_e8 8df902e9c1a1bbdfd8d298290a5a68b0d1153a1c -- . ':!crates/execution/src/market_policy.rs'
+[No caller of the replay outside market_policy.rs at the base] (no match)
+[No caller of the replay outside market_policy.rs at the base] == git grep -n -I slippage_limit_bps 8df902e9c1a1bbdfd8d298290a5a68b0d1153a1c -- . ':!crates/execution/src/market_policy.rs'
+[No caller of the replay outside market_policy.rs at the base] 8df902e9c1a1bbdfd8d298290a5a68b0d1153a1c:docs/examples/navcoin-market-ops-initial-parameters.json:31:    "slippage_limit_bps": 100,
+[Toolchain (rust-toolchain.toml pins 1.95.0)] warn: the missing active toolchain `1.95.0-x86_64-unknown-linux-gnu` has been auto-installed
+[Toolchain (rust-toolchain.toml pins 1.95.0)] warn: this might cause rustup commands to take longer time to finish than expected
+[Toolchain (rust-toolchain.toml pins 1.95.0)] rustc 1.95.0 (59807616e 2026-04-14)
+[Toolchain (rust-toolchain.toml pins 1.95.0)] cargo 1.95.0 (f2d3ce0bd 2026-03-21)
+[The three characterization tests] running 3 tests
+[The three characterization tests] test replay_refuses_evidence_that_the_recompute_path_caps ... ok
+[The three characterization tests] test quote_cost_overflow_at_default_unit_scale_counts_as_ineligible ... ok
+[The three characterization tests] test slippage_gate_drops_the_deepest_discount_observations ... ok
+[The three characterization tests] test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+[The three characterization tests] test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s

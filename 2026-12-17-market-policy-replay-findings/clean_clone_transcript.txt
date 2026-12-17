@@ -1,0 +1,42 @@
+$ date -u
+2026-12-17T02:10:56Z
+$ git clone -q --depth 3 --branch ci/market-policy-replay-findings https://github.com/kwandoletcher/postfiatl1v2.git repo
+EXIT=0
+$ git checkout -q --detach 4524fbfb72954f2b3b166e54cf2b1a1d5ea153ad
+EXIT=0
+$ git log -2 --format='%H %s'
+4524fbfb72954f2b3b166e54cf2b1a1d5ea153ad execution: characterization tests for the market-policy venue-evidence replay
+8df902e9c1a1bbdfd8d298290a5a68b0d1153a1c Make validator placement a design rule in the payment latency spec (#792)
+$ git diff --stat HEAD~1 HEAD
+ .../tests/market_policy_replay_findings.rs         | 293 +++++++++++++++++++++
+ 1 file changed, 293 insertions(+)
+$ git grep -n -I replay_evm_venue_evidence HEAD~1 -- . ':!crates/execution/src/market_policy.rs'
+(no match)
+$ git grep -n -I VenueEvidenceReplayConfig HEAD~1 -- . ':!crates/execution/src/market_policy.rs'
+(no match)
+$ git grep -n -I quote_cost_to_reach_price_usd_e8 HEAD~1 -- . ':!crates/execution/src/market_policy.rs'
+(no match)
+$ git grep -n -I slippage_limit_bps HEAD~1 -- . ':!crates/execution/src/market_policy.rs'
+HEAD~1:docs/examples/navcoin-market-ops-initial-parameters.json:31:    "slippage_limit_bps": 100,
+$ sha256sum crates/execution/src/market_policy.rs crates/execution/tests/market_policy_replay_findings.rs
+9103b3607f4582d59aca3c66da69ec183f71a0289646c32eca4989e4ed814b42  crates/execution/src/market_policy.rs
+19bd65ee2c1a9ad50cd1368ff0cb9e9e9ad83dc1fd521a7441f6412a366fc044  crates/execution/tests/market_policy_replay_findings.rs
+$ rustc --version
+rustc 1.95.0 (59807616e 2026-04-14)
+$ cargo test --locked -p postfiat-execution --test market_policy_replay_findings
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 24.03s
+     Running tests/market_policy_replay_findings.rs (target/debug/deps/market_policy_replay_findings-ebc338d81ae92fff)
+
+running 3 tests
+test replay_refuses_evidence_that_the_recompute_path_caps ... ok
+test quote_cost_overflow_at_default_unit_scale_counts_as_ineligible ... ok
+test slippage_gate_drops_the_deepest_discount_observations ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+EXIT=0
+$ rustfmt --edition 2021 --check crates/execution/tests/market_policy_replay_findings.rs
+EXIT=0
+$ cargo clippy --locked -p postfiat-execution --test market_policy_replay_findings -- -D warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 20.55s
+EXIT=0
