@@ -1,0 +1,35 @@
+Filtered run of the one unit test that nav_reserve_arkworks.patch adds, for Task Node card task_b5dd7a574a34723ad5a48539e818d86f (verification request of 2026-12-18 17:34Z).
+Test: sp1_groth16_guard_tests::arkworks_path_matches_sp1_verifier_on_flag_bits_and_identity, crates/execution/src/nav_sp1_verifier.rs L1310-L1337 at fork commit 7dc2f62.
+Tree: fork commit 7dc2f62 (Post Fiat 5119754 with nav_reserve_arkworks.patch applied; section 2 checks the hash), checked out in the Post Fiat folder that run_all.sh fetches (<work> below), left from the Dec 16 clean-clone rerun in clean_clone_rerun.txt. Ubuntu under WSL2, the same machine as logs/env.txt. The release build reused that folder's target directory, so only postfiat-execution recompiled.
+--exact runs only the named test. 515 filtered out = the other 500 passing and 15 ignored lib tests of logs/after_lib_tests.log (501 passed, 15 ignored); this test is that log's L358.
+
+== 1. Filtered test run, verbatim
+$ date -u
+2026-12-18T17:38:26Z
+$ git fetch -q --depth 1 https://github.com/kwandoletcher/postfiatl1v2.git 7dc2f62d998742c89d33123a1a45d327804f168f && git checkout -q --detach FETCH_HEAD
+EXIT=0
+$ git rev-parse HEAD
+7dc2f62d998742c89d33123a1a45d327804f168f
+$ git status --short --untracked-files=no
+(end)
+$ rustc --version
+rustc 1.95.0 (59807616e 2026-04-14)
+$ cargo test --release --locked -p postfiat-execution --features new-devnet-accounts --lib sp1_groth16_guard_tests::arkworks_path_matches_sp1_verifier_on_flag_bits_and_identity -- --exact
+   Compiling postfiat-execution v0.1.0 (<work>/crates/execution)
+    Finished `release` profile [optimized] target(s) in 41.24s
+     Running unittests src/lib.rs (target/release/deps/postfiat_execution-436f9a4026084711)
+
+running 1 test
+test sp1_groth16_guard_tests::arkworks_path_matches_sp1_verifier_on_flag_bits_and_identity ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 515 filtered out; finished in 0.36s
+
+EXIT=0
+$ date -u
+2026-12-18T17:39:15Z
+
+== 2. Patched tree against this folder's patch
+$ git diff 5119754781f4fbdc0f1d84fe2acfde0b76fee4fb HEAD | sha256sum
+67d643e594589cda1256495249863ae16dbf7c74bf8bc5564ef42607732dd2c4  -
+$ sha256sum nav_reserve_arkworks.patch   (the copy in this folder)
+67d643e594589cda1256495249863ae16dbf7c74bf8bc5564ef42607732dd2c4  nav_reserve_arkworks.patch
