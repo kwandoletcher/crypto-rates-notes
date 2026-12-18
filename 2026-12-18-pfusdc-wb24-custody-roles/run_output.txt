@@ -1,0 +1,129 @@
+Pinned block 26653877 hash 0x14db6774ef6ab80786d7ab37d3b7981817fd0094ab5d61372db6b886c7773f00 time 2026-12-18T01:13:59Z (read B0)
+Reads: reads_custody.jsonl 45 entries, sha256 b747066608aa0044086809e66dd46172e01aa22603f527a63baf20a0f22a01f6; code_reads.jsonl 7 entries, sha256 e0831ce99fe268bc7bd3efb6ac7be616f17fb6fa6f5f1e3c858c476d96ce9b74
+
+== Sources (raw URLs at pinned commits)
+  crates@main           crates/ethereum-contracts/src/ERC20BridgeVaultL1.sol sha256 0ccced8deed6a10d1ec631c7b78cfa14dcf5b5490cf50a9ca4bfcd1cdc6aa08a
+  crates@main           crates/ethereum-contracts/src/ERC20BridgeVaultV2.sol sha256 3a394b4cdd0f2705fd5ccb698805c1a2e717390a6379dc41ae50b4a06ad07b5f
+  crates@main           crates/ethereum-contracts/src/PFTLUniswapHandoffController.sol sha256 c7941f8f504ae96fe8a1820f17bfe828eb95471f291ce5c9d01f7ab4b5591f35
+  crates@main           crates/ethereum-contracts/src/PFTLReceiptFinalityVerifierV2.sol sha256 cb0a6466005f3f39c546066f3c9dda80bec02260ed311b6c7581f4ff71deead4
+  crates@main           crates/ethereum-contracts/src/PFTLUniswapPrimaryMarketV2.sol sha256 cb7144fbb3bb68732d0024f3c65ccdd187e018cfaeab9950d0e27b6b9d1fd00d
+  crates@main           crates/ethereum-contracts/src/PFTLFinalityVerifierV1.sol sha256 d62ce57101d9e792d5d55c7cc2bf2c1f06bb8e20595566173555ac694e0b5c52
+  crates@f4a5e31        crates/ethereum-contracts/src/PFTLFinalityVerifierV1.sol sha256 8e0139eeb4cb41030234c34293099bd8722d2ca53998b5be3b42906dafe60da7
+  crates@f4a5e31        crates/ethereum-contracts/src/ERC20BridgeVaultV2.sol sha256 4db5f06ac08f9afa125a2c9408de997a3d2739f67b8812efed577714dda57827
+  b24-replacement@main  ops/b24-replacement/contracts/src/PFTLUniswapPrimaryMarketV2.sol sha256 a572f798d1399edcbfc0397f7ece0ec6b002d56ccd3e4f6be8aade718c9858c5
+  b24-replacement@main  ops/b24-replacement/contracts/src/PFTLUniswapPrimaryMarketV3.sol sha256 f5f6f26540d2d81bf90f4e8679474a43807dda7a22aa9264c9413571bbcf010a
+  b24-replacement@main  ops/b24-replacement/contracts/src/PFTLReturnRouteV3.sol sha256 a7214ebca6bfae837ffd5372ea05d1eb08561313352e6d9ddbc16e0e25953200
+  b24-replacement@main  ops/b24-replacement/contracts/src/PFTLReceiptFinalityVerifierV2.sol sha256 c6a586888c0886f76bb1edcd30f7dc2d10f5e0d3ea19acbde9b9cf441e61d338
+  b24-replacement@main  ops/b24-replacement/contracts/src/PFTLUniswapHandoffController.sol sha256 9c7416ce76643b9ed336141955125f7c73a05725055626e9fae18992f0b32eee
+  doc@main              docs/handoffs/2026-11-17___claude__navcoin_b24_live_and_solana_route_to_dravlic.md sha256 068d75110438af24f34113c6ea1434da021029641f06b1fba19108c301cee343
+  doc@main              docs/status/bridge-audit-map.md sha256 f87a9efd7413d62214cbc0d8c7e5d457b95ab215f5f39eee99b3e7d5886e1784
+  doc@main              docs/review/navcoin-second-set-of-eyes-checklist-20261116.md sha256 f4814fe27bad63abe5c5aee337da5e661488ca62dad7e526b2083406276f5a1e
+  doc@main              ops/b24-replacement/contracts/source-provenance.json sha256 6e820886a40cdc4606119399f2692d861d98a5f1fcb4d7732f68f22860f54d6c
+  docs/review/navcoin-second-set-of-eyes-checklist-20261116.md L33: | ☐ | A3 | Every way USDC can leave the vault | The only exit is a valid proof; the admin key can pause and nothing else | `ERC20BridgeVaultL1.sol:127`, `:191` |
+  docs/review/navcoin-second-set-of-eyes-checklist-20261116.md L39: | ☐ | A9 | Who can unpause, re-point or upgrade the Ethereum contracts | A written list of every privileged function and the address that holds it, with nothing unexpected | `PFTLUniswapHandoffController.sol`, `PFTLReceiptFinalityVerifierV2.sol:229` |
+  ops/b24-replacement/contracts/source-provenance.json L24: "local_change": "V2 base adds governance-controlled returnPaused=true, checked before burn/nonces; V3 inherits it. Verifier and packet ABI unchanged. Not deployed."
+
+== Contracts: stated address, code, upgrade paths, source match
+
+USDC vault 0xE7A432a28b20621A70E845C7F202004Cf98e7A2C
+  stated: docs/handoffs/2026-11-17___claude__navcoin_b24_live_and_solana_route_to_dravlic.md L71
+  code (CODE-vault): 4718 bytes, keccak 0xc6dbb722c23bfc841624bb909fcb54d84a65a2ea6ece96e2a28bf61d5dea6d05; dispatcher 16 selectors
+  DELEGATECALL 0, SELFDESTRUCT 0, CALLCODE 0 (metadata trailer excluded); eip1967.implementation 0 (R1), eip1967.admin 0 (R2), eip1967.beacon 0 (R3)
+  MATCH   crates@main:crates/ethereum-contracts/src/ERC20BridgeVaultL1.sol ERC20BridgeVaultL1 (named by A3): deployed 16, source 16, both 16
+
+Vault finality verifier 0xc398a26bd997168c3c966763b0a97829d14db655
+  stated: docs/status/bridge-audit-map.md L161
+  code (CODE-vault_verifier): 11319 bytes, keccak 0xbe4f974fe001792e00ed6c5a95bb1433e7212fbaa239c970a440a7646f649ee4; dispatcher 24 selectors
+  DELEGATECALL 0, SELFDESTRUCT 0, CALLCODE 0 (metadata trailer excluded); eip1967.implementation 0 (R8), eip1967.admin 0 (R9), eip1967.beacon 0 (R10)
+  MATCH   crates@f4a5e31:crates/ethereum-contracts/src/PFTLFinalityVerifierV1.sol PFTLFinalityVerifierV1 (file at f4a5e31 (2026-07-17)): deployed 24, source 24, both 24
+  differs crates@main:crates/ethereum-contracts/src/PFTLFinalityVerifierV1.sol PFTLFinalityVerifierV1 (file at main): deployed 24, source 26, both 24
+
+wB24 token 0x540FDa223a2198690d31920a921A0b9DfF335dbF
+  stated: docs/handoffs/2026-11-17___claude__navcoin_b24_live_and_solana_route_to_dravlic.md L72
+  code (CODE-wb24): 2817 bytes, keccak 0xcb3492cf5409851a665f629cb55cb8714a5d374dc268cc8d087c9461b1ffd47a; dispatcher 17 selectors
+  DELEGATECALL 0, SELFDESTRUCT 0, CALLCODE 0 (metadata trailer excluded); eip1967.implementation 0 (R13), eip1967.admin 0 (R14), eip1967.beacon 0 (R15)
+  MATCH   crates@main:crates/ethereum-contracts/src/PFTLUniswapHandoffController.sol WrappedVenueNAVCoin: deployed 17, source 17, both 17
+
+Handoff controller 0x2C7DB4C2fF8514334F62e6630226E95e72Fa6056
+  stated: docs/handoffs/2026-11-17___claude__navcoin_b24_live_and_solana_route_to_dravlic.md L73
+  code (CODE-controller): 8180 bytes, keccak 0xb3e5f757fcbbd5ab33a7bc3846225b7b632b63f00b890888ee3c00e8a85f11c5; dispatcher 28 selectors
+  DELEGATECALL 0, SELFDESTRUCT 0, CALLCODE 0 (metadata trailer excluded); eip1967.implementation 0 (R19), eip1967.admin 0 (R20), eip1967.beacon 0 (R21)
+  MATCH   b24-replacement@main:ops/b24-replacement/contracts/src/PFTLUniswapPrimaryMarketV2.sol PFTLUniswapPrimaryMarketV2: deployed 28, source 28, both 28
+  differs crates@main:crates/ethereum-contracts/src/PFTLUniswapHandoffController.sol PFTLUniswapHandoffController (named by A9): deployed 28, source 41, both 2
+  differs crates@main:crates/ethereum-contracts/src/PFTLUniswapPrimaryMarketV2.sol PFTLUniswapPrimaryMarketV2 (crates copy): deployed 28, source 25, both 25
+
+Handoff verifier 0x01d3A6032dF5f892dFa8a1Fc11F04f1c123C985F
+  stated: docs/handoffs/2026-11-17___claude__navcoin_b24_live_and_solana_route_to_dravlic.md L74
+  code (CODE-receipt_verifier): 8257 bytes, keccak 0x40073b7002c6b2de527f24f4022eae77d91487f22c27335d8db2810776b63295; dispatcher 30 selectors
+  DELEGATECALL 0, SELFDESTRUCT 0, CALLCODE 0 (metadata trailer excluded); eip1967.implementation 0 (R27), eip1967.admin 0 (R28), eip1967.beacon 0 (R29)
+  MATCH   b24-replacement@main:ops/b24-replacement/contracts/src/PFTLReceiptFinalityVerifierV2.sol PFTLReceiptFinalityVerifierV2: deployed 30, source 30, both 30
+  differs crates@main:crates/ethereum-contracts/src/PFTLReceiptFinalityVerifierV2.sol PFTLReceiptFinalityVerifierV2 (named by A9): deployed 30, source 34, both 21
+
+SP1 gateway 0x397a5f7f3dbd538f23de225b51f532c34448da9b
+  stated: docs/status/bridge-audit-map.md L162
+  code (CODE-gateway): 1975 bytes, keccak 0x11612dc6695484a4dfcac5ae1a7bcb093f891eb93d8aa9ddeca7f24a1f3b7d57; dispatcher 7 selectors
+  outside the dispatcher match by the card's limit: Succinct's code, not in this repo; code hash and owner only
+
+A match means the deployed dispatcher's selector set equals the source's set of external and public functions (state-variable getters included). Function bodies were not compiled or compared.
+
+== Vault source (crates/ethereum-contracts/src/ERC20BridgeVaultL1.sol at 42300fb): token-moving and low-level-call lines, and pause checks
+  token call L154: if (!token.transferFrom(msg.sender, address(this), amount)) revert TokenTransferFromFailed();
+  token call L216: if (!token.transfer(recipient, amount)) revert TokenTransferFailed();
+  low-level calls: 0
+  pause check L132: if (paused) revert VaultPaused();   (in: function depositV2(uint256 amount, string calldata pftlRecipient, bytes32 nonce, bytes32 routeBinding))
+  pause check L196: if (paused) revert VaultPaused();   (in: function withdrawWithProof(bytes calldata publicValues, bytes calldata proofBytes))
+
+== Functions gated by a stored role (matched source), with the role holder at the pinned block
+contract | function | gate (file:line) | holder | wallet or contract | reads
+USDC vault | transferOwnership(address) | onlyOwner (crates/ethereum-contracts/src/ERC20BridgeVaultL1.sol:116) | 0x1455bd7fbfbf92a171ef36025e13959e3b0ad8c0 | wallet (no code) | R4, R35
+USDC vault | setPaused(bool) | onlyOwner (crates/ethereum-contracts/src/ERC20BridgeVaultL1.sol:122) | 0x1455bd7fbfbf92a171ef36025e13959e3b0ad8c0 | wallet (no code) | R4, R35
+Vault finality verifier | (none) | no function is gated by a stored role | - | - | -
+wB24 token | transferOwnership(address) | onlyOwner (crates/ethereum-contracts/src/PFTLUniswapHandoffController.sol:954) | 0xf77b1876803c01967c5a62ef28c5f6de4574f7e1 | wallet (no code) | R16, R43
+wB24 token | setController(address) | onlyOwner (crates/ethereum-contracts/src/PFTLUniswapHandoffController.sol:962) | 0xf77b1876803c01967c5a62ef28c5f6de4574f7e1 | wallet (no code) | R16, R43
+wB24 token | lockController() | onlyOwner (crates/ethereum-contracts/src/PFTLUniswapHandoffController.sol:973) | 0xf77b1876803c01967c5a62ef28c5f6de4574f7e1 | wallet (no code) | R16, R43
+wB24 token | mint(address,uint256) | onlyController (crates/ethereum-contracts/src/PFTLUniswapHandoffController.sol:1000) | 0x2c7db4c2ff8514334f62e6630226e95e72fa6056 | contract (8180 bytes) | R17, R37
+wB24 token | burnFromBridge(address,uint256) | onlyController (crates/ethereum-contracts/src/PFTLUniswapHandoffController.sol:1012) | 0x2c7db4c2ff8514334f62e6630226e95e72fa6056 | contract (8180 bytes) | R17, R37
+Handoff controller | setMintPaused(bool) | msg.sender==governance (ops/b24-replacement/contracts/src/PFTLUniswapPrimaryMarketV2.sol:213) | 0xf77b1876803c01967c5a62ef28c5f6de4574f7e1 | wallet (no code) | R22, R43
+Handoff controller | setReturnPaused(bool) | msg.sender==governance (ops/b24-replacement/contracts/src/PFTLUniswapPrimaryMarketV2.sol:250) | 0xf77b1876803c01967c5a62ef28c5f6de4574f7e1 | wallet (no code) | R22, R43
+Handoff verifier | (none) | no function is gated by a stored role | - | - | -
+
+== State and role reads
+R4   USDC vault owner()                   -> 0x1455bd7fbfbf92a171ef36025e13959e3b0ad8c0
+R5   USDC vault paused()                  -> 0
+R6   USDC vault finalityVerifier()        -> 0xc398a26bd997168c3c966763b0a97829d14db655
+R7   USDC vault token()                   -> 0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48
+R11  Vault finality verifier sp1Verifier() -> 0x397a5f7f3dbd538f23de225b51f532c34448da9b
+R12  Vault finality verifier token()      -> 0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48
+R16  wB24 token owner()                   -> 0xf77b1876803c01967c5a62ef28c5f6de4574f7e1
+R17  wB24 token controller()              -> 0x2c7db4c2ff8514334f62e6630226e95e72fa6056
+R18  wB24 token controller_locked()       -> 1
+R22  Handoff controller governance()      -> 0xf77b1876803c01967c5a62ef28c5f6de4574f7e1
+R23  Handoff controller mintPaused()      -> 1
+R24  Handoff controller returnPaused()    -> 1
+R25  Handoff controller receiptVerifier() -> 0x01d3a6032df5f892dfa8a1fc11f04f1c123c985f
+R26  Handoff controller wrappedToken()    -> 0x540fda223a2198690d31920a921a0b9dff335dbf
+R30  Handoff verifier controller()        -> 0x2c7db4c2ff8514334f62e6630226e95e72fa6056
+R31  Handoff verifier sp1Verifier()       -> 0x397a5f7f3dbd538f23de225b51f532c34448da9b
+R32  Handoff verifier wrappedToken()      -> 0x540fda223a2198690d31920a921a0b9dff335dbf
+R33  SP1 gateway owner()                  -> 0xcafef00d348adbd57c37d1b77e0619c6244c6878
+
+== Holders
+R34  0x01d3a6032df5f892dfa8a1fc11f04f1c123c985f contract, 8257 bytes, keccak 0x40073b7002c6b2de527f24f4022eae77d91487f22c27335d8db2810776b63295
+       repo label: docs/handoffs/2026-11-17___claude__navcoin_b24_live_and_solana_route_to_dravlic.md L74: | Handoff verifier | `0x01d3A6032dF5f892dFa8a1Fc11F04f1c123C985F`, latest checkpoint at network height 1393 |
+R35  0x1455bd7fbfbf92a171ef36025e13959e3b0ad8c0 no code (wallet); nonce 465 (R36)
+R37  0x2c7db4c2ff8514334f62e6630226e95e72fa6056 contract, 8180 bytes, keccak 0xb3e5f757fcbbd5ab33a7bc3846225b7b632b63f00b890888ee3c00e8a85f11c5
+       repo label: docs/handoffs/2026-11-17___claude__navcoin_b24_live_and_solana_route_to_dravlic.md L73: | Handoff controller | `0x2C7DB4C2fF8514334F62e6630226E95e72Fa6056`; minting and returns both paused |
+R38  0x397a5f7f3dbd538f23de225b51f532c34448da9b contract, 1975 bytes, keccak 0x11612dc6695484a4dfcac5ae1a7bcb093f891eb93d8aa9ddeca7f24a1f3b7d57
+       repo label: docs/status/bridge-audit-map.md L162: | SP1 gateway `0x397a5f7f3dbd538f23de225b51f532c34448da9b` | `0x11612dc6695484a4dfcac5ae1a7bcb093f891eb93d8aa9ddeca7f24a1f3b7d57` | Public submodule `external/sp1-contracts` at `2ac5ecbbe473421a963d67e55f182e9a36576f7c`,
+R39  0x540fda223a2198690d31920a921a0b9dff335dbf contract, 2817 bytes, keccak 0xcb3492cf5409851a665f629cb55cb8714a5d374dc268cc8d087c9461b1ffd47a
+       repo label: docs/handoffs/2026-11-17___claude__navcoin_b24_live_and_solana_route_to_dravlic.md L72: | wB24 token | `0x540FDa223a2198690d31920a921A0b9DfF335dbF` |
+R40  0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48 contract, 2186 bytes, keccak 0xd80d4b7c890cb9d6a4893e6b52bc34b56b25335cb13716e0d1d31383e6b41505
+R41  0xc398a26bd997168c3c966763b0a97829d14db655 contract, 11319 bytes, keccak 0xbe4f974fe001792e00ed6c5a95bb1433e7212fbaa239c970a440a7646f649ee4
+       repo label: docs/status/bridge-audit-map.md L161: | Finality verifier `0xc398a26bd997168c3c966763b0a97829d14db655` | `0xbe4f974fe001792e00ed6c5a95bb1433e7212fbaa239c970a440a7646f649ee4` | `crates/ethereum-contracts/src/PFTLFinalityVerifierV1.sol` at `087e3d157` and at t
+R42  0xcafef00d348adbd57c37d1b77e0619c6244c6878 contract, 171 bytes, keccak 0xb89c1b3bdf2cf8827818646bce9a8f6e372885f8c55e5c07acbd307cb133b000
+R43  0xf77b1876803c01967c5a62ef28c5f6de4574f7e1 no code (wallet); nonce 51 (R44)
+       repo label: docs/handoffs/2026-11-17___claude__navcoin_b24_live_and_solana_route_to_dravlic.md L77: | Operator wallet (Ethereum) | `0xF77B1876803c01967C5a62EF28C5f6de4574F7E1`; about 0.0166 ETH, 0.5 USDC, 1.5 wB24; owns both pool positions |
+
+wB24 setController: crates/ethereum-contracts/src/PFTLUniswapHandoffController.sol L962-L965 reverts with ControllerLocked() while controller_locked is true.
+
+0 checks failed
