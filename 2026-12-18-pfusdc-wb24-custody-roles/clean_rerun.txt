@@ -1,0 +1,41 @@
+Clean rerun of crypto-rates-notes commit 8d3d4668b840ed564a86f74dae3f9ab6e9a08de6: fresh clone into an empty directory, Ubuntu (WSL2), Python 3.
+$ python3 --version
+Python 3.14.4
+$ git clone -q https://github.com/kwandoletcher/crypto-rates-notes.git && cd crypto-rates-notes && git checkout -q 8d3d4668b840ed564a86f74dae3f9ab6e9a08de6
+EXIT=0
+$ git log -1 --format=%H
+8d3d4668b840ed564a86f74dae3f9ab6e9a08de6
+$ cd 2026-12-18-pfusdc-wb24-custody-roles
+EXIT=0
+$ sha256sum custody_roles.py reads_custody.jsonl code_reads.jsonl run_output.txt REPORT.md
+188c3e720f4041db334325be194baf158acef5fa551ab434a82b22863459289a  custody_roles.py
+b747066608aa0044086809e66dd46172e01aa22603f527a63baf20a0f22a01f6  reads_custody.jsonl
+e0831ce99fe268bc7bd3efb6ac7be616f17fb6fa6f5f1e3c858c476d96ce9b74  code_reads.jsonl
+4c05da3ff742a03a401930bf04775c32453d9d7f442d6142d5d211f3eba687fe  run_output.txt
+8629662606c09a3d4c598ff30bd2fb27ba18a68b88d5bbe46b178cc92d3923f3  REPORT.md
+
+== 1. Offline (default): rebuild every table from the archived reads
+$ python3 custody_roles.py > /tmp/offline.txt; echo EXIT=$?
+EXIT=0
+$ tail -1 /tmp/offline.txt
+0 checks failed
+$ diff /tmp/offline.txt run_output.txt; echo EXIT=$?
+EXIT=0
+
+== 2. Live: re-read every value at the pinned block 0x196b4b5 from keyless nodes
+$ cp reads_custody.jsonl /tmp/r0.jsonl; cp code_reads.jsonl /tmp/c0.jsonl
+$ python3 custody_roles.py --live 0x196b4b5 > /tmp/live.txt; echo EXIT=$?
+EXIT=0
+$ head -1 /tmp/live.txt; tail -1 /tmp/live.txt
+live: wrote 45 reads and 7 code reads at block 26653877
+0 checks failed
+$ python3 -c '<CMP below>' /tmp/r0.jsonl reads_custody.jsonl /tmp/c0.jsonl code_reads.jsonl
+    import json,sys
+    k=lambda r:{a:b for a,b in r.items() if a not in ("node","pulled_utc")}
+    L=lambda p:[k(json.loads(l)) for l in open(p) if l.strip()]
+    ok=all(L(o)==L(n) for o,n in zip(sys.argv[1::2],sys.argv[2::2]))
+    print("reads re-read at the pinned block:", "IDENTICAL to the committed files" if ok else "DIFFER", "(node and pull time ignored)")
+reads re-read at the pinned block: IDENTICAL to the committed files (node and pull time ignored)
+$ diff <(tail -n +2 /tmp/live.txt | grep -v '^Reads: ') <(git show HEAD:./run_output.txt | grep -v '^Reads: '); echo EXIT=$?
+EXIT=0
+(the one line excluded is 'Reads: ...', which carries the reads files' sha256; a live re-read rewrites their pull time and node fields)
