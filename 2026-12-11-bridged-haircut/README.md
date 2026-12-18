@@ -113,7 +113,7 @@ The rules are in `RULES.md`, unchanged since c3825e7:
 `SHA256SUMS.txt` (check with `sha256sum -c SHA256SUMS.txt`; RULES.md is the file committed in c3825e7):
 
 ```
-00a35af5050482f8aed0678bca6c017c6e0733d58bc86166ff94f73a66446973  bridged_haircut.py
+5ec03bbe70258dd087d21221caf68049cf424beb5502bc3be534c588a48146fc  bridged_haircut.py
 545f9068fc2188c3dc9aa9002586b620031988da619ccb968840d123e6bc14d8  test_bridged_haircut.py
 dcddddb5cca340c9a4d192b38b8f2da129c293ee03c0b87de9a787dc967d4f74  bridged_haircut_2026-12-11.csv
 344f1eedf3dd41f245463bcd9f47f8ad0f16fc0818118e25f2edd7dc2576cfff  xmr1_outbound_prebreak.txt
@@ -135,5 +135,7 @@ python bridged_haircut.py --fetch         # re-reads every public source; Hyperl
 ```
 
 Python 3.9+, standard library only. Outputs: `bridged_haircut_2026-12-11.csv`, `report_bridged_haircut_2026-12-11.md`, `xmr1_outbound_prebreak.txt`.
+
+Since 2026-12-18 the script reads through the shared module [`../replaykit/replaykit.py`](../replaykit/replaykit.py), so run it from a clone of this repository, not as a single downloaded file. The archives and result CSVs are unchanged: [`.github/workflows/replay-notes.yml`](../.github/workflows/replay-notes.yml) reruns them offline and checks each CSV's sha256. The script hash above is the current one; the earlier single-file script is in the git history.
 
 AI assistance: an AI coding assistant drafted the script, tests and this memo under the author's direction. Every figure above is printed by the script from the archived public reads.

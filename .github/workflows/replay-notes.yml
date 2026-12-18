@@ -1,0 +1,68 @@
+# Reruns the three notes that read through replaykit offline, from their committed archives, and checks that each
+# result CSV hashes to the sha256 in the step's name (the value in the note's SHA256SUMS.txt) and is unchanged in git.
+# Step names and conclusions are public through the jobs API, so each comparison is its own step.
+name: replay-notes
+on:
+  push:
+    branches: [main]
+    paths:
+      - "replaykit/**"
+      - "2026-12-11-pendle-spreads/**"
+      - "2026-12-11-deribit-carry/**"
+      - "2026-12-11-bridged-haircut/**"
+      - ".github/workflows/replay-notes.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: python3 and the commit under test
+        run: python3 --version && git rev-parse HEAD
+      - name: unit tests (replaykit 13, pendle_spreads 8, deribit_carry 11, bridged_haircut 8)
+        run: |
+          set -o pipefail
+          suite() {  # folder, test module, the test count this step's name states
+            (cd "$1" && python3 -m unittest -v "$2" 2>&1 | tee "$RUNNER_TEMP/$2.txt")
+            grep -qx "Ran $3 tests in .*" "$RUNNER_TEMP/$2.txt"
+          }
+          suite replaykit test_replaykit 13
+          suite 2026-12-11-pendle-spreads test_pendle_spreads 8
+          suite 2026-12-11-deribit-carry test_deribit_carry 11
+          suite 2026-12-11-bridged-haircut test_bridged_haircut 8
+      - name: compare pendle_spreads_2026-12-11.csv sha256 76ea3c2bb0f533356d01774201748210536316dcaf45582683b22cc4a11a0c3c
+        working-directory: 2026-12-11-pendle-spreads
+        run: |
+          rm pendle_spreads_2026-12-11.csv
+          python3 -I pendle_spreads.py > /dev/null
+          echo "76ea3c2bb0f533356d01774201748210536316dcaf45582683b22cc4a11a0c3c  pendle_spreads_2026-12-11.csv" | sha256sum -c -
+          git diff --exit-code -- pendle_spreads_2026-12-11.csv
+      - name: compare deribit_carry_2026-12-11.csv sha256 d64977a0441b583cd646c8fab854daf1f0c0d4c25a045b5623111025e6fa5f3a
+        working-directory: 2026-12-11-deribit-carry
+        run: |
+          rm deribit_carry_2026-12-11.csv
+          python3 -I deribit_carry.py > /dev/null
+          echo "d64977a0441b583cd646c8fab854daf1f0c0d4c25a045b5623111025e6fa5f3a  deribit_carry_2026-12-11.csv" | sha256sum -c -
+          git diff --exit-code -- deribit_carry_2026-12-11.csv
+      - name: compare deribit_carry_2026-12-10.csv sha256 a14c346958e0491aafc0c5f4e3ea56aede92d1d9c020411b31c0d814d847ae93 (run exits 1, as committed)
+        working-directory: 2026-12-11-deribit-carry
+        run: |
+          rm deribit_carry_2026-12-10.csv
+          set +e
+          python3 -I deribit_carry.py --date 2026-12-10 --archive reads_2026-12-10.json > out_2026-12-10.txt
+          rc=$?
+          set -e
+          tail -1 out_2026-12-10.txt
+          echo "exit code $rc; expected 1, as in the committed run_output_2026-12-10.txt (83 PASS, 1 FAIL)"
+          test "$rc" -eq 1
+          echo "a14c346958e0491aafc0c5f4e3ea56aede92d1d9c020411b31c0d814d847ae93  deribit_carry_2026-12-10.csv" | sha256sum -c -
+          git diff --exit-code -- deribit_carry_2026-12-10.csv
+      - name: compare bridged_haircut_2026-12-11.csv sha256 dcddddb5cca340c9a4d192b38b8f2da129c293ee03c0b87de9a787dc967d4f74
+        working-directory: 2026-12-11-bridged-haircut
+        run: |
+          rm bridged_haircut_2026-12-11.csv
+          python3 -I bridged_haircut.py > /dev/null
+          echo "dcddddb5cca340c9a4d192b38b8f2da129c293ee03c0b87de9a787dc967d4f74  bridged_haircut_2026-12-11.csv" | sha256sum -c -
+          git diff --exit-code -- bridged_haircut_2026-12-11.csv

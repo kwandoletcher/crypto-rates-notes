@@ -17,12 +17,12 @@ import argparse
 import csv
 import datetime as dt
 import io
-import json
 import math
 import os
 import sys
-import time
-import urllib.request
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), os.pardir, "replaykit"))
+import replaykit  # noqa: E402  (the shared read layer, ../replaykit/replaykit.py)
 
 PENDLE_ACTIVE = "https://api-v2.pendle.finance/core/v1/1/markets/active"
 PENDLE_HIST = ("https://api-v2.pendle.finance/core/v2/1/markets/{addr}/historical-data"
@@ -154,51 +154,11 @@ def iso(ts):
 
 
 # ---------------------------------------------------------------- archived public reads
-class Source:
-    def __init__(self, archive, fetch):
-        self.fetch, self.archive = fetch, archive
-        archive.setdefault("reads", [])
-        self.index = {self.key(r["url"], r["body"]): r for r in archive["reads"]}
-        self.used = []
-
-    @staticmethod
-    def key(url, body):
-        return f"{url}|{json.dumps(body, sort_keys=True)}"
-
-    def get(self, url, body, label, text=False, nodes=None, allow_error=False):
-        k = self.key(url, body)
-        if k not in self.used:
-            self.used.append(k)
-        if k in self.index:
-            return self.index[k]["response"]
-        if not self.fetch:
-            raise SystemExit(f"replay: no archived read for {label}")
-        err, node, resp = None, None, None
-        for attempt in range(8):
-            node = nodes[attempt % len(nodes)] if nodes else url
-            try:
-                req = urllib.request.Request(node, data=None if body is None else json.dumps(body).encode(), headers=HEADERS)
-                raw = urllib.request.urlopen(req, timeout=90).read()
-                resp = raw.decode("utf-8").split("\n") if text else json.loads(raw)
-                if isinstance(resp, dict) and resp.get("error") and not (allow_error and "revert" in json.dumps(resp["error"])):
-                    err = resp["error"]
-                else:
-                    break
-            except Exception as e:
-                err = e
-            time.sleep(3 + 5 * attempt)
-        else:
-            raise SystemExit(f"{label}: {node} failed: {err}")
-        time.sleep(0.25)
-        rec = {"label": label, "url": url, "body": body, "pulled_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-               "response": resp}
-        if nodes:
-            rec["node"] = node
-        if text:
-            rec["format"] = "text response split on newline; join with newline to restore the bytes"
-        self.archive["reads"].append(rec)
-        self.index[k] = rec
-        return resp
+class Source(replaykit.Source):
+    """replaykit.Source (../replaykit/replaykit.py) with this note's headers and Ethereum helpers."""
+    headers = HEADERS
+    attempts = 8
+    pause = 0.25
 
     def call(self, to, data, block, label, allow_error=False):
         body = {"jsonrpc": "2.0", "id": 1, "method": "eth_call", "params": [{"to": to.lower(), "data": data}, hex(block)]}
@@ -445,23 +405,16 @@ def report_md(res):
 
 
 def write_archives(path, archive, used):
-    keyed = {Source.key(r["url"], r["body"]): r for r in archive["reads"]}
-    reads = [keyed[k] for k in used if k in keyed]
+    reads = replaykit.used_reads(archive, used)
     big = [r for r in reads if r["url"] in (PENDLE_ACTIVE,) or r["url"].startswith("https://home.treasury")
            or (r["body"] or {}).get("method") == "eth_getBlockByNumber" or r["url"] == DEPLOYMENTS]
     small = [r for r in reads if r not in big]
-    for target, rs in ((path, small), (os.path.splitext(path)[0] + "_bulk.json", big)):
-        with open(target, "w", encoding="utf-8", newline="\n") as fh:
-            fh.write('{"note": "Raw public responses, one per line, in read order.",\n"reads": [\n'
-                     + ",\n".join(json.dumps(r, sort_keys=True) for r in rs) + "\n]}\n")
+    replaykit.write_reads(path, small)
+    replaykit.write_reads(os.path.splitext(path)[0] + "_bulk.json", big)
 
 
 def read_archives(path):
-    with open(path, encoding="utf-8") as fh:
-        a = json.load(fh)
-    with open(os.path.splitext(path)[0] + "_bulk.json", encoding="utf-8") as fh:
-        a["reads"] += json.load(fh)["reads"]
-    return a
+    return replaykit.read_archive([path, os.path.splitext(path)[0] + "_bulk.json"])
 
 
 def main():

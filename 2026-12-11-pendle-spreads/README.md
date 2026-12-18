@@ -86,7 +86,7 @@ Every raw response is archived: on-chain reads and API records in `reads_pendle_
 `SHA256SUMS.txt` (check with `sha256sum -c SHA256SUMS.txt`):
 
 ```
-c9f16bccd380562f0f2fcd1b2889f6f093d0f02b2374794d5fae7beba95bc321  pendle_spreads.py
+d9634f2d799bc2cf9c348929bd9353a9fadf769c1f82f5374e2d3bb648a4bdd5  pendle_spreads.py
 24694cb3803360db453265bfaa4a173e0a55d51eb781b68e5ef6239dcdc31545  test_pendle_spreads.py
 76ea3c2bb0f533356d01774201748210536316dcaf45582683b22cc4a11a0c3c  pendle_spreads_2026-12-11.csv
 fb9e04475472fc7e11b4146c664379a732cfa010d882f7998ed164d292dc8138  reads_pendle_spreads.json
@@ -105,5 +105,7 @@ python pendle_spreads.py --fetch         # re-reads every public source, keyless
 ```
 
 Python 3.9+, standard library only. Outputs: `pendle_spreads_2026-12-11.csv`, `report_pendle_spreads_2026-12-11.md`.
+
+Since 2026-12-18 the script reads through the shared module [`../replaykit/replaykit.py`](../replaykit/replaykit.py), so run it from a clone of this repository, not as a single downloaded file. The archives and result CSVs are unchanged: [`.github/workflows/replay-notes.yml`](../.github/workflows/replay-notes.yml) reruns them offline and checks each CSV's sha256. The script hash above is the current one; the earlier single-file script is in the git history.
 
 AI assistance: an AI coding assistant drafted the script, tests and this memo under the author's direction. Every figure above is printed by the script from the archived public reads.

@@ -8,6 +8,6 @@ test_round_up_to_half_percent (test_bridged_haircut.Rules.test_round_up_to_half_
 test_tier_order_and_haircuts (test_bridged_haircut.Rules.test_tier_order_and_haircuts) ... ok
 
 ----------------------------------------------------------------------
-Ran 8 tests in 0.611s
+Ran 8 tests in 0.632s
 
 OK

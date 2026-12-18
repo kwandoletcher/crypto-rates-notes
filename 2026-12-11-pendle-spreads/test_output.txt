@@ -8,6 +8,6 @@ test_csv_rebuilds_byte_for_byte (test_pendle_spreads.Replay.test_csv_rebuilds_by
 test_screen_and_rows (test_pendle_spreads.Replay.test_screen_and_rows) ... ok
 
 ----------------------------------------------------------------------
-Ran 8 tests in 0.107s
+Ran 8 tests in 0.089s
 
 OK

@@ -92,7 +92,7 @@ Every raw response is archived: close reads in `reads_deribit_carry.json` (36 KB
 `SHA256SUMS.txt` (check with `sha256sum -c SHA256SUMS.txt`):
 
 ```
-8820e6cbc96e72d1f703c0e1430f1ef7f60c537b024b2d43089b653d67439cc2  deribit_carry.py
+f7d8e3e5f0d96e8a09c397d4e9113a5b9766eab873645a25e7c0ed5748a604db  deribit_carry.py
 8bcb5d6d51f47124370e0f90c3947ca8be8103629dab7ac237c73036c7600608  test_deribit_carry.py
 d64977a0441b583cd646c8fab854daf1f0c0d4c25a045b5623111025e6fa5f3a  deribit_carry_2026-12-11.csv
 a14c346958e0491aafc0c5f4e3ea56aede92d1d9c020411b31c0d814d847ae93  deribit_carry_2026-12-10.csv
@@ -123,5 +123,7 @@ python deribit_carry.py --date 2026-12-10 --archive reads_2026-12-10.json   # th
 ```
 
 Python 3.9+, standard library only. Outputs: `deribit_carry_2026-12-11.csv`, `report_deribit_carry_2026-12-11.md`.
+
+Since 2026-12-18 the script reads through the shared module [`../replaykit/replaykit.py`](../replaykit/replaykit.py), so run it from a clone of this repository, not as a single downloaded file. The archives and result CSVs are unchanged: [`.github/workflows/replay-notes.yml`](../.github/workflows/replay-notes.yml) reruns them offline and checks each CSV's sha256. The script hash above is the current one; the earlier single-file script is in the git history.
 
 AI assistance: an AI coding assistant drafted the script, tests and this memo under the author's direction. Every figure above is printed by the script from the archived public reads.

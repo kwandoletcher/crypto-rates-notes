@@ -1,0 +1,18 @@
+test_error_body_is_a_response_without_check_error (test_replaykit.Fetch.test_error_body_is_a_response_without_check_error) ... ok
+test_fetch_records_the_read_once (test_replaykit.Fetch.test_fetch_records_the_read_once) ... ok
+test_gives_up_after_the_set_number_of_attempts (test_replaykit.Fetch.test_gives_up_after_the_set_number_of_attempts) ... ok
+test_reverted_call_is_kept_when_allowed (test_replaykit.Fetch.test_reverted_call_is_kept_when_allowed) ... ok
+test_rpc_error_is_retried_on_the_next_node (test_replaykit.Fetch.test_rpc_error_is_retried_on_the_next_node) ... ok
+test_text_mode_archives_lines (test_replaykit.Fetch.test_text_mode_archives_lines) ... ok
+test_archive_text_is_one_read_per_line_with_sorted_keys (test_replaykit.Files.test_archive_text_is_one_read_per_line_with_sorted_keys) ... ok
+test_gzipped_archive_bytes_are_reproducible (test_replaykit.Files.test_gzipped_archive_bytes_are_reproducible) ... ok
+test_write_then_read_round_trips_plain_and_gzipped (test_replaykit.Files.test_write_then_read_round_trips_plain_and_gzipped) ... ok
+test_hit_returns_archived_response_and_records_use_order (test_replaykit.Offline.test_hit_returns_archived_response_and_records_use_order) ... ok
+test_key_ignores_body_key_order (test_replaykit.Offline.test_key_ignores_body_key_order) ... ok
+test_miss_stops_the_run_and_names_the_read (test_replaykit.Offline.test_miss_stops_the_run_and_names_the_read) ... ok
+test_used_reads_follow_use_order_and_skip_unknown_keys (test_replaykit.Offline.test_used_reads_follow_use_order_and_skip_unknown_keys) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.003s
+
+OK

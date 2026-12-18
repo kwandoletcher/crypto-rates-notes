@@ -12,14 +12,14 @@ Python 3.9+, standard library only. Exit code 1 if any check fails.
 """
 import argparse
 import csv
-import gzip
 import datetime as dt
 import json
 import math
 import os
 import sys
-import time
-import urllib.request
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), os.pardir, "replaykit"))
+import replaykit  # noqa: E402  (the shared read layer, ../replaykit/replaykit.py)
 
 HL = "https://api.hyperliquid.xyz/info"
 COINBASE = "https://api.exchange.coinbase.com/products/{p}/candles?granularity=3600&start={s}&end={e}"
@@ -118,45 +118,12 @@ def peg_stats(cs, refmap, first_t, start, end):
 
 
 # ---------------------------------------------------------------- archived public reads
-class Source:
-    def __init__(self, archive, fetch):
-        self.fetch, self.archive = fetch, archive
-        archive.setdefault("reads", [])
-        self.index = {self.key(r["url"], r["body"]): r for r in archive["reads"]}
-        self.used = []
-
-    @staticmethod
-    def key(url, body):
-        return f"{url}|{json.dumps(body, sort_keys=True)}"
-
-    def get(self, url, body, label):
-        k = self.key(url, body)
-        if k not in self.used:
-            self.used.append(k)
-        if k in self.index:
-            return self.index[k]["response"]
-        if not self.fetch:
-            raise SystemExit(f"replay: no archived read for {label}")
-        err = None
-        for attempt in range(6):
-            try:
-                req = urllib.request.Request(url, data=None if body is None else json.dumps(body).encode(), headers=HEADERS)
-                resp = json.loads(urllib.request.urlopen(req, timeout=90).read())
-                break
-            except Exception as e:
-                err = e
-                time.sleep(3 + 5 * attempt)
-        else:
-            raise SystemExit(f"{label}: {url} failed: {err}")
-        time.sleep(0.35)
-        rec = {"label": label, "url": url, "body": body, "pulled_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-               "response": resp}
-        self.archive["reads"].append(rec)
-        self.index[k] = rec
-        return resp
-
-    def pulled(self, url, body):
-        return self.index[self.key(url, body)]["pulled_utc"]
+class Source(replaykit.Source):
+    """replaykit.Source (../replaykit/replaykit.py) with this note's headers and Hyperliquid helper."""
+    headers = HEADERS
+    attempts = 6
+    pause = 0.35
+    check_error = False      # these public APIs are read as plain JSON; only a raised error is a failed try
 
     def hl(self, body, label):
         return self.get(HL, body, label)
@@ -514,33 +481,19 @@ def _is_ledger(r):
 
 
 def write_archives(path, archive, used):
-    keyed = {Source.key(r["url"], r["body"]): r for r in archive["reads"]}
-    reads = [keyed[k] for k in used if k in keyed]
+    reads = replaykit.used_reads(archive, used)
     ledgers = [r for r in reads if _is_ledger(r)]
     big = [r for r in reads if not _is_ledger(r) and ("candle" in r["url"] or "candleSnapshot" in json.dumps(r["body"])
                                                        or r["body"] == {"type": "spotMeta"})]
     small = [r for r in reads if r not in big and r not in ledgers]
     bulk, led = _split(path)
-    for target, rs in ((path, small), (bulk, big)):
-        with open(target, "w", encoding="utf-8", newline="\n") as fh:
-            fh.write('{"note": "Raw public responses, one per line, in read order.",\n"reads": [\n'
-                     + ",\n".join(json.dumps(r, sort_keys=True) for r in rs) + "\n]}\n")
-    text = ('{"note": "Raw public responses (ledger and fill pages), one per line, in read order.",\n"reads": [\n'
-            + ",\n".join(json.dumps(r, sort_keys=True) for r in ledgers) + "\n]}\n").encode("utf-8")
-    with open(led, "wb") as fh:
-        with gzip.GzipFile(filename="", mode="wb", fileobj=fh, mtime=0) as gz:
-            gz.write(text)
+    replaykit.write_reads(path, small)
+    replaykit.write_reads(bulk, big)
+    replaykit.write_reads(led, ledgers, note="Raw public responses (ledger and fill pages), one per line, in read order.")
 
 
 def read_archives(path):
-    bulk, led = _split(path)
-    with open(path, encoding="utf-8") as fh:
-        a = json.load(fh)
-    with open(bulk, encoding="utf-8") as fh:
-        a["reads"] += json.load(fh)["reads"]
-    with gzip.open(led, "rt", encoding="utf-8") as fh:
-        a["reads"] += json.load(fh)["reads"]
-    return a
+    return replaykit.read_archive([path, *_split(path)])
 
 
 def main():
