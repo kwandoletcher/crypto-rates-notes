@@ -1,0 +1,727 @@
+conformance	Set up job	﻿2026-12-18T01:13:56.2137306Z Current runner version: '2.338.2'
+conformance	Set up job	2026-12-18T01:13:56.2153250Z ##[group]Runner Image Provisioner
+conformance	Set up job	2026-12-18T01:13:56.2153847Z Hosted Compute Agent
+conformance	Set up job	2026-12-18T01:13:56.2154184Z Version: 20261207.648
+conformance	Set up job	2026-12-18T01:13:56.2154565Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+conformance	Set up job	2026-12-18T01:13:56.2155017Z Build Date: 2026-12-07T12:11:09Z
+conformance	Set up job	2026-12-18T01:13:56.2155438Z Worker ID: {5eb00fab-322d-43cc-9d8a-aa2eb25af085}
+conformance	Set up job	2026-12-18T01:13:56.2155859Z Region: centralus
+conformance	Set up job	2026-12-18T01:13:56.2156192Z Cloud: Azure
+conformance	Set up job	2026-12-18T01:13:56.2156533Z ##[endgroup]
+conformance	Set up job	2026-12-18T01:13:56.2157306Z ##[group]Operating System
+conformance	Set up job	2026-12-18T01:13:56.2157654Z Ubuntu
+conformance	Set up job	2026-12-18T01:13:56.2157983Z 26.04.1
+conformance	Set up job	2026-12-18T01:13:56.2158289Z LTS
+conformance	Set up job	2026-12-18T01:13:56.2158615Z ##[endgroup]
+conformance	Set up job	2026-12-18T01:13:56.2158960Z ##[group]Runner Image
+conformance	Set up job	2026-12-18T01:13:56.2159300Z Image: ubuntu-26.04
+conformance	Set up job	2026-12-18T01:13:56.2159887Z Version: 20261214.36.1
+conformance	Set up job	2026-12-18T01:13:56.2160495Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+conformance	Set up job	2026-12-18T01:13:56.2161478Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+conformance	Set up job	2026-12-18T01:13:56.2162002Z ##[endgroup]
+conformance	Set up job	2026-12-18T01:13:56.2162830Z ##[group]GITHUB_TOKEN Permissions
+conformance	Set up job	2026-12-18T01:13:56.2163984Z Contents: read
+conformance	Set up job	2026-12-18T01:13:56.2164302Z Metadata: read
+conformance	Set up job	2026-12-18T01:13:56.2164754Z ##[endgroup]
+conformance	Set up job	2026-12-18T01:13:56.2165962Z Secret source: Actions
+conformance	Set up job	2026-12-18T01:13:56.2166537Z Cache mode: write
+conformance	Set up job	2026-12-18T01:13:56.2166950Z Prepare workflow directory
+conformance	Set up job	2026-12-18T01:13:56.2400610Z Prepare all required actions
+conformance	Set up job	2026-12-18T01:13:56.2456127Z Getting action download info
+conformance	Set up job	2026-12-18T01:13:56.5541955Z Download action repository 'actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683' (SHA:11bd71901bbe5b1630ceea73d27597364c9af683)
+conformance	Set up job	2026-12-18T01:13:56.8272690Z Complete job name: conformance
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	﻿2026-12-18T01:13:56.8885981Z ##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:13:56.8886509Z with:
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:13:56.8886756Z   fetch-depth: 0
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:13:56.8887022Z   repository: kwandoletcher/postfiatl1v2
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:13:56.8888907Z   token: ***
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:13:56.8889138Z   ssh-strict: true
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:13:56.8889376Z   ssh-user: git
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:13:56.8889619Z   persist-credentials: true
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:13:56.8889882Z   clean: true
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:13:56.8890129Z   sparse-checkout-cone-mode: true
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:13:56.8890419Z   fetch-tags: false
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:13:56.8890659Z   show-progress: true
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:13:56.8890903Z   lfs: false
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:13:56.8891128Z   submodules: false
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:13:56.8891375Z   set-safe-directory: true
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:13:56.8891695Z env:
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:13:56.8891946Z   BASE: 42300fb44c0d43daab14cf15c049b11df18eb5e3
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:13:56.8892268Z   CARGO_TERM_COLOR: never
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:13:56.8892641Z ##[endgroup]
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:13:56.9607757Z Syncing repository: kwandoletcher/postfiatl1v2
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:13:56.9609534Z ##[group]Getting Git version info
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:13:56.9610178Z Working directory is '/home/runner/work/postfiatl1v2/postfiatl1v2'
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:13:56.9611243Z [command]/usr/bin/git version
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:13:56.9632000Z git version 2.56.1
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:13:56.9657866Z ##[endgroup]
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:13:56.9683716Z Temporarily overriding HOME='/home/runner/work/_temp/030defbe-8d00-42f2-8819-a626a0aeeec7' before making global git config changes
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:13:56.9685253Z Adding repository directory to the temporary git global config as a safe directory
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:13:56.9689310Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/postfiatl1v2/postfiatl1v2
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:13:56.9815731Z Deleting the contents of '/home/runner/work/postfiatl1v2/postfiatl1v2'
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:13:56.9816969Z ##[group]Initializing the repository
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:13:56.9817641Z [command]/usr/bin/git init /home/runner/work/postfiatl1v2/postfiatl1v2
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:13:57.0071825Z hint: Using 'master' as the name for the initial branch. This default branch name
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:13:57.0073423Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:13:57.0074245Z hint: to use in all of your new repositories, which will suppress this warning,
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:13:57.0074908Z hint: call:
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:13:57.0075307Z hint:
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:13:57.0075884Z hint: 	git config --global init.defaultBranch <name>
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:13:57.0076453Z hint:
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:13:57.0076964Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:13:57.0077947Z hint: 'development'. The just-created branch can be renamed via this command:
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:13:57.0078614Z hint:
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:13:57.0079034Z hint: 	git branch -m <name>
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:13:57.0079561Z hint:
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:13:57.0080135Z hint: Disable this message with "git config set advice.defaultBranchName false"
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:13:57.0089249Z Initialized empty Git repository in /home/runner/work/postfiatl1v2/postfiatl1v2/.git/
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:13:57.0124716Z [command]/usr/bin/git remote add origin https://github.com/kwandoletcher/postfiatl1v2
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:13:57.0175556Z ##[endgroup]
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:13:57.0176286Z ##[group]Disabling automatic garbage collection
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:13:57.0180577Z [command]/usr/bin/git config --local gc.auto 0
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:13:57.0213455Z ##[endgroup]
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:13:57.0213913Z ##[group]Setting up auth
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:13:57.0226744Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:13:57.0259033Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:13:57.0653271Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:13:57.0684500Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:13:57.0919396Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:13:57.0959339Z ##[endgroup]
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:13:57.0960047Z ##[group]Fetching the repository
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:13:57.0967137Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:14:08.9137326Z From https://github.com/kwandoletcher/postfiatl1v2
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:14:08.9137946Z  * [new branch]        ci/counted-exit-backing -> origin/ci/counted-exit-backing
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:14:08.9138358Z  * [new branch]        ci/fee-schedule-vector-count-fixed -> origin/ci/fee-schedule-vector-count-fixed
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:14:08.9138809Z  * [new branch]        ci/fee-schedule-vector-count-unfixed -> origin/ci/fee-schedule-vector-count-unfixed
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:14:08.9139239Z  * [new branch]        ci/issuer-freeze-gate-tests -> origin/ci/issuer-freeze-gate-tests
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:14:08.9139675Z  * [new branch]        ci/market-policy-replay-findings -> origin/ci/market-policy-replay-findings
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:14:08.9140051Z  * [new branch]        ci/nav-reserve-groth16  -> origin/ci/nav-reserve-groth16
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:14:08.9140389Z  * [new branch]        ci/nav-valuation-scale-tests -> origin/ci/nav-valuation-scale-tests
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:14:08.9140755Z  * [new branch]        fix/basis-policy-stake-double-count -> origin/fix/basis-policy-stake-double-count
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:14:08.9141153Z  * [new branch]        fix/fee-schedule-vector-count -> origin/fix/fee-schedule-vector-count
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:14:08.9141469Z  * [new branch]        fix/issuer-freeze-gate  -> origin/fix/issuer-freeze-gate
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:14:08.9141792Z  * [new branch]        fix/nav-valuation-scale -> origin/fix/nav-valuation-scale
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:14:08.9142078Z  * [new branch]        main                    -> origin/main
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:14:08.9146063Z [command]/usr/bin/git branch --list --remote origin/ci/fee-schedule-vector-count-unfixed
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:14:08.9171261Z   origin/ci/fee-schedule-vector-count-unfixed
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:14:08.9179152Z [command]/usr/bin/git rev-parse refs/remotes/origin/ci/fee-schedule-vector-count-unfixed
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:14:08.9198925Z 0bc8aad332447106127e9d0b390aa8f60bba99e1
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:14:08.9202045Z ##[endgroup]
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:14:08.9202629Z ##[group]Determining the checkout info
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:14:08.9203394Z ##[endgroup]
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:14:08.9206812Z [command]/usr/bin/git sparse-checkout disable
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:14:08.9251284Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:14:08.9273950Z ##[group]Checking out the ref
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:14:08.9276801Z [command]/usr/bin/git checkout --progress --force -B ci/fee-schedule-vector-count-unfixed refs/remotes/origin/ci/fee-schedule-vector-count-unfixed
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:14:09.9443783Z Updating files:  99% (8635/8637)
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:14:09.9445314Z Updating files: 100% (8637/8637)
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:14:09.9445606Z Updating files: 100% (8637/8637), done.
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:14:09.9513943Z Switched to a new branch 'ci/fee-schedule-vector-count-unfixed'
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:14:09.9519002Z branch 'ci/fee-schedule-vector-count-unfixed' set up to track 'origin/ci/fee-schedule-vector-count-unfixed'.
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:14:09.9614042Z ##[endgroup]
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:14:09.9655975Z [command]/usr/bin/git log -1 --format=%H
+conformance	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:14:09.9677099Z 0bc8aad332447106127e9d0b390aa8f60bba99e1
+conformance	Commits on top of the base and the files they change	﻿2026-12-18T01:14:09.9835190Z ##[group]Run git log --format='%H %s' "$BASE"..HEAD
+conformance	Commits on top of the base and the files they change	2026-12-18T01:14:09.9835527Z ^[[36;1mgit log --format='%H %s' "$BASE"..HEAD^[[0m
+conformance	Commits on top of the base and the files they change	2026-12-18T01:14:09.9835742Z ^[[36;1mgit diff --stat "$BASE" HEAD^[[0m
+conformance	Commits on top of the base and the files they change	2026-12-18T01:14:09.9868208Z shell: /usr/bin/bash -e {0}
+conformance	Commits on top of the base and the files they change	2026-12-18T01:14:09.9868399Z env:
+conformance	Commits on top of the base and the files they change	2026-12-18T01:14:09.9868561Z   BASE: 42300fb44c0d43daab14cf15c049b11df18eb5e3
+conformance	Commits on top of the base and the files they change	2026-12-18T01:14:09.9868758Z   CARGO_TERM_COLOR: never
+conformance	Commits on top of the base and the files they change	2026-12-18T01:14:09.9868944Z ##[endgroup]
+conformance	Commits on top of the base and the files they change	2026-12-18T01:14:09.9939165Z 0bc8aad332447106127e9d0b390aa8f60bba99e1 ci (fork only): run the fee-schedule-v1 conformance test on this branch
+conformance	Commits on top of the base and the files they change	2026-12-18T01:14:09.9940002Z eae240bbfbc44285e646304d8bec23c04919bd88 fee-schedule-v1 conformance test: fail when the spec states another vector count
+conformance	Commits on top of the base and the files they change	2026-12-18T01:14:09.9958655Z  .github/workflows/fee-schedule-vector-count.yml    | 53 ++++++++++++++++++++++
+conformance	Commits on top of the base and the files they change	2026-12-18T01:14:09.9959135Z  .../tests/lean_fee_schedule_v1_conformance.rs      | 36 +++++++++++++++
+conformance	Commits on top of the base and the files they change	2026-12-18T01:14:09.9959487Z  2 files changed, 89 insertions(+)
+conformance	Stated vector counts in the spec at this commit	﻿2026-12-18T01:14:09.9985021Z ##[group]Run grep -n -E '[0-9]+ (canonical |floor |canonical floor )?vectors|[0-9]+ Rust fee and unit pairs' docs/specs/fee-schedule-v1.md
+conformance	Stated vector counts in the spec at this commit	2026-12-18T01:14:09.9985512Z ^[[36;1mgrep -n -E '[0-9]+ (canonical |floor |canonical floor )?vectors|[0-9]+ Rust fee and unit pairs' docs/specs/fee-schedule-v1.md^[[0m
+conformance	Stated vector counts in the spec at this commit	2026-12-18T01:14:10.0014135Z shell: /usr/bin/bash -e {0}
+conformance	Stated vector counts in the spec at this commit	2026-12-18T01:14:10.0014317Z env:
+conformance	Stated vector counts in the spec at this commit	2026-12-18T01:14:10.0014472Z   BASE: 42300fb44c0d43daab14cf15c049b11df18eb5e3
+conformance	Stated vector counts in the spec at this commit	2026-12-18T01:14:10.0014661Z   CARGO_TERM_COLOR: never
+conformance	Stated vector counts in the spec at this commit	2026-12-18T01:14:10.0014824Z ##[endgroup]
+conformance	Stated vector counts in the spec at this commit	2026-12-18T01:14:10.0066567Z 36:| Machine-checked in Lean (compiles, no `sorry`) | Fee formulas, the 18 floor vectors, budget soundness, the reserved SP1 slot, burn conservation, fee and budget rejection before verification, activation (Section 5) |
+conformance	Stated vector counts in the spec at this commit	2026-12-18T01:14:10.0068106Z 418:**Follow-up fixtures.** These totals project the calibrated rules onto the measured JSON payloads, with no new accounts and the minimum PQ multiplier. The signed v1 envelope can change the byte fee. `FeeScheduleV1.v1_calibrated_fixtures` checks the pruned FastPay and proof rows separately from the 18 canonical vectors.
+conformance	Stated vector counts in the spec at this commit	2026-12-18T01:14:10.0069152Z 467:   - The exact byte layout is fixed in the Rust PR and pinned by T-6 vectors.
+conformance	Stated vector counts in the spec at this commit	2026-12-18T01:14:10.0070305Z 622:- **Done.** The Lean 4 package [`formal/lean/fee-schedule-v1`](../../formal/lean/fee-schedule-v1/README.md) (`FeeScheduleV1`: `Types.lean`, `Schedule.lean`, [`Safety.lean`](../../formal/lean/fee-schedule-v1/FeeScheduleV1/Safety.lean); Mathlib-free, no `sorry`) compiles. Its executable `fee_schedule_v1_check` passes the 18 canonical floor vectors offline.
+conformance	Stated vector counts in the spec at this commit	2026-12-18T01:14:10.0071420Z 623:- **Rust comparison.** The [differential test](../../crates/execution/tests/lean_fee_schedule_v1_conformance.rs) compares all 18 Rust fee and unit pairs to the Lean executable and checks that mutated traces fail.
+conformance	Stated vector counts in the spec at this commit	2026-12-18T01:14:10.0072285Z 685:| **T-12** | Lean differential oracle | `crates/execution/tests/lean_fee_schedule_v1_conformance.rs` matches Rust `minimum_fee_v1` and `tx_proof_units_v1` against `fee_schedule_v1_check` on all 18 vectors. Check admission results at boundary heights separately under T-2. |
+conformance	Install pinned Lean for the differential trace checker (as rust-ci.yml does)	﻿2026-12-18T01:14:10.0092774Z ##[group]Run cd "$RUNNER_TEMP"
+conformance	Install pinned Lean for the differential trace checker (as rust-ci.yml does)	2026-12-18T01:14:10.0093056Z ^[[36;1mcd "$RUNNER_TEMP"^[[0m
+conformance	Install pinned Lean for the differential trace checker (as rust-ci.yml does)	2026-12-18T01:14:10.0093288Z ^[[36;1marchive=lean-4.20.0-linux.tar.zst^[[0m
+conformance	Install pinned Lean for the differential trace checker (as rust-ci.yml does)	2026-12-18T01:14:10.0093547Z ^[[36;1mcurl --fail --location --proto '=https' --tlsv1.2 -sS -o "$archive" \^[[0m
+conformance	Install pinned Lean for the differential trace checker (as rust-ci.yml does)	2026-12-18T01:14:10.0093881Z ^[[36;1m  "https://github.com/leanprover/lean4/releases/download/v4.20.0/$archive"^[[0m
+conformance	Install pinned Lean for the differential trace checker (as rust-ci.yml does)	2026-12-18T01:14:10.0094191Z ^[[36;1msha256sum -c "$GITHUB_WORKSPACE/formal/lean/lean-release.sha256"^[[0m
+conformance	Install pinned Lean for the differential trace checker (as rust-ci.yml does)	2026-12-18T01:14:10.0094428Z ^[[36;1mtar --zstd -xf "$archive"^[[0m
+conformance	Install pinned Lean for the differential trace checker (as rust-ci.yml does)	2026-12-18T01:14:10.0094641Z ^[[36;1mecho "$RUNNER_TEMP/lean-4.20.0-linux/bin" >> "$GITHUB_PATH"^[[0m
+conformance	Install pinned Lean for the differential trace checker (as rust-ci.yml does)	2026-12-18T01:14:10.0121027Z shell: /usr/bin/bash -e {0}
+conformance	Install pinned Lean for the differential trace checker (as rust-ci.yml does)	2026-12-18T01:14:10.0121195Z env:
+conformance	Install pinned Lean for the differential trace checker (as rust-ci.yml does)	2026-12-18T01:14:10.0121354Z   BASE: 42300fb44c0d43daab14cf15c049b11df18eb5e3
+conformance	Install pinned Lean for the differential trace checker (as rust-ci.yml does)	2026-12-18T01:14:10.0121543Z   CARGO_TERM_COLOR: never
+conformance	Install pinned Lean for the differential trace checker (as rust-ci.yml does)	2026-12-18T01:14:10.0121697Z ##[endgroup]
+conformance	Install pinned Lean for the differential trace checker (as rust-ci.yml does)	2026-12-18T01:14:12.9594066Z lean-4.20.0-linux.tar.zst: OK
+conformance	Toolchain (rust-toolchain.toml pins 1.95.0)	﻿2026-12-18T01:14:15.5100020Z ##[group]Run rustc --version && cargo --version && lake --version
+conformance	Toolchain (rust-toolchain.toml pins 1.95.0)	2026-12-18T01:14:15.5100327Z ^[[36;1mrustc --version && cargo --version && lake --version^[[0m
+conformance	Toolchain (rust-toolchain.toml pins 1.95.0)	2026-12-18T01:14:15.5100519Z ^[[36;1mrustup component add rustfmt^[[0m
+conformance	Toolchain (rust-toolchain.toml pins 1.95.0)	2026-12-18T01:14:15.5134024Z shell: /usr/bin/bash -e {0}
+conformance	Toolchain (rust-toolchain.toml pins 1.95.0)	2026-12-18T01:14:15.5134192Z env:
+conformance	Toolchain (rust-toolchain.toml pins 1.95.0)	2026-12-18T01:14:15.5134332Z   BASE: 42300fb44c0d43daab14cf15c049b11df18eb5e3
+conformance	Toolchain (rust-toolchain.toml pins 1.95.0)	2026-12-18T01:14:15.5134513Z   CARGO_TERM_COLOR: never
+conformance	Toolchain (rust-toolchain.toml pins 1.95.0)	2026-12-18T01:14:15.5134659Z ##[endgroup]
+conformance	Toolchain (rust-toolchain.toml pins 1.95.0)	2026-12-18T01:14:15.5733141Z info: syncing channel updates for 1.95.0-x86_64-unknown-linux-gnu
+conformance	Toolchain (rust-toolchain.toml pins 1.95.0)	2026-12-18T01:14:15.8720036Z info: latest update on 2026-04-16 for version 1.95.0 (59807616e 2026-04-14)
+conformance	Toolchain (rust-toolchain.toml pins 1.95.0)	2026-12-18T01:14:15.8721361Z info: downloading 5 components
+conformance	Toolchain (rust-toolchain.toml pins 1.95.0)	2026-12-18T01:14:23.8953388Z warn: the missing active toolchain `1.95.0-x86_64-unknown-linux-gnu` has been auto-installed
+conformance	Toolchain (rust-toolchain.toml pins 1.95.0)	2026-12-18T01:14:23.8953819Z warn: this might cause rustup commands to take longer time to finish than expected
+conformance	Toolchain (rust-toolchain.toml pins 1.95.0)	2026-12-18T01:14:23.8954139Z info: you may opt out with `RUSTUP_AUTO_INSTALL=0` or `rustup set auto-install disable`
+conformance	Toolchain (rust-toolchain.toml pins 1.95.0)	2026-12-18T01:14:23.9165349Z rustc 1.95.0 (59807616e 2026-04-14)
+conformance	Toolchain (rust-toolchain.toml pins 1.95.0)	2026-12-18T01:14:23.9363051Z cargo 1.95.0 (f2d3ce0bd 2026-03-21)
+conformance	Toolchain (rust-toolchain.toml pins 1.95.0)	2026-12-18T01:14:23.9683486Z Lake version 5.0.0-77cfc4d (Lean version 4.20.0)
+conformance	Toolchain (rust-toolchain.toml pins 1.95.0)	2026-12-18T01:14:24.0174737Z info: component rustfmt is up to date
+conformance	rustfmt check of the test file (repository rustfmt.toml)	﻿2026-12-18T01:14:24.0359203Z ##[group]Run rustfmt --edition 2021 --check crates/execution/tests/lean_fee_schedule_v1_conformance.rs
+conformance	rustfmt check of the test file (repository rustfmt.toml)	2026-12-18T01:14:24.0359812Z ^[[36;1mrustfmt --edition 2021 --check crates/execution/tests/lean_fee_schedule_v1_conformance.rs^[[0m
+conformance	rustfmt check of the test file (repository rustfmt.toml)	2026-12-18T01:14:24.0392040Z shell: /usr/bin/bash -e {0}
+conformance	rustfmt check of the test file (repository rustfmt.toml)	2026-12-18T01:14:24.0392201Z env:
+conformance	rustfmt check of the test file (repository rustfmt.toml)	2026-12-18T01:14:24.0392469Z   BASE: 42300fb44c0d43daab14cf15c049b11df18eb5e3
+conformance	rustfmt check of the test file (repository rustfmt.toml)	2026-12-18T01:14:24.0392677Z   CARGO_TERM_COLOR: never
+conformance	rustfmt check of the test file (repository rustfmt.toml)	2026-12-18T01:14:24.0392813Z ##[endgroup]
+conformance	The fee-schedule-v1 conformance test	﻿2026-12-18T01:14:24.1054646Z ##[group]Run set +e
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:24.1054845Z ^[[36;1mset +e^[[0m
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:24.1055114Z ^[[36;1mcargo test --locked -p postfiat-execution --test lean_fee_schedule_v1_conformance -- --nocapture 2>&1 | tee out.txt^[[0m
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:24.1055435Z ^[[36;1mstatus="${PIPESTATUS[0]}"^[[0m
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:24.1055609Z ^[[36;1mecho "TEST_EXIT=$status"^[[0m
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:24.1055850Z ^[[36;1mgrep -n -E 'states a vector count other than|differential oracle passed|^test result' out.txt^[[0m
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:24.1056353Z ^[[36;1mexit "$status"^[[0m
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:24.1086225Z shell: /usr/bin/bash -e {0}
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:24.1086373Z env:
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:24.1086506Z   BASE: 42300fb44c0d43daab14cf15c049b11df18eb5e3
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:24.1086677Z   CARGO_TERM_COLOR: never
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:24.1086805Z ##[endgroup]
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:24.1658418Z     Updating crates.io index
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.4985352Z  Downloading crates ...
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.6596066Z   Downloaded adler2 v2.0.1
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.6775702Z   Downloaded arrayref v0.3.9
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.6883029Z   Downloaded ahash v0.8.12
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.6903390Z   Downloaded addr2line v0.27.1
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.6919102Z   Downloaded archery v1.2.3
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.6935053Z   Downloaded ansi_term v0.12.1
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.6977045Z   Downloaded futures-core v0.3.34
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.6989750Z   Downloaded matchers v0.2.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.7000455Z   Downloaded futures-io v0.3.34
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.7019068Z   Downloaded block-buffer v0.9.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.7031971Z   Downloaded keccak v0.1.6
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.7044226Z   Downloaded hex v0.4.3
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.7058218Z   Downloaded funty v2.0.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.7069464Z   Downloaded num_cpus v1.17.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.7103221Z   Downloaded crypto-common v0.2.2
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.7122626Z   Downloaded addchain v0.2.2
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.7141096Z   Downloaded futures-task v0.3.34
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.7157230Z   Downloaded gen_ops v0.4.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.7177525Z   Downloaded digest v0.10.7
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.7198398Z   Downloaded half v1.8.3
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.7222009Z   Downloaded autocfg v1.5.1
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.7244533Z   Downloaded ff v0.13.1
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.7262949Z   Downloaded crossbeam-deque v0.8.8
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.7280572Z   Downloaded base64ct v1.8.3
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.7310816Z   Downloaded getrandom v0.4.3
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.7349916Z   Downloaded p3-air v0.4.3-succinct
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.7357731Z   Downloaded opaque-debug v0.3.1
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.7365967Z   Downloaded mio v1.2.5
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.7434595Z   Downloaded strum v0.27.2
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.7454205Z   Downloaded nu-ansi-term v0.50.3
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.7488422Z   Downloaded thiserror-impl v2.0.21
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.7500652Z   Downloaded slop-utils v6.10.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.7507503Z   Downloaded num-traits v0.2.19
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.7530995Z   Downloaded slop-bn254 v6.10.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.7538622Z   Downloaded block-buffer v0.10.4
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.7547367Z   Downloaded errno v0.3.15
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.7569015Z   Downloaded slop-sumcheck v6.10.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.7577769Z   Downloaded digest v0.11.3
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.7597877Z   Downloaded sp1-derive v6.10.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.7605997Z   Downloaded num-bigint v0.4.8
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.7650547Z   Downloaded solana-sdk-macro v3.0.1
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.7660342Z   Downloaded spki v0.7.3
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.7677409Z   Downloaded struct-reflection-derive v0.1.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.7689454Z   Downloaded subtle v2.6.1
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.7721975Z   Downloaded tracing-log v0.2.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.7754946Z   Downloaded tinyvec v1.13.3
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.7808070Z   Downloaded tracing-core v0.1.36
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.7885254Z   Downloaded sp1-recursion-machine v6.10.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.7914078Z   Downloaded sp1-primitives v6.10.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.7926904Z   Downloaded syn v3.0.10
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.8035669Z   Downloaded zeroize v1.9.2
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.8051811Z   Downloaded zmij v1.0.23
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.8069192Z   Downloaded safe_arch v0.7.4
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.8101649Z   Downloaded wyz v0.5.1
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.8112243Z   Downloaded range-set-blaze v0.1.16
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.8155052Z   Downloaded wide v0.7.33
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.8200240Z   Downloaded serde_json v1.0.157
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.8255168Z   Downloaded tracing v0.1.44
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.8365367Z   Downloaded syn v2.0.119
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.8437547Z   Downloaded typenum v1.20.1
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.8462787Z   Downloaded substrate-bn-succinct-rs v0.6.1
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.8483277Z   Downloaded syn v1.0.109
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.8547720Z   Downloaded tokio-uring v0.5.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.8598064Z   Downloaded serde v1.0.229
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.8622200Z   Downloaded transpose v0.2.3
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.8631868Z   Downloaded tracing-forest v0.1.6
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.8654594Z   Downloaded regex-syntax v0.8.12
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.8715200Z   Downloaded rayon v1.12.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.8779400Z   Downloaded rustix v1.1.6
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.8959828Z   Downloaded rayon-core v1.13.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.8985628Z   Downloaded rand v0.8.8
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.9008713Z   Downloaded libc v0.2.191
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.9334503Z   Downloaded unicode-ident v1.0.27
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.9354316Z   Downloaded thiserror-impl v1.0.69
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.9364043Z   Downloaded sha3 v0.11.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.9389041Z   Downloaded sp1-hypercube v6.10.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.9428915Z   Downloaded zeroize_derive v1.5.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.9436796Z   Downloaded socket2 v0.6.5
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.9449444Z   Downloaded regex-automata v0.4.19
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.9544183Z   Downloaded sharded-slab v0.1.7
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.9567022Z   Downloaded sha2 v0.9.9
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.9584132Z   Downloaded serde_core v1.0.229
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:25.9602530Z   Downloaded linux-raw-sys v0.12.1
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.0022985Z   Downloaded serde_cbor v0.11.2
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.0042070Z   Downloaded zerocopy v0.8.65
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.0224406Z   Downloaded tracing-subscriber v0.3.23
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.0279631Z   Downloaded semver v1.0.28
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.0295139Z   Downloaded proc-macro2 v1.0.107
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.0314437Z   Downloaded pin-project-internal v1.1.13
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.0325099Z   Downloaded memchr v2.8.3
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.0362162Z   Downloaded version_check v0.9.5
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.0370446Z   Downloaded slop-jagged v6.10.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.0383105Z   Downloaded rand_core v0.6.4
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.0391925Z   Downloaded sha3 v0.10.9
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.0421123Z   Downloaded ppv-lite86 v0.2.21
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.0429755Z   Downloaded gimli v0.34.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.0481092Z   Downloaded curve25519-dalek v4.1.3
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.0536368Z   Downloaded bls12_381 v0.8.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.0570632Z   Downloaded shlex v2.0.1
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.0579289Z   Downloaded rustc-demangle v0.1.28
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.0590541Z   Downloaded rand_core v0.9.5
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.0599439Z   Downloaded quote v1.0.47
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.0617571Z   Downloaded pkcs8 v0.10.2
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.0636949Z   Downloaded pin-project-lite v0.2.18
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.0677895Z   Downloaded pairing v0.23.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.0685964Z   Downloaded p3-util v0.4.3-succinct
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.0691114Z   Downloaded p3-symmetric v0.4.3-succinct
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.0697798Z   Downloaded p3-poseidon2 v0.4.3-succinct
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.0704464Z   Downloaded p3-interpolation v0.4.3-succinct
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.0708819Z   Downloaded p3-fri v0.4.3-succinct
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.0718221Z   Downloaded p3-bn254-fr v0.4.3-succinct
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.0724231Z   Downloaded p3-baby-bear v0.4.3-succinct
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.0739310Z   Downloaded object v0.40.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.0828499Z   Downloaded solana-epoch-schedule v3.4.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.0835063Z   Downloaded slop-whir v6.10.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.0843181Z   Downloaded slop-multilinear v6.10.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.0852627Z   Downloaded slop-matrix v6.10.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.0857159Z   Downloaded slop-fri v6.10.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.0861886Z   Downloaded slop-alloc v6.10.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.0871356Z   Downloaded slop-algebra v6.10.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.0877033Z   Downloaded slab v0.4.12
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.0885950Z   Downloaded rayon-scan v0.1.1
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.0895732Z   Downloaded rand_chacha v0.3.1
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.0903451Z   Downloaded p3-matrix v0.4.3-succinct
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.0912146Z   Downloaded p3-koala-bear v0.4.3-succinct
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.0925718Z   Downloaded p3-field v0.4.3-succinct
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.0935662Z   Downloaded p3-dft v0.4.3-succinct
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.0944071Z   Downloaded futures-util v0.3.34
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.1035124Z   Downloaded tracing-attributes v0.1.31
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.1053308Z   Downloaded thousands v0.2.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.1062196Z   Downloaded smallvec v1.16.6
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.1071922Z   Downloaded slop-uni-stark v6.10.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.1076935Z   Downloaded slop-primitives v6.10.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.1081457Z   Downloaded slop-koala-bear v6.10.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.1087430Z   Downloaded slop-basefold v6.10.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.1094453Z   Downloaded slop-air v6.10.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.1098875Z   Downloaded signature v2.2.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.1108848Z   Downloaded serde_derive v1.0.229
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.1130222Z   Downloaded rand_xoshiro v0.7.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.1144293Z   Downloaded pin-project v1.1.13
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.1236878Z   Downloaded tokio v1.54.1
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.1560237Z   Downloaded p3-challenger v0.4.3-succinct
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.1566924Z   Downloaded itertools v0.14.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.1613779Z   Downloaded hashbrown v0.14.5
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.1646847Z   Downloaded bitvec v1.1.1
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.1758508Z   Downloaded thread_local v1.1.10
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.1767285Z   Downloaded tempfile v3.27.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.1783976Z   Downloaded strum_macros v0.27.2
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.1799878Z   Downloaded static_assertions v1.1.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.1809019Z   Downloaded sp1-recursion-executor v6.10.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.1819644Z   Downloaded slop-commit v6.10.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.1825006Z   Downloaded sha2 v0.10.9
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.1841965Z   Downloaded rustc_version v0.4.1
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.1850709Z   Downloaded radium v0.7.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.1857334Z   Downloaded p3-merkle-tree v0.4.3-succinct
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.1863468Z   Downloaded p3-commit v0.4.3-succinct
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.1870146Z   Downloaded io-uring v0.6.4
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.1885749Z   Downloaded futures v0.3.34
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.1918460Z   Downloaded elf v0.7.4
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.1936787Z   Downloaded crossbeam-channel v0.5.17
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.1963083Z   Downloaded blake3 v1.8.7
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2015298Z   Downloaded backtrace v0.3.77
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2048750Z   Downloaded thiserror v2.0.21
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2091219Z   Downloaded tap v1.0.1
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2097225Z   Downloaded slop-stacked v6.10.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2103804Z   Downloaded slop-basefold-prover v6.10.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2110148Z   Downloaded slop-baby-bear v6.10.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2115557Z   Downloaded p3-mds v0.4.3-succinct
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2122602Z   Downloaded p3-maybe-rayon v0.4.3-succinct
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2126815Z   Downloaded num-bigint v0.3.3
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2155789Z   Downloaded struct-reflection v0.1.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2163403Z   Downloaded hybrid-array v0.4.15
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2177802Z   Downloaded socket2 v0.4.10
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2188420Z   Downloaded slop-tensor v6.10.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2195837Z   Downloaded slop-poseidon2 v6.10.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2200057Z   Downloaded slop-maybe-rayon v6.10.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2204376Z   Downloaded slop-dft v6.10.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2209157Z   Downloaded slop-challenger v6.10.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2214032Z   Downloaded rustc-hex v2.1.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2219929Z   Downloaded p3-uni-stark v0.4.3-succinct
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2229222Z   Downloaded bincode v1.3.3
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2244038Z   Downloaded slop-symmetric v6.10.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2248295Z   Downloaded crossbeam-queue v0.3.14
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2256692Z   Downloaded crossbeam v0.8.5
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2264446Z   Downloaded slop-merkle-tree v6.10.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2270702Z   Downloaded slop-futures v6.10.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2278205Z   Downloaded miniz_oxide v0.9.1
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2294553Z   Downloaded hmac v0.12.1
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2307078Z   Downloaded fastrand v2.5.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2316118Z   Downloaded digest v0.9.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2324370Z   Downloaded derive-where v1.7.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2350730Z   Downloaded crossbeam-epoch v0.9.21
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2366751Z   Downloaded bytemuck v1.25.2
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2387368Z   Downloaded block-buffer v0.12.1
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2395242Z   Downloaded thiserror v1.0.69
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2432891Z   Downloaded once_cell v1.21.4
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2449406Z   Downloaded num-integer v0.1.47
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2459841Z   Downloaded lazy_static v1.5.1
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2470873Z   Downloaded keccak v0.2.2
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2481966Z   Downloaded group v0.13.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2491954Z   Downloaded getrandom v0.2.17
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2510998Z   Downloaded generic-array v0.14.7
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2520251Z   Downloaded gcd v2.3.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2527905Z   Downloaded futures-channel v0.3.34
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2540359Z   Downloaded ed25519 v2.2.3
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2552160Z   Downloaded crypto-common v0.1.7
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2558136Z   Downloaded byteorder v1.5.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2568694Z   Downloaded bs58 v0.5.1
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2583421Z   Downloaded bitflags v1.3.2
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2605335Z   Downloaded base64 v0.22.1
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2630240Z   Downloaded imbl v7.0.2
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2669218Z   Downloaded heck v0.5.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2677661Z   Downloaded futures-macro v0.3.34
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2684463Z   Downloaded find-msvc-tools v0.1.15
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2695110Z   Downloaded ff_derive v0.13.1
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2700004Z   Downloaded curve25519-dalek-derive v0.1.1
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2706588Z   Downloaded crunchy v0.2.4
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2711772Z   Downloaded cpufeatures v0.2.17
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2720615Z   Downloaded const-oid v0.9.6
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2733355Z   Downloaded cfg-if v1.0.5
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2741602Z   Downloaded cc v1.11.3
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2769277Z   Downloaded arrayvec v0.7.8
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2782796Z   Downloaded aho-corasick v1.1.5
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2817325Z   Downloaded strength_reduce v0.2.4
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2826101Z   Downloaded spin v0.9.9
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2842192Z   Downloaded sp1-verifier v6.10.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2860622Z   Downloaded itoa v1.0.19
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2870023Z   Downloaded itertools v0.12.1
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2914375Z   Downloaded futures-executor v0.3.34
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2923410Z   Downloaded either v1.19.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2933265Z   Downloaded log v0.4.35
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2950253Z   Downloaded futures-sink v0.3.34
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2955782Z   Downloaded ed25519-dalek v2.2.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.2976211Z   Downloaded der v0.7.10
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.3010747Z   Downloaded deepsize_derive2 v0.1.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.3015302Z   Downloaded deepsize2 v0.1.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.3022156Z   Downloaded constant_time_eq v0.4.2
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.3035825Z   Downloaded const-oid v0.10.3
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.3051441Z   Downloaded bitflags v2.13.2
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.3081008Z   Downloaded allocator-api2 v0.2.21
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.3097704Z   Downloaded crossbeam-utils v0.8.23
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.3115641Z   Downloaded equivalent v1.0.3
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.3122113Z   Downloaded cpufeatures v0.3.1
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.3131228Z   Downloaded bytemuck_derive v1.12.1
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.4058535Z    Compiling proc-macro2 v1.0.107
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.4059015Z    Compiling unicode-ident v1.0.27
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.4059854Z    Compiling quote v1.0.47
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.4060023Z    Compiling cfg-if v1.0.5
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.4433501Z    Compiling libc v0.2.191
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.4649851Z    Compiling autocfg v1.5.1
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.6256955Z    Compiling serde_core v1.0.229
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.7126317Z    Compiling num-traits v0.2.19
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:26.7813510Z    Compiling serde v1.0.229
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:27.2573273Z    Compiling syn v3.0.10
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:27.4123563Z    Compiling syn v2.0.119
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:27.4183255Z    Compiling getrandom v0.2.17
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:27.5203506Z    Compiling rand_core v0.6.4
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:27.6287831Z    Compiling either v1.19.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:27.7513418Z    Compiling zerocopy v0.8.65
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:27.9293460Z    Compiling crossbeam-utils v0.8.23
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:28.5894963Z    Compiling once_cell v1.21.4
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:28.6936431Z    Compiling crossbeam-epoch v0.9.21
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:28.7953401Z    Compiling pin-project-lite v0.2.18
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:28.8493420Z    Compiling crossbeam-deque v0.8.8
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:29.1513440Z    Compiling num-integer v0.1.47
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:29.4283509Z    Compiling rayon-core v1.13.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:30.0444257Z    Compiling num-bigint v0.4.8
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:30.1983460Z    Compiling serde_derive v1.0.229
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:30.5580035Z    Compiling ppv-lite86 v0.2.21
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:30.6394524Z    Compiling tracing-core v0.1.36
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:30.7543235Z    Compiling rand_chacha v0.3.1
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:31.0414210Z    Compiling rand v0.8.8
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:31.0475752Z    Compiling itertools v0.12.1
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:31.1103530Z    Compiling tracing-attributes v0.1.31
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:31.3904391Z    Compiling rayon v1.12.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:31.7911898Z    Compiling tracing v0.1.44
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:31.9143472Z    Compiling version_check v0.9.5
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:31.9553489Z    Compiling subtle v2.6.1
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:32.0189417Z    Compiling typenum v1.20.1
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:32.0714151Z    Compiling generic-array v0.14.7
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:32.1473295Z    Compiling semver v1.0.28
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:32.3203531Z    Compiling rustc_version v0.4.1
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:32.3990274Z    Compiling p3-util v0.4.3-succinct
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:32.4599790Z    Compiling p3-field v0.4.3-succinct
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:32.4984196Z    Compiling itertools v0.14.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:32.6460299Z    Compiling p3-symmetric v0.4.3-succinct
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:32.7574453Z    Compiling p3-maybe-rayon v0.4.3-succinct
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:32.7876678Z    Compiling p3-matrix v0.4.3-succinct
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:32.7953192Z    Compiling p3-challenger v0.4.3-succinct
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:32.9671529Z    Compiling p3-dft v0.4.3-succinct
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:32.9735286Z    Compiling num-bigint v0.3.3
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:32.9829053Z    Compiling memchr v2.8.3
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:33.0784487Z    Compiling syn v1.0.109
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:33.2293777Z    Compiling radium v0.7.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:33.3222009Z    Compiling thiserror v1.0.69
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:33.4421191Z    Compiling slop-algebra v6.10.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:33.4864300Z    Compiling p3-mds v0.4.3-succinct
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:33.5481820Z    Compiling thiserror-impl v1.0.69
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:33.5829931Z    Compiling spin v0.9.9
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:33.6353884Z    Compiling gcd v2.3.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:33.6863850Z    Compiling tap v1.0.1
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:33.7323446Z    Compiling wyz v0.5.1
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:33.8334096Z    Compiling p3-poseidon2 v0.4.3-succinct
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:33.9363940Z    Compiling lazy_static v1.5.1
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:34.0634073Z    Compiling addchain v0.2.2
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:34.1507517Z    Compiling funty v2.0.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:34.2591478Z    Compiling byteorder v1.5.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:34.3473777Z    Compiling crypto-common v0.1.7
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:34.3995388Z    Compiling bitvec v1.1.1
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:34.4073348Z    Compiling block-buffer v0.10.4
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:34.4713407Z    Compiling p3-commit v0.4.3-succinct
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:34.5605136Z    Compiling digest v0.10.7
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:34.5683108Z    Compiling slop-symmetric v6.10.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:34.6013182Z    Compiling futures-core v0.3.34
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:34.6653652Z    Compiling futures-sink v0.3.34
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:34.6793574Z    Compiling arrayvec v0.7.8
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:34.7043364Z    Compiling futures-channel v0.3.34
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:34.7893453Z    Compiling slop-challenger v6.10.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:34.8094813Z    Compiling futures-macro v0.3.34
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:34.8313521Z    Compiling futures-io v0.3.34
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:34.9063423Z    Compiling futures-task v0.3.34
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:34.9829088Z    Compiling cpufeatures v0.2.17
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:35.0133485Z    Compiling slab v0.4.12
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:35.0983815Z    Compiling slop-alloc v6.10.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:35.2308609Z    Compiling futures-util v0.3.34
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:35.2393943Z    Compiling slop-poseidon2 v6.10.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:35.2696184Z    Compiling regex-syntax v0.8.12
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:35.5173391Z    Compiling strength_reduce v0.2.4
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:35.6293556Z    Compiling transpose v0.2.3
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:35.6893758Z    Compiling slop-matrix v6.10.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:35.7223229Z    Compiling p3-baby-bear v0.4.3-succinct
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:35.8043452Z    Compiling p3-koala-bear v0.4.3-succinct
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:35.8865813Z    Compiling derive-where v1.7.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:35.9395840Z    Compiling ff_derive v0.13.1
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:36.5003470Z    Compiling ff v0.13.1
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:36.5653611Z    Compiling regex-automata v0.4.19
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:36.7053808Z    Compiling socket2 v0.6.5
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:36.8753574Z    Compiling mio v1.2.5
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:37.0382268Z    Compiling log v0.4.35
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:37.0503421Z    Compiling slop-tensor v6.10.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:37.1420248Z    Compiling tracing-log v0.2.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:37.2233412Z    Compiling tokio v1.54.1
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:37.2683709Z    Compiling sha2 v0.10.9
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:37.2792833Z    Compiling sharded-slab v0.1.7
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:37.5923892Z    Compiling smallvec v1.16.6
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:37.7153440Z    Compiling thread_local v1.1.10
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:37.8414328Z    Compiling matchers v0.2.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:37.9013364Z    Compiling nu-ansi-term v0.50.3
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:38.0893863Z    Compiling tracing-subscriber v0.3.23
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:38.9704473Z    Compiling futures-executor v0.3.34
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:39.1215667Z    Compiling p3-bn254-fr v0.4.3-succinct
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:39.1463596Z    Compiling slop-commit v6.10.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:39.2223557Z    Compiling pin-project-internal v1.1.13
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:39.7437506Z    Compiling crossbeam-queue v0.3.14
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:39.8173579Z    Compiling crossbeam-channel v0.5.17
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:39.8293067Z    Compiling ansi_term v0.12.1
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:39.9493489Z    Compiling tracing-forest v0.1.6
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:40.0369399Z    Compiling pin-project v1.1.13
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:40.0686466Z    Compiling crossbeam v0.8.5
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:40.1009069Z    Compiling futures v0.3.34
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:40.1203721Z    Compiling slop-koala-bear v6.10.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:40.1413458Z    Compiling slop-baby-bear v6.10.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:40.2250826Z    Compiling num_cpus v1.17.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:40.2653387Z    Compiling slop-futures v6.10.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:40.3393797Z    Compiling slop-multilinear v6.10.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:40.4555057Z    Compiling slop-utils v6.10.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:40.4653692Z    Compiling p3-merkle-tree v0.4.3-succinct
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:40.5713373Z    Compiling p3-interpolation v0.4.3-succinct
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:40.6073186Z    Compiling slop-primitives v6.10.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:40.6234942Z    Compiling find-msvc-tools v0.1.15
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:40.6834624Z    Compiling shlex v2.0.1
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:40.7434742Z    Compiling p3-fri v0.4.3-succinct
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:40.7693640Z    Compiling cc v1.11.3
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:40.7783252Z    Compiling bytemuck_derive v1.12.1
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:41.0104358Z    Compiling slop-bn254 v6.10.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:41.0743884Z    Compiling slop-fri v6.10.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:41.1060590Z    Compiling slop-merkle-tree v6.10.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:41.1153227Z    Compiling slop-dft v6.10.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:41.1883690Z    Compiling hybrid-array v0.4.15
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:41.2723593Z    Compiling slop-basefold v6.10.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:41.4511019Z    Compiling ahash v0.8.12
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:41.5064074Z    Compiling bytemuck v1.25.2
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:41.5318187Z    Compiling zeroize_derive v1.5.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:41.5577409Z    Compiling slop-basefold-prover v6.10.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:41.6164276Z    Compiling p3-air v0.4.3-succinct
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:41.7176724Z    Compiling constant_time_eq v0.4.2
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:41.7253303Z    Compiling keccak v0.1.6
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:41.7956237Z    Compiling cpufeatures v0.3.1
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:41.8153953Z    Compiling zeroize v1.9.2
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:41.8269065Z    Compiling sha3 v0.10.9
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:41.8643787Z    Compiling blake3 v1.8.7
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:41.9003418Z    Compiling slop-stacked v6.10.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:42.1309412Z    Compiling block-buffer v0.12.1
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:42.1610100Z    Compiling crypto-common v0.2.2
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:42.1902119Z    Compiling slop-sumcheck v6.10.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:42.2640048Z    Compiling allocator-api2 v0.2.21
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:42.3028312Z    Compiling zmij v1.0.23
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:42.4012886Z    Compiling hex v0.4.3
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:42.4172166Z    Compiling heck v0.5.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:42.5143337Z    Compiling bs58 v0.5.1
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:42.5192576Z    Compiling const-oid v0.10.3
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:42.5944011Z    Compiling solana-sdk-macro v3.0.1
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:42.6099582Z    Compiling digest v0.11.3
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:42.6644627Z    Compiling strum_macros v0.27.2
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:42.7299244Z    Compiling hashbrown v0.14.5
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:42.8080241Z    Compiling slop-jagged v6.10.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:43.0189613Z    Compiling p3-uni-stark v0.4.3-succinct
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:43.2893892Z    Compiling safe_arch v0.7.4
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:43.3473529Z    Compiling bincode v1.3.3
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:43.5093873Z    Compiling deepsize_derive2 v0.1.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:43.5651209Z    Compiling struct-reflection-derive v0.1.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:43.6614643Z    Compiling keccak v0.2.2
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:43.6954169Z    Compiling elf v0.7.4
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:43.7079425Z    Compiling serde_json v1.0.157
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:43.7587216Z    Compiling gimli v0.34.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:43.7909674Z    Compiling range-set-blaze v0.1.16
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:43.8540867Z    Compiling adler2 v2.0.1
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:43.8944383Z    Compiling rand_core v0.9.5
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:43.9619539Z    Compiling rand_xoshiro v0.7.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:44.0702105Z    Compiling miniz_oxide v0.9.1
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:44.1155939Z    Compiling struct-reflection v0.1.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:44.1511486Z    Compiling sha3 v0.11.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:44.2514343Z    Compiling deepsize2 v0.1.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:44.3653650Z    Compiling strum v0.27.2
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:44.4277824Z    Compiling wide v0.7.33
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:44.4434330Z    Compiling slop-uni-stark v6.10.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:44.4715175Z    Compiling slop-whir v6.10.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:45.0356712Z    Compiling solana-epoch-schedule v3.4.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:45.0800457Z    Compiling addr2line v0.27.1
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:45.2456565Z    Compiling fips204 v0.4.6 (/home/runner/work/postfiatl1v2/postfiatl1v2/third_party/fips204)
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:45.2514380Z    Compiling slop-air v6.10.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:45.2669203Z    Compiling sp1-derive v6.10.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:45.2762846Z    Compiling object v0.40.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:45.6320640Z    Compiling rayon-scan v0.1.1
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:45.6730954Z    Compiling curve25519-dalek v4.1.3
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:45.7483536Z    Compiling rustc-demangle v0.1.28
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:46.0371408Z    Compiling itoa v1.0.19
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:46.1313925Z    Compiling imbl-sized-chunks v0.2.0 (/home/runner/work/postfiatl1v2/postfiatl1v2/third_party/imbl-sized-chunks)
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:46.5719215Z    Compiling half v1.8.3
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:46.7185067Z    Compiling equivalent v1.0.3
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:46.7471191Z    Compiling gen_ops v0.4.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:46.7768344Z    Compiling crunchy v0.2.4
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:46.8703664Z    Compiling arrayref v0.3.9
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:46.8899648Z    Compiling thousands v0.2.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:46.9497619Z    Compiling archery v1.2.3
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:46.9903689Z    Compiling imbl v7.0.2
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:47.8233469Z    Compiling serde_cbor v0.11.2
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:48.1778120Z    Compiling backtrace v0.3.77
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:49.1489492Z    Compiling postfiat-crypto-provider v0.1.0 (/home/runner/work/postfiatl1v2/postfiatl1v2/crates/crypto_provider)
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:49.2802562Z    Compiling group v0.13.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:49.3455619Z    Compiling digest v0.9.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:49.3761373Z    Compiling slop-maybe-rayon v6.10.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:49.3974274Z    Compiling curve25519-dalek-derive v0.1.1
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:49.6153953Z    Compiling io-uring v0.6.4
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:49.6747554Z    Compiling base64 v0.22.1
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:49.8316198Z    Compiling thiserror v2.0.21
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:49.9458839Z    Compiling signature v2.2.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:49.9568766Z    Compiling static_assertions v1.1.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:49.9871692Z    Compiling rustix v1.1.6
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:49.9933781Z    Compiling getrandom v0.4.3
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:50.0924358Z    Compiling ed25519 v2.2.3
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:50.1703017Z    Compiling postfiat-types v0.1.0 (/home/runner/work/postfiatl1v2/postfiatl1v2/crates/types)
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:50.9801575Z    Compiling pairing v0.23.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:51.0454191Z    Compiling block-buffer v0.9.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:51.0874031Z    Compiling thiserror-impl v2.0.21
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:51.6212901Z    Compiling bitflags v1.3.2
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:51.6436735Z    Compiling opaque-debug v0.3.1
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:51.6659630Z    Compiling rustc-hex v2.1.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:51.7133814Z    Compiling linux-raw-sys v0.12.1
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:51.8833814Z    Compiling bitflags v2.13.2
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:53.2633471Z    Compiling substrate-bn-succinct-rs v0.6.1
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:53.7183965Z    Compiling sha2 v0.9.9
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:54.8987453Z    Compiling bls12_381 v0.8.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:55.0941155Z    Compiling ed25519-dalek v2.2.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:55.3232828Z    Compiling socket2 v0.4.10
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:55.5113373Z    Compiling fastrand v2.5.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:55.5454698Z    Compiling tokio-uring v0.5.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:55.6006569Z    Compiling tempfile v3.27.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:55.7976022Z    Compiling hmac v0.12.1
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:14:55.9459475Z    Compiling postfiat-state-engine v0.1.0 (/home/runner/work/postfiatl1v2/postfiatl1v2/crates/state_engine)
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:15:06.7291515Z    Compiling postfiat-nav-reserve-protocol v0.1.0 (/home/runner/work/postfiatl1v2/postfiatl1v2/crates/nav_reserve_protocol)
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:15:06.7292670Z    Compiling postfiat-bridge v0.1.0 (/home/runner/work/postfiatl1v2/postfiatl1v2/crates/bridge)
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:15:10.4453630Z    Compiling sp1-primitives v6.10.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:15:10.4784712Z    Compiling pfusdc-sol-ingress-program v0.1.0 (/home/runner/work/postfiatl1v2/postfiatl1v2/programs/pfusdc-sol-ingress)
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:15:10.6944455Z    Compiling sp1-hypercube v6.10.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:15:12.8871064Z    Compiling sp1-recursion-executor v6.10.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:15:13.6250713Z    Compiling sp1-recursion-machine v6.10.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:15:14.7782669Z    Compiling sp1-verifier v6.10.0
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:15:15.3473756Z    Compiling postfiat-execution v0.1.0 (/home/runner/work/postfiatl1v2/postfiatl1v2/crates/execution)
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:15:22.5455777Z     Finished `test` profile [unoptimized + debuginfo] target(s) in 58.41s
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:15:22.6148140Z      Running tests/lean_fee_schedule_v1_conformance.rs (target/debug/deps/lean_fee_schedule_v1_conformance-36df0871f794bedf)
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:15:22.6161356Z 
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:15:22.6161607Z running 1 test
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:15:22.6186190Z 
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:15:22.6186588Z thread 'fee_schedule_v1_rust_trace_matches_lean' (6643) panicked at crates/execution/tests/lean_fee_schedule_v1_conformance.rs:206:5:
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:15:22.6187233Z docs/specs/fee-schedule-v1.md states a vector count other than 23 at (line, count): [(36, 18), (418, 18), (622, 18), (623, 18), (685, 18)]
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:15:22.6187833Z note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:15:22.6188224Z test fee_schedule_v1_rust_trace_matches_lean ... FAILED
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:15:22.6188384Z 
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:15:22.6188438Z failures:
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:15:22.6188502Z 
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:15:22.6188553Z failures:
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:15:22.6188732Z     fee_schedule_v1_rust_trace_matches_lean
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:15:22.6188910Z 
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:15:22.6189126Z test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:15:22.6191051Z 
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:15:22.6191445Z error: test failed, to rerun pass `-p postfiat-execution --test lean_fee_schedule_v1_conformance`
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:15:22.6364389Z TEST_EXIT=101
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:15:22.6378714Z 498:docs/specs/fee-schedule-v1.md states a vector count other than 23 at (line, count): [(36, 18), (418, 18), (622, 18), (623, 18), (685, 18)]
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:15:22.6379304Z 507:test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+conformance	The fee-schedule-v1 conformance test	2026-12-18T01:15:22.6391365Z ##[error]Process completed with exit code 101.
+conformance	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	﻿2026-12-18T01:15:22.7361459Z Post job cleanup.
+conformance	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:15:22.7901683Z [command]/usr/bin/git version
+conformance	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:15:22.7965532Z git version 2.56.1
+conformance	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:15:22.7992273Z Temporarily overriding HOME='/home/runner/work/_temp/2c0a1f10-1e48-46e6-9cac-b62596aee7ad' before making global git config changes
+conformance	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:15:22.7992983Z Adding repository directory to the temporary git global config as a safe directory
+conformance	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:15:22.7996631Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/postfiatl1v2/postfiatl1v2
+conformance	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:15:22.8532965Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+conformance	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:15:22.8563483Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+conformance	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:15:22.8820590Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+conformance	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:15:22.8844651Z http.https://github.com/.extraheader
+conformance	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:15:22.8854953Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+conformance	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-18T01:15:22.9712651Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+conformance	Complete job	﻿2026-12-18T01:15:23.0055494Z Cleaning up orphan processes
+conformance	Complete job	2026-12-18T01:15:23.0296445Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
