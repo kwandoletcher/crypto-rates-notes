@@ -1,0 +1,29 @@
+# Clean-clone offline rebuild of commit 5ba07196ed4ba51755122d8199cb91fbb5cb4cd9, 2026-12-19T05:26:28Z, Python 3.14.4
+$ git clone -q https://github.com/kwandoletcher/crypto-rates-notes
+[exit 0]
+$ cd crypto-rates-notes
+[exit 0]
+$ git checkout -q 5ba07196ed4ba51755122d8199cb91fbb5cb4cd9
+[exit 0]
+$ git rev-parse HEAD
+5ba07196ed4ba51755122d8199cb91fbb5cb4cd9
+[exit 0]
+$ cd 2026-12-19-pfusdc-vault-flow-ledger
+[exit 0]
+$ rm ledger.csv reconciliation.txt
+[exit 0]
+$ python3 -I vault_flow.py > /var/tmp/cc/run.txt
+[exit 0]
+$ tail -1 /var/tmp/cc/run.txt
+34 PASS / 0 FAIL
+[exit 0]
+$ diff /var/tmp/cc/run.txt run_output.txt
+[exit 0]
+$ git status --short -- .
+[exit 0]
+$ sha256sum ledger.csv reconciliation.txt run_output.txt vault_flow.py
+30396f0e28654e897d4291ed9be87789e3e4d0742f80d6a8c6c666b62ea96360  ledger.csv
+99063d46c4f8db77907f479fae5b319eded09fd2e5888372575ffd03e8f11ca9  reconciliation.txt
+87eb4177c21d2b2b6de7949518fac584f6e6def0db7d5f24da50735d1fb9926d  run_output.txt
+fa71c56cebfad1ad93515c6b29f4806f3f3806b2efbdd71d6bc410e53136a471  vault_flow.py
+[exit 0]
