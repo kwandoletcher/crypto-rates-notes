@@ -1,0 +1,29 @@
+# Clean-clone offline rerun of commit c45d8d1c41ebdc9ea05354053e7164189076515f, 2026-12-19T20:23:36Z, Python 3.14.4
+$ git clone -q https://github.com/kwandoletcher/crypto-rates-notes
+[exit 0]
+$ cd crypto-rates-notes
+[exit 0]
+$ git checkout -q c45d8d1c41ebdc9ea05354053e7164189076515f
+[exit 0]
+$ git rev-parse HEAD
+c45d8d1c41ebdc9ea05354053e7164189076515f
+[exit 0]
+$ cd 2026-12-19-pr797-sponsor-fee-review
+[exit 0]
+$ rm fee_table.csv
+[exit 0]
+$ python3 -I sponsor_fee_check.py > /var/tmp/cc7/run.txt
+[exit 0]
+$ tail -1 /var/tmp/cc7/run.txt
+18 PASS / 0 FAIL
+[exit 0]
+$ diff /var/tmp/cc7/run.txt run_output.txt
+[exit 0]
+$ git status --short -- .
+[exit 0]
+$ sha256sum fee_table.csv run_output.txt review_output.txt sponsor_fee_check.py
+77c371caf7d6f9b5e9f5fe0a5bde12df0e51f0ffd64661634406820b1d1a40b0  fee_table.csv
+701547104453dec278d82867a41de0358874d3ff808c8d5f2758f7e14b0e72bd  run_output.txt
+8466fab58c288dc24a0aad87d2e4c0a262730d6955426480a0902ce0969ad7d5  review_output.txt
+6f6d7ff4ee13bf97e1e596fdfa2e180de2e597bc8b47f0980801b25c1a96d6be  sponsor_fee_check.py
+[exit 0]
