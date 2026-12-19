@@ -1,0 +1,43 @@
+Audit map at 276b64cb: sha256 f87a9efd7413d62214cbc0d8c7e5d457b95ab215f5f39eee99b3e7d5886e1784, 26414 bytes (S map)
+Pinned slot 483294168 (2026-12-19T05:58:58Z, K05): the context slot of one finalized getMultipleAccounts call for all 8 accounts (K02)
+PASS  all 8 accounts read in one call at one finalized slot: context slot 483294168; finalized slot just before the call 483294163 (K01, K02)
+PASS  map L43 names vault GFkpeT... with ProgramData ETTLit...
+PASS  map L44 names recorder 2fWk8a... with ProgramData 73bHxu...
+PASS  map L45 names egress verifier 8Dxp8b... with ProgramData D7YLTG...
+PASS  vault: loader-owned executable program pointing at the map's ProgramData: owner BPFLoaderUpgradeab1e11111111111111111111111 (K02)
+PASS  vault: equals the map's L43 table row: 85784 bytes, last deploy 471290952, sha256 75371e9a74f6ac2b5462f9e286f11396e3dee9f9f621cba1ec5cc55fee3a95aa
+PASS  recorder: loader-owned executable program pointing at the map's ProgramData: owner BPFLoaderUpgradeab1e11111111111111111111111 (K02)
+PASS  recorder: equals the map's L44 table row: 66488 bytes, last deploy 471291424, sha256 d6400718d5e329052d72c0ee686f471427db346d32ca0124b7b35ec26d39577c
+PASS  egress verifier: loader-owned executable program pointing at the map's ProgramData: owner BPFLoaderUpgradeab1e11111111111111111111111 (K02)
+PASS  egress verifier: equals the map's 24 November upgrade note (L15-L22), not the L45 table row: 127168 bytes, last deploy 473433318, sha256 3406becc6db7ba7c250f8db55dc43965656093bb4ceb3e330d2f452edd465fdf; first 123152 bytes 4091ee16db29154e7aae642b637320c0a0d0cdee110da88d07416ab7b1c15b21; rest zero True; table row 116928 bytes, slot 471292217, 3b16fc309501814e...
+PASS  one upgrade authority for all three programs, still set (map L39: each had one): 4JJEuaYtJvgtMVixTbXfppHJPh6tcU5g7g7UtkvxK3sB
+PASS  the upgrade authority is a system-owned account with no data: K03
+PASS  the repo's runbook names this address as the upgrade authority: ops/sol-live/RUNBOOK-LIVE.md L465
+PASS  config is owned by the vault program: 96 bytes (K02)
+PASS  config bytes 0-31 = the USDC mint, as map L94 states: EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v
+PASS  config bytes 32-63 = the route binding map L194 states: 0xe34b1b03a04b54eab4fbc229c3bc75051ed8ce7374939c968e44c04050370628
+PASS  custody is a USDC token account owned by the config PDA, as map L94 states: amount 6437035 atoms = 6.437035 USDC (K02)
+PASS  the first transaction creates the custody account at 0: slot 471292231 (T01)
+PASS  every failed transaction left the custody balance unchanged: 1 failed: T23
+PASS  continuity: each pre balance equals the previous post balance: 50 successful transactions, 0 breaks
+PASS  net of all movements equals the custody balance: 6437035 vs 6437035 atoms
+PASS  every outflow invokes the vault program: 7 of 7
+PASS  every inflow calls the vault program at the top level: 42 of 42
+
+pfUSDC Solana custody AhmUaCijypvcbYMDxeXVbUPqjPX1tiHfLH6NWkYnQTCi at finalized slot 483294168
+signatures to the pin: 51 (50 successful, 1 failed)
+movements: 49 (in 42, out 7)
+in: 12007035 atoms (12.007035 USDC)
+out: 5570000 atoms (5.570000 USDC)
+net: 6437035 atoms (6.437035 USDC)
+custody balance at 483294168: 6437035 atoms; unexplained delta: 0 atoms
+continuity breaks: 0
+7 of 7 outflows invoke the vault program
+coverage gaps: one RPC backend (https://api.mainnet-beta.solana.com); 1 failed transaction(s) read and found to move nothing
+
+Other recorder address named in docs/review/solana-live-history/task-m-orders.md L6, not read here: present
+sha256 ea0d08fca20d8e3ee27cf0690379081a29e0f9499a2b8cb9c4bb5bc41f67315b  programs.csv
+sha256 871dec9844616e0b79ccbe7bb90709fc53ea6d2975fe38a46c855438970926e8  ledger.csv
+sha256 b709dc54dc09dec2eac5849aeb38533d3b761b75e67be335c77dba4eedde6039  reconciliation.txt
+
+23 PASS / 0 FAIL

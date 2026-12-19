@@ -1,0 +1,10 @@
+pfUSDC Solana custody AhmUaCijypvcbYMDxeXVbUPqjPX1tiHfLH6NWkYnQTCi at finalized slot 483294168
+signatures to the pin: 51 (50 successful, 1 failed)
+movements: 49 (in 42, out 7)
+in: 12007035 atoms (12.007035 USDC)
+out: 5570000 atoms (5.570000 USDC)
+net: 6437035 atoms (6.437035 USDC)
+custody balance at 483294168: 6437035 atoms; unexplained delta: 0 atoms
+continuity breaks: 0
+7 of 7 outflows invoke the vault program
+coverage gaps: one RPC backend (https://api.mainnet-beta.solana.com); 1 failed transaction(s) read and found to move nothing

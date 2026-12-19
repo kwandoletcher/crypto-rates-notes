@@ -1,0 +1,50 @@
+# Rebuilds the Solana pfUSDC re-read offline from the committed archives (no network) and checks each output.
+# Step names and conclusions are public through the jobs API, so each assertion is its own step and fails unless it holds.
+name: solana-reread
+on:
+  push:
+    branches: [main]
+    paths:
+      - "replaykit/**"
+      - "2026-12-19-pfusdc-solana-reread/**"
+      - ".github/workflows/solana-reread.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 2026-12-19-pfusdc-solana-reread
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: python3 and the commit under test
+        run: python3 --version && git rev-parse HEAD
+      - name: offline rebuild, no network (23 PASS / 0 FAIL)
+        run: |
+          set -o pipefail
+          rm programs.csv ledger.csv reconciliation.txt
+          python3 -I solana_reread.py | tee "$RUNNER_TEMP/run.txt"
+          grep -qx "23 PASS / 0 FAIL" "$RUNNER_TEMP/run.txt"
+      - name: run output identical to the committed run_output.txt
+        run: diff "$RUNNER_TEMP/run.txt" run_output.txt
+      - name: programs.csv sha256 ea0d08fca20d8e3ee27cf0690379081a29e0f9499a2b8cb9c4bb5bc41f67315b
+        run: echo "ea0d08fca20d8e3ee27cf0690379081a29e0f9499a2b8cb9c4bb5bc41f67315b  programs.csv" | sha256sum -c - && git diff --exit-code -- programs.csv
+      - name: ledger.csv sha256 871dec9844616e0b79ccbe7bb90709fc53ea6d2975fe38a46c855438970926e8
+        run: echo "871dec9844616e0b79ccbe7bb90709fc53ea6d2975fe38a46c855438970926e8  ledger.csv" | sha256sum -c - && git diff --exit-code -- ledger.csv
+      - name: reconciliation.txt sha256 b709dc54dc09dec2eac5849aeb38533d3b761b75e67be335c77dba4eedde6039
+        run: echo "b709dc54dc09dec2eac5849aeb38533d3b761b75e67be335c77dba4eedde6039  reconciliation.txt" | sha256sum -c - && git diff --exit-code -- reconciliation.txt
+      - name: "vault 75371e9a and recorder d6400718 = map table; egress verifier 3406becc = map 24 Nov note"
+        run: |
+          grep -qF "PASS  vault: equals the map's L43 table row: 85784 bytes, last deploy 471290952, sha256 75371e9a74f6ac2b5462f9e286f11396e3dee9f9f621cba1ec5cc55fee3a95aa" "$RUNNER_TEMP/run.txt"
+          grep -qF "PASS  recorder: equals the map's L44 table row: 66488 bytes, last deploy 471291424, sha256 d6400718d5e329052d72c0ee686f471427db346d32ca0124b7b35ec26d39577c" "$RUNNER_TEMP/run.txt"
+          grep -qF "PASS  egress verifier: equals the map's 24 November upgrade note (L15-L22), not the L45 table row: 127168 bytes, last deploy 473433318, sha256 3406becc6db7ba7c250f8db55dc43965656093bb4ceb3e330d2f452edd465fdf" "$RUNNER_TEMP/run.txt"
+      - name: "49 movements (42 in / 7 out); net 6437035 == custody balance at 483294168; unexplained delta 0 atoms; 0 continuity breaks"
+        run: |
+          grep -qx "movements: 49 (in 42, out 7)" reconciliation.txt
+          grep -qx "net: 6437035 atoms (6.437035 USDC)" reconciliation.txt
+          grep -qx "custody balance at 483294168: 6437035 atoms; unexplained delta: 0 atoms" reconciliation.txt
+          grep -qx "continuity breaks: 0" reconciliation.txt
+      - name: 7 of 7 outflows invoke the vault program
+        run: grep -qx "7 of 7 outflows invoke the vault program" reconciliation.txt
