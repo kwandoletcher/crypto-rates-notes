@@ -1,0 +1,28 @@
+# Clean rerun of commit d155b7b from a fresh public clone (WSL Ubuntu). The one line that differs from run_output.txt is the PR's updated_at, which moved when the review comment was posted at 2026-12-19T22:05:17Z.
+$ git clone -q https://github.com/kwandoletcher/crypto-rates-notes.git && git -C crypto-rates-notes checkout -q d155b7b058aa85c029ff3de3ddc5aef9c9b6319d && git -C crypto-rates-notes rev-parse HEAD
+d155b7b058aa85c029ff3de3ddc5aef9c9b6319d
+$ sha256sum *
+477f4201a3bcc6a65e44b6587beb4e0b3be5cdd2ab1345ee26f3646a4a27046b  README.md
+d4244fd1275ad69c56efed79fe48025ac1f1dbdf6edddd9da5d2e4b50fa81321  bmnrc_price_age_check.py
+6e18af790d6a01a035f0edda9d6def6d5d0ec92f79eadd775b354d2451712fa7  excerpts.txt
+1ffa1a44c919e21bca3dd608517cefed0df13b0d042c28e3d26849a4095e566f  run_output.txt
+$ python3 --version; date -u +%Y-%m-%dT%H:%M:%SZ
+Python 3.14.4
+2026-12-19T22:07:19Z
+$ python3 -I bmnrc_price_age_check.py > /tmp/rerun832.txt; echo "exit $?"
+exit 0
+$ grep -c "^PASS" /tmp/rerun832.txt; grep -c "^FAIL" /tmp/rerun832.txt; tail -1 /tmp/rerun832.txt
+37
+0
+ALL CHECKS PASS
+$ diff run_output.txt /tmp/rerun832.txt; echo "diff exit $?"
+2c2
+< pull: head fd4a1ead5b7d8bb339680f8cc50b39b83f15da75 draft True state open updated 2026-12-19T17:55:25Z
+---
+> pull: head fd4a1ead5b7d8bb339680f8cc50b39b83f15da75 draft True state open updated 2026-12-19T22:05:17Z
+diff exit 1
+$ python3 -I bmnrc_price_age_check.py --offline > /tmp/off832.txt; echo "exit $?"; tail -1 /tmp/off832.txt
+exit 0
+ALL CHECKS PASS
+$ git status --short | wc -l
+0

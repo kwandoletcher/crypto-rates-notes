@@ -1,0 +1,45 @@
+# Lines from the job log of kwandoletcher/postfiatl1v2 Actions run 50544913072, job 155960838798 (fork commit 01e81f4d9164617cc53bb4acc47e646bda654f47 = postfiatorg/postfiatl1v2 PR #832 head fd4a1ead plus one workflow file).
+# Run page: https://github.com/kwandoletcher/postfiatl1v2/actions/runs/50544913072 . Step names and conclusions: https://api.github.com/repos/kwandoletcher/postfiatl1v2/actions/runs/50544913072/jobs
+# Selected verbatim (timestamps kept; echoed source lines and setup output left out; a line repeated by tee is kept once).
+
+2026-12-19T21:58:50.4522225Z REVIEW832 pr_head=fd4a1ead5b7d8bb339680f8cc50b39b83f15da75 Python 3.12.3
+2026-12-19T21:58:50.5987633Z REVIEW832 network=none
+2026-12-19T21:58:50.7912829Z test_conflicting_active_profile_or_halt (test_nav_issuer.IssuerTests.test_conflicting_active_profile_or_halt) ... ok
+2026-12-19T21:58:50.7944388Z test_header_height_and_receipt_index (test_nav_issuer.IssuerTests.test_header_height_and_receipt_index) ... ok
+2026-12-19T21:58:50.7975591Z test_never_rebind_an_existing_nav_asset (test_nav_issuer.IssuerTests.test_never_rebind_an_existing_nav_asset) ... ok
+2026-12-19T21:58:50.7995185Z test_no_unrelated_operations (test_nav_issuer.IssuerTests.test_no_unrelated_operations) ... ok
+2026-12-19T21:58:50.8018297Z test_old_packet_blocks_the_next_submission (test_nav_issuer.IssuerTests.test_old_packet_blocks_the_next_submission) ... ok
+2026-12-19T21:58:50.8047709Z test_unresolved_intent_blocks_repeat_even_without_reply (test_nav_issuer.IssuerTests.test_unresolved_intent_blocks_repeat_even_without_reply) ... ok
+2026-12-19T21:58:50.8079814Z test_wrong_genesis_or_one_mixed_validator_refuses (test_nav_issuer.IssuerTests.test_wrong_genesis_or_one_mixed_validator_refuses) ... ok
+2026-12-19T21:58:50.8110129Z test_circuit_manifest_survives_fetcher_chdir (test_r14_limits.LimitTests.test_circuit_manifest_survives_fetcher_chdir) ... ok
+2026-12-19T21:58:50.8141347Z test_connections_may_retry_only_for_reads (test_r14_limits.LimitTests.test_connections_may_retry_only_for_reads) ... ok
+2026-12-19T21:58:50.8168260Z test_costs_rounded_up_and_prior_capture_counted (test_r14_limits.LimitTests.test_costs_rounded_up_and_prior_capture_counted) ... AWS reserved upper USD if run 8.04 month 16.08 lane 16.08
+2026-12-19T21:58:50.8193691Z ok
+2026-12-19T21:58:50.8424665Z test_open_rentals_and_cumulative_gpu_limit (test_r14_limits.LimitTests.test_open_rentals_and_cumulative_gpu_limit) ... ok
+2026-12-19T21:58:50.8476806Z test_timer_cannot_bootstrap_or_spend_a_third_time (test_r14_limits.LimitTests.test_timer_cannot_bootstrap_or_spend_a_third_time) ... ok
+2026-12-19T21:58:50.8479380Z Ran 12 tests in 0.065s
+2026-12-19T21:58:50.8479664Z OK
+2026-12-19T21:58:50.8767916Z REVIEW832 unit Ran 12 tests in 0.065s OK
+2026-12-19T21:58:51.0130386Z REVIEW832 test_daily exit=1 ModuleNotFoundError: No module named 'web3'
+2026-12-19T21:58:51.3390630Z REVIEW832 body_sha256 f2e5c7e36dce74d8a81116ace8b47b13c9b0fc9b25e6976909d082dc5de200fb
+2026-12-19T21:58:51.3391951Z REVIEW832 body L13 ## Live result on 19 December 2026 UTC
+2026-12-19T21:58:51.3393098Z REVIEW832 body L15 mp of 00:59:59.243 UTC. The policy requires 120 seconds or less. No Ethereum query was made. No old packet was replayed.
+2026-12-19T21:58:51.3394213Z REVIEW832 body L82 Felix age_ms 60898342 limit_s 120
+2026-12-19T21:58:51.3394874Z REVIEW832 body L83 ValueError: stale or future token price
+2026-12-19T21:58:51.3395682Z REVIEW832 price 2026-12-19T00:59:59.243+00:00 Fri 2026-12-18 19:59:59.243 -0500
+2026-12-19T21:58:51.3396648Z REVIEW832 check 2026-12-19T17:54:57.585+00:00 Sat 2026-12-19 12:54:57.585 age_s 60898.342 limit_s 120
+2026-12-19T21:58:58.0016975Z  12 files changed, 2138 insertions(+), 392 deletions(-)
+2026-12-19T21:58:58.0176579Z REVIEW832 added_lines=2138 market_status_refs=0
+2026-12-19T21:58:58.0333792Z 77:    data = Client(te.FELIX).request(te.FELIX + "/v1/market/prices/BMNRon")
+2026-12-19T21:58:58.1042925Z ops/b24-live/bmnrc_reading.py:83:        policy["max_price_age_seconds"],
+2026-12-19T21:58:58.1044047Z ops/b24-live/bmnrc_reading.py:86:    te.price_row(token, data, now, policy["max_price_age_seconds"])
+2026-12-19T21:58:58.1233976Z REVIEW832 routes=L77 max_price_age_seconds=L83,L86
+2026-12-19T21:58:58.2194132Z REVIEW832 refusal_text_in_repo=0
+2026-12-19T21:58:58.2538149Z REVIEW832 price_age_test_refs=0 test_files=261
+2026-12-19T21:58:58.2690384Z     require(len(rows) <= 1 and (not rows or rows[0]["halted"] is False), "halted or ambiguous NAV")
+2026-12-19T21:58:58.2706196Z             require(not intent.exists(), "outstanding intent, reconcile before retry")
+2026-12-19T21:58:58.2720995Z         require(row and row["finalized_epoch"] + 1 == epoch, "unexpected epoch")
+2026-12-19T21:58:58.2736842Z     def test_unresolved_intent_blocks_repeat_even_without_reply(self):
+2026-12-19T21:58:58.2751851Z     def test_conflicting_active_profile_or_halt(self):
+2026-12-19T21:58:58.2767042Z     def test_old_packet_blocks_the_next_submission(self):
+2026-12-19T21:58:58.2769571Z REVIEW832 refusal_lines=ok
