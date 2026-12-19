@@ -1,0 +1,67 @@
+PR #832 head fd4a1ead5b7d8bb339680f8cc50b39b83f15da75, base 73e34bebbc17c9bea4621129bb97e158ed1d95f4
+pull: head fd4a1ead5b7d8bb339680f8cc50b39b83f15da75 draft True state open updated 2026-12-19T17:55:25Z
+PASS PR #832 head is still fd4a1ead
+PASS PR body sha256 is f2e5c7e36dce... (7783 chars)
+PASS ops/b24-live/bmnrc_reading.py sha256 be1c41e33706... (9392 bytes)
+PASS docs/navcoins/navcoin-create-and-swap-spec.md sha256 d8b5f1eac183... (73372 bytes)
+PASS docs/runbooks/b24-schwab-nav-reading.md sha256 66d3f419342e... (10199 bytes)
+PASS ops/b24-live/b24-tee-nav-daily.timer sha256 26f260b725c9... (335 bytes)
+PASS ops/b24-live/b24-tee-nav-daily.service sha256 8f29e5ddfb60... (797 bytes)
+PASS ops/b24-live/daily.py sha256 58f00d80f62c... (24400 bytes)
+PASS ops/b24-live/nav_issuer.py sha256 b8ad9b03464f... (14307 bytes)
+PASS ops/b24-live/test_nav_issuer.py sha256 b7fa24915785... (5008 bytes)
+PASS ops/b24-live/test_r14_limits.py sha256 5ab447243093... (4343 bytes)
+PASS ops/b24-live/r14_daily.py sha256 9a63200f0077... (14373 bytes)
+PASS excerpts.txt is byte-identical to the lines rebuilt from the pinned sources
+
+# 1. The run's printed numbers (PR body)
+  body L13: ## Live result on 19 December 2026 UTC
+  body L15:  of 00:59:59.243 UTC. The policy requires 120 seconds or less. No Ethereum query was made. No old packet was replayed.
+  body L82: Felix age_ms 60898342 limit_s 120
+  body L83: ValueError: stale or future token price
+PASS body L83 is the refusal the run printed
+  price time  2026-12-19T00:59:59.243Z = Fri 2026-12-18 19:59:59.243 ET (UTC-05:00)
+              US daylight time 2026: 2026-03-08T07:00:00.000Z to 2026-11-01T06:00:00.000Z, so this date is UTC-05:00
+  check time  price + 60,898.342 s = 2026-12-19T17:54:57.585Z = Sat 2026-12-19 12:54:57.585 ET (UTC-05:00)
+PASS the check time falls on the body's L13 date, 19 December 2026 UTC
+PASS age 60,898.342 s exceeds the 120 s limit (507.49 times)
+
+# 2. The venue's documented hours (page https://usefelix.gitbook.io/docs/trading-products/spot-equities.md, sha256 41dae063b8a3... as fetched 2026-12-19T21:46:44Z)
+  page now: 7901 bytes, sha256 unchanged
+PASS venue page L24 contains 8:05:00pm ET, Sunday, 7:59:00pm ET, Friday
+PASS venue page L28 contains Pause, 3:55 AM ET, 4:01 AM ET
+PASS venue page L30 contains Pause, 9:29 AM ET, 9:31 AM ET
+PASS venue page L32 contains Pause, 3:59 PM ET, 4:01 PM ET
+PASS venue page L34 contains Pause, 7:59 PM ET, 8:05 PM ET
+PASS venue page L40 contains 7:59:01pm ET, Friday, 8:04:59pm ET, Sunday
+PASS price time is 59.243 s after the documented Friday 7:59:00pm ET end, inside the documented closed window (L40)
+PASS check time is inside the same closed window (L40)
+  next documented open  Sun 2026-12-20 20:05:00 ET = 2026-12-21T01:05:00.000Z (L24, UTC-05:00)
+  the 2026-12-19T00:59:59.243Z price would be 173,100.757 s old at that open (48.0835 h)
+
+# 3. When a check can pass under the limit (derived; no price feed was read)
+  a check at time T passes only with a price stamped at or after T - 120 s.
+  under the documented hours no trading session runs from 2026-12-19T00:59:59.243Z to 2026-12-21T01:05:00.000Z,
+  so a check can first pass at or after 2026-12-21T01:05:00.000Z, and only if the feed then publishes a new price.
+  documented pause L28: 03:55-04:01 ET, 6 min = 360 s (longer than the 120 s limit)
+  documented pause L30: 09:29-09:31 ET, 2 min = 120 s (equal to the 120 s limit)
+  documented pause L32: 15:59-16:01 ET, 2 min = 120 s (equal to the 120 s limit)
+  documented pause L34: 19:59-20:05 ET, 6 min = 360 s (longer than the 120 s limit)
+
+# 4. Code and tests at the head
+PASS bmnrc_reading.py L77 reads /v1/market/prices/BMNRon
+PASS L83 prints and L86 applies max_price_age_seconds through te.price_row
+PASS L12 imports te from stakehub.tokenized_equity, a package outside the repository
+PASS L15 loads the policy template from nav.BASE, which nav_issuer.py L15 sets under the operator's home directory
+PASS spec L305 (section 3.2) names Felix GET /v1/market/status/{sym} as the calendar's one source
+PASS spec L596 records stock_weekend_trading false and calendar felix /v1/market/status
+  compare 73e34beb...fd4a1ead: ahead, ahead 4, behind 0, 12 files, 2138 added lines in patches
+PASS no added line references market status
+PASS no test file in ops/b24-live (test_daily.py, test_launch_ready.py, test_nav_issuer.py, test_prover_credit.py, test_r14_limits.py) names the price-age path
+PASS r14_daily.py, which the timer's daily.py --execute runs, names neither BMNRC nor Felix
+PASS refusal 'stale price': code bmnrc_reading.py L75-L86 (check inside te.price_row); test coverage absent
+PASS refusal 'unresolved intent': code nav_issuer.py L207; test test_nav_issuer.py L58-L62
+PASS refusal 'conflicting profile or halt': code nav_issuer.py L107-L109; test test_nav_issuer.py L69-L73
+PASS refusal 'old packet': code nav_issuer.py L300-L302; test test_nav_issuer.py L121-L128
+
+ALL CHECKS PASS

@@ -1,0 +1,87 @@
+# Cited lines of postfiatorg/postfiatl1v2 PR #832 at head fd4a1ead5b7d8bb339680f8cc50b39b83f15da75 (base 73e34bebbc17c9bea4621129bb97e158ed1d95f4), verbatim with line numbers.
+# Built and checked by bmnrc_price_age_check.py. Lines are split on \n; nothing else is changed.
+
+## PR #832 body (https://api.github.com/repos/postfiatorg/postfiatl1v2/pulls/832, field body; sha256 f2e5c7e36dce74d8a81116ace8b47b13c9b0fc9b25e6976909d082dc5de200fb, 7783 characters)
+L3 Add an opt-in r14 issuer path for B24 and BMNRC on postfiat-testnet-1. The old deposit and route job depended on a validator shell. This path reads six release manifests over RPC, verifies empty-overlay SP1 packets locally and requires matching certified receipts. The first B24 registration follows the two matching enclave builds and precedes the observation. BMNRC uses the two attested Perimeter A sources and checks Felix freshness before collection.
+L10 - [x] No route operation or mint is issued. The runner requires zero issued inventory. Each submission writes an intent and refuses a blind retry.
+L13 ## Live result on 19 December 2026 UTC
+L15 B24 finalized epoch 1 at height 2506. The packet observed at 2498 landed at 2505 inside the ten-block submission window. With zero issued inventory, NAV is 1.000000. The verified reserve amount is a separate field. PFUSDC has its expected unhalted profile. BMNRC is registered and unhalted at epoch zero. Its first reading remains **blocked**. A fresh GET and a cache revalidation returned the same BMNRon timestamp of 00:59:59.243 UTC. The policy requires 120 seconds or less. No Ethereum query was made. No old packet was replayed.
+L25 python ops/b24-live/bmnrc_reading.py price
+L82 Felix age_ms 60898342 limit_s 120
+L83 ValueError: stale or future token price
+L84 NextElapseUSecRealtime=Sun 2026-12-20 17:55:00 UTC
+L85 LastTriggerUSec=Sat 2026-12-19 17:55:00 UTC
+
+## ops/b24-live/bmnrc_reading.py (https://raw.githubusercontent.com/postfiatorg/postfiatl1v2/fd4a1ead5b7d8bb339680f8cc50b39b83f15da75/ops/b24-live/bmnrc_reading.py; sha256 be1c41e3370676d2c7486b48ff933fb23abec75f4e7e2a789bd5df60c45d04b5, 9392 bytes)
+L12 from stakehub import tokenized_equity as te
+L15 TEMPLATE = nav.BASE / "bmnrc-epoch1"
+L75 def price_check(policy):
+L76     (token,) = [t for t in policy["tokens"] if t["symbol"] == "BMNRon"]
+L77     data = Client(te.FELIX).request(te.FELIX + "/v1/market/prices/BMNRon")
+L78     now = int(time.time() * 1000)
+L79     print(
+L80         "Felix age_ms",
+L81         now - int(data["timestamp"]),
+L82         "limit_s",
+L83         policy["max_price_age_seconds"],
+L84         flush=True,
+L85     )
+L86     te.price_row(token, data, now, policy["max_price_age_seconds"])
+
+## docs/navcoins/navcoin-create-and-swap-spec.md (https://raw.githubusercontent.com/postfiatorg/postfiatl1v2/fd4a1ead5b7d8bb339680f8cc50b39b83f15da75/docs/navcoins/navcoin-create-and-swap-spec.md; sha256 d8b5f1eac183437ee4fa44876d43606d6562b216a9fe5397a9748fe712632f11, 73372 bytes)
+L298 ### 3.2 BMNRC timing parameters
+L305 | Calendar | One source: Felix `GET /v1/market/status/{sym}`. It covers every session, DST, NYSE holidays, per-stock weekend availability, and ex-dividend pauses. The route is paused whenever the stock status remains non-open for longer than 15 minutes and resumes at the next epoch after reopening. Resume requires a fresh `N` and live value enabled. | `apply_pftl_uniswap_route_pause` (`L1/crates/execution/src/nav_vault_asset_execution.rs:5626`); pause authority is the issuer or reserve operator (`:6415`) |
+L587     "stock_price": "attested: Felix primaryMarket.price",
+L596   "sessions": { "stock_weekend_trading": false, "calendar": "felix /v1/market/status", "max_observation_age_hours": 4 }
+
+## docs/runbooks/b24-schwab-nav-reading.md (https://raw.githubusercontent.com/postfiatorg/postfiatl1v2/fd4a1ead5b7d8bb339680f8cc50b39b83f15da75/docs/runbooks/b24-schwab-nav-reading.md; sha256 66d3f419342e910e49eaa6f22c4db3b04b726330c48f4844d032b1e2d0ff3913, 10199 bytes)
+L57 - The existing timer calls `--execute` at 17:55 UTC. It requires an existing finalized
+L66 reviewed tokenized equity adapter available on the Python path. Run
+L67 `ops/b24-live/bmnrc_reading.py check` to verify the template, attestor commitments and guest,
+L68 then `price` to check Felix freshness. The `register` command checks the active committee
+L69 and binds the issuer profile. The `read` command requires explicit permission for public
+L70 balance reads and the flag `--allow-public-balance-reads`. These are attested sources.
+L71 A stale market price must stop collection. Never reuse a pre-restart packet.
+
+## ops/b24-live/b24-tee-nav-daily.timer (https://raw.githubusercontent.com/postfiatorg/postfiatl1v2/fd4a1ead5b7d8bb339680f8cc50b39b83f15da75/ops/b24-live/b24-tee-nav-daily.timer; sha256 26f260b725c990f79cd793ef681e9ba09e6f719cd1d1a0cb3b815f709719b843, 335 bytes)
+L5 OnCalendar=*-*-* 17:55:00 UTC
+L9 Unit=b24-tee-nav-daily.service
+
+## ops/b24-live/b24-tee-nav-daily.service (https://raw.githubusercontent.com/postfiatorg/postfiatl1v2/fd4a1ead5b7d8bb339680f8cc50b39b83f15da75/ops/b24-live/b24-tee-nav-daily.service; sha256 8f29e5ddfb600e06a508fed0b043014220b57d16881cdbc5963199a9c5d2e7d4, 797 bytes)
+L11 ExecStart=%h/repos/postfiatl1v2-live/.venv-ops/bin/python %h/repos/postfiatl1v2-live/ops/b24-live/daily.py --execute
+
+## ops/b24-live/daily.py (https://raw.githubusercontent.com/postfiatorg/postfiatl1v2/fd4a1ead5b7d8bb339680f8cc50b39b83f15da75/ops/b24-live/daily.py; sha256 58f00d80f62ccc51952e739a80ed01055b4a6f87941575e138567821603c8c2a, 24400 bytes)
+L19     marker = Path.home() / "var/pq-testnet-1-navcoins/r14/enabled"
+L20     if marker.is_file():
+L26         os.execv(sys.executable, [sys.executable, "-B", str(Path(__file__).with_name("r14_daily.py")),
+L27                                   modes[sys.argv[1]]])
+
+## ops/b24-live/nav_issuer.py (https://raw.githubusercontent.com/postfiatorg/postfiatl1v2/fd4a1ead5b7d8bb339680f8cc50b39b83f15da75/ops/b24-live/nav_issuer.py; sha256 b8ad9b03464fd0893af4b2f24a2ffaf7143fea2232ced87f02c55e3203e77861, 14307 bytes)
+L15 BASE = Path.home() / "var/pq-testnet-1-navcoins"
+L107 def active(status, asset):
+L108     rows = [x for x in status.get("active_nav_profiles", []) if x["asset_id"] == asset]
+L109     require(len(rows) <= 1 and (not rows or rows[0]["halted"] is False), "halted or ambiguous NAV")
+L207             require(not intent.exists(), "outstanding intent, reconcile before retry")
+L300     def publish(self, directory, epoch, proof, public):
+L301         row = self.check()
+L302         require(row and row["finalized_epoch"] + 1 == epoch, "unexpected epoch")
+
+## ops/b24-live/test_nav_issuer.py (https://raw.githubusercontent.com/postfiatorg/postfiatl1v2/fd4a1ead5b7d8bb339680f8cc50b39b83f15da75/ops/b24-live/test_nav_issuer.py; sha256 b7fa249157856bde7fa64128385863dea748e091ae66199d4d58c0725a8bd824, 5008 bytes)
+L58     def test_unresolved_intent_blocks_repeat_even_without_reply(self):
+L59         nav.save(self.coin.path / "nav_epoch_finalize.intent", self.op)
+L60         with patch.object(nav.rpc, "call") as call, self.assertRaisesRegex(ValueError, "reconcile"):
+L61             self.coin.send(self.op, self.coin.path)
+L62         call.assert_not_called()
+L69     def test_conflicting_active_profile_or_halt(self):
+L70         p = dict(asset_id="coin", halted=False)
+L71         for rows in [[p, p], [dict(p, halted=True)]]:
+L72             with self.assertRaises(ValueError):
+L73                 nav.active({"active_nav_profiles": rows}, "coin")
+L121     def test_old_packet_blocks_the_next_submission(self):
+L122         with (
+L123             patch.object(self.coin, "check", return_value={"finalized_epoch": 1}),
+L124             patch.object(self.coin, "send") as send,
+L125             self.assertRaisesRegex(ValueError, "epoch"),
+L126         ):
+L127             self.coin.publish(self.coin.path, 1, b"", b"")
+L128         send.assert_not_called()
