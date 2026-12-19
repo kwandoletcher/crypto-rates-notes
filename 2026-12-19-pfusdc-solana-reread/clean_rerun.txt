@@ -1,0 +1,30 @@
+# Clean-clone offline rebuild of commit 672d9e6dbf118967bce6f99ef596859229c81566, 2026-12-19T06:04:01Z, Python 3.14.4
+$ git clone -q https://github.com/kwandoletcher/crypto-rates-notes
+[exit 0]
+$ cd crypto-rates-notes
+[exit 0]
+$ git checkout -q 672d9e6dbf118967bce6f99ef596859229c81566
+[exit 0]
+$ git rev-parse HEAD
+672d9e6dbf118967bce6f99ef596859229c81566
+[exit 0]
+$ cd 2026-12-19-pfusdc-solana-reread
+[exit 0]
+$ rm programs.csv ledger.csv reconciliation.txt
+[exit 0]
+$ python3 -I solana_reread.py > /var/tmp/cc/run.txt
+[exit 0]
+$ tail -1 /var/tmp/cc/run.txt
+23 PASS / 0 FAIL
+[exit 0]
+$ diff /var/tmp/cc/run.txt run_output.txt
+[exit 0]
+$ git status --short -- .
+[exit 0]
+$ sha256sum programs.csv ledger.csv reconciliation.txt run_output.txt solana_reread.py
+ea0d08fca20d8e3ee27cf0690379081a29e0f9499a2b8cb9c4bb5bc41f67315b  programs.csv
+871dec9844616e0b79ccbe7bb90709fc53ea6d2975fe38a46c855438970926e8  ledger.csv
+b709dc54dc09dec2eac5849aeb38533d3b761b75e67be335c77dba4eedde6039  reconciliation.txt
+0590733f0559ed877fd6380af87783a94f4c6843e0f9f030b33e73fa6a532ebf  run_output.txt
+c9f3008d459e4fc85949e9d8318d490ec49a917daf462e311935adbef896d25e  solana_reread.py
+[exit 0]
