@@ -1,0 +1,48 @@
+spec           73e34beb docs/specs/fee-schedule-v1.md  sha256 9f339a551bf1cd59…
+lean_types     73e34beb formal/lean/fee-schedule-v1/FeeScheduleV1/Types.lean  sha256 419e014a5c7beadc…
+lean_schedule  73e34beb formal/lean/fee-schedule-v1/FeeScheduleV1/Schedule.lean  sha256 552593eb655c0dcb…
+command        f5f0a3e5 crates/node/src/fastswap_control_signing.rs  sha256 1399da32de978b7c…
+signer         f5f0a3e5 crates/node/src/fee_schedule_v1.rs  sha256 9459ab3f05791f32…
+floor          f5f0a3e5 crates/execution/src/fastlane_primary.rs  sha256 a8e642c2bc0fd199…
+rust_schedule  f5f0a3e5 crates/execution/src/fee_schedule_v1.rs  sha256 59ea011ed6f750f3…
+exec_test      f5f0a3e5 crates/execution/tests/root_profile_fastlane.rs  sha256 743fe7b4126dfc3a…
+types          f5f0a3e5 crates/types/src/fastswap_types.rs  sha256 6ed05c697257e58a…
+PASS  Lean fastLaneCertificate = baseTxFee + bytes + 16 per vote + signature fee + creation reserve: Schedule.lean L62: p.baseTxFee + bFee + p.fastPayVoteVerifyFee * m.quorumVotes + vFee + m.creationReserve
+Lean v1Params: baseTxFee 1, payloadByteQuantum 512, fastPayVoteVerifyFee 16, mlDsa65VerifyFee 0, mlDsa87VerifyFee 10, slhDsaVerifyFee 128, everydayApprovalFee 1
+PASS  spec Section 3.4 gives each of the four operations a minimum submission fee: Redeem L301, AnchorCheckpoint L302, Control L303, IssuerControl L304
+PASS  IssuerControl alone adds the issuer signature fee
+Units: spec L299 prices the fee in native atoms; the command signs `fee_pft` with the same number, and the receipts report minimum_fee and fee_burned in the same unit (review_output.txt).
+PASS  the calculator reproduces the spec's worked example: 65,536 bytes, 5 votes = 219; with dual issuer approval 348: spec L306
+PASS  review_output.txt has the three filings the PR's tests sign: 3 lines
+PASS  AnchorCheckpoint: signed fee 231 = schedule minimum 231 = receipt minimum_fee 231 = fee_burned 231: 1 + ceil(71608/512) + 16*5 + 10 = 1 + 140 + 80 + 10
+PASS  Control(ActivateCommittee): signed fee 518 = schedule minimum 518 = receipt minimum_fee 518 = fee_burned 518: 1 + ceil(177206/512) + 16*10 + 10 = 1 + 347 + 160 + 10
+PASS  Control(StopPrepare): signed fee 235 = schedule minimum 235 = receipt minimum_fee 235 = fee_burned 235: 1 + ceil(73593/512) + 16*5 + 10 = 1 + 144 + 80 + 10
+
+operation,case,payload_bytes,votes,signature_fee_basis,schedule_minimum_atoms,signed_fee_pft,source
+AnchorCheckpoint,AnchorCheckpoint,71608,5,ML-DSA-65 sponsor (no issuer),231,231,"PR test fixture, signed through fastlane_submission_fee_sign on the review fork"
+Control,Control(ActivateCommittee),177206,10,ML-DSA-65 sponsor (no issuer),518,518,"PR test fixture, signed through fastlane_submission_fee_sign on the review fork"
+Control,Control(StopPrepare),73593,5,ML-DSA-65 sponsor (no issuer),235,235,"PR test fixture, signed through fastlane_submission_fee_sign on the review fork"
+Redeem,"Redeem, spec example 65,536 bytes",65536,5,ML-DSA-65 sponsor (no issuer),219,,not signed through the command in any PR test
+IssuerControl,"IssuerControl, spec example 65,536 bytes",65536,5,issuer ML-DSA-87,229,,not signed through the command in any PR test
+IssuerControl,"IssuerControl, spec example 65,536 bytes",65536,5,issuer SLH-DSA,347,,not signed through the command in any PR test
+IssuerControl,"IssuerControl, spec example 65,536 bytes",65536,5,issuer SLH-DSA with everyday approval,348,,not signed through the command in any PR test
+PASS  the command accepts all four types and checks each one's chain binding: fastswap_control_signing.rs L579, L601-L609
+PASS  one signing path for all four: the fee is the floor of the filing with its fee fields and a full-size placeholder signature, iterated to a fixed point: command L630 calls fee_schedule_v1.rs L282; placeholder L300; loop L302-L315
+PASS  certificate_floor_v1 counts Redeem's exit-effects votes and adds the issuer scheme for IssuerControl: fastlane_primary.rs L133, L137, L160
+PASS  IssuerControl serializes only in builds with the new-devnet-accounts feature: fastswap_types.rs L892-L893
+PASS  refusal (sequence): "sponsor sequence exhausted" is coded and tested: code L627, test L928
+PASS  refusal (payer address): "sponsor key does not match an eligible fee account" is coded and tested: code L641, test L923
+PASS  refusal (payer address): "invalid sponsor key" is coded and tested: code L616, test L912
+PASS  refusal (balance with reserve): "insufficient sponsor balance for fee and account reserve" is coded and tested: code L648, test L917
+PASS  refusal (balance with reserve): "sponsor account is unfunded" is coded and tested: code L623, test L908
+The sponsor helper asserts the signed sequence equals the ledger's next sequence: L883.
+Also refused: "different chain" at L613
+Also refused: "operation does not take a FastLane submission fee" at L610
+Also refused: "fee schedule v1 is not active for the next block" at L589
+Also refused: "filing already has a submission fee" at L594
+PASS  execution-level test already checks the formula: exact floor accepted, 0 and floor-1 refused, tampered fee refused: root_profile_fastlane.rs L718, quote L777, fee_too_low L785, bad_signature L799
+
+PR body: "All four filing types passed execution with the fee." The PR's own tests sign AnchorCheckpoint and Control through the command (fastswap_control_signing.rs L994, L1036); Redeem and IssuerControl are not signed through it in any test (command at L579).
+sha256 77c371caf7d6f9b5e9f5fe0a5bde12df0e51f0ffd64661634406820b1d1a40b0  fee_table.csv
+
+18 PASS / 0 FAIL

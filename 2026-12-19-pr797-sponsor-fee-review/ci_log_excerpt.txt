@@ -1,0 +1,51 @@
+# Excerpt of the job log of https://github.com/kwandoletcher/postfiatl1v2/actions/runs/50534526322 (job 155928296061), log lines 143-144, 162, 845 and 860-905, verbatim with their timestamps
+2026-12-19T20:15:00.1662986Z 4c110d19a10b5fbc1877c99bde6b20a471060106 Review fork only: workflow that runs PR #797's four tests on its own source and the two review tests, and recomputes each signed fee from the printed bytes and votes
+2026-12-19T20:15:00.1664352Z e2a8b0db29e314171cdd2893a21f2d6a27a62435 Review fork only, not for merge: print and check the sponsor fee PR #797 signs for AnchorCheckpoint and both Control filings against fee-schedule-v1 Section 3.4
+2026-12-19T20:15:08.2876182Z rustc 1.95.0 (59807616e 2026-04-14)
+2026-12-19T20:17:56.1081902Z test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 1241 filtered out; finished in 3.18s
+2026-12-19T20:18:20.2330740Z      Running unittests src/lib.rs (target/debug/deps/postfiat_node-ab4ac7e3c074e5b3)
+2026-12-19T20:18:20.2368482Z 
+2026-12-19T20:18:20.2369016Z running 2 tests
+2026-12-19T20:18:20.8967939Z test fastswap_control_signing::tests::review_797_anchor_and_activate_committee_fees ... REVIEW797 AnchorCheckpoint bytes=71608 votes=5 signed_fee=231 formula=231 minimum_fee=231 fee_burned=231 accepted=true
+2026-12-19T20:18:22.7561327Z REVIEW797 Control(ActivateCommittee) bytes=177206 votes=10 signed_fee=518 formula=518 minimum_fee=518 fee_burned=518 accepted=true
+2026-12-19T20:18:22.9194477Z ok
+2026-12-19T20:18:23.9596578Z test fastswap_control_signing::tests::review_797_stop_prepare_fee ... REVIEW797 Control(StopPrepare) bytes=73593 votes=5 signed_fee=235 formula=235 minimum_fee=235 fee_burned=235 accepted=true
+2026-12-19T20:18:24.0100869Z ok
+2026-12-19T20:18:24.0101083Z 
+2026-12-19T20:18:24.0101449Z test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 1245 filtered out; finished in 3.77s
+2026-12-19T20:18:24.0101805Z 
+2026-12-19T20:18:24.0237189Z REVIEW797 AnchorCheckpoint bytes=71608 votes=5 signed_fee=231 formula=231 minimum_fee=231 fee_burned=231 accepted=true
+2026-12-19T20:18:24.0237869Z REVIEW797 Control(ActivateCommittee) bytes=177206 votes=10 signed_fee=518 formula=518 minimum_fee=518 fee_burned=518 accepted=true
+2026-12-19T20:18:24.0238777Z REVIEW797 Control(StopPrepare) bytes=73593 votes=5 signed_fee=235 formula=235 minimum_fee=235 fee_burned=235 accepted=true
+2026-12-19T20:18:24.0297174Z ##[group]Run bash "$GITHUB_WORKSPACE/.github/workflows/review-797-check.sh" AnchorCheckpoint 5 "$RUNNER_TEMP/review797.txt"
+2026-12-19T20:18:24.0297873Z bash "$GITHUB_WORKSPACE/.github/workflows/review-797-check.sh" AnchorCheckpoint 5 "$RUNNER_TEMP/review797.txt"
+2026-12-19T20:18:24.0326371Z shell: /usr/bin/bash -e {0}
+2026-12-19T20:18:24.0326663Z env:
+2026-12-19T20:18:24.0326915Z   PR_HEAD: f5f0a3e5b1b5ade7da5cd16cb48529bc0c39e508
+2026-12-19T20:18:24.0327311Z   CARGO_TERM_COLOR: never
+2026-12-19T20:18:24.0327562Z ##[endgroup]
+2026-12-19T20:18:24.0387308Z REVIEW797 AnchorCheckpoint bytes=71608 votes=5 signed_fee=231 formula=231 minimum_fee=231 fee_burned=231 accepted=true
+2026-12-19T20:18:24.0402937Z independent: 1 + ceil(71608/512) + 16*5 + 10 = 1 + 140 + 80 + 10 = 231
+2026-12-19T20:18:24.0403398Z OK: signed 231 == schedule 231 == minimum_fee 231 == fee_burned 231
+2026-12-19T20:18:24.0439601Z ##[group]Run bash "$GITHUB_WORKSPACE/.github/workflows/review-797-check.sh" "Control(StopPrepare)" 5 "$RUNNER_TEMP/review797.txt"
+2026-12-19T20:18:24.0440655Z bash "$GITHUB_WORKSPACE/.github/workflows/review-797-check.sh" "Control(StopPrepare)" 5 "$RUNNER_TEMP/review797.txt"
+2026-12-19T20:18:24.0474335Z shell: /usr/bin/bash -e {0}
+2026-12-19T20:18:24.0474762Z env:
+2026-12-19T20:18:24.0475149Z   PR_HEAD: f5f0a3e5b1b5ade7da5cd16cb48529bc0c39e508
+2026-12-19T20:18:24.0475633Z   CARGO_TERM_COLOR: never
+2026-12-19T20:18:24.0475948Z ##[endgroup]
+2026-12-19T20:18:24.0544784Z REVIEW797 Control(StopPrepare) bytes=73593 votes=5 signed_fee=235 formula=235 minimum_fee=235 fee_burned=235 accepted=true
+2026-12-19T20:18:24.0560595Z independent: 1 + ceil(73593/512) + 16*5 + 10 = 1 + 144 + 80 + 10 = 235
+2026-12-19T20:18:24.0561722Z OK: signed 235 == schedule 235 == minimum_fee 235 == fee_burned 235
+2026-12-19T20:18:24.0592800Z ##[group]Run bash "$GITHUB_WORKSPACE/.github/workflows/review-797-check.sh" "Control(ActivateCommittee)" 10 "$RUNNER_TEMP/review797.txt"
+2026-12-19T20:18:24.0593997Z bash "$GITHUB_WORKSPACE/.github/workflows/review-797-check.sh" "Control(ActivateCommittee)" 10 "$RUNNER_TEMP/review797.txt"
+2026-12-19T20:18:24.0622587Z shell: /usr/bin/bash -e {0}
+2026-12-19T20:18:24.0622848Z env:
+2026-12-19T20:18:24.0623204Z   PR_HEAD: f5f0a3e5b1b5ade7da5cd16cb48529bc0c39e508
+2026-12-19T20:18:24.0623504Z   CARGO_TERM_COLOR: never
+2026-12-19T20:18:24.0623774Z ##[endgroup]
+2026-12-19T20:18:24.0683786Z REVIEW797 Control(ActivateCommittee) bytes=177206 votes=10 signed_fee=518 formula=518 minimum_fee=518 fee_burned=518 accepted=true
+2026-12-19T20:18:24.0699108Z independent: 1 + ceil(177206/512) + 16*10 + 10 = 1 + 347 + 160 + 10 = 518
+2026-12-19T20:18:24.0699628Z OK: signed 518 == schedule 518 == minimum_fee 518 == fee_burned 518
+2026-12-19T20:18:24.0788108Z Post job cleanup.
+2026-12-19T20:18:24.1444584Z [command]/usr/bin/git version

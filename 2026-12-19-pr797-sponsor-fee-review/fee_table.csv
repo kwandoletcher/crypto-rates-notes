@@ -1,0 +1,8 @@
+operation,case,payload_bytes,votes,signature_fee_basis,schedule_minimum_atoms,signed_fee_pft,source
+AnchorCheckpoint,AnchorCheckpoint,71608,5,ML-DSA-65 sponsor (no issuer),231,231,"PR test fixture, signed through fastlane_submission_fee_sign on the review fork"
+Control,Control(ActivateCommittee),177206,10,ML-DSA-65 sponsor (no issuer),518,518,"PR test fixture, signed through fastlane_submission_fee_sign on the review fork"
+Control,Control(StopPrepare),73593,5,ML-DSA-65 sponsor (no issuer),235,235,"PR test fixture, signed through fastlane_submission_fee_sign on the review fork"
+Redeem,"Redeem, spec example 65,536 bytes",65536,5,ML-DSA-65 sponsor (no issuer),219,,not signed through the command in any PR test
+IssuerControl,"IssuerControl, spec example 65,536 bytes",65536,5,issuer ML-DSA-87,229,,not signed through the command in any PR test
+IssuerControl,"IssuerControl, spec example 65,536 bytes",65536,5,issuer SLH-DSA,347,,not signed through the command in any PR test
+IssuerControl,"IssuerControl, spec example 65,536 bytes",65536,5,issuer SLH-DSA with everyday approval,348,,not signed through the command in any PR test
