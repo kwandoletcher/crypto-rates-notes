@@ -1,0 +1,61 @@
+# certificate_floor_v1's vote count at postfiatorg/postfiatl1v2 f5f0a3e5b1b5ade7da5cd16cb48529bc0c39e508 (PR #797 head), verbatim with line numbers.
+# Read for the review of PR #797 (crypto-rates-notes 2026-12-19-pr797-sponsor-fee-review).
+
+## crates/execution/src/fastlane_primary.rs (https://raw.githubusercontent.com/postfiatorg/postfiatl1v2/f5f0a3e5b1b5ade7da5cd16cb48529bc0c39e508/crates/execution/src/fastlane_primary.rs; sha256 a8e642c2bc0fd199bec924c689e378372c59fae7541b2af7302183f73c75bfde, 71381 bytes)
+L133 pub fn certificate_floor_v1(transaction: &FastLanePrimaryTransactionV1) -> Option<u64> {
+L134     use crate::fee_schedule_v1::{minimum_fee_v1, SigScheme, TxFamily, TxMetrics};
+L135     use postfiat_types::{FastLaneControlActionV1, FastSwapOwnerAuthority};
+L136     let votes = match &transaction.operation {
+L137         FastLanePrimaryOperationV1::Redeem { signed, .. } => signed.exit_effects_qc.votes.len(),
+L138         FastLanePrimaryOperationV1::AnchorCheckpoint { certificate, .. } => certificate.votes.len(),
+L139         FastLanePrimaryOperationV1::Control { certificate, .. }
+L140         | FastLanePrimaryOperationV1::IssuerControl { certificate, .. } => {
+L141             let nested = match &certificate.action {
+L142                 FastLaneControlActionV1::ActivateCommittee {
+L143                     final_checkpoint, ..
+L144                 } => final_checkpoint.votes.len(),
+L145                 _ => 0,
+L146             };
+L147             certificate.votes.len().checked_add(nested)?
+L148         }
+# replay: curl -s https://raw.githubusercontent.com/postfiatorg/postfiatl1v2/f5f0a3e5b1b5ade7da5cd16cb48529bc0c39e508/crates/execution/src/fastlane_primary.rs | awk 'NR>=133 && NR<=148 {printf "L%d %s\n", NR, $0}'
+L156     let bytes = serde_json::to_vec(transaction).ok()?.len();
+L157     let mut metrics = TxMetrics::new(TxFamily::FastLaneCertificate, bytes.try_into().ok()?);
+L158     metrics.quorum_votes = votes.try_into().ok()?;
+# replay: curl -s https://raw.githubusercontent.com/postfiatorg/postfiatl1v2/f5f0a3e5b1b5ade7da5cd16cb48529bc0c39e508/crates/execution/src/fastlane_primary.rs | awk 'NR>=156 && NR<=158 {printf "L%d %s\n", NR, $0}'
+# L149-L155 (the operations that take no submission fee return None) and L159-L170 (creation reserve, the IssuerControl signature scheme, minimum_fee_v1) are omitted here; the replay range 133-170 prints them.
+
+## crates/types/src/fastswap_types.rs (https://raw.githubusercontent.com/postfiatorg/postfiatl1v2/f5f0a3e5b1b5ade7da5cd16cb48529bc0c39e508/crates/types/src/fastswap_types.rs; sha256 6ed05c697257e58a2c2faa9c127104d43e63b8700f2f296607e70cce8723dd6b, 113089 bytes)
+L926     ActivateCommittee {
+L927         committee: FastSwapCommitteeV1,
+L928         final_checkpoint: FastLaneCheckpointCertificateV1,
+# replay: curl -s https://raw.githubusercontent.com/postfiatorg/postfiatl1v2/f5f0a3e5b1b5ade7da5cd16cb48529bc0c39e508/crates/types/src/fastswap_types.rs | awk 'NR>=926 && NR<=928 {printf "L%d %s\n", NR, $0}'
+L2358 pub struct FastLaneCheckpointCertificateV1 {
+L2359     pub votes: Vec<FastLaneCheckpointVoteV1>,
+# replay: curl -s https://raw.githubusercontent.com/postfiatorg/postfiatl1v2/f5f0a3e5b1b5ade7da5cd16cb48529bc0c39e508/crates/types/src/fastswap_types.rs | awk 'NR>=2358 && NR<=2359 {printf "L%d %s\n", NR, $0}'
+
+## crates/node/src/fastswap_control_signing.rs (https://raw.githubusercontent.com/postfiatorg/postfiatl1v2/f5f0a3e5b1b5ade7da5cd16cb48529bc0c39e508/crates/node/src/fastswap_control_signing.rs; sha256 1399da32de978b7c9a10b1b71e5c7797576bca3008f5dc9bb25963e14d0f1849, 57944 bytes)
+L195             let final_checkpoint = context
+L196                 .ledger
+L197                 .fast_lane_checkpoint_anchors
+L198                 .iter()
+L199                 .rev()
+L200                 .find(|certificate| {
+L201                     certificate.votes.first().is_some_and(|vote| {
+L202                         vote.checkpoint.committee == context.active.domain
+L203                             && (vote.checkpoint.drain_ready || vote.checkpoint.handoff.is_some())
+L204                     })
+L205                 })
+L206                 .cloned()
+# replay: curl -s https://raw.githubusercontent.com/postfiatorg/postfiatl1v2/f5f0a3e5b1b5ade7da5cd16cb48529bc0c39e508/crates/node/src/fastswap_control_signing.rs | awk 'NR>=195 && NR<=206 {printf "L%d %s\n", NR, $0}'
+L212             FastLaneControlActionV1::ActivateCommittee {
+L213                 committee,
+L214                 final_checkpoint,
+# replay: curl -s https://raw.githubusercontent.com/postfiatorg/postfiatl1v2/f5f0a3e5b1b5ade7da5cd16cb48529bc0c39e508/crates/node/src/fastswap_control_signing.rs | awk 'NR>=212 && NR<=214 {printf "L%d %s\n", NR, $0}'
+L996         let certificate = drained_checkpoint_certificate(&fx);
+L997         assert_eq!(certificate.votes.len(), 5);
+# replay: curl -s https://raw.githubusercontent.com/postfiatorg/postfiatl1v2/f5f0a3e5b1b5ade7da5cd16cb48529bc0c39e508/crates/node/src/fastswap_control_signing.rs | awk 'NR>=996 && NR<=997 {printf "L%d %s\n", NR, $0}'
+L1009         let votes = (0..5)
+L1010             .map(|index| sign(&fx, &control, &format!("validator-{index}")).unwrap())
+L1011             .collect::<Vec<_>>();
+# replay: curl -s https://raw.githubusercontent.com/postfiatorg/postfiatl1v2/f5f0a3e5b1b5ade7da5cd16cb48529bc0c39e508/crates/node/src/fastswap_control_signing.rs | awk 'NR>=1009 && NR<=1011 {printf "L%d %s\n", NR, $0}'
