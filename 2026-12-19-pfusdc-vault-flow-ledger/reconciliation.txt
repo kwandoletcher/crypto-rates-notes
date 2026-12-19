@@ -1,0 +1,13 @@
+pfUSDC vault 0xe7a432a28b20621a70e845c7f202004cf98e7a2c USDC flow reconciliation at pinned finalized block 26661974 (2026-12-19T04:19:35Z)
+range: vault creation block 25922752 to 26661974
+in 17 / out 9
+in: 17 transfers, 5474675834 atoms (5,474.675834 USDC)
+out: 9 transfers, 5022063310 atoms (5,022.063310 USDC)
+net: 452612524 atoms (452.612524 USDC)
+balanceOf(vault) at 26661974: 452612524 atoms; unexplained difference: 0 atoms
+totalObligations() at 26661974: 452612524 atoms; unexplained difference: 0 atoms
+net 452612524 == balanceOf == totalObligations at 26661974: True
+running balance equals balanceOf at 26 of 26 flow blocks and totalObligations at 26 of 26
+9 of 9 outflows via withdrawWithProof
+inflows: 10 depositV2 called on the vault (5,138.492004 USDC), 7 carried by transactions to 0xdb9b1e94b5b69df7e401ddbede43491141047db3 (336.183830 USDC)
+second log source: Tenderly eth_getLogs sweep, 493 chunks, identical to Routescan: True

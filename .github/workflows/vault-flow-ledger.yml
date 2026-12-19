@@ -1,0 +1,50 @@
+# Rebuilds the pfUSDC vault flow ledger offline from the committed archives (no network) and checks each output.
+# Step names and conclusions are public through the jobs API, so each assertion is its own step and fails unless it holds.
+name: vault-flow-ledger
+on:
+  push:
+    branches: [main]
+    paths:
+      - "replaykit/**"
+      - "2026-12-19-pfusdc-vault-flow-ledger/**"
+      - ".github/workflows/vault-flow-ledger.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 2026-12-19-pfusdc-vault-flow-ledger
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: python3 and the commit under test
+        run: python3 --version && git rev-parse HEAD
+      - name: offline rebuild, no network (34 PASS / 0 FAIL)
+        run: |
+          set -o pipefail
+          rm ledger.csv reconciliation.txt
+          python3 -I vault_flow.py | tee "$RUNNER_TEMP/run.txt"
+          grep -qx "34 PASS / 0 FAIL" "$RUNNER_TEMP/run.txt"
+      - name: run output identical to the committed run_output.txt
+        run: diff "$RUNNER_TEMP/run.txt" run_output.txt
+      - name: ledger.csv sha256 30396f0e28654e897d4291ed9be87789e3e4d0742f80d6a8c6c666b62ea96360
+        run: echo "30396f0e28654e897d4291ed9be87789e3e4d0742f80d6a8c6c666b62ea96360  ledger.csv" | sha256sum -c - && git diff --exit-code -- ledger.csv
+      - name: reconciliation.txt sha256 99063d46c4f8db77907f479fae5b319eded09fd2e5888372575ffd03e8f11ca9
+        run: echo "99063d46c4f8db77907f479fae5b319eded09fd2e5888372575ffd03e8f11ca9  reconciliation.txt" | sha256sum -c - && git diff --exit-code -- reconciliation.txt
+      - name: "in 17 / out 9; net 452612524 == balanceOf == totalObligations at 26661974"
+        run: |
+          grep -qx "in 17 / out 9" reconciliation.txt
+          grep -qx "net 452612524 == balanceOf == totalObligations at 26661974: True" reconciliation.txt
+          grep -qx "balanceOf(vault) at 26661974: 452612524 atoms; unexplained difference: 0 atoms" reconciliation.txt
+          grep -qx "totalObligations() at 26661974: 452612524 atoms; unexplained difference: 0 atoms" reconciliation.txt
+      - name: 9 of 9 outflows via withdrawWithProof
+        run: grep -qx "9 of 9 outflows via withdrawWithProof" reconciliation.txt
+      - name: "A4: checker pins keccak256(postfiat-wan-devnet-2), route epoch 10, genesis and route profile as PUSH32 immutables"
+        run: |
+          grep -q '^PASS  pftlChainIdHash = keccak256("postfiat-wan-devnet-2"): 0xe61f64cfb4299057c29b1c1dbf031c81beeb1b016878f4a087824eaa14c2cc00$' "$RUNNER_TEMP/run.txt"
+          for g in "pftlChainIdHash()" "pftlGenesisHashCommitment()" "routeEpoch()" "routeProfileHashCommitment()"; do
+            grep -qF "PASS  $g is a PUSH32 immutable in the deployed code" "$RUNNER_TEMP/run.txt"
+            grep -qF "PASS  $g equals the Nov 16 audit fixture" "$RUNNER_TEMP/run.txt"
+          done

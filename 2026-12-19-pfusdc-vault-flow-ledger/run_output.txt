@@ -1,0 +1,96 @@
+Pinned block 26661974, hash 0x8bd5fbf052369c0565be278fcc89a93980e3a43ce816248fdc79838b58091c5e, time 2026-12-19T04:19:35Z (K01)
+PASS  pinned block is finalized: finalized head 26662134 at pull time 2026-12-19T05:07:27Z (K02)
+PASS  vault created by tx 0xd642fa33c4f200cafc9cd7e9fbf49494dfd9294a7a65ad6230c5c060062ea402: block 25922752, creator 0x1455bd7fbfbf92a171ef36025e13959e3b0ad8c0 (K03, K04)
+PASS  verifier created by tx 0xbdd6577a2274143c8587e7c6f02e01f304b51a79f498464a2bddcbea94d82c71: block 25922750, creator 0x1455bd7fbfbf92a171ef36025e13959e3b0ad8c0 (K03, K04)
+PASS  Routescan in list complete under the page cap: 17 logs (K05)
+PASS  Routescan out list complete under the page cap: 9 logs (K05)
+PASS  Tenderly sweep matches Routescan row by row (in): 17 logs in 493 chunks of 1500 blocks (W)
+PASS  Tenderly sweep matches Routescan row by row (out): 9 logs in 493 chunks of 1500 blocks (W)
+Selectors: depositV2(uint256,string,bytes32,bytes32) = 0x2391b457 (ERC20BridgeVaultL1.sol L127); withdrawWithProof(bytes,bytes) = 0xb8e3ec32 (L191); totalObligations += at L158 (depositV2), -= at L210 (withdrawWithProof)
+PASS  vault held no USDC before its creation block: balanceOf at 25922751 = 0 (B00)
+PASS  one flow per block, so block-end reads price every row: 26 rows in 26 blocks
+PASS  running balance equals balanceOf at every flow block: 26 of 26 (B01-B26)
+PASS  running balance equals totalObligations at every flow block: 26 of 26 (O01-O26); only depositV2 adds (L158) and withdrawWithProof subtracts (L210)
+PASS  net flow equals balanceOf at the pin: 452612524 vs 452612524 atoms (K06)
+PASS  net flow equals totalObligations at the pin: 452612524 vs 452612524 atoms (K07)
+PASS  vault points at the checker: finalityVerifier() = 0xc398a26bd997168c3c966763b0a97829d14db655 (K09)
+Vault at the pin: paused() = 0 (K08), owner() = 0x1455bd7fbfbf92a171ef36025e13959e3b0ad8c0 (K10)
+PASS  every outflow went through withdrawWithProof: 9 of 9
+PASS  every inflow is classified: 10 direct depositV2, 7 via 0xdb9b1e94...7db3
+
+Checker 0xc398a26bd997168c3c966763b0a97829d14db655: 11319 bytes of runtime code, keccak 0xbe4f974fe001792e00ed6c5a95bb1433e7212fbaa239c970a440a7646f649ee4 (C01)
+PASS  checker code hash equals the repo audit fixture: ops/withdraw/fixtures/audit.json L57
+PASS  vault code hash equals the repo audit fixture and the checker's vaultRuntimeCodeHash: 0xc6dbb722c23bfc841624bb909fcb54d84a65a2ea6ece96e2a28bf61d5dea6d05 (C02; audit.json L11)
+PASS  pftlChainIdHash = keccak256("postfiat-wan-devnet-2"): 0xe61f64cfb4299057c29b1c1dbf031c81beeb1b016878f4a087824eaa14c2cc00
+PASS  keccak256("postfiat-testnet-1") is not the pinned chain-id hash: 0xdccf387846696a9ad01a690abc509f53560beb6d6b4808034dca6a0f22184399; that chain is named in docs/status/feature-payments-20261217.md L9
+Pinned values: getter read at the pin, PUSH32 byte offsets in the runtime code, audit fixture value
+  pftlChainIdHash()               0xe61f64cfb4299057c29b1c1dbf031c81beeb1b016878f4a087824eaa14c2cc00  PUSH32 at [548, 5634, 9056]  audit 0xe61f64cfb4299057c29b1c1dbf031c81beeb1b016878f4a087824eaa14c2cc00
+PASS  pftlChainIdHash() is a PUSH32 immutable in the deployed code: 3 PUSH32 site(s)
+PASS  pftlChainIdHash() equals the Nov 16 audit fixture: ops/withdraw/fixtures/audit.json L67-L72
+  pftlGenesisHashCommitment()     0x396aceff4e14037223cc2781a3197c8eef78f44903b4e00d2e5441abec789418  PUSH32 at [1062, 5720, 9142]  audit 0x396aceff4e14037223cc2781a3197c8eef78f44903b4e00d2e5441abec789418
+PASS  pftlGenesisHashCommitment() is a PUSH32 immutable in the deployed code: 3 PUSH32 site(s)
+PASS  pftlGenesisHashCommitment() equals the Nov 16 audit fixture: ops/withdraw/fixtures/audit.json L67-L72
+  routeEpoch()                    0x000000000000000000000000000000000000000000000000000000000000000a  PUSH32 at [927, 6002]  audit 10
+PASS  routeEpoch() is a PUSH32 immutable in the deployed code: 2 PUSH32 site(s)
+PASS  routeEpoch() equals the Nov 16 audit fixture: ops/withdraw/fixtures/audit.json L67-L72
+  routeProfileHashCommitment()    0x0ee9f5cd16c7790df59f15c6d4d2b3fb4433c51d03162941f1fd8ce39045200e  PUSH32 at [857, 5911]  audit 0x0ee9f5cd16c7790df59f15c6d4d2b3fb4433c51d03162941f1fd8ce39045200e
+PASS  routeProfileHashCommitment() is a PUSH32 immutable in the deployed code: 2 PUSH32 site(s)
+PASS  routeProfileHashCommitment() equals the Nov 16 audit fixture: ops/withdraw/fixtures/audit.json L67-L72
+  latestFinalizedHeight() 2272 (audit fixture 1071, block 26428889)
+  latestCommitteeRootCommitment() 0xfdc302352eb65ad7e321c677e27dcb0ca56e718c478fe7d2447a7aa59eaeab4b
+  programVKey() 0x0015b046ba4b80c0ca7e2d9429a1f5fd88bc6d1d328cca6acec29ffdf48a9d87  routeEpoch() 10  pftlProtocolVersion() 1
+Source at f4a5e316: immutables from L115; _requireBindings at L258; no function in the file assigns them after the constructor
+PASS  the checker source assigns each pinned value once, in the constructor: pftlChainIdHash L153, pftlGenesisHashCommitment L154, routeProfileHashCommitment L156, routeEpoch L157 (constructor L136)
+Other deposit carrier 0xdb9b1e94b5b69df7e401ddbede43491141047db3: 11503 bytes of runtime code, keccak 0x762a7ccac3fba1fce7751870298c097c0d050451d9b4a1f0935e65dc4078d1d3 (C03)
+
+PFTLCheckpointAdvanced events (K11): 26
+  block 25923667  2026-09-07 06:24Z  PFTL height  1019  tx 0x713b43d974...
+  block 26093837  2026-10-01 00:19Z  PFTL height  1071  tx 0x0eac6e0ce6...
+  block 26429036  2026-11-16 17:18Z  PFTL height  1136  tx 0xc66ecc327b...
+  block 26429061  2026-11-16 17:23Z  PFTL height  1201  tx 0x894f559aee...
+  block 26429100  2026-11-16 17:31Z  PFTL height  1266  tx 0x565d09498e...
+  block 26429142  2026-11-16 17:39Z  PFTL height  1331  tx 0x7e6680b446...
+  block 26429177  2026-11-16 17:46Z  PFTL height  1371  tx 0xcc9cb36bb5...
+  block 26429211  2026-11-16 17:53Z  PFTL height  1372  tx 0x4bf76a06a7...
+  block 26430718  2026-11-16 22:55Z  PFTL height  1395  tx 0x21bbaf8429...
+  block 26434824  2026-11-17 12:39Z  PFTL height  1413  tx 0x8a9415c1d0...
+  block 26435025  2026-11-17 13:20Z  PFTL height  1419  tx 0xbe56a48218...
+  block 26572209  2026-12-06 15:59Z  PFTL height  1484  tx 0xd41a39782c...
+  block 26572250  2026-12-06 16:07Z  PFTL height  1549  tx 0x3a7bc062d3...
+  block 26572298  2026-12-06 16:17Z  PFTL height  1614  tx 0xe0eb932ec1...
+  block 26572342  2026-12-06 16:26Z  PFTL height  1679  tx 0x8e81152c16...
+  block 26572387  2026-12-06 16:35Z  PFTL height  1744  tx 0xcd16894409...
+  block 26572431  2026-12-06 16:44Z  PFTL height  1809  tx 0x6769d83c5f...
+  block 26572474  2026-12-06 16:52Z  PFTL height  1874  tx 0x70541e379c...
+  block 26572515  2026-12-06 17:00Z  PFTL height  1939  tx 0x1a8ebad0e1...
+  block 26572558  2026-12-06 17:09Z  PFTL height  2004  tx 0x9486ab3726...
+  block 26572599  2026-12-06 17:17Z  PFTL height  2069  tx 0x58d2d31d0c...
+  block 26572637  2026-12-06 17:25Z  PFTL height  2134  tx 0x08d50c0aa5...
+  block 26572677  2026-12-06 17:33Z  PFTL height  2199  tx 0x1e01b044d5...
+  block 26572717  2026-12-06 17:41Z  PFTL height  2264  tx 0x35b3b4d2dc...
+  block 26572737  2026-12-06 17:45Z  PFTL height  2267  tx 0x4a6aa9019a...
+  block 26579485  2026-12-07 16:17Z  PFTL height  2272  tx 0x710747c579...
+PASS  one committee root in every checkpoint event: 0xfdc302352eb65ad7e321c677e27dcb0ca56e718c478fe7d2447a7aa59eaeab4b
+PASS  every withdrawal transaction also advanced the checker: 9 of 9 outflow transactions emit PFTLCheckpointAdvanced (verifyAndConsume, checker L205)
+PASS  latest event height equals latestFinalizedHeight(): 2272; last event block 26579485, 2026-12-07T16:17:59Z
+PASS  the handoff's three withdrawals are rows of the ledger: handoff L108-L110
+PASS  the handoff's 5,025 USDC deposit is a row of the ledger: handoff L112
+Checkpoint advances before the first handoff payout (block 26429177) and after the vault's first flow: [1019, 1071, 1136, 1201, 1266, 1331]
+
+pfUSDC vault 0xe7a432a28b20621a70e845c7f202004cf98e7a2c USDC flow reconciliation at pinned finalized block 26661974 (2026-12-19T04:19:35Z)
+range: vault creation block 25922752 to 26661974
+in 17 / out 9
+in: 17 transfers, 5474675834 atoms (5,474.675834 USDC)
+out: 9 transfers, 5022063310 atoms (5,022.063310 USDC)
+net: 452612524 atoms (452.612524 USDC)
+balanceOf(vault) at 26661974: 452612524 atoms; unexplained difference: 0 atoms
+totalObligations() at 26661974: 452612524 atoms; unexplained difference: 0 atoms
+net 452612524 == balanceOf == totalObligations at 26661974: True
+running balance equals balanceOf at 26 of 26 flow blocks and totalObligations at 26 of 26
+9 of 9 outflows via withdrawWithProof
+inflows: 10 depositV2 called on the vault (5,138.492004 USDC), 7 carried by transactions to 0xdb9b1e94b5b69df7e401ddbede43491141047db3 (336.183830 USDC)
+second log source: Tenderly eth_getLogs sweep, 493 chunks, identical to Routescan: True
+sha256 30396f0e28654e897d4291ed9be87789e3e4d0742f80d6a8c6c666b62ea96360  ledger.csv
+sha256 99063d46c4f8db77907f479fae5b319eded09fd2e5888372575ffd03e8f11ca9  reconciliation.txt
+
+34 PASS / 0 FAIL
