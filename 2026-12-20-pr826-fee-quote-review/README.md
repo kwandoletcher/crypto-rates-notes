@@ -19,6 +19,9 @@
 - `excerpts.txt`: every cited source line, verbatim with line numbers, built by the script from the pinned raw files.
 - `ci_log_excerpt.txt`: the cited lines of run 50574236885's two job logs, with line numbers and each full log's sha256.
 - `run_output.txt`: the script's output (online mode), 45 PASS, 0 FAIL.
+- `ci_log_tests.txt` (added in the second commit): the head job's checkout lines and the 13 per-test `ok` lines, and the base job's 13 `FAILED` lines, from the same job logs.
+- `RAW_PROOF.md` (second commit): the review comment's API fields, the run's step names and conclusions, the workflow's checkout lines and the per-test results, with keyless replays.
+- `clean_rerun.txt` (second commit): a rerun of the first commit from a fresh public clone.
 
 ## Fees (fee schedule v1 at height 1)
 
@@ -40,6 +43,9 @@ In the comment and in `excerpts.txt` (test function lines in the two PR test fil
 
 ## Limitations
 - Measured on two test fixtures at fee-schedule-v1 height 1, not on a live network.
+- One operation per quote: escrow create, NFT mint, offer create, asset create.
+- `match=` in the offer lines is the offer quote's `match_fee` field (0); it is not a comparison result.
+- Derived: escrow, offer and asset creates are priced as `transparentTransfer` through the spec's fallback (`fee-schedule-v1.md` line 314) because no family row lists them; the 12 CI fees agree.
 - The PR's root-control test file has one quote helper (escrow), so its tests exercise escrow only.
 - Job logs need a signed-in GitHub session to download; the step names and conclusions in the jobs JSON are keyless.
 

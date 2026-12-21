@@ -1,0 +1,26 @@
+# Clean rerun of commit a171af6e from a fresh public clone (WSL Ubuntu).
+$ git clone -q https://github.com/kwandoletcher/crypto-rates-notes.git && git -C crypto-rates-notes checkout -q a171af6e7a7d6b273eb9aa83c66eb701ab748278 && git -C crypto-rates-notes rev-parse HEAD
+a171af6e7a7d6b273eb9aa83c66eb701ab748278
+$ sha256sum *
+b7ac8a0827d857bce64cc07b94efc57aee045ce4e7f757f1ec70c688f71fb8e4  README.md
+fbb3633cb139cf479541fd58e770c9a876fdb70a718e1fb3fcfdd130551cc436  ci_log_excerpt.txt
+5488b0d18d184ef24fb8812d238857bba3b3d3b9cf825180c348100c9541ee4d  excerpts.txt
+18693bfd355daef48f0cf77b8616b400b48e3fd150315aa37060779a73fe1284  fee_quote_check.py
+0b67ad7d44e50f56287e95b3d0d051ff913877b4125c1b42a270f4a54776d852  run_output.txt
+$ python3 --version; date -u +%Y-%m-%dT%H:%M:%SZ
+Python 3.14.4
+2026-12-21T07:30:54Z
+$ python3 -I fee_quote_check.py > /tmp/rerun826.txt; echo "exit $?"
+exit 0
+$ grep -c "^PASS" /tmp/rerun826.txt; grep -c "^FAIL" /tmp/rerun826.txt; tail -1 /tmp/rerun826.txt
+45
+0
+ALL CHECKS PASS
+$ diff run_output.txt /tmp/rerun826.txt; echo "diff exit $?"
+diff exit 0
+$ python3 -I fee_quote_check.py --offline > /tmp/off826.txt; echo "exit $?"; grep -c "^PASS" /tmp/off826.txt; tail -1 /tmp/off826.txt
+exit 0
+35
+ALL CHECKS PASS
+$ git status --short | wc -l
+0

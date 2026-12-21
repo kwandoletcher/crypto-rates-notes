@@ -1,0 +1,42 @@
+# Verbatim lines from review-fork CI run 50574236885 (kwandoletcher/postfiatl1v2, commit 6b204a53fadad6fc8448cec187d1a1e9d9f6a9a2): the head job's
+# checkout of the PR head into pr/, its per-test results, and the base job's per-test results. Line numbers are in the
+# full job log, whose sha256 and byte count head each section (same logs as ci_log_excerpt.txt).
+
+## job head 156052886636 (log sha256 eb9905bb4c32b635fb6ce4e2f65b5fb6b5fb67a84ee7a1f0e2cf770eb9258738, 115543 bytes)
+L148 2026-12-20T03:11:46.1629874Z ##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+L149 2026-12-20T03:11:46.1630429Z with:
+L150 2026-12-20T03:11:46.1630771Z   repository: postfiatorg/postfiatl1v2
+L151 2026-12-20T03:11:46.1631190Z   ref: 976fd84125543f303c5a42fc746fb287dc47bae7
+L152 2026-12-20T03:11:46.1631599Z   path: pr
+L280 2026-12-20T03:11:54.5584608Z REVIEW826 pr_head=976fd84125543f303c5a42fc746fb287dc47bae7
+L1045 2026-12-20T03:18:40.2438399Z test tests::fee_quote_pending_committed_payment::a_sequence_gap_behind_a_committed_payment_still_fails_the_escrow_quote ... ok
+L1046 2026-12-20T03:18:40.2439365Z test tests::fee_quote_pending_committed_payment::asset_fee_quote_works_while_a_committed_payment_is_still_listed ... ok
+L1047 2026-12-20T03:18:40.2440196Z test tests::fee_quote_pending_committed_payment::escrow_fee_quote_works_while_a_committed_memo_payment_is_still_listed ... ok
+L1048 2026-12-20T03:18:40.2440956Z test tests::fee_quote_pending_committed_payment::escrow_fee_quote_works_while_a_committed_payment_is_still_listed ... ok
+L1049 2026-12-20T03:18:40.2442035Z test tests::fee_quote_pending_committed_payment::nft_fee_quote_works_while_a_committed_payment_is_still_listed ... ok
+L1050 2026-12-20T03:18:40.2442796Z test tests::fee_quote_pending_committed_payment::offer_fee_quote_works_while_a_committed_payment_is_still_listed ... ok
+L1051 2026-12-20T03:18:40.2443563Z test tests::fee_quote_pending_committed_payment::the_sender_escrow_quote_beside_a_committed_and_a_live_payment_matches_cleanup ... ok
+L1052 2026-12-20T03:18:40.2444538Z test tests::fee_quote_pending_committed_root_control::a_committed_appointment_and_payment_beside_a_live_payment_escrow_quote_as_after_cleanup ... ok
+L1053 2026-12-20T03:18:40.2445457Z test tests::fee_quote_pending_committed_root_control::a_committed_prepaid_key_replacement_still_listed_does_not_block_escrow_quotes ... ok
+L1054 2026-12-20T03:18:40.2446779Z test tests::fee_quote_pending_committed_root_control::a_committed_root_payment_still_listed_is_not_counted_in_the_escrow_quote ... ok
+L1055 2026-12-20T03:18:40.2448106Z test tests::fee_quote_pending_committed_root_control::a_root_control_for_another_epoch_behind_a_committed_appointment_still_fails_the_escrow_quote ... ok
+L1056 2026-12-20T03:18:40.2449559Z test tests::fee_quote_pending_committed_root_control::a_root_sequence_gap_behind_a_committed_appointment_still_fails_the_escrow_quote ... ok
+L1057 2026-12-20T03:18:40.2450593Z test tests::fee_quote_pending_committed_root_control::escrow_fee_quote_works_while_a_committed_appointment_is_still_listed ... ok
+L1058 2026-12-20T03:18:40.2462630Z test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 1353 filtered out; finished in 151.88s
+
+## job base 156052886960 (log sha256 ce7c5f13130df17d5ef5ac68b50ba6993a1e43f0f45fd66e583b7d7e89fb2ac2, 23901 bytes)
+L152 2026-12-20T03:11:46.3999749Z REVIEW826 base_head=276b64cbdb77b1e8acfc6445669561dc461f0d20 patch_sha256=571ebcbf312cc10ded761f0ab0b569632748b94f8b9565b6254b53fadc848a78
+L184 2026-12-20T03:16:21.0186310Z test tests::fee_quote_pending_committed_payment::a_sequence_gap_behind_a_committed_payment_still_fails_the_escrow_quote ... FAILED
+L185 2026-12-20T03:16:21.0187109Z test tests::fee_quote_pending_committed_payment::asset_fee_quote_works_while_a_committed_payment_is_still_listed ... FAILED
+L186 2026-12-20T03:16:21.0187678Z test tests::fee_quote_pending_committed_payment::escrow_fee_quote_works_while_a_committed_memo_payment_is_still_listed ... FAILED
+L187 2026-12-20T03:16:21.0188112Z test tests::fee_quote_pending_committed_payment::escrow_fee_quote_works_while_a_committed_payment_is_still_listed ... FAILED
+L188 2026-12-20T03:16:21.0188511Z test tests::fee_quote_pending_committed_payment::nft_fee_quote_works_while_a_committed_payment_is_still_listed ... FAILED
+L189 2026-12-20T03:16:21.0188946Z test tests::fee_quote_pending_committed_payment::offer_fee_quote_works_while_a_committed_payment_is_still_listed ... FAILED
+L190 2026-12-20T03:16:21.0189520Z test tests::fee_quote_pending_committed_payment::the_sender_escrow_quote_beside_a_committed_and_a_live_payment_matches_cleanup ... FAILED
+L191 2026-12-20T03:16:21.0189991Z test tests::fee_quote_pending_committed_root_control::a_committed_appointment_and_payment_beside_a_live_payment_escrow_quote_as_after_cleanup ... FAILED
+L192 2026-12-20T03:16:21.0190473Z test tests::fee_quote_pending_committed_root_control::a_committed_prepaid_key_replacement_still_listed_does_not_block_escrow_quotes ... FAILED
+L193 2026-12-20T03:16:21.0190927Z test tests::fee_quote_pending_committed_root_control::a_committed_root_payment_still_listed_is_not_counted_in_the_escrow_quote ... FAILED
+L194 2026-12-20T03:16:21.0191398Z test tests::fee_quote_pending_committed_root_control::a_root_control_for_another_epoch_behind_a_committed_appointment_still_fails_the_escrow_quote ... FAILED
+L195 2026-12-20T03:16:21.0191889Z test tests::fee_quote_pending_committed_root_control::a_root_sequence_gap_behind_a_committed_appointment_still_fails_the_escrow_quote ... FAILED
+L196 2026-12-20T03:16:21.0192588Z test tests::fee_quote_pending_committed_root_control::escrow_fee_quote_works_while_a_committed_appointment_is_still_listed ... FAILED
+L197 2026-12-20T03:16:21.0196916Z test result: FAILED. 0 passed; 13 failed; 0 ignored; 0 measured; 1353 filtered out; finished in 89.98s
