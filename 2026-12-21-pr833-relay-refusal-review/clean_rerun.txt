@@ -1,0 +1,33 @@
+# Clean rerun of commit e4a86a66 from a fresh public clone (WSL Ubuntu).
+$ git clone -q https://github.com/kwandoletcher/crypto-rates-notes.git && git -C crypto-rates-notes checkout -q e4a86a66b7bd9ceef9e9ac83b589e438c5cc3b49 && git -C crypto-rates-notes rev-parse HEAD
+e4a86a66b7bd9ceef9e9ac83b589e438c5cc3b49
+$ sha256sum README.md ci_log_excerpt.txt excerpts.txt refusal_coverage.txt relay_review_check.py run_output.txt raw/*
+55b48dbb603294e9bf01b7fe239b9d1843e26455dfb77f15009d97dbf407d6fe  README.md
+ae2c0cfbd61f1952f2231f1d7056b35c71ce18b2d53e46f79a943ba33c9a9167  ci_log_excerpt.txt
+6c1c5b4a79e1574e6ef8f489ee32cc5eb610c33aa5aab9a6442c85e75ae74766  excerpts.txt
+d816fd113e3ee48b2ba51d0c042b3f65f18cbf5bab4b943fa9ba17014ec57d59  refusal_coverage.txt
+980013276a4fd983df2427359adbe59e2e707cf9947eed8349f2e2f6870500bf  relay_review_check.py
+18076141459b12ad603bda55f7a65ea784b57638e98aa65d78c9d33ba6f141f6  run_output.txt
+172071274198cc50f2dbc9b98e1172bbc6fe48b6d68409525de40d53d9a75eb1  raw/SOURCES.txt
+7df985121d73a337f8eb508c76492b3cd92ce15f729d7663dbdffa3102af1857  raw/getBlock_483505376.json.gz
+9410552594c3947f20b495fb270c93f50379d415926de5f610da7eedad9396fa  raw/getTransaction_raw.json
+7d8cbe9797f07d2516e257de0fd8ffebc8e6020ba6ca3f19f1cd491e915ad1a5  raw/getTransaction_request.json
+54bd6392bccf8e0984e11b59d2ec7749e865a13797af136fd42aa421e47359d8  raw/v1_getTransaction_max0.json
+9bccd9a763c52d791e7ec60ee39d7ff8f7de912a0b0c2d1563d88bd5fbb37a18  raw/v1_getTransaction_max1.json
+$ python3 --version; date -u +%Y-%m-%dT%H:%M:%SZ
+Python 3.14.4
+2026-12-21T08:04:29Z
+$ python3 -I relay_review_check.py > /tmp/rerun833.txt; echo "exit $?"
+exit 0
+$ grep -c "^PASS" /tmp/rerun833.txt; grep -c "^FAIL" /tmp/rerun833.txt; tail -1 /tmp/rerun833.txt
+33
+0
+ALL CHECKS PASS
+$ diff run_output.txt /tmp/rerun833.txt; echo "diff exit $?"
+diff exit 0
+$ python3 -I relay_review_check.py --offline > /tmp/off833.txt; echo "exit $?"; grep -c "^PASS" /tmp/off833.txt; tail -1 /tmp/off833.txt
+exit 0
+28
+ALL CHECKS PASS
+$ git status --short | wc -l
+0

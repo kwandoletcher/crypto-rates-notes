@@ -25,6 +25,10 @@ The trace step runs the 7 tests of `test_sol_testnet_relay` one at a time under 
 ## Coverage by stage (refusals covered / total)
 deposit tx 0/5; activation archive 4/10; route 1/2; proof and credit 4/6; fee quote 0/1; submission readback 1/2; observer and prover 0/5; transport 0/4; decode and service 0/4. Total 10/39. Line 121 (a bare re-raise in `atomic_json`) and line 1000 (the `--check` exit status) are not refusals.
 
+The submission fence is a state write, not a refusal (line 885; a non-retryable job is not re-enqueued, lines 591 and 638); `test_submission_fence_survives_restart` (test file line 257) covers it.
+
+Added in the second commit: `RAW_PROOF.md` (the comment's API fields, the coverage totals, the CI steps and log lines, the deposit decode, the version-1 response, replays) and `clean_rerun.txt` (a rerun of the first commit from a fresh public clone).
+
 ## The deposit
 `getTransaction` (finalized) for `5q3dK3r2…Cuci4`: slot 483505376, blockTime 1797705659, no error, legacy format. One instruction matches the relay's deposit shape (8 accounts, data byte 0 = 1, 73 bytes): program `AebTncyxHCbe5hhJjYHXfNagvKWxyfEdhyCfVAhwaPPp`, amount 10,000 atoms, depositor `4JJEuaYtJvgtMVixTbXfppHJPh6tcU5g7g7UtkvxK3sB` (the single signer), receipt `C2ERFNBjjZEb6xJR7dFsgBTW6ZWbANku6zg2u4u83iyu`. USDC moves 10,000 atoms into `BBqrfjiB9DqTw1fXxduW1EYMnfQ4C9L7vgy9SU95XvEy`, which is the address `find_program_address([b"custody"], program)` gives (bump 254), owned by that program's `config` address `FH56yTXvubjY5fhcJdvJ8NMo41GaWfkxnc8hXzCmMzKq`. This matches the body's "The witness contained one receipt" (line 9).
 
