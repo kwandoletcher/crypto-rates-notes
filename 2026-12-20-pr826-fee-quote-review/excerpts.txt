@@ -1,0 +1,104 @@
+# Cited lines for the review of postfiatorg/postfiatl1v2 PR #826 (head 976fd84125543f303c5a42fc746fb287dc47bae7, base 276b64cbdb77b1e8acfc6445669561dc461f0d20; review fork commit a2a43ba3c5c8e7c0c1625102cb7365bfaecd2812),
+# verbatim with line numbers. Built and checked by fee_quote_check.py. Lines are split on \n.
+
+## PR #826 body (https://api.github.com/repos/postfiatorg/postfiatl1v2/pulls/826, field body; sha256 799ae002f32cc83804d9b619c338d56c0cb44e68e8588dca2ed5e846c00a7571, 13585 characters)
+L1 Fixes #825.
+L5 A block can be visible before its entries leave a validator's pending list. #811 made `transfer_fee_quote` retry on a private copy of the list without the payments the ledger has already used, and #823 (open) extends that retry to root controls. `escrow_fee_quote`, `nft_fee_quote`, `offer_fee_quote` and `asset_fee_quote` (for an operation that is not a root control) run the same pending list ([`lifecycle_queries.rs` L3769-L3781, L3923-L3935, L4107-L4119, L3520-L3534 at 3fe5f550](https://github.com/postfiatorg/postfiatl1v2/blob/3fe5f55011e4af5ad185bbe72455d6824f6982ce/crates/node/src/lifecycle_queries.rs#L3769-L3781)) with no retry. So while a committed payment or a committed everyday-key appointment was still listed, every one of those quotes on that validator was refused, for every account:
+L47 The fee each quote answered did not change within a run or between builds: escrow 50, nft 94, offer 50, asset 60.
+L51 There are two new files, both registered in `lib_tests.rs`. Each test lists a committed entry, quotes, and compares the result with the quote after `prune_unexecutable_mempool_entries`. All 13 fail at 3fe5f550 and pass with this change. None of them is a guard that already passes on main.
+
+## postfiatorg/postfiatl1v2@276b64cb:formal/lean/fee-schedule-v1/FeeScheduleV1/Types.lean (https://raw.githubusercontent.com/postfiatorg/postfiatl1v2/276b64cbdb77b1e8acfc6445669561dc461f0d20/formal/lean/fee-schedule-v1/FeeScheduleV1/Types.lean; sha256 419e014a5c7beadcdd778395515219547f73f911d199b34aeaea3942ddab49eb, 4891 bytes)
+L85 def v1Params : FeeParams :=
+L86   { baseTxFee := 1
+L87   , payloadByteQuantum := 512
+L88   , stateByteQuantum := 256
+L89   , mlDsa65VerifyFee := 0
+L90   , mlDsa87VerifyFee := 10
+L91   , slhDsaVerifyFee := 128
+L92   , everydayApprovalFee := 1
+L107   , nftMintWorkFee := 40
+
+## postfiatorg/postfiatl1v2@276b64cb:formal/lean/fee-schedule-v1/FeeScheduleV1/Schedule.lean (https://raw.githubusercontent.com/postfiatorg/postfiatl1v2/276b64cbdb77b1e8acfc6445669561dc461f0d20/formal/lean/fee-schedule-v1/FeeScheduleV1/Schedule.lean; sha256 552593eb655c0dcbd8549869459a58f508a729d63c63f5566f11136272424a28, 9019 bytes)
+L6 def ceilDiv (n q : Nat) : Nat :=
+L7   if n == 0 || q == 0 then 0 else (n + q - 1) / q
+L10 def sigVerifyFee (p : FeeParams) : SigScheme → Nat
+L11   | .mlDsa65 => p.mlDsa65VerifyFee
+L12   | .mlDsa87 => p.mlDsa87VerifyFee
+L13   | .slhDsaRoot => p.slhDsaVerifyFee
+L14   | .slhDsaRootWithEveryday => p.slhDsaVerifyFee + p.everydayApprovalFee
+L22 def canonicalStateBytes (m : TxMetrics) : Nat :=
+L23   match m.family with
+L24   | .transparentTransfer => if m.createsNewAccount then 256 else 0
+L37   | .nftMint => 1024
+L43 def minimumFee (p : FeeParams) (m : TxMetrics) : Nat :=
+L44   let bFee := ceilDiv m.payloadBytes p.payloadByteQuantum
+L45   let sFee := ceilDiv (canonicalStateBytes m) p.stateByteQuantum
+L46   let vFee := sigVerifyFee p m.sigScheme
+L47   match m.family with
+L48   | .transparentTransfer =>
+L49       max p.baseTxFee (bFee + vFee + sFee + m.creationReserve)
+L85   | .nftMint =>
+L86       bFee + vFee + p.nftMintWorkFee + sFee + m.creationReserve
+
+## postfiatorg/postfiatl1v2@276b64cb:formal/lean/fee-schedule-v1/FeeScheduleV1/Safety.lean (https://raw.githubusercontent.com/postfiatorg/postfiatl1v2/276b64cbdb77b1e8acfc6445669561dc461f0d20/formal/lean/fee-schedule-v1/FeeScheduleV1/Safety.lean; sha256 622830ac7594ee3ea3e43a9d5066345d653222e58205dfee4a1e78574b167363, 17207 bytes)
+L309 def benchPlain : TxMetrics :=
+L310   mkBench .transparentTransfer .mlDsa65 11022 false 0 0 0 0 0 0 0 false
+L311 
+L312 def benchEveryday : TxMetrics :=
+L313   mkBench .transparentTransfer .mlDsa87 14986 false 0 0 0 0 0 0 0 false
+L314 
+L315 def benchRootPayment : TxMetrics :=
+L316   mkBench .transparentTransfer .slhDsaRootWithEveryday 69684 false 0 0 0 0 0 0 0 false
+L348 def benchNftMint : TxMetrics :=
+L349   mkBench .nftMint .mlDsa65 11264 false 10 0 0 0 0 0 0 false
+L358 theorem v1_params_concrete_floors :
+L359     minimumFee v1Params benchPlain = 22 ∧
+L360     minimumFee v1Params benchEveryday = 40 ∧
+L361     minimumFee v1Params benchRootPayment = 266 ∧
+L372     minimumFee v1Params benchNftMint = 76 ∧
+
+## postfiatorg/postfiatl1v2@276b64cb:docs/specs/fee-schedule-v1.md (https://raw.githubusercontent.com/postfiatorg/postfiatl1v2/276b64cbdb77b1e8acfc6445669561dc461f0d20/docs/specs/fee-schedule-v1.md; sha256 9f339a551bf1cd592d4f367544fbc4a98675633b2c163fc15a5b906deb340388, 79812 bytes)
+L88 | **`creation_reserve`** | Atoms for objects the transaction creates, determined from the transaction and `pre_tx_state`: `10` per new account, trustline, escrow, NFT, offer, packet, FastPay owned object or FastLane primary certificate record; `20` per asset definition; `30 × receipts.len()` for bridge deposit receipts; otherwise `0`. It is part of the minimum fee and is burned. |
+L314 - `transparentTransfer` is the fallback **only** for transparent and asset transaction types that carry no ZK proof and no quorum certificate.
+L360 1. **Transparent (`transparentTransfer`):** `max(1, byte_fee + sig_fee + state_fee + creation_reserve)`
+L383 11. **NFT mint (`nftMint`):** `byte_fee + sig_fee + 40 + state_fee + creation_reserve`.
+L397 | Plain payment | `22` | 22 | **22** | 0.000022 | 1.00× | 1.00× | 1.00× | 0 |
+L398 | Everyday payment | `30 + 10` | 30 | **40** | 0.000040 | 1.82× | 1.43× | 1.56× | 0 |
+L408 | NFT mint | `22 + 40 + 4 + 10` | 32 | **76** | 0.000076 | 3.45× | 3.08× | 3.31× | 0 |
+
+## postfiatorg/postfiatl1v2@976fd841:crates/node/src/lifecycle_queries.rs (https://raw.githubusercontent.com/postfiatorg/postfiatl1v2/976fd84125543f303c5a42fc746fb287dc47bae7/crates/node/src/lifecycle_queries.rs; sha256 4ab6dbc0a3feadcb8a623ddd801ea739a83f0ef6a82ab379f56bbed6b057178d, 287477 bytes)
+L3519         quote_checkpoint(
+L3743 fn quote_checkpoint(
+L3830     let (quote_ledger, committed_for_source) = quote_checkpoint(
+L3985     let (quote_ledger, committed_for_source) = quote_checkpoint(
+L4170     let (quote_ledger, committed_for_source) = quote_checkpoint(
+
+## postfiatorg/postfiatl1v2@976fd841:crates/node/src/tests/fee_quote_pending_committed_payment.rs (https://raw.githubusercontent.com/postfiatorg/postfiatl1v2/976fd84125543f303c5a42fc746fb287dc47bae7/crates/node/src/tests/fee_quote_pending_committed_payment.rs; sha256 05bc5ca683856229f902c5a8bc5670a6d179c3a2ed55eeed82cb9c884c01de72, 12131 bytes)
+L60         escrow_fee_quote(EscrowFeeQuoteOptions {
+L80         nft_fee_quote(NftFeeQuoteOptions {
+L97         offer_fee_quote(OfferFeeQuoteOptions {
+L117         asset_fee_quote(AssetFeeQuoteOptions {
+L174 fn escrow_fee_quote_works_while_a_committed_payment_is_still_listed() {
+L187 fn the_sender_escrow_quote_beside_a_committed_and_a_live_payment_matches_cleanup() {
+L206 fn a_sequence_gap_behind_a_committed_payment_still_fails_the_escrow_quote() {
+L232 fn escrow_fee_quote_works_while_a_committed_memo_payment_is_still_listed() {
+L294 fn nft_fee_quote_works_while_a_committed_payment_is_still_listed() {
+L305 fn offer_fee_quote_works_while_a_committed_payment_is_still_listed() {
+L316 fn asset_fee_quote_works_while_a_committed_payment_is_still_listed() {
+
+## postfiatorg/postfiatl1v2@976fd841:crates/node/src/tests/fee_quote_pending_committed_root_control.rs (https://raw.githubusercontent.com/postfiatorg/postfiatl1v2/976fd84125543f303c5a42fc746fb287dc47bae7/crates/node/src/tests/fee_quote_pending_committed_root_control.rs; sha256 bffd8b19152e1f40cb898a06c68ce55d1b5e136fbd7ffbc0ac4e728824b47fdd, 14424 bytes)
+L28     fn escrow(&self, source: &str) -> io::Result<EscrowFeeQuoteReport> {
+L34         escrow_fee_quote(EscrowFeeQuoteOptions {
+L154 fn escrow_fee_quote_works_while_a_committed_appointment_is_still_listed() {
+L171 fn a_committed_appointment_and_payment_beside_a_live_payment_escrow_quote_as_after_cleanup() {
+L240 fn a_committed_root_payment_still_listed_is_not_counted_in_the_escrow_quote() {
+L280 fn a_committed_prepaid_key_replacement_still_listed_does_not_block_escrow_quotes() {
+L312 fn a_root_sequence_gap_behind_a_committed_appointment_still_fails_the_escrow_quote() {
+L338 fn a_root_control_for_another_epoch_behind_a_committed_appointment_still_fails_the_escrow_quote(
+
+## kwandoletcher/postfiatl1v2@a2a43ba3:crates/node/src/tests/fee_quote_pending_committed_payment.rs (https://raw.githubusercontent.com/kwandoletcher/postfiatl1v2/a2a43ba3c5c8e7c0c1625102cb7365bfaecd2812/crates/node/src/tests/fee_quote_pending_committed_payment.rs; sha256 a99f00e1bcebdcf6171047ff93dded1aa1f99325bc6ef65192ae88d66ca51d4c, 17035 bytes)
+L345 fn review826_four_quotes_while_a_committed_payment_is_still_listed() {
+L358 fn review826_four_quotes_while_a_committed_memo_payment_is_still_listed() {
+
+## kwandoletcher/postfiatl1v2@a2a43ba3:crates/node/src/tests/fee_quote_pending_committed_root_control.rs (https://raw.githubusercontent.com/kwandoletcher/postfiatl1v2/a2a43ba3c5c8e7c0c1625102cb7365bfaecd2812/crates/node/src/tests/fee_quote_pending_committed_root_control.rs; sha256 a8d21495ae784888721445aabe0779149b5611262bb0ca463c10669ec030bd66, 18892 bytes)
+L432 fn review826_four_quotes_while_a_committed_appointment_is_still_listed() {

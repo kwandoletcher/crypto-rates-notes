@@ -1,0 +1,59 @@
+# Verbatim lines from review-fork CI run 50574236885 (kwandoletcher/postfiatl1v2, branch ci/review-826-fee-quotes, commit 6b204a53fadad6fc8448cec187d1a1e9d9f6a9a2).
+# Run: https://github.com/kwandoletcher/postfiatl1v2/actions/runs/50574236885  Jobs JSON: https://api.github.com/repos/kwandoletcher/postfiatl1v2/actions/runs/50574236885/jobs
+# Each section gives the job id, the full job log's sha256 and byte count, and the cited lines with their line numbers in that log.
+# Job logs need a signed-in GitHub session to download (gh api repos/<fork>/actions/jobs/<id>/logs); the step names and
+# conclusions in the jobs JSON above are keyless.
+# An earlier run, 50573277399 on commit 3927d414, failed; see README. No figure here comes from it.
+
+## job head 156052886636 (log sha256 eb9905bb4c32b635fb6ce4e2f65b5fb6b5fb67a84ee7a1f0e2cf770eb9258738, 115543 bytes)
+L280 2026-12-20T03:11:54.5584608Z REVIEW826 pr_head=976fd84125543f303c5a42fc746fb287dc47bae7
+L1043 2026-12-20T03:18:40.2264347Z test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 1353 filtered out; finished in 151.88s
+L1440 2026-12-20T03:23:29.0971876Z test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 1366 filtered out; finished in 46.26s
+L1443 2026-12-20T03:23:29.1132987Z REVIEW826 fixture=memo_payment quote=escrow scheme=MlDsa65 v1=true min=32 base=22 state=10 bytes=11170
+L1444 2026-12-20T03:23:29.1133712Z REVIEW826 fixture=memo_payment quote=nft scheme=MlDsa65 v1=true min=76 base=66 state=10 bytes=11209
+L1445 2026-12-20T03:23:29.1134365Z REVIEW826 fixture=memo_payment quote=offer scheme=MlDsa65 v1=true min=32 base=22 state=10 match=0 bytes=11227
+L1446 2026-12-20T03:23:29.1135131Z REVIEW826 fixture=memo_payment quote=asset scheme=MlDsa65 v1=true min=42 base=22 state=20 bytes=11203
+L1447 2026-12-20T03:23:29.1136071Z REVIEW826 fixture=memo_payment during_equals_after_cleanup=escrow,nft,offer,asset
+L1448 2026-12-20T03:23:29.1136888Z REVIEW826 fixture=payment quote=escrow scheme=MlDsa65 v1=true min=32 base=22 state=10 bytes=11170
+L1449 2026-12-20T03:23:29.1137894Z REVIEW826 fixture=payment quote=nft scheme=MlDsa65 v1=true min=76 base=66 state=10 bytes=11209
+L1450 2026-12-20T03:23:29.1138484Z REVIEW826 fixture=payment quote=offer scheme=MlDsa65 v1=true min=32 base=22 state=10 match=0 bytes=11227
+L1451 2026-12-20T03:23:29.1139084Z REVIEW826 fixture=payment quote=asset scheme=MlDsa65 v1=true min=42 base=22 state=20 bytes=11203
+L1452 2026-12-20T03:23:29.1139614Z REVIEW826 fixture=payment during_equals_after_cleanup=escrow,nft,offer,asset
+L1453 2026-12-20T03:23:29.1140156Z REVIEW826 fixture=root_control quote=escrow scheme=MlDsa87 v1=true min=50 base=40 state=10 bytes=15177
+L1454 2026-12-20T03:23:29.1140973Z REVIEW826 fixture=root_control quote=nft scheme=MlDsa87 v1=true min=94 base=84 state=10 bytes=15197
+L1455 2026-12-20T03:23:29.1141573Z REVIEW826 fixture=root_control quote=offer scheme=MlDsa87 v1=true min=50 base=40 state=10 match=0 bytes=15191
+L1456 2026-12-20T03:23:29.1142168Z REVIEW826 fixture=root_control quote=asset scheme=MlDsa87 v1=true min=60 base=40 state=20 bytes=15167
+L1457 2026-12-20T03:23:29.1142704Z REVIEW826 fixture=root_control during_equals_after_cleanup=escrow,nft,offer,asset
+L1483 2026-12-20T03:23:29.2129993Z REVIEW826 check fixture=memo_payment quote=escrow bytes=11170 ceil=22 sig=0 formula=32 min=32 base=22+state=10
+L1484 2026-12-20T03:23:29.2131422Z REVIEW826 check fixture=memo_payment quote=nft bytes=11209 ceil=22 sig=0 formula=76 min=76 base=66+state=10
+L1485 2026-12-20T03:23:29.2132471Z REVIEW826 check fixture=memo_payment quote=offer bytes=11227 ceil=22 sig=0 formula=32 min=32 base=22+state=10
+L1486 2026-12-20T03:23:29.2133697Z REVIEW826 check fixture=memo_payment quote=asset bytes=11203 ceil=22 sig=0 formula=42 min=42 base=22+state=20
+L1487 2026-12-20T03:23:29.2134768Z REVIEW826 check fixture=payment quote=escrow bytes=11170 ceil=22 sig=0 formula=32 min=32 base=22+state=10
+L1488 2026-12-20T03:23:29.2135975Z REVIEW826 check fixture=payment quote=nft bytes=11209 ceil=22 sig=0 formula=76 min=76 base=66+state=10
+L1489 2026-12-20T03:23:29.2137016Z REVIEW826 check fixture=payment quote=offer bytes=11227 ceil=22 sig=0 formula=32 min=32 base=22+state=10
+L1490 2026-12-20T03:23:29.2138038Z REVIEW826 check fixture=payment quote=asset bytes=11203 ceil=22 sig=0 formula=42 min=42 base=22+state=20
+L1491 2026-12-20T03:23:29.2139074Z REVIEW826 check fixture=root_control quote=escrow bytes=15177 ceil=30 sig=10 formula=50 min=50 base=40+state=10
+L1492 2026-12-20T03:23:29.2140434Z REVIEW826 check fixture=root_control quote=nft bytes=15197 ceil=30 sig=10 formula=94 min=94 base=84+state=10
+L1493 2026-12-20T03:23:29.2141477Z REVIEW826 check fixture=root_control quote=offer bytes=15191 ceil=30 sig=10 formula=50 min=50 base=40+state=10
+L1494 2026-12-20T03:23:29.2142526Z REVIEW826 check fixture=root_control quote=asset bytes=15167 ceil=30 sig=10 formula=60 min=60 base=40+state=20
+
+## job base 156052886960 (log sha256 ce7c5f13130df17d5ef5ac68b50ba6993a1e43f0f45fd66e583b7d7e89fb2ac2, 23901 bytes)
+L152 2026-12-20T03:11:46.3999749Z REVIEW826 base_head=276b64cbdb77b1e8acfc6445669561dc461f0d20 patch_sha256=571ebcbf312cc10ded761f0ab0b569632748b94f8b9565b6254b53fadc848a78
+L183 2026-12-20T03:16:21.0148197Z REVIEW826 base_exit=101
+L197 2026-12-20T03:16:21.0196916Z test result: FAILED. 0 passed; 13 failed; 0 ignored; 0 measured; 1353 filtered out; finished in 89.98s
+L213 2026-12-20T03:16:21.0322521Z tests::fee_quote_pending_committed_payment::escrow_fee_quote_works_while_a_committed_memo_payment_is_still_listed | blocked by stale pending <tx>: bad_sequence: expected sequence 3, got 2
+L214 2026-12-20T03:16:21.0323547Z tests::fee_quote_pending_committed_payment::asset_fee_quote_works_while_a_committed_payment_is_still_listed | blocked by stale pending <tx>: bad_sequence: expected sequence 3, got 2
+L215 2026-12-20T03:16:21.0324440Z tests::fee_quote_pending_committed_payment::escrow_fee_quote_works_while_a_committed_payment_is_still_listed | blocked by stale pending <tx>: bad_sequence: expected sequence 3, got 2
+L216 2026-12-20T03:16:21.0325047Z tests::fee_quote_pending_committed_payment::a_sequence_gap_behind_a_committed_payment_still_fails_the_escrow_quote | blocked by stale pending <tx>: bad_sequence: expected sequence 3, got 2
+L217 2026-12-20T03:16:21.0325650Z tests::fee_quote_pending_committed_payment::offer_fee_quote_works_while_a_committed_payment_is_still_listed | blocked by stale pending <tx>: bad_sequence: expected sequence 3, got 2
+L218 2026-12-20T03:16:21.0326240Z tests::fee_quote_pending_committed_payment::nft_fee_quote_works_while_a_committed_payment_is_still_listed | blocked by stale pending <tx>: bad_sequence: expected sequence 3, got 2
+L219 2026-12-20T03:16:21.0326835Z tests::fee_quote_pending_committed_payment::the_sender_escrow_quote_beside_a_committed_and_a_live_payment_matches_cleanup | blocked by stale pending <tx>: bad_sequence: expected sequence 3, got 2
+L220 2026-12-20T03:16:21.0327508Z tests::fee_quote_pending_committed_root_control::a_committed_appointment_and_payment_beside_a_live_payment_escrow_quote_as_after_cleanup | blocked by stale pending <tx>: bad_key_epoch: root sequence or epoch mismatch
+L221 2026-12-20T03:16:21.0328453Z tests::fee_quote_pending_committed_root_control::a_committed_prepaid_key_replacement_still_listed_does_not_block_escrow_quotes | blocked by stale pending <tx>: fee_too_low: minimum asset transaction fee is 265
+L222 2026-12-20T03:16:21.0329292Z tests::fee_quote_pending_committed_root_control::a_committed_root_payment_still_listed_is_not_counted_in_the_escrow_quote | blocked by stale pending <tx>: bad_key_epoch: root sequence or epoch mismatch
+L223 2026-12-20T03:16:21.0330160Z tests::fee_quote_pending_committed_root_control::a_root_control_for_another_epoch_behind_a_committed_appointment_still_fails_the_escrow_quote | blocked by stale pending <tx>: bad_key_epoch: root sequence or epoch mismatch
+L224 2026-12-20T03:16:21.0331295Z tests::fee_quote_pending_committed_root_control::a_root_sequence_gap_behind_a_committed_appointment_still_fails_the_escrow_quote | blocked by stale pending <tx>: bad_key_epoch: root sequence or epoch mismatch
+L225 2026-12-20T03:16:21.0332372Z tests::fee_quote_pending_committed_root_control::escrow_fee_quote_works_while_a_committed_appointment_is_still_listed | blocked by stale pending <tx>: bad_key_epoch: root sequence or epoch mismatch
+L226 2026-12-20T03:16:21.0360936Z       5  blocked by stale pending <tx>: bad_key_epoch: root sequence or epoch mismatch
+L227 2026-12-20T03:16:21.0361227Z       7  blocked by stale pending <tx>: bad_sequence: expected sequence 3, got 2
+L228 2026-12-20T03:16:21.0361495Z       1  blocked by stale pending <tx>: fee_too_low: minimum asset transaction fee is 265

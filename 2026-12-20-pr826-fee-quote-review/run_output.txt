@@ -1,0 +1,65 @@
+PR #826 head 976fd84125543f303c5a42fc746fb287dc47bae7, base 276b64cbdb77b1e8acfc6445669561dc461f0d20; review fork commit a2a43ba3c5c8e7c0c1625102cb7365bfaecd2812
+pull: head 976fd84125543f303c5a42fc746fb287dc47bae7 state open merged False
+PASS PR #826 head is still 976fd841
+PASS PR body sha256 is 799ae002f32c... (13585 chars)
+PASS postfiatorg/postfiatl1v2@276b64cb:formal/lean/fee-schedule-v1/FeeScheduleV1/Types.lean sha256 419e014a5c7b...
+PASS postfiatorg/postfiatl1v2@276b64cb:formal/lean/fee-schedule-v1/FeeScheduleV1/Schedule.lean sha256 552593eb655c...
+PASS postfiatorg/postfiatl1v2@276b64cb:formal/lean/fee-schedule-v1/FeeScheduleV1/Safety.lean sha256 622830ac7594...
+PASS postfiatorg/postfiatl1v2@276b64cb:docs/specs/fee-schedule-v1.md sha256 9f339a551bf1...
+PASS postfiatorg/postfiatl1v2@976fd841:crates/node/src/lifecycle_queries.rs sha256 4ab6dbc0a3fe...
+PASS postfiatorg/postfiatl1v2@976fd841:crates/node/src/tests/fee_quote_pending_committed_payment.rs sha256 05bc5ca68385...
+PASS postfiatorg/postfiatl1v2@976fd841:crates/node/src/tests/fee_quote_pending_committed_root_control.rs sha256 bffd8b19152e...
+     kwandoletcher/postfiatl1v2@a2a43ba3:crates/node/src/tests/fee_quote_pending_committed_payment.rs sha256 a99f00e1bceb... (review fork file, pinned by its commit)
+     kwandoletcher/postfiatl1v2@a2a43ba3:crates/node/src/tests/fee_quote_pending_committed_root_control.rs sha256 a8d21495ae78... (review fork file, pinned by its commit)
+PASS excerpts.txt is byte-identical to the lines rebuilt from the pinned sources
+
+# 1. The Lean model at the base
+  v1Params: baseTxFee 1, payloadByteQuantum 512, stateByteQuantum 256, mlDsa65VerifyFee 0, mlDsa87VerifyFee 10, slhDsaVerifyFee 128, everydayApprovalFee 1, nftMintWorkFee 40
+PASS Types.lean L86-L92, L107 give the v1 parameters the port uses
+PASS Schedule.lean L7 ceilDiv matches the port
+PASS Schedule.lean L24, L37 canonicalStateBytes: transparent 256 if a new account else 0; nftMint 1024
+PASS Schedule.lean L44-L46 define bFee, sFee, vFee as ported
+PASS Schedule.lean L48-L49: transparentTransfer = max(baseTxFee, bFee + vFee + sFee + creationReserve)
+PASS Schedule.lean L85-L86: nftMint = bFee + vFee + nftMintWorkFee + sFee + creationReserve
+
+# 2. Self-check: the port reproduces the Lean bench fixtures (Safety.lean, theorem v1_params_concrete_floors)
+PASS benchPlain: transparentTransfer, mlDsa65, 11022 B, reserve 0 -> 22 (Lean theorem: 22)
+PASS benchEveryday: transparentTransfer, mlDsa87, 14986 B, reserve 0 -> 40 (Lean theorem: 40)
+PASS benchRootPayment: transparentTransfer, slhDsaRootWithEveryday, 69684 B, reserve 0 -> 266 (Lean theorem: 266)
+PASS benchNftMint: nftMint, mlDsa65, 11264 B, reserve 10 -> 76 (Lean theorem: 76)
+PASS spec L88: creation_reserve is 10 per escrow, NFT and offer, 20 per asset definition
+PASS spec L314: escrow, offer and asset creates price as transparentTransfer
+
+# 3. The fees the review fork's CI printed, recomputed from their printed bytes
+PASS ci_log_excerpt.txt holds 12 quote lines (12)
+PASS memo_payment escrow MlDsa65 11170 B: Lean 32 = ceil(11170/512) 22 + sig 0 + reserve 10; quote min 32 (base 22 + state 10)
+PASS memo_payment nft    MlDsa65 11209 B: Lean 76 = ceil(11209/512) 22 + sig 0 + 40 + 4 + reserve 10; quote min 76 (base 66 + state 10)
+PASS memo_payment offer  MlDsa65 11227 B: Lean 32 = ceil(11227/512) 22 + sig 0 + reserve 10; quote min 32 (base 22 + state 10)
+PASS memo_payment asset  MlDsa65 11203 B: Lean 42 = ceil(11203/512) 22 + sig 0 + reserve 20; quote min 42 (base 22 + state 20)
+PASS payment      escrow MlDsa65 11170 B: Lean 32 = ceil(11170/512) 22 + sig 0 + reserve 10; quote min 32 (base 22 + state 10)
+PASS payment      nft    MlDsa65 11209 B: Lean 76 = ceil(11209/512) 22 + sig 0 + 40 + 4 + reserve 10; quote min 76 (base 66 + state 10)
+PASS payment      offer  MlDsa65 11227 B: Lean 32 = ceil(11227/512) 22 + sig 0 + reserve 10; quote min 32 (base 22 + state 10)
+PASS payment      asset  MlDsa65 11203 B: Lean 42 = ceil(11203/512) 22 + sig 0 + reserve 20; quote min 42 (base 22 + state 20)
+PASS root_control escrow MlDsa87 15177 B: Lean 50 = ceil(15177/512) 30 + sig 10 + reserve 10; quote min 50 (base 40 + state 10)
+PASS root_control nft    MlDsa87 15197 B: Lean 94 = ceil(15197/512) 30 + sig 10 + 40 + 4 + reserve 10; quote min 94 (base 84 + state 10)
+PASS root_control offer  MlDsa87 15191 B: Lean 50 = ceil(15191/512) 30 + sig 10 + reserve 10; quote min 50 (base 40 + state 10)
+PASS root_control asset  MlDsa87 15167 B: Lean 60 = ceil(15167/512) 30 + sig 10 + reserve 20; quote min 60 (base 40 + state 20)
+
+# 4. The PR's reported fees against the root-account fixture
+  body L47: The fee each quote answered did not change within a run or between builds: escrow 50, nft 94, offer 50, asset 60.
+PASS root-account fixture (fee schedule v1 at height 1, ML-DSA-87) returns the PR's figures {'escrow': 50, 'nft': 94, 'offer': 50, 'asset': 60}
+PASS plain devnet fixtures (ML-DSA-65) return escrow 32, nft 76, offer 32, asset 42 in both the payment and the memo-payment fixture
+
+# 5. The four quotes share quote_checkpoint (lifecycle_queries.rs at the head)
+PASS L3743 defines quote_checkpoint
+PASS L3519 (asset), L3830 (escrow), L3985 (nft), L4170 (offer) call it
+
+# 6. Test coverage: quote type by committed entry kind
+PASS the PR's thirteen test functions sit at the cited lines
+PASS they number 13
+PASS the root-control file has one quote helper, escrow (L28, L34)
+PASS the payment file has a helper for each quote (L60, L80, L97, L117)
+PASS the review fork's three tests at a2a43ba3 (payment L345, L358; root control L432)
+PASS CI printed the during-equals-cleanup line for all three fixtures
+
+ALL CHECKS PASS
