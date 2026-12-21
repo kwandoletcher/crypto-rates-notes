@@ -1,0 +1,81 @@
+# Refusal coverage of three postfiatorg/postfiatl1v2 modules at 4fa3047e, traced test by test with no network.
+# Step names and conclusions are public through the jobs API, so each assertion is its own step and fails unless it holds.
+name: refusal-coverage
+on:
+  push:
+    branches: [main]
+    paths:
+      - "2026-12-21-refusal-coverage/**"
+      - ".github/workflows/refusal-coverage.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  UPSTREAM: 4fa3047e952e3f34ab147142b9982556ce0de5dd
+  RUNS: "10"
+jobs:
+  trace:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - name: python3 and the commit under test
+        run: python3 --version && git rev-parse HEAD
+      - name: Check out postfiatorg/postfiatl1v2 at 4fa3047e952e3f34ab147142b9982556ce0de5dd into up/
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: postfiatorg/postfiatl1v2
+          ref: 4fa3047e952e3f34ab147142b9982556ce0de5dd
+          path: up
+          persist-credentials: false
+      - name: up/ HEAD is 4fa3047e952e3f34ab147142b9982556ce0de5dd (fails otherwise)
+        run: |
+          h=$(git -C up rev-parse HEAD); echo "COV upstream_head=$h"
+          test "$h" = "$UPSTREAM"
+      - name: "Known-answer self-test: 6 of 6 known answers pass (fails on drift)"
+        working-directory: 2026-12-21-refusal-coverage/selftest
+        run: |
+          set -o pipefail
+          python3 -B run_selftest.py | tee "$RUNNER_TEMP/kat.txt"
+          grep -x "KAT ALL PASS 6 known answers" "$RUNNER_TEMP/kat.txt"
+      - name: "Network probe: a TCP connect to 140.82.112.3:443 succeeds outside the namespace and fails inside sudo unshare -n (fails otherwise)"
+        run: |
+          set -o pipefail
+          PY=$(command -v python3)
+          echo "outside:"; $PY -B "$GITHUB_WORKSPACE/2026-12-21-refusal-coverage/netprobe.py" | tee "$RUNNER_TEMP/probe_outside.txt"
+          grep -qx "COV probe connected" "$RUNNER_TEMP/probe_outside.txt"
+          echo "inside:"; sudo unshare -n sh -c "ip link set lo up && $PY -B '$GITHUB_WORKSPACE/2026-12-21-refusal-coverage/netprobe.py'" | tee "$RUNNER_TEMP/probe.txt"
+          grep -q "^COV probe connect_failed " "$RUNNER_TEMP/probe.txt"
+      - name: "chain_watch.py: test_chain_watch, 19 tests x 10 runs all ok, no network; every raise statement labelled (fails otherwise)"
+        run: |
+          set -o pipefail
+          PY=$(command -v python3); T="$GITHUB_WORKSPACE/2026-12-21-refusal-coverage/refusal_trace.py"
+          sudo unshare -n sh -c "ip link set lo up && cd '$GITHUB_WORKSPACE/up/ops/chain-watch' && HOME=/tmp/cov $PY -B '$T' chain_watch.py test_chain_watch --runs $RUNS --label COV_CHAIN_WATCH --json '$RUNNER_TEMP/chain_watch.json'" | tee "$RUNNER_TEMP/chain_watch.txt"
+          grep -E "^COV_CHAIN_WATCH totals tests 19 ok 190 skipped 0 fail 0 " "$RUNNER_TEMP/chain_watch.txt"
+          n=$(grep -cE '^[[:space:]]*raise([[:space:]]|$)' "$GITHUB_WORKSPACE/up/ops/chain-watch/chain_watch.py"); r=$(grep -c "^COV_CHAIN_WATCH raise L" "$RUNNER_TEMP/chain_watch.txt"); t=$(grep -c "^COV_CHAIN_WATCH tests L" "$RUNNER_TEMP/chain_watch.txt")
+          echo "COV_CHAIN_WATCH source_raise_lines=$n raise_rows=$r tests_rows=$t"
+          test "$n" -gt 0 && test "$n" = "$r" && test "$r" = "$t"
+      - name: "registry.py: test_registry, 10 tests x 10 runs all ok, no network, PYTHONPATH=up/python; every raise statement labelled (fails otherwise)"
+        run: |
+          set -o pipefail
+          PY=$(command -v python3); T="$GITHUB_WORKSPACE/2026-12-21-refusal-coverage/refusal_trace.py"
+          sudo unshare -n sh -c "ip link set lo up && cd '$GITHUB_WORKSPACE/up/tools/tasknode-validator-binding' && HOME=/tmp/cov PYTHONPATH='$GITHUB_WORKSPACE/up/python' $PY -B '$T' registry.py test_registry --runs $RUNS --label COV_REGISTRY --json '$RUNNER_TEMP/registry.json'" | tee "$RUNNER_TEMP/registry.txt"
+          grep -E "^COV_REGISTRY totals tests 10 ok 100 skipped 0 fail 0 " "$RUNNER_TEMP/registry.txt"
+          n=$(grep -cE '^[[:space:]]*raise([[:space:]]|$)' "$GITHUB_WORKSPACE/up/tools/tasknode-validator-binding/registry.py"); r=$(grep -c "^COV_REGISTRY raise L" "$RUNNER_TEMP/registry.txt"); t=$(grep -c "^COV_REGISTRY tests L" "$RUNNER_TEMP/registry.txt")
+          echo "COV_REGISTRY source_raise_lines=$n raise_rows=$r tests_rows=$t"
+          test "$n" -gt 0 && test "$n" = "$r" && test "$r" = "$t"
+      - name: "faucet_service.py: test_faucet_service, 4 tests x 10 runs all ok, no network; every raise statement labelled (fails otherwise)"
+        run: |
+          set -o pipefail
+          PY=$(command -v python3); T="$GITHUB_WORKSPACE/2026-12-21-refusal-coverage/refusal_trace.py"
+          sudo unshare -n sh -c "ip link set lo up && cd '$GITHUB_WORKSPACE/up/ops/withdraw' && HOME=/tmp/cov $PY -B '$T' faucet_service.py test_faucet_service --runs $RUNS --label COV_FAUCET_SERVICE --json '$RUNNER_TEMP/faucet_service.json'" | tee "$RUNNER_TEMP/faucet_service.txt"
+          grep -E "^COV_FAUCET_SERVICE totals tests 4 ok 40 skipped 0 fail 0 " "$RUNNER_TEMP/faucet_service.txt"
+          n=$(grep -cE '^[[:space:]]*raise([[:space:]]|$)' "$GITHUB_WORKSPACE/up/ops/withdraw/faucet_service.py"); r=$(grep -c "^COV_FAUCET_SERVICE raise L" "$RUNNER_TEMP/faucet_service.txt"); t=$(grep -c "^COV_FAUCET_SERVICE tests L" "$RUNNER_TEMP/faucet_service.txt")
+          echo "COV_FAUCET_SERVICE source_raise_lines=$n raise_rows=$r tests_rows=$t"
+          test "$n" -gt 0 && test "$n" = "$r" && test "$r" = "$t"
+      - name: Print each module's result JSON (the tables are rebuilt from these)
+        run: |
+          for m in chain_watch registry faucet_service; do echo "== $m.json"; cat "$RUNNER_TEMP/$m.json"; done
