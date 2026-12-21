@@ -1,0 +1,82 @@
+# Verbatim lines from review-fork CI run 50755217122 (kwandoletcher/postfiatl1v2, branch ci/review-833-relay, commit 987261e9212c9391b55dec865044cd7cd3be5c36), job 156621099793.
+# Run: https://github.com/kwandoletcher/postfiatl1v2/actions/runs/50755217122  Jobs JSON: https://api.github.com/repos/kwandoletcher/postfiatl1v2/actions/runs/50755217122/jobs
+# Job log page: https://github.com/kwandoletcher/postfiatl1v2/actions/runs/50755217122/job/156621099793
+# Full job log sha256 c35965e20771668e65969f8e89c8a966b6c0dbff4768700146a1e4d206425196, 38556 bytes; L<n> is the line number in that log. A line printed
+# twice (a test total echoed by a later grep) is kept once. Job logs need a GitHub sign-in to download.
+
+L36 2026-12-21T07:54:35.1349162Z   repository: kwandoletcher/postfiatl1v2
+L140 2026-12-21T07:54:49.5804394Z   repository: postfiatorg/postfiatl1v2
+L141 2026-12-21T07:54:49.5804755Z   ref: 6c595c0814402f7c653e3f3239868d08a9665462
+L142 2026-12-21T07:54:49.5805100Z   path: pr
+L246 2026-12-21T07:54:57.5644221Z REVIEW833 pr_head=6c595c0814402f7c653e3f3239868d08a9665462
+L266 2026-12-21T07:55:01.7724446Z REVIEW833 solders 0.28.0
+L290 2026-12-21T07:55:01.8230528Z REVIEW833 inside_netns connect_failed errno=101
+L292 2026-12-21T07:55:01.8419412Z REVIEW833 outside_netns CONNECTED
+L293 2026-12-21T07:55:01.8461553Z REVIEW833 outside_netns connected
+L319 2026-12-21T07:55:02.0603408Z Ran 11 tests in 0.081s
+L321 2026-12-21T07:55:02.0603592Z OK
+L324 2026-12-21T07:55:02.0812230Z REVIEW833 test_epoch_boundary (test_sol_testnet_relay.AnchorTests.test_epoch_boundary) ... ok
+L325 2026-12-21T07:55:02.0813160Z REVIEW833 test_reject_missing_or_repeated_validator (test_sol_testnet_relay.AnchorTests.test_reject_missing_or_repeated_validator) ... ok
+L326 2026-12-21T07:55:02.0813890Z REVIEW833 test_confirmation_requires_matching_accepted_row (test_sol_testnet_relay.RelayTests.test_confirmation_requires_matching_accepted_row) ... ok
+L327 2026-12-21T07:55:02.0814608Z REVIEW833 test_proof_must_include_the_same_credit (test_sol_testnet_relay.RelayTests.test_proof_must_include_the_same_credit) ... ok
+L328 2026-12-21T07:55:02.0815614Z REVIEW833 test_route_domain_and_activation (test_sol_testnet_relay.RelayTests.test_route_domain_and_activation) ... ok
+L329 2026-12-21T07:55:02.0816337Z REVIEW833 test_solana_archive_requires_receipt_and_contiguous_tip (test_sol_testnet_relay.RelayTests.test_solana_archive_requires_receipt_and_contiguous_tip) ... ok
+L330 2026-12-21T07:55:02.0817080Z REVIEW833 test_submission_fence_survives_restart (test_sol_testnet_relay.RelayTests.test_submission_fence_survives_restart) ... ok
+L331 2026-12-21T07:55:02.0817912Z REVIEW833 test_configure_selects_rc2_for_v3_manifest_and_preserves_legacy_rc1_vkey (test_relay_service_rc2.RelayWatcherRc2Test.test_configure_selects_rc2_for_v3_manifest_and_preserves_legacy_rc1_vkey) ... ok
+L332 2026-12-21T07:55:02.0818765Z REVIEW833 test_deposits_at_handles_both_rc1_and_rc2 (test_relay_service_rc2.RelayWatcherRc2Test.test_deposits_at_handles_both_rc1_and_rc2) ... ok
+L333 2026-12-21T07:55:02.0819467Z REVIEW833 test_rc2_failure_does_not_advance_cursor (test_relay_service_rc2.RelayWatcherRc2Test.test_rc2_failure_does_not_advance_cursor) ... ok
+L334 2026-12-21T07:55:02.0820269Z REVIEW833 test_rc2_only_slot_creates_and_runs_job_before_cursor_advances (test_relay_service_rc2.RelayWatcherRc2Test.test_rc2_only_slot_creates_and_runs_job_before_cursor_advances) ... ok
+L335 2026-12-21T07:55:02.0841418Z REVIEW833 split test_sol_testnet_relay=7 test_relay_service_rc2=4
+L347 2026-12-21T07:55:02.0991389Z REVIEW833 sha256 bdd4acab1bee7212ce9c22926cea226dd6171b0552d35abad77ec3f14cad7370  sol_testnet_relay.py
+L348 2026-12-21T07:55:02.0992371Z REVIEW833 sha256 73184d3e9ae6b0c9c526e05f56950247e5dbc8e7ecc425f43302ad13e5bb66d0  test_sol_testnet_relay.py
+L349 2026-12-21T07:55:02.0992957Z REVIEW833 sha256 f4f5837c9fce39e1be58c04a80b0321c448a5d1cec72f594132921bb170b6ddb  review833_trace.py
+L350 2026-12-21T07:55:02.2087297Z REVIEW833 trace file sol_testnet_relay.py sha256 bdd4acab1bee7212ce9c22926cea226dd6171b0552d35abad77ec3f14cad7370 raise_statements 41
+L351 2026-12-21T07:55:02.2087884Z REVIEW833 traced test_epoch_boundary ok
+L352 2026-12-21T07:55:02.2088163Z REVIEW833 traced test_reject_missing_or_repeated_validator ok
+L353 2026-12-21T07:55:02.2088498Z REVIEW833 traced test_confirmation_requires_matching_accepted_row ok
+L354 2026-12-21T07:55:02.2088867Z REVIEW833 traced test_proof_must_include_the_same_credit ok
+L355 2026-12-21T07:55:02.2089179Z REVIEW833 traced test_route_domain_and_activation ok
+L356 2026-12-21T07:55:02.2089517Z REVIEW833 traced test_solana_archive_requires_receipt_and_contiguous_tip ok
+L357 2026-12-21T07:55:02.2089862Z REVIEW833 traced test_submission_fence_survives_restart ok
+L358 2026-12-21T07:55:02.2090248Z REVIEW833 raise L93 UNTESTED - | raise ValueError("invalid base58")
+L359 2026-12-21T07:55:02.2090868Z REVIEW833 raise L99 UNTESTED - | raise ValueError(f"expected {size} bytes, got {len(raw)}")
+L360 2026-12-21T07:55:02.2091226Z REVIEW833 raise L121 UNTESTED - | raise
+L361 2026-12-21T07:55:02.2091570Z REVIEW833 raise L142 UNTESTED - | raise RuntimeError(f"Solana {method}: {payload['error']}")
+L362 2026-12-21T07:55:02.2092041Z REVIEW833 raise L146 UNTESTED - | raise RuntimeError(f"Solana RPC {method} unavailable: {last_err}")
+L363 2026-12-21T07:55:02.2092537Z REVIEW833 raise L161 UNTESTED - | raise RuntimeError(f"PFTL RPC {method} :{port}: {reply.get('error')}")
+L364 2026-12-21T07:55:02.2093047Z REVIEW833 raise L172 UNTESTED - | raise RuntimeError(f"All PFTL validators failed {method}: {last_err}")
+L365 2026-12-21T07:55:02.2093526Z REVIEW833 raise L189 UNTESTED - | raise ValueError("tx signature mismatch or failed on Solana")
+L366 2026-12-21T07:55:02.2094016Z REVIEW833 raise L224 UNTESTED - | raise ValueError("finalized tx has no deposit instruction for this vault")
+L367 2026-12-21T07:55:02.2094490Z REVIEW833 raise L237 UNTESTED - | raise RuntimeError(f"unexpected prover status: {resp}")
+L368 2026-12-21T07:55:02.2094915Z REVIEW833 raise L282 UNTESTED - | raise ValueError("activation missing on this chain")
+L369 2026-12-21T07:55:02.2095316Z REVIEW833 raise L293 UNTESTED - | raise ValueError("missing committed blocks")
+L370 2026-12-21T07:55:02.2095846Z REVIEW833 raise L301 covered test_solana_archive_requires_receipt_and_contiguous_tip | raise ValueError("discontinuous route history")
+L371 2026-12-21T07:55:02.2096500Z REVIEW833 raise L306 covered test_solana_archive_requires_receipt_and_contiguous_tip | raise ValueError("wrong activation block")
+L372 2026-12-21T07:55:02.2097234Z REVIEW833 raise L320 UNTESTED - | raise ValueError("missing governance archive")
+L373 2026-12-21T07:55:02.2097637Z REVIEW833 raise L323 UNTESTED - | raise ValueError("governance payload mismatch")
+L374 2026-12-21T07:55:02.2098196Z REVIEW833 raise L341 covered test_solana_archive_requires_receipt_and_contiguous_tip | raise ValueError("different or superseding Solana activation")
+L375 2026-12-21T07:55:02.2098923Z REVIEW833 raise L349 covered test_solana_archive_requires_receipt_and_contiguous_tip | raise ValueError("no accepted activation receipt")
+L376 2026-12-21T07:55:02.2099488Z REVIEW833 raise L352 UNTESTED - | raise ValueError("activation not linked to committed tip")
+L377 2026-12-21T07:55:02.2099942Z REVIEW833 raise L372 UNTESTED - | raise RuntimeError("no readable Solana activation archive")
+L378 2026-12-21T07:55:02.2100467Z REVIEW833 raise L402 covered test_route_domain_and_activation | raise ValueError("inactive, stale or mismatched Solana route")
+L379 2026-12-21T07:55:02.2101346Z REVIEW833 raise L411 UNTESTED - | raise ValueError("unexpected proof program")
+L380 2026-12-21T07:55:02.2101787Z REVIEW833 raise L416 UNTESTED - | raise ValueError("proof journal differs from the local witness")
+L381 2026-12-21T07:55:02.2102295Z REVIEW833 raise L429 covered test_proof_must_include_the_same_credit | raise ValueError("unknown deposit journal")
+L382 2026-12-21T07:55:02.2102825Z REVIEW833 raise L433 covered test_proof_must_include_the_same_credit | raise ValueError("incorrect slot or vault")
+L383 2026-12-21T07:55:02.2103376Z REVIEW833 raise L441 covered test_proof_must_include_the_same_credit | raise ValueError("unexpected number of credits")
+L384 2026-12-21T07:55:02.2103940Z REVIEW833 raise L450 covered test_proof_must_include_the_same_credit | raise ValueError("proof omits requested credit")
+L385 2026-12-21T07:55:02.2104544Z REVIEW833 raise L470 covered test_confirmation_requires_matching_accepted_row | raise ValueError("missing confirmed Solana credit")
+L386 2026-12-21T07:55:02.2105073Z REVIEW833 raise L487 UNTESTED - | raise ValueError("empty relay credential")
+L387 2026-12-21T07:55:02.2105451Z REVIEW833 raise L494 UNTESTED - | raise ValueError("observer not caught up")
+L388 2026-12-21T07:55:02.2105806Z REVIEW833 raise L536 UNTESTED - | raise ValueError("invalid job id")
+L389 2026-12-21T07:55:02.2106242Z REVIEW833 raise L671 UNTESTED - | raise RuntimeError("timed out waiting for Solana finalized transaction")
+L390 2026-12-21T07:55:02.2106688Z REVIEW833 raise L679 UNTESTED - | raise ValueError("not an operator deposit")
+L391 2026-12-21T07:55:02.2107105Z REVIEW833 raise L682 UNTESTED - | raise ValueError("deposit outside active route window")
+L392 2026-12-21T07:55:02.2107548Z REVIEW833 raise L728 UNTESTED - | raise RuntimeError(f"observer export failed: {last_reason}")
+L393 2026-12-21T07:55:02.2108008Z REVIEW833 raise L731 UNTESTED - | raise RuntimeError(f"observer export timeout: {last_reason}")
+L394 2026-12-21T07:55:02.2108438Z REVIEW833 raise L833 UNTESTED - | raise RuntimeError("route changed while proving")
+L395 2026-12-21T07:55:02.2108835Z REVIEW833 raise L849 UNTESTED - | raise ValueError("fee quote domain mismatch")
+L396 2026-12-21T07:55:02.2109215Z REVIEW833 raise L901 UNTESTED - | raise ValueError("credit height mismatch")
+L397 2026-12-21T07:55:02.2109633Z REVIEW833 raise L974 UNTESTED - | raise ValueError(f"observer slot {slot}, finalized {finalized}")
+L398 2026-12-21T07:55:02.2110047Z REVIEW833 raise L1000 UNTESTED - | raise SystemExit(preflight())
+L399 2026-12-21T07:55:02.2110375Z REVIEW833 raise_totals statements 41 covered 10 untested 31

@@ -1,0 +1,48 @@
+# Refusal-to-test coverage for ops/sol-live/sol_testnet_relay.py at postfiatorg/postfiatl1v2 6c595c08 (PR #833).
+# One row per raise statement (41, found with ast by the review CI trace in run 50755217122). Covered = a PR test
+# executed that raise line (traced with sys.settrace); the test is cited by its def line in
+# ops/sol-live/test_sol_testnet_relay.py. Messages shortened; the full lines are in excerpts.txt.
+# line | stage | refusal (shortened) | covering test (file line) or UNTESTED
+L93 | decode and service | invalid base58 | UNTESTED
+L99 | decode and service | expected {size} bytes, got {len(raw)} | UNTESTED
+L121 | not a refusal | raise | n/a
+L142 | transport | Solana {method}: {payload['error']} | UNTESTED
+L146 | transport | Solana RPC {method} unavailable: {last_err} | UNTESTED
+L161 | transport | PFTL RPC {method} :{port}: {reply.get('error') | UNTESTED
+L172 | transport | All PFTL validators failed {method}: {last_err | UNTESTED
+L189 | deposit tx | tx signature mismatch or failed on Solana | UNTESTED
+L224 | deposit tx | finalized tx has no deposit instruction for th | UNTESTED
+L237 | observer and prover | unexpected prover status: {resp} | UNTESTED
+L282 | activation archive | activation missing on this chain | UNTESTED
+L293 | activation archive | missing committed blocks | UNTESTED
+L301 | activation archive | discontinuous route history | test_solana_archive_requires_receipt_and_contiguous_tip (L73)
+L306 | activation archive | wrong activation block | test_solana_archive_requires_receipt_and_contiguous_tip (L73)
+L320 | activation archive | missing governance archive | UNTESTED
+L323 | activation archive | governance payload mismatch | UNTESTED
+L341 | activation archive | different or superseding Solana activation | test_solana_archive_requires_receipt_and_contiguous_tip (L73)
+L349 | activation archive | no accepted activation receipt | test_solana_archive_requires_receipt_and_contiguous_tip (L73)
+L352 | activation archive | activation not linked to committed tip | UNTESTED
+L372 | activation archive | no readable Solana activation archive | UNTESTED
+L402 | route | inactive, stale or mismatched Solana route | test_route_domain_and_activation (L173)
+L411 | proof and credit | unexpected proof program | UNTESTED
+L416 | proof and credit | proof journal differs from the local witness | UNTESTED
+L429 | proof and credit | unknown deposit journal | test_proof_must_include_the_same_credit (L229)
+L433 | proof and credit | incorrect slot or vault | test_proof_must_include_the_same_credit (L229)
+L441 | proof and credit | unexpected number of credits | test_proof_must_include_the_same_credit (L229)
+L450 | proof and credit | proof omits requested credit | test_proof_must_include_the_same_credit (L229)
+L470 | submission readback | missing confirmed Solana credit | test_confirmation_requires_matching_accepted_row (L283)
+L487 | decode and service | empty relay credential | UNTESTED
+L494 | observer and prover | observer not caught up | UNTESTED
+L536 | decode and service | invalid job id | UNTESTED
+L671 | deposit tx | timed out waiting for Solana finalized transac | UNTESTED
+L679 | deposit tx | not an operator deposit | UNTESTED
+L682 | deposit tx | deposit outside active route window | UNTESTED
+L728 | observer and prover | observer export failed: {last_reason} | UNTESTED
+L731 | observer and prover | observer export timeout: {last_reason} | UNTESTED
+L833 | route | route changed while proving | UNTESTED
+L849 | fee quote | fee quote domain mismatch | UNTESTED
+L901 | submission readback | credit height mismatch | UNTESTED
+L974 | observer and prover | observer slot {slot}, finalized {finalized} | UNTESTED
+L1000 | not a refusal | raise SystemExit(preflight()) | n/a
+# by stage, covered/total: deposit tx 0/5; activation archive 4/10; route 1/2; proof and credit 4/6; fee quote 0/1; submission readback 1/2; observer and prover 0/5; transport 0/4; decode and service 0/4; not a refusal 0/2
+# refusals 39, covered 10, untested 29 (plus 2 raise statements that are not refusals)

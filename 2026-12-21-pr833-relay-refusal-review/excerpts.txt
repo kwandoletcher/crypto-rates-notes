@@ -1,0 +1,104 @@
+# Cited lines for the review of postfiatorg/postfiatl1v2 PR #833 at head 6c595c0814402f7c653e3f3239868d08a9665462, verbatim with line numbers.
+# Built and checked by relay_review_check.py. Lines are split on \n.
+
+## PR #833 body (https://api.github.com/repos/postfiatorg/postfiatl1v2/pulls/833, field body; sha256 849236788768bea95a1ec263aaed166565b7188f3003e8f831837c6546dfd479, 1207 characters)
+L1 The testnet deposit relay verifies the committed Solana activation, governance receipt and linked block history. The generic family lookup excludes Solana ingress. The relay checks the native witness, proof and matching credit before signing and requires an accepted transaction readback. Operator qualification keeps public deposits closed.
+L7 - `python3 -B -m unittest test_sol_testnet_relay test_relay_service_rc2` in `ops/sol-live` passed 11 tests. Ruff passed on all three added Python files.
+L9 - A 0.01 USDC operator deposit finalized on mainnet at slot 483505376. The witness contained one receipt. A fresh 356-byte proof matched the native journal. All six testnet validators confirmed the proof at height 2570 and returned a 10,000-atom PFUSDC balance at precision six.
+L10 - The credited series has no governed Solana exit descriptor. No withdrawal was attempted. The change contains no program deployment, governance batch or public wallet activation.
+
+## ops/sol-live/sol_testnet_relay.py (https://raw.githubusercontent.com/postfiatorg/postfiatl1v2/6c595c0814402f7c653e3f3239868d08a9665462/ops/sol-live/sol_testnet_relay.py; sha256 bdd4acab1bee7212ce9c22926cea226dd6171b0552d35abad77ec3f14cad7370, 44040 bytes)
+L56 VAULT_HEX = os.environ["SOL_VAULT_HEX"]
+L57 OPERATOR = os.environ.get("SOL_TEST_OPERATOR")
+L58 TEST_RECIPIENT = os.environ["SOL_TEST_RECIPIENT"] if OPERATOR else None
+L59 VAULT = Pubkey.from_bytes(bytes.fromhex(VAULT_HEX))
+L60 VAULT_B58 = str(VAULT)
+L61 CUSTODY_B58 = str(Pubkey.find_program_address([b"custody"], VAULT)[0])
+L69 SOLANA_RPCS = os.environ.get(
+L70     "SOL_MAINNET_RPC",
+L71     "https://api.mainnet-beta.solana.com,https://solana-rpc.publicnode.com",
+L72 ).split(",")
+L93             raise ValueError("invalid base58")
+L99         raise ValueError(f"expected {size} bytes, got {len(raw)}")
+L121         raise
+L142                 raise RuntimeError(f"Solana {method}: {payload['error']}")
+L146     raise RuntimeError(f"Solana RPC {method} unavailable: {last_err}")
+L161         raise RuntimeError(f"PFTL RPC {method} :{port}: {reply.get('error')}")
+L172     raise RuntimeError(f"All PFTL validators failed {method}: {last_err}")
+L188     if tx["signatures"][0] != sig or meta is None or meta["err"] is not None:
+L189         raise ValueError("tx signature mismatch or failed on Solana")
+L198         if b58decode(keys[call["programIdIndex"]], 32).hex() != VAULT_HEX:
+L205         if len(call["accounts"]) != 8 or not data or data[0] != 1:
+L206             continue
+L207         if len(data) == 73:
+L208             recip_bytes = data[9:41]
+L209             nonce_bytes = data[41:73]
+L210         else:
+L211             continue
+L212         addrs = [b58decode(keys[i], 32).hex() for i in call["accounts"]]
+L213         receipts.append(
+L214             {
+L215                 "program_id": VAULT_HEX,
+L216                 "receipt_address": addrs[5],
+L217                 "depositor": addrs[0],
+L218                 "amount_atoms": str(int.from_bytes(data[1:9], "little")),
+L219                 "pftl_recipient": "pf" + recip_bytes.hex(),
+L220                 "nonce": nonce_bytes.hex(),
+L221             }
+L224         raise ValueError("finalized tx has no deposit instruction for this vault")
+L237         raise RuntimeError(f"unexpected prover status: {resp}")
+L282         raise ValueError("activation missing on this chain")
+L293             raise ValueError("missing committed blocks")
+L301                 raise ValueError("discontinuous route history")
+L306                 raise ValueError("wrong activation block")
+L320                 raise ValueError("missing governance archive")
+L323                 raise ValueError("governance payload mismatch")
+L341                     raise ValueError("different or superseding Solana activation")
+L349                     raise ValueError("no accepted activation receipt")
+L352         raise ValueError("activation not linked to committed tip")
+L372         raise RuntimeError("no readable Solana activation archive")
+L402         raise ValueError("inactive, stale or mismatched Solana route")
+L411         raise ValueError("unexpected proof program")
+L416         raise ValueError("proof journal differs from the local witness")
+L429         raise ValueError("unknown deposit journal")
+L433         raise ValueError("incorrect slot or vault")
+L441         raise ValueError("unexpected number of credits")
+L450             raise ValueError("proof omits requested credit")
+L470         raise ValueError("missing confirmed Solana credit")
+L487             raise ValueError("empty relay credential")
+L494                 raise ValueError("observer not caught up")
+L536             raise ValueError("invalid job id")
+L656                 tx_res = sol_rpc(
+L657                     "getTransaction",
+L658                     [
+L659                         sig,
+L660                         {
+L661                             "commitment": "finalized",
+L662                             "encoding": "json",
+L663                             "maxSupportedTransactionVersion": 0,
+L664                         },
+L671                 raise RuntimeError("timed out waiting for Solana finalized transaction")
+L673             if OPERATOR and (
+L674                 len(receipts) != 1
+L675                 or receipts[0]["depositor"] != bytes(Pubkey.from_string(OPERATOR)).hex()
+L676                 or receipts[0]["pftl_recipient"] != TEST_RECIPIENT
+L677                 or not 0 < int(receipts[0]["amount_atoms"]) <= 1_000_000
+L678             ):
+L679                 raise ValueError("not an operator deposit")
+L682                 raise ValueError("deposit outside active route window")
+L728                         raise RuntimeError(f"observer export failed: {last_reason}")
+L731                     raise RuntimeError(f"observer export timeout: {last_reason}")
+L833                     raise RuntimeError("route changed while proving")
+L849                     raise ValueError("fee quote domain mismatch")
+L901                     raise ValueError("credit height mismatch")
+L974             raise ValueError(f"observer slot {slot}, finalized {finalized}")
+L1000         raise SystemExit(preflight())
+
+## ops/sol-live/test_sol_testnet_relay.py (https://raw.githubusercontent.com/postfiatorg/postfiatl1v2/6c595c0814402f7c653e3f3239868d08a9665462/ops/sol-live/test_sol_testnet_relay.py; sha256 73184d3e9ae6b0c9c526e05f56950247e5dbc8e7ecc425f43302ad13e5bb66d0, 10889 bytes)
+L55     def test_epoch_boundary(self):
+L63     def test_reject_missing_or_repeated_validator(self):
+L73     def test_solana_archive_requires_receipt_and_contiguous_tip(self):
+L173     def test_route_domain_and_activation(self):
+L229     def test_proof_must_include_the_same_credit(self):
+L257     def test_submission_fence_survives_restart(self):
+L283     def test_confirmation_requires_matching_accepted_row(self):

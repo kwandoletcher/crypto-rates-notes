@@ -1,0 +1,58 @@
+PR #833 head 6c595c0814402f7c653e3f3239868d08a9665462
+pull: head 6c595c0814402f7c653e3f3239868d08a9665462 state open draft True
+PASS PR #833 head is still 6c595c08
+PASS PR body sha256 849236788768... (1207 chars)
+PASS ops/sol-live/sol_testnet_relay.py sha256 bdd4acab1bee...
+PASS ops/sol-live/test_sol_testnet_relay.py sha256 73184d3e9ae6...
+PASS excerpts.txt is byte-identical to the lines rebuilt from the pinned sources
+
+# 1. Fork CI run 50755217122 (ci_log_excerpt.txt)
+PASS the head job checked out the PR head into pr/ and printed it
+PASS the checkout step's with: block is ref 6c595c08..., path pr
+PASS a connect inside sudo unshare -n failed (errno 101) and the same connect outside succeeded
+PASS Ran 11 tests, OK
+PASS split: 7 in test_sol_testnet_relay, 4 in test_relay_service_rc2
+PASS the trace ran on the pinned relay file (sha256 bdd4acab...), 41 raise statements
+PASS all 7 test_sol_testnet_relay tests passed under the trace
+PASS 41 raise rows, 10 covered, 31 untested (41 rows)
+PASS every raise line has a stage, and every staged line is a traced raise line
+PASS each traced line holds a raise statement in the pinned relay file
+PASS each covering test's def sits at the cited line of the test file
+
+# 2. Coverage table
+PASS refusal_coverage.txt is byte-identical to the table rebuilt from the trace (4025 chars)
+PASS refusal_coverage.txt is under 5,800 characters
+  # by stage, covered/total: deposit tx 0/5; activation archive 4/10; route 1/2; proof and credit 4/6; fee quote 0/1; submission readback 1/2; observer and prover 0/5; transport 0/4; decode and service 0/4; not a refusal 0/2
+  # refusals 39, covered 10, untested 29 (plus 2 raise statements that are not refusals)
+
+# 3. The deposit at slot 483505376 (raw/getTransaction_raw.json)
+  raw sha256 9410552594c3947f20b495fb270c93f50379d415926de5f610da7eedad9396fa (3340 bytes)
+PASS getTransaction (finalized): slot 483505376, blockTime 1797705659, err None, signature 5q3dK3r2...
+PASS the relay's deposit shape (8 accounts, data[0] == 1, 73 bytes) matches exactly one instruction (1)
+  receipt program AebTncyxHCbe5hhJjYHXfNagvKWxyfEdhyCfVAhwaPPp
+  receipt receipt_address C2ERFNBjjZEb6xJR7dFsgBTW6ZWbANku6zg2u4u83iyu
+  receipt depositor 4JJEuaYtJvgtMVixTbXfppHJPh6tcU5g7g7UtkvxK3sB
+  receipt amount_atoms 10000
+  receipt pftl_recipient pf3d22f437259605931666d961da4b525b252ab550f02f95e10d5c4685c1f64f37
+  receipt nonce f583c072fefa4b57c03819962ae9cce53d8d8c7b6ef9a74ce92132d1d9661651
+PASS amount_atoms 10000 = 0.01 USDC at 6 decimals
+  USDC deltas {'6QSDt4LUL4BPWF2MStrXD48591pKnudkgBX7rZBexQTf': -10000, 'BBqrfjiB9DqTw1fXxduW1EYMnfQ4C9L7vgy9SU95XvEy': 10000}
+PASS the 10,000-atom credit lands in BBqrfjiB9DqTw1fXxduW1EYMnfQ4C9L7vgy9SU95XvEy, the custody PDA of the invoked program (relay line 61's rule; bump 254)
+PASS that token account is owned by FH56yTXvubjY5fhcJdvJ8NMo41GaWfkxnc8hXzCmMzKq, the program's config PDA (bump 255)
+PASS the depositor is the single signer
+
+# 4. Version-1 transactions at the same slot
+PASS getTransaction with maxSupportedTransactionVersion 0 on a version-1 transaction returns error -32015
+PASS the same request with 1 returns it (version 1, slot 483505376)
+  transaction versions in slot 483505376: {'legacy': 62, '1': 143, '0': 70} of 275
+PASS 143 of the slot's 275 transactions are version 1
+PASS relay line 663: the deposit fetch asks for maxSupportedTransactionVersion 0
+PASS relay line 142 turns an RPC error into RuntimeError
+
+# 5. The PR body's statements quoted
+PASS body L1: operator qualification keeps public deposits closed
+PASS body L7: 11 tests
+PASS body L9: slot 483505376, one receipt
+PASS body L10: no exit descriptor, no withdrawal
+
+ALL CHECKS PASS

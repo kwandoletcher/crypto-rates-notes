@@ -1,0 +1,12 @@
+# Raw public Solana RPC responses for the PR #833 review. Source for all: https://api.mainnet-beta.solana.com (POST, JSON-RPC, no key).
+# Each response is saved byte for byte as the node returned it. Pull times are UTC.
+
+getTransaction_raw.json  sha256 9410552594c3947f20b495fb270c93f50379d415926de5f610da7eedad9396fa  pulled_utc 2026-12-21T07:50:57Z
+  request (getTransaction_request.json): {"jsonrpc":"2.0","id":1,"method":"getTransaction","params":["5q3dK3r2Lgyxx6icG3LL7nf3TPgJpi4Zn5XfQmcLvXy2kn9ZMqQNjfDZXJSUkYEeA844AhqbdmefkPaxEb1Cuci4",{"encoding":"json","commitment":"finalized","maxSupportedTransactionVersion":1}]}
+v1_getTransaction_max0.json  sha256 54bd6392bccf8e0984e11b59d2ec7749e865a13797af136fd42aa421e47359d8  pulled_utc 2026-12-21T07:55:28Z
+  request: {"jsonrpc":"2.0","id":1,"method":"getTransaction","params":["4L7nTRxqeKL95AphWhLfCBbPqqWAj7rhVdM6K1BTdmoJDH7bFkJWJFMD9C2kg8L21r3Y8WWAB9DKpWqY5D9bCzhX",{"encoding":"json","commitment":"finalized","maxSupportedTransactionVersion":0}]}
+v1_getTransaction_max1.json  sha256 9bccd9a763c52d791e7ec60ee39d7ff8f7de912a0b0c2d1563d88bd5fbb37a18  pulled_utc 2026-12-21T07:55:29Z
+  request: the same with "maxSupportedTransactionVersion":1
+getBlock_483505376.json.gz  gzip (mtime 0) of the 1,896,171-byte response, sha256 of the uncompressed bytes 1c9d1fe87beb071ef2a14ee4e23c1116cd81b21cfb201f3b619e5956cd32c370  pulled_utc 2026-12-21T07:45:01Z
+  request: {"jsonrpc": "2.0", "id": 1, "method": "getBlock", "params": [483505376, {"encoding": "json", "maxSupportedTransactionVersion": 1, "transactionDetails": "full", "rewards": false, "commitment": "finalized"}]}
+  The same request with "maxSupportedTransactionVersion": 0 returned error -32015 ("Transaction version (1) is not supported by the requesting client") from api.mainnet-beta.solana.com and api.mainnet.solana.com at about the same time (not archived).
