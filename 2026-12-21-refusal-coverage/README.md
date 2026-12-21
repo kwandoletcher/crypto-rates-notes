@@ -12,6 +12,18 @@ Which `raise` statements in three operator modules of [postfiatorg/postfiatl1v2]
 
 The tables are built from the public CI run of this folder's workflow (`.github/workflows/refusal-coverage.yml`). They are committed with the run that produced them.
 
+## Results
+
+From [CI run 50844066337](https://github.com/kwandoletcher/crypto-rates-notes/actions/runs/50844066337) (Python 3.12.16), with each suite run 10 times, one test at a time, with no network:
+
+| Module | Tests | Raise statements | Covered in every run | In some runs | In none |
+|---|---:|---:|---:|---:|---:|
+| `registry.py` | 10 | 32 | 11 | 0 | 21 |
+| `chain_watch.py` | 19 | 21 | 14 | 1 (L160) | 6 |
+| `faucet_service.py` | 4 | 2 | 0 | 0 | 2 |
+
+Every raise line, with the tests that executed it or "none", is in [tables.md](tables.md). The run's own JSON for each module is in [results/](results/). Later runs of the workflow must match those files line for line; only `chain_watch.py` L160, which is timing-dependent, may vary.
+
 ## The tracer
 
 `refusal_trace.py` runs each test of a unittest module on its own, as a one-test suite so `setUpModule` and `setUpClass` still run. It runs under `sys.settrace` and `threading.settrace`, finds every `raise` statement in the target file with `ast`, and records which tests executed each one. With `--runs N` the whole suite runs N times, and each raise is reported as covered in k of N runs:
@@ -49,7 +61,7 @@ The workflow:
 - proves that the test namespace (`sudo unshare -n`, with loopback up because the tests start local HTTP servers) cannot reach the network;
 - then traces each module over 10 runs inside that namespace.
 
-The probe must also connect from outside the namespace, so a passing probe cannot be vacuous. Each module step checks that a plain grep count of `raise` lines in the source equals the tracer's raise rows and its test-name rows. Each step is named by what it asserts and fails unless that holds. The step names and conclusions are public in the run's jobs JSON.
+The probe must also connect from outside the namespace, so a passing probe cannot be vacuous. Each module step checks that a plain grep count of `raise` lines in the source equals the tracer's raise rows and its test-name rows. A compare step (`compare_results.py`) then requires the run to equal the committed results. Each step is named by what it asserts and fails unless that holds. The step names and conclusions are public in the run's jobs JSON.
 
 ## Reproduce
 

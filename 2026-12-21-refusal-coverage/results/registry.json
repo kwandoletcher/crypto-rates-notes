@@ -1,0 +1,319 @@
+{
+ "target": "registry.py",
+ "sha256": "8d0b1f91f09b2cbfcd397c791db521a17ed890368e35fec345f363043f9d8d0d",
+ "runs": 10,
+ "tests_per_run": 10,
+ "target_lines_executed": 165,
+ "rows": [
+  {
+   "line": 31,
+   "kind": "raise",
+   "status": "UNTESTED",
+   "covered_runs": 0,
+   "runs": 10,
+   "tests": [],
+   "source": "raise ValueError('UTC timestamp required')"
+  },
+  {
+   "line": 37,
+   "kind": "raise",
+   "status": "UNTESTED",
+   "covered_runs": 0,
+   "runs": 10,
+   "tests": [],
+   "source": "raise ValueError('read method required')"
+  },
+  {
+   "line": 43,
+   "kind": "raise",
+   "status": "UNTESTED",
+   "covered_runs": 0,
+   "runs": 10,
+   "tests": [],
+   "source": "raise ValueError('RPC frame truncated or oversized')"
+  },
+  {
+   "line": 46,
+   "kind": "raise",
+   "status": "UNTESTED",
+   "covered_runs": 0,
+   "runs": 10,
+   "tests": [],
+   "source": "raise ValueError('read-only RPC refused or mismatched')"
+  },
+  {
+   "line": 57,
+   "kind": "raise",
+   "status": "UNTESTED",
+   "covered_runs": 0,
+   "runs": 10,
+   "tests": [],
+   "source": "raise ValueError('invalid registry count')"
+  },
+  {
+   "line": 62,
+   "kind": "raise",
+   "status": "UNTESTED",
+   "covered_runs": 0,
+   "runs": 10,
+   "tests": [],
+   "source": "raise ValueError('invalid validator record')"
+  },
+  {
+   "line": 64,
+   "kind": "raise",
+   "status": "covered",
+   "covered_runs": 10,
+   "runs": 10,
+   "tests": [
+    "test_registry.RegistryTest.test_registry_rejects_duplicate_key_and_bad_length"
+   ],
+   "source": "raise ValueError('invalid or duplicate validator key')"
+  },
+  {
+   "line": 75,
+   "kind": "raise",
+   "status": "UNTESTED",
+   "covered_runs": 0,
+   "runs": 10,
+   "tests": [],
+   "source": "raise ValueError('invalid block identity')"
+  },
+  {
+   "line": 78,
+   "kind": "raise",
+   "status": "covered",
+   "covered_runs": 10,
+   "runs": 10,
+   "tests": [
+    "test_registry.RegistryTest.test_reject_wrong_phase_chain_identity_duplicate_votes_and_missing_qc"
+   ],
+   "source": "raise ValueError('block has no precommit certificate')"
+  },
+  {
+   "line": 80,
+   "kind": "raise",
+   "status": "covered",
+   "covered_runs": 10,
+   "runs": 10,
+   "tests": [
+    "test_registry.RegistryTest.test_reject_wrong_phase_chain_identity_duplicate_votes_and_missing_qc"
+   ],
+   "source": "raise ValueError('precommit certificate identity mismatch')"
+  },
+  {
+   "line": 83,
+   "kind": "raise",
+   "status": "covered",
+   "covered_runs": 10,
+   "runs": 10,
+   "tests": [
+    "test_registry.RegistryTest.test_reject_wrong_phase_chain_identity_duplicate_votes_and_missing_qc"
+   ],
+   "source": "raise ValueError('precommit certificate chain mismatch')"
+  },
+  {
+   "line": 85,
+   "kind": "raise",
+   "status": "UNTESTED",
+   "covered_runs": 0,
+   "runs": 10,
+   "tests": [],
+   "source": "raise ValueError(\"historical registry chain mismatch\")"
+  },
+  {
+   "line": 87,
+   "kind": "raise",
+   "status": "UNTESTED",
+   "covered_runs": 0,
+   "runs": 10,
+   "tests": [],
+   "source": "raise ValueError(\"unexpected compact precommit certificate\")"
+  },
+  {
+   "line": 92,
+   "kind": "raise",
+   "status": "covered",
+   "covered_runs": 10,
+   "runs": 10,
+   "tests": [
+    "test_registry.RegistryTest.test_reject_wrong_phase_chain_identity_duplicate_votes_and_missing_qc"
+   ],
+   "source": "raise ValueError('invalid precommit signer')"
+  },
+  {
+   "line": 94,
+   "kind": "raise",
+   "status": "UNTESTED",
+   "covered_runs": 0,
+   "runs": 10,
+   "tests": [],
+   "source": "raise ValueError('precommit vote does not match certificate')"
+  },
+  {
+   "line": 97,
+   "kind": "raise",
+   "status": "covered",
+   "covered_runs": 10,
+   "runs": 10,
+   "tests": [
+    "test_registry.RegistryTest.test_reject_wrong_phase_chain_identity_duplicate_votes_and_missing_qc"
+   ],
+   "source": "raise ValueError('invalid precommit signature encoding')"
+  },
+  {
+   "line": 100,
+   "kind": "raise",
+   "status": "covered",
+   "covered_runs": 10,
+   "runs": 10,
+   "tests": [
+    "test_registry.RegistryTest.test_reject_wrong_phase_chain_identity_duplicate_votes_and_missing_qc"
+   ],
+   "source": "raise ValueError('precommit quorum not met')"
+  },
+  {
+   "line": 166,
+   "kind": "raise",
+   "status": "covered",
+   "covered_runs": 10,
+   "runs": 10,
+   "tests": [
+    "test_registry.RegistryTest.test_consistent_snapshot_and_chain_reset_failure"
+   ],
+   "source": "raise ValueError('at least two independent validator RPC sources required')"
+  },
+  {
+   "line": 174,
+   "kind": "raise",
+   "status": "UNTESTED",
+   "covered_runs": 0,
+   "runs": 10,
+   "tests": [],
+   "source": "raise ValueError('chain moved during snapshot; preserve previous publication')"
+  },
+  {
+   "line": 176,
+   "kind": "raise",
+   "status": "UNTESTED",
+   "covered_runs": 0,
+   "runs": 10,
+   "tests": [],
+   "source": "raise ValueError('unexpected chain identity')"
+  },
+  {
+   "line": 182,
+   "kind": "raise",
+   "status": "covered",
+   "covered_runs": 10,
+   "runs": 10,
+   "tests": [
+    "test_registry.RegistryTest.test_disagreeing_sources_preserve_previous_state"
+   ],
+   "source": "raise ValueError('RPC sources disagree; preserve previous publication')"
+  },
+  {
+   "line": 186,
+   "kind": "raise",
+   "status": "UNTESTED",
+   "covered_runs": 0,
+   "runs": 10,
+   "tests": [],
+   "source": "raise ValueError('RPC sources are not distinct validators')"
+  },
+  {
+   "line": 190,
+   "kind": "raise",
+   "status": "covered",
+   "covered_runs": 10,
+   "runs": 10,
+   "tests": [
+    "test_registry.RegistryTest.test_consistent_snapshot_and_chain_reset_failure"
+   ],
+   "source": "raise ValueError('chain reset; explicit observer reset required')"
+  },
+  {
+   "line": 194,
+   "kind": "raise",
+   "status": "UNTESTED",
+   "covered_runs": 0,
+   "runs": 10,
+   "tests": [],
+   "source": "raise ValueError('chain regression detected')"
+  },
+  {
+   "line": 198,
+   "kind": "raise",
+   "status": "UNTESTED",
+   "covered_runs": 0,
+   "runs": 10,
+   "tests": [],
+   "source": "raise ValueError('observer catch-up exceeds bounded run')"
+  },
+  {
+   "line": 203,
+   "kind": "raise",
+   "status": "UNTESTED",
+   "covered_runs": 0,
+   "runs": 10,
+   "tests": [],
+   "source": "raise ValueError('missing committed blocks')"
+  },
+  {
+   "line": 209,
+   "kind": "raise",
+   "status": "UNTESTED",
+   "covered_runs": 0,
+   "runs": 10,
+   "tests": [],
+   "source": "raise ValueError('block sequence gap')"
+  },
+  {
+   "line": 212,
+   "kind": "raise",
+   "status": "UNTESTED",
+   "covered_runs": 0,
+   "runs": 10,
+   "tests": [],
+   "source": "raise ValueError('block parent mismatch')"
+  },
+  {
+   "line": 216,
+   "kind": "raise",
+   "status": "UNTESTED",
+   "covered_runs": 0,
+   "runs": 10,
+   "tests": [],
+   "source": "raise ValueError('block tip mismatch')"
+  },
+  {
+   "line": 219,
+   "kind": "raise",
+   "status": "UNTESTED",
+   "covered_runs": 0,
+   "runs": 10,
+   "tests": [],
+   "source": "raise ValueError('snapshot clock or read duration invalid')"
+  },
+  {
+   "line": 222,
+   "kind": "raise",
+   "status": "UNTESTED",
+   "covered_runs": 0,
+   "runs": 10,
+   "tests": [],
+   "source": "raise ValueError('observer clock regression')"
+  },
+  {
+   "line": 241,
+   "kind": "raise",
+   "status": "covered",
+   "covered_runs": 10,
+   "runs": 10,
+   "tests": [
+    "test_registry.RegistryTest.test_refuses_to_write_inside_validator_data_directory"
+   ],
+   "source": "raise ValueError('refusing to write inside a validator data directory')"
+  }
+ ]
+}

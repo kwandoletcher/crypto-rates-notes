@@ -1,0 +1,231 @@
+{
+ "target": "chain_watch.py",
+ "sha256": "2f83fcee994e1d351f1f46372a1508b5da638b52933b6e3be0ee1fad6fce6f7b",
+ "runs": 10,
+ "tests_per_run": 19,
+ "target_lines_executed": 355,
+ "rows": [
+  {
+   "line": 72,
+   "kind": "raise",
+   "status": "UNTESTED",
+   "covered_runs": 0,
+   "runs": 10,
+   "tests": [],
+   "source": "raise ValueError(\"status payload is not a JSON object\")"
+  },
+  {
+   "line": 76,
+   "kind": "raise",
+   "status": "covered",
+   "covered_runs": 10,
+   "runs": 10,
+   "tests": [
+    "test_chain_watch.ChainWatchTests.test_15_malformed_rpc_responses_and_monotonic_deadline"
+   ],
+   "source": "raise ValueError(\"invalid block_height\")"
+  },
+  {
+   "line": 78,
+   "kind": "raise",
+   "status": "covered",
+   "covered_runs": 10,
+   "runs": 10,
+   "tests": [
+    "test_chain_watch.ChainWatchTests.test_15_malformed_rpc_responses_and_monotonic_deadline"
+   ],
+   "source": "raise ValueError(\"invalid block_tip_hash\")"
+  },
+  {
+   "line": 102,
+   "kind": "raise",
+   "status": "covered",
+   "covered_runs": 10,
+   "runs": 10,
+   "tests": [
+    "test_chain_watch.ChainWatchTests.test_11_cli_validation_returns_exit_code_2"
+   ],
+   "source": "raise ValueError(\"rpc endpoints must not be empty\")"
+  },
+  {
+   "line": 107,
+   "kind": "raise",
+   "status": "covered",
+   "covered_runs": 10,
+   "runs": 10,
+   "tests": [
+    "test_chain_watch.ChainWatchTests.test_11_cli_validation_returns_exit_code_2"
+   ],
+   "source": "raise ValueError(f\"empty endpoint in {raw!r}\")"
+  },
+  {
+   "line": 113,
+   "kind": "raise",
+   "status": "covered",
+   "covered_runs": 10,
+   "runs": 10,
+   "tests": [
+    "test_chain_watch.ChainWatchTests.test_11_cli_validation_returns_exit_code_2"
+   ],
+   "source": "raise ValueError(f\"empty endpoint name in {token!r}\")"
+  },
+  {
+   "line": 120,
+   "kind": "raise",
+   "status": "covered",
+   "covered_runs": 10,
+   "runs": 10,
+   "tests": [
+    "test_chain_watch.ChainWatchTests.test_11_cli_validation_returns_exit_code_2",
+    "test_chain_watch.ChainWatchTests.test_14_ipv6_endpoint_parsing"
+   ],
+   "source": "raise ValueError(f\"invalid IPv6 endpoint {token!r}\")"
+  },
+  {
+   "line": 125,
+   "kind": "raise",
+   "status": "covered",
+   "covered_runs": 10,
+   "runs": 10,
+   "tests": [
+    "test_chain_watch.ChainWatchTests.test_11_cli_validation_returns_exit_code_2"
+   ],
+   "source": "raise ValueError(f\"missing port in endpoint {token!r}\")"
+  },
+  {
+   "line": 128,
+   "kind": "raise",
+   "status": "covered",
+   "covered_runs": 10,
+   "runs": 10,
+   "tests": [
+    "test_chain_watch.ChainWatchTests.test_11_cli_validation_returns_exit_code_2",
+    "test_chain_watch.ChainWatchTests.test_14_ipv6_endpoint_parsing"
+   ],
+   "source": "raise ValueError(f\"bracket IPv6 host in endpoint {token!r}\")"
+  },
+  {
+   "line": 130,
+   "kind": "raise",
+   "status": "UNTESTED",
+   "covered_runs": 0,
+   "runs": 10,
+   "tests": [],
+   "source": "raise ValueError(f\"invalid host in endpoint {token!r}\")"
+  },
+  {
+   "line": 132,
+   "kind": "raise",
+   "status": "covered",
+   "covered_runs": 10,
+   "runs": 10,
+   "tests": [
+    "test_chain_watch.ChainWatchTests.test_11_cli_validation_returns_exit_code_2",
+    "test_chain_watch.ChainWatchTests.test_14_ipv6_endpoint_parsing"
+   ],
+   "source": "raise ValueError(f\"invalid port in endpoint {token!r}\")"
+  },
+  {
+   "line": 135,
+   "kind": "raise",
+   "status": "covered",
+   "covered_runs": 10,
+   "runs": 10,
+   "tests": [
+    "test_chain_watch.ChainWatchTests.test_11_cli_validation_returns_exit_code_2"
+   ],
+   "source": "raise ValueError(f\"port out of range in endpoint {token!r}\")"
+  },
+  {
+   "line": 153,
+   "kind": "raise",
+   "status": "UNTESTED",
+   "covered_runs": 0,
+   "runs": 10,
+   "tests": [],
+   "source": "raise TimeoutError(\"RPC read timed out\")"
+  },
+  {
+   "line": 160,
+   "kind": "raise",
+   "status": "SOMETIMES",
+   "covered_runs": 2,
+   "runs": 10,
+   "tests": [
+    "test_chain_watch.ChainWatchTests.test_15_malformed_rpc_responses_and_monotonic_deadline"
+   ],
+   "source": "raise TimeoutError(\"RPC read timed out\")"
+  },
+  {
+   "line": 167,
+   "kind": "raise",
+   "status": "covered",
+   "covered_runs": 10,
+   "runs": 10,
+   "tests": [
+    "test_chain_watch.ChainWatchTests.test_15_malformed_rpc_responses_and_monotonic_deadline"
+   ],
+   "source": "raise ValueError(\"RPC response too large\")"
+  },
+  {
+   "line": 170,
+   "kind": "raise",
+   "status": "UNTESTED",
+   "covered_runs": 0,
+   "runs": 10,
+   "tests": [],
+   "source": "raise ValueError(\"empty RPC response\")"
+  },
+  {
+   "line": 173,
+   "kind": "raise",
+   "status": "UNTESTED",
+   "covered_runs": 0,
+   "runs": 10,
+   "tests": [],
+   "source": "raise ValueError(\"RPC response is not a JSON object\")"
+  },
+  {
+   "line": 176,
+   "kind": "raise",
+   "status": "covered",
+   "covered_runs": 10,
+   "runs": 10,
+   "tests": [
+    "test_chain_watch.ChainWatchTests.test_15_malformed_rpc_responses_and_monotonic_deadline"
+   ],
+   "source": "raise ValueError(f\"rpc error: {err}\")"
+  },
+  {
+   "line": 243,
+   "kind": "reraise",
+   "status": "covered",
+   "covered_runs": 10,
+   "runs": 10,
+   "tests": [
+    "test_chain_watch.ChainWatchTests.test_16_unwritable_state_file_returns_exit_code_2"
+   ],
+   "source": "raise"
+  },
+  {
+   "line": 261,
+   "kind": "raise",
+   "status": "covered",
+   "covered_runs": 10,
+   "runs": 10,
+   "tests": [
+    "test_chain_watch.ChainWatchTests.test_13_majority_height_and_monotonic_height_since"
+   ],
+   "source": "raise ValueError(\"reads must not be empty\")"
+  },
+  {
+   "line": 541,
+   "kind": "raise",
+   "status": "UNTESTED",
+   "covered_runs": 0,
+   "runs": 10,
+   "tests": [],
+   "source": "raise ValueError(\"no validators configured\")"
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "target": "faucet_service.py",
+ "sha256": "8dd454abd7095118b2bad2aeb7411a7ebf1c6cd2fd8f560dc9c9f579be0a1868",
+ "runs": 10,
+ "tests_per_run": 4,
+ "target_lines_executed": 55,
+ "rows": [
+  {
+   "line": 38,
+   "kind": "raise",
+   "status": "UNTESTED",
+   "covered_runs": 0,
+   "runs": 10,
+   "tests": [],
+   "source": "raise RuntimeError('chain busy')"
+  },
+  {
+   "line": 52,
+   "kind": "raise",
+   "status": "UNTESTED",
+   "covered_runs": 0,
+   "runs": 10,
+   "tests": [],
+   "source": "raise RuntimeError('grant not confirmed: '+out.strip()[-300:])"
+  }
+ ]
+}

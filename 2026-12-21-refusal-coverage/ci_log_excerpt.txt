@@ -1,0 +1,132 @@
+# Lines from the job log of kwandoletcher/crypto-rates-notes Actions run 50844066337, job 156923528247 (commit f884821227b66c8737510fff62edf66f843b6d2b).
+# Run page: https://github.com/kwandoletcher/crypto-rates-notes/actions/runs/50844066337 . Step names and conclusions: https://api.github.com/repos/kwandoletcher/crypto-rates-notes/actions/runs/50844066337/jobs
+# Selected verbatim (timestamps kept; echoed commands left out; a line repeated by tee is kept once).
+
+2026-12-21T16:17:34.7135063Z Python 3.12.16
+2026-12-21T16:17:43.3850953Z ##[group]Run h=$(git -C up rev-parse HEAD); echo "COV upstream_head=$h"
+2026-12-21T16:17:43.3941769Z COV upstream_head=4fa3047e952e3f34ab147142b9982556ce0de5dd
+2026-12-21T16:17:45.1272065Z KAT PASS L8 expected covered/raise got covered/raise 2/2
+2026-12-21T16:17:45.1272411Z KAT PASS L14 expected UNTESTED/raise got UNTESTED/raise 0/2
+2026-12-21T16:17:45.1272777Z KAT PASS L23 expected covered/raise got covered/raise 2/2
+2026-12-21T16:17:45.1273107Z KAT PASS L35 expected covered/raise got covered/raise 2/2
+2026-12-21T16:17:45.1273465Z KAT PASS L43 expected covered/one_line_if got covered/one_line_if 2/2
+2026-12-21T16:17:45.1273833Z KAT PASS L51 expected covered/reraise got covered/reraise 2/2
+2026-12-21T16:17:45.1274312Z KAT ALL PASS 6 known answers
+2026-12-21T16:17:45.2385693Z COV probe connected
+2026-12-21T16:17:45.3006740Z COV probe connect_failed 101 Network is unreachable
+2026-12-21T16:17:57.9800695Z COV_CHAIN_WATCH raise L72 UNTESTED 0/10 raise 0 | raise ValueError("status payload is not a JSON object")
+2026-12-21T16:17:57.9801126Z COV_CHAIN_WATCH tests L72 -
+2026-12-21T16:17:57.9801482Z COV_CHAIN_WATCH raise L76 covered 10/10 raise 1 | raise ValueError("invalid block_height")
+2026-12-21T16:17:57.9801934Z COV_CHAIN_WATCH tests L76 test_15_malformed_rpc_responses_and_monotonic_deadline
+2026-12-21T16:17:57.9802402Z COV_CHAIN_WATCH raise L78 covered 10/10 raise 1 | raise ValueError("invalid block_tip_hash")
+2026-12-21T16:17:57.9802889Z COV_CHAIN_WATCH tests L78 test_15_malformed_rpc_responses_and_monotonic_deadline
+2026-12-21T16:17:57.9803357Z COV_CHAIN_WATCH raise L102 covered 10/10 raise 1 | raise ValueError("rpc endpoints must not be empty")
+2026-12-21T16:17:57.9803808Z COV_CHAIN_WATCH tests L102 test_11_cli_validation_returns_exit_code_2
+2026-12-21T16:17:57.9804475Z COV_CHAIN_WATCH raise L107 covered 10/10 raise 1 | raise ValueError(f"empty endpoint in {raw!r}")
+2026-12-21T16:17:57.9804935Z COV_CHAIN_WATCH tests L107 test_11_cli_validation_returns_exit_code_2
+2026-12-21T16:17:57.9805381Z COV_CHAIN_WATCH raise L113 covered 10/10 raise 1 | raise ValueError(f"empty endpoint name in {token!r}")
+2026-12-21T16:17:57.9805839Z COV_CHAIN_WATCH tests L113 test_11_cli_validation_returns_exit_code_2
+2026-12-21T16:17:57.9806333Z COV_CHAIN_WATCH raise L120 covered 10/10 raise 2 | raise ValueError(f"invalid IPv6 endpoint {token!r}")
+2026-12-21T16:17:57.9806845Z COV_CHAIN_WATCH tests L120 test_11_cli_validation_returns_exit_code_2,test_14_ipv6_endpoint_parsing
+2026-12-21T16:17:57.9807371Z COV_CHAIN_WATCH raise L125 covered 10/10 raise 1 | raise ValueError(f"missing port in endpoint {token!r}")
+2026-12-21T16:17:57.9807836Z COV_CHAIN_WATCH tests L125 test_11_cli_validation_returns_exit_code_2
+2026-12-21T16:17:57.9808282Z COV_CHAIN_WATCH raise L128 covered 10/10 raise 2 | raise ValueError(f"bracket IPv6 host in endpoint {token!r}")
+2026-12-21T16:17:57.9808829Z COV_CHAIN_WATCH tests L128 test_11_cli_validation_returns_exit_code_2,test_14_ipv6_endpoint_parsing
+2026-12-21T16:17:57.9809382Z COV_CHAIN_WATCH raise L130 UNTESTED 0/10 raise 0 | raise ValueError(f"invalid host in endpoint {token!r}")
+2026-12-21T16:17:57.9809797Z COV_CHAIN_WATCH tests L130 -
+2026-12-21T16:17:57.9810191Z COV_CHAIN_WATCH raise L132 covered 10/10 raise 2 | raise ValueError(f"invalid port in endpoint {token!r}")
+2026-12-21T16:17:57.9810700Z COV_CHAIN_WATCH tests L132 test_11_cli_validation_returns_exit_code_2,test_14_ipv6_endpoint_parsing
+2026-12-21T16:17:57.9811242Z COV_CHAIN_WATCH raise L135 covered 10/10 raise 1 | raise ValueError(f"port out of range in endpoint {token!r}")
+2026-12-21T16:17:57.9811701Z COV_CHAIN_WATCH tests L135 test_11_cli_validation_returns_exit_code_2
+2026-12-21T16:17:57.9812120Z COV_CHAIN_WATCH raise L153 UNTESTED 0/10 raise 0 | raise TimeoutError("RPC read timed out")
+2026-12-21T16:17:57.9812543Z COV_CHAIN_WATCH tests L153 -
+2026-12-21T16:17:57.9812879Z COV_CHAIN_WATCH raise L160 SOMETIMES 2/10 raise 1 | raise TimeoutError("RPC read timed out")
+2026-12-21T16:17:57.9813429Z COV_CHAIN_WATCH tests L160 test_15_malformed_rpc_responses_and_monotonic_deadline
+2026-12-21T16:17:57.9813880Z COV_CHAIN_WATCH raise L167 covered 10/10 raise 1 | raise ValueError("RPC response too large")
+2026-12-21T16:17:57.9814572Z COV_CHAIN_WATCH tests L167 test_15_malformed_rpc_responses_and_monotonic_deadline
+2026-12-21T16:17:57.9815050Z COV_CHAIN_WATCH raise L170 UNTESTED 0/10 raise 0 | raise ValueError("empty RPC response")
+2026-12-21T16:17:57.9815425Z COV_CHAIN_WATCH tests L170 -
+2026-12-21T16:17:57.9815834Z COV_CHAIN_WATCH raise L173 UNTESTED 0/10 raise 0 | raise ValueError("RPC response is not a JSON object")
+2026-12-21T16:17:57.9816219Z COV_CHAIN_WATCH tests L173 -
+2026-12-21T16:17:57.9816556Z COV_CHAIN_WATCH raise L176 covered 10/10 raise 1 | raise ValueError(f"rpc error: {err}")
+2026-12-21T16:17:57.9817020Z COV_CHAIN_WATCH tests L176 test_15_malformed_rpc_responses_and_monotonic_deadline
+2026-12-21T16:17:57.9817407Z COV_CHAIN_WATCH raise L243 covered 10/10 reraise 1 | raise
+2026-12-21T16:17:57.9817787Z COV_CHAIN_WATCH tests L243 test_16_unwritable_state_file_returns_exit_code_2
+2026-12-21T16:17:57.9818237Z COV_CHAIN_WATCH raise L261 covered 10/10 raise 1 | raise ValueError("reads must not be empty")
+2026-12-21T16:17:57.9818729Z COV_CHAIN_WATCH tests L261 test_13_majority_height_and_monotonic_height_since
+2026-12-21T16:17:57.9819185Z COV_CHAIN_WATCH raise L541 UNTESTED 0/10 raise 0 | raise ValueError("no validators configured")
+2026-12-21T16:17:57.9819562Z COV_CHAIN_WATCH tests L541 -
+2026-12-21T16:17:57.9820070Z COV_CHAIN_WATCH totals tests 19 ok 190 skipped 0 fail 0 target_lines_executed 355 raise_statements 21 covered_every_run 14 covered_some_runs 1 covered_no_run 6
+2026-12-21T16:17:57.9942914Z COV_CHAIN_WATCH source_raise_lines=21 raise_rows=21 tests_rows=21
+2026-12-21T16:18:26.0076175Z COV_REGISTRY raise L31 UNTESTED 0/10 raise 0 | raise ValueError('UTC timestamp required')
+2026-12-21T16:18:26.0076707Z COV_REGISTRY tests L31 -
+2026-12-21T16:18:26.0077239Z COV_REGISTRY raise L37 UNTESTED 0/10 raise 0 | raise ValueError('read method required')
+2026-12-21T16:18:26.0077774Z COV_REGISTRY tests L37 -
+2026-12-21T16:18:26.0078312Z COV_REGISTRY raise L43 UNTESTED 0/10 raise 0 | raise ValueError('RPC frame truncated or oversized')
+2026-12-21T16:18:26.0078829Z COV_REGISTRY tests L43 -
+2026-12-21T16:18:26.0079649Z COV_REGISTRY raise L46 UNTESTED 0/10 raise 0 | raise ValueError('read-only RPC refused or mismatched')
+2026-12-21T16:18:26.0080209Z COV_REGISTRY tests L46 -
+2026-12-21T16:18:26.0080644Z COV_REGISTRY raise L57 UNTESTED 0/10 raise 0 | raise ValueError('invalid registry count')
+2026-12-21T16:18:26.0081187Z COV_REGISTRY tests L57 -
+2026-12-21T16:18:26.0081599Z COV_REGISTRY raise L62 UNTESTED 0/10 raise 0 | raise ValueError('invalid validator record')
+2026-12-21T16:18:26.0082090Z COV_REGISTRY tests L62 -
+2026-12-21T16:18:26.0082574Z COV_REGISTRY raise L64 covered 10/10 raise 1 | raise ValueError('invalid or duplicate validator key')
+2026-12-21T16:18:26.0083166Z COV_REGISTRY tests L64 test_registry_rejects_duplicate_key_and_bad_length
+2026-12-21T16:18:26.0083730Z COV_REGISTRY raise L75 UNTESTED 0/10 raise 0 | raise ValueError('invalid block identity')
+2026-12-21T16:18:26.0084455Z COV_REGISTRY tests L75 -
+2026-12-21T16:18:26.0084988Z COV_REGISTRY raise L78 covered 10/10 raise 1 | raise ValueError('block has no precommit certificate')
+2026-12-21T16:18:26.0085680Z COV_REGISTRY tests L78 test_reject_wrong_phase_chain_identity_duplicate_votes_and_missing_qc
+2026-12-21T16:18:26.0086341Z COV_REGISTRY raise L80 covered 10/10 raise 1 | raise ValueError('precommit certificate identity mismatch')
+2026-12-21T16:18:26.0086984Z COV_REGISTRY tests L80 test_reject_wrong_phase_chain_identity_duplicate_votes_and_missing_qc
+2026-12-21T16:18:26.0087694Z COV_REGISTRY raise L83 covered 10/10 raise 1 | raise ValueError('precommit certificate chain mismatch')
+2026-12-21T16:18:26.0088408Z COV_REGISTRY tests L83 test_reject_wrong_phase_chain_identity_duplicate_votes_and_missing_qc
+2026-12-21T16:18:26.0089131Z COV_REGISTRY raise L85 UNTESTED 0/10 raise 0 | raise ValueError("historical registry chain mismatch")
+2026-12-21T16:18:26.0089714Z COV_REGISTRY tests L85 -
+2026-12-21T16:18:26.0090233Z COV_REGISTRY raise L87 UNTESTED 0/10 raise 0 | raise ValueError("unexpected compact precommit certificate")
+2026-12-21T16:18:26.0090793Z COV_REGISTRY tests L87 -
+2026-12-21T16:18:26.0091466Z COV_REGISTRY raise L92 covered 10/10 raise 1 | raise ValueError('invalid precommit signer')
+2026-12-21T16:18:26.0092163Z COV_REGISTRY tests L92 test_reject_wrong_phase_chain_identity_duplicate_votes_and_missing_qc
+2026-12-21T16:18:26.0092841Z COV_REGISTRY raise L94 UNTESTED 0/10 raise 0 | raise ValueError('precommit vote does not match certificate')
+2026-12-21T16:18:26.0093445Z COV_REGISTRY tests L94 -
+2026-12-21T16:18:26.0094313Z COV_REGISTRY raise L97 covered 10/10 raise 1 | raise ValueError('invalid precommit signature encoding')
+2026-12-21T16:18:26.0095144Z COV_REGISTRY tests L97 test_reject_wrong_phase_chain_identity_duplicate_votes_and_missing_qc
+2026-12-21T16:18:26.0095819Z COV_REGISTRY raise L100 covered 10/10 raise 1 | raise ValueError('precommit quorum not met')
+2026-12-21T16:18:26.0096498Z COV_REGISTRY tests L100 test_reject_wrong_phase_chain_identity_duplicate_votes_and_missing_qc
+2026-12-21T16:18:26.0097457Z COV_REGISTRY raise L166 covered 10/10 raise 1 | raise ValueError('at least two independent validator RPC sources required')
+2026-12-21T16:18:26.0098544Z COV_REGISTRY tests L166 test_consistent_snapshot_and_chain_reset_failure
+2026-12-21T16:18:26.0099711Z COV_REGISTRY raise L174 UNTESTED 0/10 raise 0 | raise ValueError('chain moved during snapshot; preserve previous publication')
+2026-12-21T16:18:26.0100686Z COV_REGISTRY tests L174 -
+2026-12-21T16:18:26.0101320Z COV_REGISTRY raise L176 UNTESTED 0/10 raise 0 | raise ValueError('unexpected chain identity')
+2026-12-21T16:18:26.0102111Z COV_REGISTRY tests L176 -
+2026-12-21T16:18:26.0102913Z COV_REGISTRY raise L182 covered 10/10 raise 1 | raise ValueError('RPC sources disagree; preserve previous publication')
+2026-12-21T16:18:26.0104473Z COV_REGISTRY tests L182 test_disagreeing_sources_preserve_previous_state
+2026-12-21T16:18:26.0105746Z COV_REGISTRY raise L186 UNTESTED 0/10 raise 0 | raise ValueError('RPC sources are not distinct validators')
+2026-12-21T16:18:26.0106569Z COV_REGISTRY tests L186 -
+2026-12-21T16:18:26.0107169Z COV_REGISTRY raise L190 covered 10/10 raise 1 | raise ValueError('chain reset; explicit observer reset required')
+2026-12-21T16:18:26.0108110Z COV_REGISTRY tests L190 test_consistent_snapshot_and_chain_reset_failure
+2026-12-21T16:18:26.0109185Z COV_REGISTRY raise L194 UNTESTED 0/10 raise 0 | raise ValueError('chain regression detected')
+2026-12-21T16:18:26.0110004Z COV_REGISTRY tests L194 -
+2026-12-21T16:18:26.0110537Z COV_REGISTRY raise L198 UNTESTED 0/10 raise 0 | raise ValueError('observer catch-up exceeds bounded run')
+2026-12-21T16:18:26.0111150Z COV_REGISTRY tests L198 -
+2026-12-21T16:18:26.0111990Z COV_REGISTRY raise L203 UNTESTED 0/10 raise 0 | raise ValueError('missing committed blocks')
+2026-12-21T16:18:26.0112609Z COV_REGISTRY tests L203 -
+2026-12-21T16:18:26.0113079Z COV_REGISTRY raise L209 UNTESTED 0/10 raise 0 | raise ValueError('block sequence gap')
+2026-12-21T16:18:26.0113575Z COV_REGISTRY tests L209 -
+2026-12-21T16:18:26.0114323Z COV_REGISTRY raise L212 UNTESTED 0/10 raise 0 | raise ValueError('block parent mismatch')
+2026-12-21T16:18:26.0114865Z COV_REGISTRY tests L212 -
+2026-12-21T16:18:26.0115335Z COV_REGISTRY raise L216 UNTESTED 0/10 raise 0 | raise ValueError('block tip mismatch')
+2026-12-21T16:18:26.0115907Z COV_REGISTRY tests L216 -
+2026-12-21T16:18:26.0116441Z COV_REGISTRY raise L219 UNTESTED 0/10 raise 0 | raise ValueError('snapshot clock or read duration invalid')
+2026-12-21T16:18:26.0117078Z COV_REGISTRY tests L219 -
+2026-12-21T16:18:26.0117566Z COV_REGISTRY raise L222 UNTESTED 0/10 raise 0 | raise ValueError('observer clock regression')
+2026-12-21T16:18:26.0118130Z COV_REGISTRY tests L222 -
+2026-12-21T16:18:26.0119006Z COV_REGISTRY raise L241 covered 10/10 raise 1 | raise ValueError('refusing to write inside a validator data directory')
+2026-12-21T16:18:26.0119891Z COV_REGISTRY tests L241 test_refuses_to_write_inside_validator_data_directory
+2026-12-21T16:18:26.0120934Z COV_REGISTRY totals tests 10 ok 100 skipped 0 fail 0 target_lines_executed 165 raise_statements 32 covered_every_run 11 covered_some_runs 0 covered_no_run 21
+2026-12-21T16:18:26.0267949Z COV_REGISTRY source_raise_lines=32 raise_rows=32 tests_rows=32
+2026-12-21T16:18:46.6236973Z COV_FAUCET_SERVICE raise L38 UNTESTED 0/10 raise 0 | raise RuntimeError('chain busy')
+2026-12-21T16:18:46.6237561Z COV_FAUCET_SERVICE tests L38 -
+2026-12-21T16:18:46.6238036Z COV_FAUCET_SERVICE raise L52 UNTESTED 0/10 raise 0 | raise RuntimeError('grant not confirmed: '+out.strip()[-300:])
+2026-12-21T16:18:46.6238592Z COV_FAUCET_SERVICE tests L52 -
+2026-12-21T16:18:46.6239191Z COV_FAUCET_SERVICE totals tests 4 ok 40 skipped 0 fail 0 target_lines_executed 55 raise_statements 2 covered_every_run 0 covered_some_runs 0 covered_no_run 2
+2026-12-21T16:18:46.6425800Z COV_FAUCET_SERVICE source_raise_lines=2 raise_rows=2 tests_rows=2

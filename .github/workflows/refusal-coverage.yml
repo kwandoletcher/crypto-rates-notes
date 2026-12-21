@@ -76,6 +76,14 @@ jobs:
           n=$(grep -cE '^[[:space:]]*raise([[:space:]]|$)' "$GITHUB_WORKSPACE/up/ops/withdraw/faucet_service.py"); r=$(grep -c "^COV_FAUCET_SERVICE raise L" "$RUNNER_TEMP/faucet_service.txt"); t=$(grep -c "^COV_FAUCET_SERVICE tests L" "$RUNNER_TEMP/faucet_service.txt")
           echo "COV_FAUCET_SERVICE source_raise_lines=$n raise_rows=$r tests_rows=$t"
           test "$n" -gt 0 && test "$n" = "$r" && test "$r" = "$t"
+      - name: "This run equals the committed results/*.json for every raise line of all three modules: same lines, kinds, source and status; only chain_watch.py L160 (timing-dependent) may vary (fails otherwise)"
+        working-directory: 2026-12-21-refusal-coverage
+        run: |
+          set -o pipefail
+          python3 -B compare_results.py results/chain_watch.json "$RUNNER_TEMP/chain_watch.json" --timing-dependent 160 | tee "$RUNNER_TEMP/compare.txt"
+          python3 -B compare_results.py results/registry.json "$RUNNER_TEMP/registry.json" | tee -a "$RUNNER_TEMP/compare.txt"
+          python3 -B compare_results.py results/faucet_service.json "$RUNNER_TEMP/faucet_service.json" | tee -a "$RUNNER_TEMP/compare.txt"
+          test "$(grep -c '^COMPARE ALL PASS' "$RUNNER_TEMP/compare.txt")" = 3
       - name: Print each module's result JSON (the tables are rebuilt from these)
         run: |
           for m in chain_watch registry faucet_service; do echo "== $m.json"; cat "$RUNNER_TEMP/$m.json"; done
