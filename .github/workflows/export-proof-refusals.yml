@@ -1,0 +1,110 @@
+# Which refusal clauses of the postfiatl1v2 export-proof verifier do its tests notice?
+# Each assertion is its own step, so the public jobs API shows every result.
+name: export-proof-refusals
+on:
+  push:
+    branches: [main]
+    paths:
+      - "2026-12-22-export-proof-refusal-tests/**"
+      - ".github/workflows/export-proof-refusals.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  UPSTREAM: 85c307b1784b60bd532f203ed9c4a4119484ce99
+  PR_COMMIT: "5d4ec17ba6a901c7df8de26df79804f6a0485f35"
+  CRATE: postfiat-pftl-uniswap-proofs
+  HERE: ${{ github.workspace }}/2026-12-22-export-proof-refusal-tests
+  CARGO_PROFILE_DEV_DEBUG: "0"
+  CARGO_PROFILE_TEST_DEBUG: "0"
+jobs:
+  knockout:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: kwandoletcher/postfiatl1v2
+          ref: "5d4ec17ba6a901c7df8de26df79804f6a0485f35"
+          path: up
+          fetch-depth: 2
+          persist-credentials: false
+      - name: The PR commit is upstream 85c307b1 plus a change to tests.rs only
+        working-directory: up
+        run: |
+          test "$(git rev-parse HEAD)" = "$PR_COMMIT"
+          test "$(git rev-parse HEAD^)" = "$UPSTREAM"
+          test "$(git diff --name-only HEAD^ HEAD)" = crates/pftl_uniswap_proofs/src/tests.rs
+          test "$(git diff --numstat HEAD^ HEAD | cut -f2)" = 0
+      - name: Fetch the toolchain and the locked dependencies
+        working-directory: up
+        run: |
+          rustup toolchain install 1.95.0 --profile minimal --component clippy --component rustfmt
+          cargo fetch --locked
+      - name: No network inside the namespace
+        run: |
+          python3 "$HERE/netprobe.py"
+          if sudo unshare -n python3 "$HERE/netprobe.py"; then exit 1; fi
+      - name: The 25 new tests pass with lib.rs unmodified, no network
+        if: matrix.shard == 1
+        run: |
+          set -o pipefail
+          git -C up diff --exit-code
+          cd up && sudo env "PATH=$PATH" "HOME=$HOME" CARGO_PROFILE_DEV_DEBUG=0 CARGO_PROFILE_TEST_DEBUG=0 \
+            unshare -n cargo test --offline --locked -p "$CRATE" --lib refusals:: | tee ../baseline.txt
+          grep -q "test result: ok. 25 passed; 0 failed" ../baseline.txt
+      - name: Knock out this shard's clauses, no network
+        run: |
+          set -o pipefail
+          sudo env "PATH=$PATH" "HOME=$HOME" CARGO_PROFILE_DEV_DEBUG=0 CARGO_PROFILE_TEST_DEBUG=0 \
+            unshare -n python3 "$HERE/knockout.py" up --shard "${{ matrix.shard }}/8" --offline --log knockout-logs | tee "shard-${{ matrix.shard }}.txt"
+      - name: Nine clauses are refused first by an earlier check, no network
+        if: matrix.shard == 1
+        run: |
+          set -o pipefail
+          cat "$HERE/earlier_check.rs" >> up/crates/pftl_uniswap_proofs/src/tests.rs
+          cd up && sudo env "PATH=$PATH" "HOME=$HOME" CARGO_PROFILE_DEV_DEBUG=0 CARGO_PROFILE_TEST_DEBUG=0 \
+            unshare -n cargo test --offline --locked -p "$CRATE" --lib earlier_check | tee ../earlier-check.txt
+          grep -q "test result: ok. 9 passed; 0 failed" ../earlier-check.txt
+      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4
+        with:
+          name: shard-${{ matrix.shard }}
+          path: |
+            shard-*.txt
+            baseline.txt
+            earlier-check.txt
+            knockout-logs/
+  result:
+    needs: knockout
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          path: logs
+      - name: "25 of 25 new tests pass with lib.rs unmodified"
+        run: |
+          cat logs/shard-1/baseline.txt
+          test "$(grep -cE '^test tests::refusals::[a-z0-9_]+ \.\.\. ok$' logs/shard-1/baseline.txt)" = 25
+          grep -q "test result: ok. 25 passed; 0 failed" logs/shard-1/baseline.txt
+      - name: "Unmodified main plus the PR: 46 of 46 tests pass, 63 clauses knocked out once each"
+        run: python3 "$HERE/report.py" logs --matrix
+      - name: "9 receipt witness bounds: each clause removed fails its own new test and no other"
+        run: python3 "$HERE/report.py" logs receipt-bounds
+      - name: "7 checkpoint witness bounds: each clause removed fails its own new test and no other"
+        run: python3 "$HERE/report.py" logs checkpoint-bounds
+      - name: "7 finality ancestry bounds: each clause removed fails its own new test and no other"
+        run: python3 "$HERE/report.py" logs ancestry-bounds
+      - name: "Receipt hash check removed: fails its own new test and no other"
+        run: python3 "$HERE/report.py" logs receipt-hash
+      - name: "Route state hash check removed: fails its own new test and no other"
+        run: python3 "$HERE/report.py" logs route-state-hash
+      - name: "Other 38 clauses: removing any one fails no test"
+        run: python3 "$HERE/report.py" logs others
+      - name: "9 of those 38: an earlier check refuses first, 9 of 9 tests pass"
+        run: grep "test result" -r logs --include=earlier-check.txt | grep "ok. 9 passed; 0 failed"
