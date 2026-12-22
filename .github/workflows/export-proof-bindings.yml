@@ -1,0 +1,147 @@
+# Which binding clauses of the postfiatl1v2 export-proof verifier do its tests notice, and does
+# anything else in the guest catch the altered export once a clause is gone?
+# Each assertion is its own step, so the public jobs API shows every result.
+name: export-proof-bindings
+on:
+  push:
+    branches: [main]
+    paths:
+      - "2026-12-22-export-proof-binding-tests/**"
+      - ".github/workflows/export-proof-bindings.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  UPSTREAM: 85c307b1784b60bd532f203ed9c4a4119484ce99
+  PR_COMMIT: "6526b8be13634440d2029f9d5172f512bc6b5478"
+  PR_863: "5d4ec17ba6a901c7df8de26df79804f6a0485f35"
+  CRATE: postfiat-pftl-uniswap-proofs
+  HERE: ${{ github.workspace }}/2026-12-22-export-proof-binding-tests
+  CARGO_PROFILE_DEV_DEBUG: "0"
+  CARGO_PROFILE_TEST_DEBUG: "0"
+jobs:
+  suites:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: kwandoletcher/postfiatl1v2
+          ref: "6526b8be13634440d2029f9d5172f512bc6b5478"
+          path: up
+          fetch-depth: 2
+          persist-credentials: false
+      - name: The PR commit is upstream 85c307b1 plus a change to tests.rs only
+        working-directory: up
+        run: |
+          test "$(git rev-parse HEAD)" = "$PR_COMMIT"
+          test "$(git rev-parse HEAD^)" = "$UPSTREAM"
+          test "$(git diff --name-only HEAD^ HEAD)" = crates/pftl_uniswap_proofs/src/tests.rs
+          git diff HEAD^ HEAD | grep -E '^-[^-]' | tee removed.txt
+          test "$(cat removed.txt)" = "-    fn resign_export(input: &mut ExportProofInput, extra: &[BlockRecord]) -> Vec<BlockRecord> {"
+          rm removed.txt
+      - name: Fetch the toolchain, the locked dependencies and PR 863
+        working-directory: up
+        run: |
+          rustup toolchain install 1.95.0 --profile minimal --component clippy --component rustfmt
+          cargo fetch --locked
+          git fetch --depth 2 origin "$PR_863"
+          test "$(git rev-parse "$PR_863^")" = "$UPSTREAM"
+      - name: No network inside the namespace
+        run: |
+          python3 "$HERE/netprobe.py"
+          if sudo unshare -n python3 "$HERE/netprobe.py"; then exit 1; fi
+      - name: The crate's suite on main, on main plus the PR, and with PR 863 merged, no network
+        working-directory: up
+        run: |
+          set -o pipefail
+          suite() {
+            sudo env "PATH=$PATH" "HOME=$HOME" CARGO_PROFILE_DEV_DEBUG=0 CARGO_PROFILE_TEST_DEBUG=0 \
+              unshare -n cargo test --offline --locked -p "$CRATE" "${@:2}" | tee "../suite-$1.txt"
+          }
+          git checkout -q "$UPSTREAM"
+          suite main
+          git checkout -q "$PR_COMMIT"
+          suite pr
+          suite new --lib bindings::
+          one="$(git merge-tree --write-tree "$PR_COMMIT" "$PR_863")"
+          two="$(git merge-tree --write-tree "$PR_863" "$PR_COMMIT")"
+          test "$one" = "$two"
+          git read-tree -u --reset "$one"
+          suite merged
+      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4
+        with:
+          name: suites
+          path: suite-*.txt
+  knockout:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: kwandoletcher/postfiatl1v2
+          ref: "6526b8be13634440d2029f9d5172f512bc6b5478"
+          path: up
+          persist-credentials: false
+      - name: Fetch the toolchain and the locked dependencies
+        working-directory: up
+        run: |
+          test "$(git rev-parse HEAD)" = "$PR_COMMIT"
+          rustup toolchain install 1.95.0 --profile minimal --component clippy --component rustfmt
+          cargo fetch --locked
+      - name: No network inside the namespace
+        run: |
+          python3 "$HERE/netprobe.py"
+          if sudo unshare -n python3 "$HERE/netprobe.py"; then exit 1; fi
+      - name: Remove this shard's clauses one at a time, no network
+        run: |
+          set -o pipefail
+          sudo env "PATH=$PATH" "HOME=$HOME" CARGO_PROFILE_DEV_DEBUG=0 CARGO_PROFILE_TEST_DEBUG=0 \
+            unshare -n python3 "$HERE/knockout.py" up --shard "${{ matrix.shard }}/8" --offline --log knockout-logs | tee "shard-${{ matrix.shard }}.txt"
+      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4
+        with:
+          name: shard-${{ matrix.shard }}
+          path: |
+            shard-*.txt
+            knockout-logs/
+  result:
+    needs: [suites, knockout]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          path: logs
+      - name: "29 of 29 new tests and the control pass with lib.rs unmodified"
+        run: |
+          cat logs/suites/suite-new.txt
+          test "$(grep -cE '^test tests::bindings::[a-z_]+ \.\.\. ok$' logs/suites/suite-new.txt)" = 30
+          grep -q "test result: ok. 30 passed; 0 failed" logs/suites/suite-new.txt
+      - name: "Full crate suite: main 85c307b1 passes 21 of 21"
+        run: grep "test result" logs/suites/suite-main.txt | head -1 | grep "ok. 21 passed; 0 failed"
+      - name: "Full crate suite: main plus this PR passes 51 of 51"
+        run: grep "test result" logs/suites/suite-pr.txt | head -1 | grep "ok. 51 passed; 0 failed"
+      - name: "Full crate suite: merged with PR 863 in either order passes 76 of 76"
+        run: grep "test result" logs/suites/suite-merged.txt | head -1 | grep "ok. 76 passed; 0 failed"
+      - name: "Table: 29 clauses, each removed on its own, with the test that fails and what verify then does"
+        run: python3 "$HERE/report.py" logs --table
+      - name: "5 receipt clauses, L305-L316, each removed on its own: only its own test fails, and verify then accepts the altered export"
+        run: python3 "$HERE/report.py" logs 305-316 5
+      - name: "12 export record clauses, L356-L367, each removed on its own: only its own test fails, and verify then accepts the altered export"
+        run: python3 "$HERE/report.py" logs 356-367 12
+      - name: "12 mint packet clauses, L368-L379, each removed on its own: only its own test fails, and verify then accepts the altered export"
+        run: python3 "$HERE/report.py" logs 368-379 12
+      - name: "Mint amount, L309 and L364, each removed on its own: only its own test fails, and verify then accepts the altered amount"
+        run: python3 "$HERE/report.py" logs 309,364 2
+      - name: "Recipient, L363, removed: only its own test fails, and verify then accepts the altered recipient"
+        run: python3 "$HERE/report.py" logs 363 1
+      - name: "Destination chain, L375, removed: only its own test fails, and verify then accepts the altered chain"
+        run: python3 "$HERE/report.py" logs 375 1
+      - name: "Wrapped token, L377, removed: only its own test fails, and verify then accepts the altered token"
+        run: python3 "$HERE/report.py" logs 377 1
