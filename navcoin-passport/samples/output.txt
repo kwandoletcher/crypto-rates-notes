@@ -1,0 +1,81 @@
+B24, policy "cautious lender": STALE
+  chain postfiat-testnet-1, block 12,134; read at block 6,778, 5,356 blocks old (limit 100, set by the chain)
+  observed: net assets $423,500.11 (100% attested), 0.000000 coins
+  observed: 0.000000 coins on Post Fiat, 0.000000 on other chains; adds up to the reading
+  observed: redemption closed, can pay $0.00 (0.000000 coins redeemable, $0.00 of cash)
+  policy: counts $0.00 after haircuts, debts and 5% for unreported debts
+  no new loan. Repaying, adding collateral and challenging stay open
+  - the reading is 5,356 blocks old. To pass: a reading at most 100 blocks old
+  - no coins outstanding, so there is nothing to pledge and no limit per coin. To pass: coins in circulation
+  - 100% of net assets is attested, which this policy does not count. To pass: assets proven in a class the policy counts
+  - coins cannot be cashed in. To pass: an open redemption route
+  exception: the reading reports no debts. If it is an account's net value, borrowing inside it is unknown
+  id sha3-384:3d62e63c589d03f305a86f064d2a09ce8834707818bdddbf2dae03b7aedc4b8a189c7497e472757974381b6be2778b8d
+  exit 1
+BMNRC, policy "cautious lender": STALE
+  chain postfiat-testnet-1, block 12,134; read at block 5,761, 6,373 blocks old (limit 100, set by the chain)
+  observed: net assets $651.42 (100% attested), 0.000000 coins
+  observed: 0.000000 coins on Post Fiat, 0.000000 on other chains; adds up to the reading
+  observed: redemption closed, can pay $0.00 (0.000000 coins redeemable, $0.00 of cash)
+  policy: counts $0.00 after haircuts, debts and 5% for unreported debts
+  no new loan. Repaying, adding collateral and challenging stay open
+  - the reading is 6,373 blocks old. To pass: a reading at most 100 blocks old
+  - no coins outstanding, so there is nothing to pledge and no limit per coin. To pass: coins in circulation
+  - 100% of net assets is attested, which this policy does not count. To pass: assets proven in a class the policy counts
+  - coins cannot be cashed in. To pass: an open redemption route
+  exception: the reading reports no debts. If it is an account's net value, borrowing inside it is unknown
+  id sha3-384:c27c3d3774b55d5b44502e9ec9d99643aba7fa4e45fdbf6b04ae3982a05303951d22198f79a32e0beedbf69e4554a9c3
+  exit 1
+A666, policy "cautious lender": STALE
+  chain postfiat-wan-devnet-2, block 1,177; submitted at block 1,108, 69 blocks old (limit 100, set by the policy)
+  observed: net assets $36,794.81 (100% unclassified), 31,519.438511 coins
+  observed: 101.000000 coins on Post Fiat, 31,418.438511 on other chains; adds up to the reading
+  observed: redemption open, can pay $117.84 (101.000000 coins redeemable, $140.34 of cash)
+  policy: counts $0.00 after haircuts, debts and 5% for unreported debts
+  no new loan. Repaying, adding collateral and challenging stay open
+  - the record does not say when the assets were read. To pass: publish the reading block, or a policy that counts from the submission block
+  - 100% of net assets is unclassified, which this policy does not count. To pass: assets proven in a class the policy counts
+  - the issuer can freeze or take back coins. To pass: a coin whose record shows its issuer cannot
+  exception: the reading publishes net assets alone, so borrowing inside the reserve is unknown
+  id sha3-384:d52f13ddbf05a0fe3811d2af101b875a8d3903276835dabccffea3c49337d560a0647de18f244e6ee9f699985785e7db
+  exit 1
+B24, policy "network treasury": STALE
+  chain postfiat-testnet-1, block 12,134; read at block 6,778, 5,356 blocks old (limit 100, set by the chain)
+  observed: net assets $423,500.11 (100% attested), 0.000000 coins
+  observed: 0.000000 coins on Post Fiat, 0.000000 on other chains; adds up to the reading
+  observed: redemption closed, can pay $0.00 (0.000000 coins redeemable, $0.00 of cash)
+  policy: counts $203,280.05 after haircuts, debts and 2% for unreported debts
+  no new loan. Repaying, adding collateral and challenging stay open
+  - the reading is 5,356 blocks old. To pass: a reading at most 100 blocks old
+  - no coins outstanding, so there is nothing to pledge and no limit per coin. To pass: coins in circulation
+  - coins cannot be cashed in. To pass: an open redemption route
+  exception: the reading reports no debts. If it is an account's net value, borrowing inside it is unknown
+  id sha3-384:bb56a1a232a8b8ab62dd43c97faefbc7b3e7aeb0edbb05a462c9475989bfb5087f73b7d020fab0305382de6cc8368383
+  exit 1
+BMNRC, policy "network treasury": STALE
+  chain postfiat-testnet-1, block 12,134; read at block 5,761, 6,373 blocks old (limit 100, set by the chain)
+  observed: net assets $651.42 (100% attested), 0.000000 coins
+  observed: 0.000000 coins on Post Fiat, 0.000000 on other chains; adds up to the reading
+  observed: redemption closed, can pay $0.00 (0.000000 coins redeemable, $0.00 of cash)
+  policy: counts $312.68 after haircuts, debts and 2% for unreported debts
+  no new loan. Repaying, adding collateral and challenging stay open
+  - the reading is 6,373 blocks old. To pass: a reading at most 100 blocks old
+  - no coins outstanding, so there is nothing to pledge and no limit per coin. To pass: coins in circulation
+  - coins cannot be cashed in. To pass: an open redemption route
+  exception: the reading reports no debts. If it is an account's net value, borrowing inside it is unknown
+  id sha3-384:198166bad46a98c7af3124fce32ba2d947ff5fe7e3a3813fc6d98a116fc9446d4d406e46515f16316bd01d15c4568bc5
+  exit 1
+A666, policy "network treasury": ACTIVE
+  chain postfiat-wan-devnet-2, block 1,177; submitted at block 1,108, 69 blocks old (limit 100, set by the policy)
+  observed: net assets $36,794.81 (100% unclassified), 31,519.438511 coins
+  observed: 101.000000 coins on Post Fiat, 31,418.438511 on other chains; adds up to the reading
+  observed: redemption open, can pay $117.84 (101.000000 coins redeemable, $140.34 of cash)
+  policy: counts $10,302.54 after haircuts, debts and 2% for unreported debts
+  limit: $0.2971 per coin, $107.13 in total, limited by what redemption can pay over 1.1x coverage
+  good through block 1,208
+  exception: the reading block is not published, so age counts from the submission block
+  exception: assets the reading does not class count at a 70% haircut
+  exception: the reading publishes net assets alone, so borrowing inside the reserve is unknown
+  exception: the issuer can freeze or take back coins
+  id sha3-384:8523f2ccd84a8a9f990d4838b0d19fbd1c2fb6935e35a9470fb1aa0cc028ede0faaf16ba5ac2dfff2850d0a33de877ed
+  exit 0

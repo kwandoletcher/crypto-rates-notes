@@ -1,0 +1,18 @@
+{
+  "schema": "navcoin-passport.policy.v1",
+  "name": "network treasury",
+  "note": "Example, not advice. Also counts attested assets at half value and unclassified ones at 30%, and lists each as an exception.",
+  "haircut_bps": {
+    "cryptographic": 2000,
+    "controlled": 3500,
+    "attested": 5000,
+    "overlay": null,
+    "unclassified": 7000
+  },
+  "unreported_debt_bps": 200,
+  "min_loan_coverage_ppm": 1100000,
+  "max_age_blocks": 100,
+  "max_share_of_supply_bps": 2500,
+  "accept_missing_reading_block": true,
+  "accept_issuer_freeze": true
+}

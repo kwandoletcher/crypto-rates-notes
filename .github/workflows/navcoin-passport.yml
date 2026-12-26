@@ -1,0 +1,76 @@
+# The NAVCoin passport tool: its tests, both policies on three real coins, expiry, alteration and missing data.
+# Each result is its own step, so the public jobs API shows every one.
+name: navcoin-passport
+on:
+  push:
+    branches: [main]
+    paths: ["navcoin-passport/**", ".github/workflows/navcoin-passport.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+    working-directory: navcoin-passport
+jobs:
+  passport:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: "43 tests pass with the network cut"
+        run: |
+          sudo unshare -n python3 -m unittest test_navcoin_passport 2>&1 | tee tests.txt
+          grep -q '^Ran 43 tests' tests.txt
+          grep -q '^OK$' tests.txt
+      - name: "Each of 58 refusals taken out in turn: a test fails every time"
+        run: python3 knockout.py | tee knockout.txt; test "$(tail -1 knockout.txt)" = "58 of 58 removals noticed"
+      - name: "9,594 damaged records: 0 crashes, 0 refusals turned into passes, 0 limits raised"
+        run: |
+          python3 damage.py | tee damage.txt
+          grep -qF '9,594 damaged records: 0 crashes, 0 refusals turned into passes, 0 limits raised' damage.txt
+      - name: "Missing data: A666 passes whole; without its cash, paused flag or payout rate it gets no answer"
+        run: |
+          for field in none settlement_reserve_atoms paused redeem_multiplier_bps; do
+            python3 -c 'import json,sys; d=json.load(open("evidence/a666-2026-11-11.json",encoding="utf-8")); d["a666_primary_route"].pop(sys.argv[1],0); json.dump(d,open("cut.json","w"))' $field
+            code=0; python3 navcoin_passport.py issue --evidence cut.json --policy policies/treasury.json || code=$?
+            echo "without $field: exit $code"; test $code = $([ $field = none ] && echo 0 || echo 2)
+          done
+      - name: "A666 state is Post Fiat's own file at 81ce9a9f, byte for byte"
+        run: |
+          at=https://raw.githubusercontent.com/postfiatorg/postfiatl1v2/81ce9a9fa9952f2d2982a76c1c32ec8e435fbb35
+          curl -fsS --retry 3 "$at/docs/status/z3-g2-selected-state-20261111.json" | cmp - evidence/a666-2026-11-11.json
+          curl -fsS --retry 3 "$at/tools/nav-proof-watch/fixtures/routes-live-20261110T1950Z.json" | cmp - evidence/a666-bmnrc-2026-11-10.json
+      - name: "The six saved passports rebuild byte for byte"
+        run: bash make_samples.sh rebuilt; diff -r samples rebuilt; cat rebuilt/output.txt
+      - name: "Cautious lender: B24 STALE, BMNRC STALE, A666 STALE, no loan"
+        run: |
+          test "$(grep -h '"status"' rebuilt/*-lender.json | sort | uniq -c | xargs)" = '3 status: STALE'
+          test "$(grep -h '"loan_limit_total"' rebuilt/*-lender.json | sort | uniq -c | xargs)" = '3 loan_limit_total: 0,'
+      - name: "Treasury: B24 STALE, BMNRC STALE, A666 ACTIVE at $0.2971 a coin, $107.13 in total"
+        run: |
+          for coin in b24-2026-12-26 bmnrc-2026-12-26; do grep -q '"status": "STALE"' rebuilt/$coin-treasury.json; done
+          grep -q '"status": "ACTIVE"' rebuilt/a666-2026-11-11-treasury.json
+          grep -qF 'limit: $0.2971 per coin, $107.13 in total, limited by what redemption can pay' rebuilt/output.txt
+      - name: "A666 passport: accepted at block 1,208, expired at 1,209, refused if altered or cut short"
+        run: |
+          check() { code=0; python3 navcoin_passport.py check --passport "$1" --evidence evidence/a666-2026-11-11.json --policy policies/treasury.json --at "$2" || code=$?; echo "exit $code"; test $code = "$3"; }
+          mine=samples/a666-2026-11-11-treasury.json
+          check $mine 1208 0
+          check $mine 1209 1
+          sed 's/"loan_limit_total": 10713211724/"loan_limit_total": 99713211724/' $mine > altered.json
+          test "$(cmp -l $mine altered.json | wc -l)" = 2
+          check altered.json 1208 2
+          head -c 1000 $mine > short.json
+          check short.json 1208 2
+      - name: "What-if on B24: fresh reading, coins or redemption cash alone still refused, all three ACTIVE"
+        run: |
+          ask() { code=0; python3 navcoin_passport.py issue --evidence evidence/b24-2026-12-26.json --policy policies/treasury.json "${@:2}" | tee ask.txt || code=$?; test $code = 1; sed -n 2p ask.txt | grep -q ": $1$"; }
+          a="--what-if reading_block=12100"; b="--what-if supply=400000"; c="--what-if redemption_pays=50000"
+          ask DEFICIENT $a; ask STALE $b; ask STALE $c; ask ACTIVE $a $b $c
+      - name: "B24 and BMNRC read live at run time get an answer"
+        run: |
+          for coin in b24 bmnrc; do for try in 1 2 3; do
+            code=0; python3 navcoin_passport.py issue --live $coin --policy policies/treasury.json || code=$?
+            test $code = 2 || break; sleep 5
+          done; test $code -le 1; done

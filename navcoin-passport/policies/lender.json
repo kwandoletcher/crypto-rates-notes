@@ -1,0 +1,18 @@
+{
+  "schema": "navcoin-passport.policy.v1",
+  "name": "cautious lender",
+  "note": "Example, not advice. Counts only assets that a proof or a control agreement covers.",
+  "haircut_bps": {
+    "cryptographic": 3500,
+    "controlled": 4500,
+    "attested": null,
+    "overlay": null,
+    "unclassified": null
+  },
+  "unreported_debt_bps": 500,
+  "min_loan_coverage_ppm": 1100000,
+  "max_age_blocks": 100,
+  "max_share_of_supply_bps": 1000,
+  "accept_missing_reading_block": false,
+  "accept_issuer_freeze": false
+}

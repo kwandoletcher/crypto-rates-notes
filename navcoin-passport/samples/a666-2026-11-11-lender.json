@@ -1,0 +1,110 @@
+{
+ "coin": "A666",
+ "evidence_root": "sha3-384:89f993b429d859b3cd4ad7b01b1c7137b091bcee8a1941d4b496caff8a1c29fd599499dab85fa6fa62d43e4b4c1fcf61",
+ "hypothetical": false,
+ "observed": {
+  "age_limits": {
+   "proof profile": 900,
+   "redemption route": 1000
+  },
+  "asset_id": "521c6c630bb48d4a37ab4a7bd4900dd2caa2d9e99499e452da3c7ce75b3d74b62d20e18555642bec32174498cbee5e2c",
+  "chain": "postfiat-wan-devnet-2",
+  "challenge_blocks": 1,
+  "classes": {
+   "attested": 0,
+   "controlled": 0,
+   "cryptographic": 0,
+   "overlay": 0,
+   "unclassified": 3679481931346
+  },
+  "coin_decimals": 6,
+  "coins_elsewhere": 31418438511,
+  "coins_on_post_fiat": 101000000,
+  "debts": null,
+  "epoch": 9,
+  "gross_assets": null,
+  "height": 1177,
+  "issuer_can_claw_back": false,
+  "issuer_can_freeze": true,
+  "name": "A666",
+  "nav_policy": {
+   "profile": "a94a392926967722b2cceb88b19c4108726381f5b184007185a27e91f3e27c63dcc713a28f6cc4cf765826564e2b5f52",
+   "valuation": "076c071e44127158ef82350e7feeb64e0be0a06bf8ba4be5f0374ac36b992ac7"
+  },
+  "net_assets": 3679481931346,
+  "packet_id": "b3dcb599a1eb402467c7a2eadb7fd3dd43f445d4e9e899b32dabd0ceb793356370db132b386555c1da09ad5b33d4afb7",
+  "price": 116736912,
+  "reading_block": null,
+  "redeemable_coins": 101000000,
+  "redemption_cash": 14034426200,
+  "redemption_last_block": 9998,
+  "redemption_open": true,
+  "redemption_pays": 11784532897,
+  "retired": null,
+  "sources": 0,
+  "submitted_block": 1108,
+  "supply": 31519438511,
+  "supply_adds_up": true,
+  "value_decimals": 8
+ },
+ "passport_id": "sha3-384:d52f13ddbf05a0fe3811d2af101b875a8d3903276835dabccffea3c49337d560a0647de18f244e6ee9f699985785e7db",
+ "policy": {
+  "accept_issuer_freeze": false,
+  "accept_missing_reading_block": false,
+  "haircut_bps": {
+   "attested": null,
+   "controlled": 4500,
+   "cryptographic": 3500,
+   "overlay": null,
+   "unclassified": null
+  },
+  "max_age_blocks": 100,
+  "max_share_of_supply_bps": 1000,
+  "min_loan_coverage_ppm": 1100000,
+  "name": "cautious lender",
+  "note": "Example, not advice. Counts only assets that a proof or a control agreement covers.",
+  "schema": "navcoin-passport.policy.v1",
+  "unreported_debt_bps": 500
+ },
+ "policy_root": "sha3-384:dc2df2f6ba8f3071538306b968950e423a8d17ab6c7028bb080f2c43468af592a229e424f15de7c0a1073a256168ee30",
+ "result": {
+  "actions": {
+   "add_collateral": true,
+   "challenge": true,
+   "new_loan": false,
+   "repay": true
+  },
+  "age_blocks": 69,
+  "counted_value": 0,
+  "exceptions": [
+   "the reading publishes net assets alone, so borrowing inside the reserve is unknown"
+  ],
+  "expires_after_block": 1208,
+  "failures": [
+   {
+    "code": "reading_block_missing",
+    "found": "the record does not say when the assets were read",
+    "to_pass": "publish the reading block, or a policy that counts from the submission block"
+   },
+   {
+    "code": "proof_class",
+    "found": "100% of net assets is unclassified, which this policy does not count",
+    "to_pass": "assets proven in a class the policy counts"
+   },
+   {
+    "code": "issuer_control",
+    "found": "the issuer can freeze or take back coins",
+    "to_pass": "a coin whose record shows its issuer cannot"
+   }
+  ],
+  "issued_at_block": 1177,
+  "limited_by": null,
+  "loan_limit_per_coin": null,
+  "loan_limit_total": 0,
+  "max_age_blocks": 100,
+  "max_age_set_by": "policy",
+  "request": null,
+  "status": "STALE"
+ },
+ "schema": "navcoin-passport.v1"
+}
