@@ -69,6 +69,8 @@ python navcoin_passport.py issue --evidence evidence/b24-2026-12-26.json --polic
 
 | Field | Meaning |
 |---|---|
+| `schema` | Always `navcoin-passport.policy.v1` |
+| `name`, `note` | Your own label and remark, as text. Both must be there |
 | `haircut_bps` | What to cut from assets, by how they were proven. 10000 is 100%. `null` means do not count that kind |
 | `unreported_debt_bps` | Share of gross assets taken off for debts nobody reported |
 | `min_loan_coverage_ppm` | Collateral needed per dollar lent. 1100000 is 1.1x |

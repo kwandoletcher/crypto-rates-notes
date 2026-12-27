@@ -52,5 +52,6 @@ Each folder is one dated snapshot at a stated close. It holds the note (`README.
 | 2026-12-22 | [What ties a NAVCoin mint to its export, and do the tests notice? 29 binding clauses of the postfiatl1v2 verifier removed one at a time: 29 new tests each notice their own, and with its clause gone the guest accepts each altered export](2026-12-22-export-proof-binding-tests/) |
 | 2026-12-22 | [Which refusals of the NAVCoin export proof do the tests notice? 63 clauses of the postfiatl1v2 verifier removed one at a time: 25 new tests each notice their own, 9 are always refused earlier, 29 are out of scope](2026-12-22-export-proof-refusal-tests/) |
 | 2026-12-26 | [NAVCoin passport: a command that says whether a lender's own policy would take a NAVCoin as collateral, how much to lend and until which block, capped by what redemption can pay. B24 and BMNRC are refused today; A666 on 11 November passes one of two example policies at $107.13 in total, against $36,794.81 of net assets](navcoin-passport/) |
+| 2026-12-26 | [Proof cut-off check: a one-page browser tool and command that show Task Node contributors which lines of their linked proof the reviewer gets and which are cut off first, compared with Task Node's own review code on the same input](proof-cut-off-check/) |
 
 Built with AI assistance and checked by hand. Not trade recommendations.

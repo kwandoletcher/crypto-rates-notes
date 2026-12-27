@@ -1,0 +1,63 @@
+# The proof cut-off check: its tests, the same input given to Task Node's own review code, and the page in a real browser.
+# Each result is its own step, so the public jobs API shows every one.
+name: proof-cut-off-check
+on:
+  push:
+    branches: [main]
+    paths: ["proof-cut-off-check/**", ".github/workflows/proof-cut-off-check.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+    working-directory: proof-cut-off-check
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24.21.0
+      - name: Get Task Node b254743a and a browser driver
+        run: |
+          git init -q "$RUNNER_TEMP/tasknode" && cd "$RUNNER_TEMP/tasknode"
+          git fetch -q --depth 1 https://github.com/postfiatorg/tasknode b254743a764a8e971f2f73f6d704350e1243ce0e
+          git checkout -q FETCH_HEAD
+          npm ci --ignore-scripts --no-audit --no-fund
+          mkdir "$RUNNER_TEMP/driver" && cd "$RUNNER_TEMP/driver" && npm i --no-audit --no-fund playwright-core@1.61.0
+          echo "NODE_PATH=$RUNNER_TEMP/driver/node_modules" >> "$GITHUB_ENV"
+      - name: "28 tests pass with the network cut"
+        run: |
+          sudo unshare -n "$(which node)" --test --test-reporter=tap test.js | tee tests.txt
+          grep -qx '# pass 28' tests.txt && grep -qx '# fail 0' tests.txt
+      - name: "20 of 20 rules, broken one at a time, make a test fail"
+        run: node breaks.js | tee breaks.txt; test "$(tail -1 breaks.txt)" = "20 of 20 broken rules noticed"
+      - name: "Same as Task Node's reader: 516 item mixes, 2,000 files, 1,000 gists, 13,442 record lines, 5 real answers"
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          curl -fsS --retry 3 -H "Authorization: Bearer $TOKEN" https://api.github.com/repos/postfiatorg/tasknode/pulls/590 > "$RUNNER_TEMP/pull.json"
+          echo "PULL_RECORD=$RUNNER_TEMP/pull.json" >> "$GITHUB_ENV"
+          PULL_RECORD="$RUNNER_TEMP/pull.json" node compare.js "$RUNNER_TEMP/tasknode" | tee same.txt
+          for want in 'items get opened: 516 of 516' 'a file: 2000 of 2000' 'a gist: 1000 of 1000' 'cut or cut: 13442 of 13442' 'pull request, today): 5 of 5'; do grep -qF "$want the same" same.txt; done
+      - name: "Chrome, a file's page: first line kept at 23, '43 tests' cut at 7,666, stop after 6,000"
+        run: |
+          node browser.js chrome | tee page.txt
+          grep -qF 'until when? First found at character 23 ' page.txt
+          grep -qF '"Cut: 43 tests, no network First found at character 7,666 ' page.txt
+          grep -qF '"cut 6,001 ' page.txt
+      - name: "Chrome, a test run's page: a late step can be cut. Pull request 590's page: changed_files cut"
+        run: |
+          grep -qF '"Can be cut: Commit the proof to evidence/proof-pages-RUN First found' page.txt
+          grep -qF '"Kept: Contributors find out from their score First found' page.txt
+          grep -qF '"Cut: \"changed_files\": 24 First found' page.txt
+      - name: "Chrome reading the same file from GitHub live: kept at 23, cut at 7,666"
+        run: |
+          node browser.js chrome live | tee live.txt
+          grep -qF 'until when? First found at character 23 ' live.txt
+          grep -qF '"Cut: 43 tests, no network First found at character 7,666 ' live.txt
+      - name: "RAW_PROOF.md printed again, byte for byte the same"
+        run: node proof.js "$RUNNER_TEMP/tasknode" chrome > again.md; cmp again.md RAW_PROOF.md; cat again.md

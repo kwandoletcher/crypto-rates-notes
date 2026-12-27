@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://api.github.com https://raw.githubusercontent.com https://gist.githubusercontent.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Proof cut-off check</title>
+<style>
+  :root { color-scheme: light dark; --bg: #f6f7f8; --card: #fff; --ink: #16191d; --soft: #59616b; --line: #d9dde2; --ok: #1a7f45; --fix: #b3261e; --unknown: #8a5a00; --go: #1f4fd1; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #111316; --card: #1a1d21; --ink: #eceef1; --soft: #a2abb5; --line: #30353c; --ok: #5fcf8d; --fix: #ff8a80; --unknown: #f0b95a; --go: #8fb0ff; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  h2 { font-size: 17px; margin: 28px 0 8px; }
+  p { margin: 0 0 12px; }
+  .soft { color: var(--soft); font-size: 14px; }
+  fieldset { border: 0; padding: 0; margin: 0; }
+  legend, .label { font-weight: 600; padding: 0; margin: 20px 0 6px; display: block; }
+  .choice { margin-right: 18px; }
+  .item { display: grid; grid-template-columns: 24px 130px 1fr; gap: 8px; margin-bottom: 8px; align-items: center; }
+  input[type=text], select, textarea { width: 100%; font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; }
+  textarea { min-height: 84px; resize: vertical; }
+  button { font: inherit; cursor: pointer; border-radius: 6px; border: 1px solid var(--line); background: var(--card); color: inherit; padding: 6px 12px; }
+  button.main { background: var(--go); border-color: var(--go); color: var(--card); font-weight: 600; padding: 10px 20px; margin-top: 16px; }
+  :focus-visible { outline: 2px solid var(--go); outline-offset: 2px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--soft); border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; overflow-wrap: anywhere; }
+  .card p { margin: 4px 0 0; }
+  .ok { border-left-color: var(--ok); } .fix { border-left-color: var(--fix); } .unknown { border-left-color: var(--unknown); }
+  .tag { font-weight: 700; margin-right: 8px; } .ok .tag { color: var(--ok); } .fix .tag { color: var(--fix); } .unknown .tag { color: var(--unknown); }
+  .verdict { font-size: 18px; font-weight: 600; }
+  details { margin-top: 8px; } summary { cursor: pointer; }
+  .text { max-height: 420px; overflow: auto; margin: 8px 0; font: 12.5px/1.5 ui-monospace, Consolas, monospace; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; }
+  .text div { display: grid; grid-template-columns: 78px 50px 1fr; gap: 8px; padding: 0 8px; }
+  .text span { white-space: pre-wrap; overflow-wrap: anywhere; } .text .at { color: var(--soft); text-align: right; }
+  .text .kept b { color: var(--ok); } .text .cut b { color: var(--fix); } .text .maybe b { color: var(--unknown); } .text .cut span { color: var(--soft); }
+  .text .stop, .text .file { display: block; padding: 4px 8px; font-weight: 700; } .text .stop { color: var(--fix); border-top: 2px solid var(--fix); }
+  .text .hit { background: #ffe08a; } .text .hit span, .text .hit b { color: #16191d; }
+  @media (max-width: 560px) { .item { grid-template-columns: 20px 1fr; } .item input { grid-column: 2; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Proof cut-off check</h1>
+  <p>Paste your proof links and the lines that matter. See which lines Task Node's reviewer gets, and which are cut off first.</p>
+  <p class="soft">Works with GitHub's public records, raw files and gists. For a pull request, issue, run, commit or file page, it reads the public record behind it. Not made by the Post Fiat team, and it does not judge your work. It shows what opens now, from your connection. Your browser reads the links straight from GitHub, and nothing you type is stored.</p>
+
+  <form id="form">
+    <fieldset>
+      <legend>How are you submitting?</legend>
+      <label class="choice"><input type="radio" name="via" value="website" checked> The website form</label>
+      <label class="choice"><input type="radio" name="via" value="agent"> A connected agent</label>
+    </fieldset>
+    <span class="label">Your evidence, in order</span>
+    <div id="items"></div>
+    <button type="button" id="add">Add an item</button>
+    <label class="label" for="need">Lines your proof depends on, one per line</label>
+    <textarea id="need" placeholder="43 tests passed"></textarea>
+    <button class="main" id="go">Check</button>
+  </form>
+
+  <section id="out" aria-live="polite"></section>
+  <p class="soft" id="rules"></p>
+</main>
+<script>
+/*CHECK.JS*/
+</script>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+const NAMES = { url: "URL", text: "Text", file: "File", screenshot: "Screenshot", code: "Code", commit: "Commit" };
+const { RULES } = ProofCheck;
+$("rules").textContent = `Rules read from postfiatorg/tasknode at commit ${RULES.commit} on ${RULES.checked}: the first ${RULES.items} items count, only URL items are opened, ` +
+  `and ${RULES.text.toLocaleString("en-US")} characters of each are kept (${RULES.gist.toLocaleString("en-US")} for a gist). If their code changes, this page can be out of date.`;
+
+const via = () => document.querySelector("input[name=via]:checked").value;
+
+function addItem(type = "url", value = "") {
+  const kind = el("select", { ariaLabel: "Type" }, ...ProofCheck.TYPES.map((t) => el("option", { value: t, textContent: NAMES[t] })));
+  kind.value = type;
+  const box = el("input", { type: "text", value, ariaLabel: "Link" });
+  const hint = () => { box.placeholder = kind.value === "url" ? "https://" : "Leave empty, or paste the link you put here"; };
+  kind.addEventListener("change", hint);
+  hint();
+  $("items").append(el("div", { className: "item" }, el("span", { className: "soft" }), kind, box));
+  number();
+}
+
+/** An agent's summary is always item 1, so its links start at 2. */
+function number() {
+  const first = via() === "agent" ? 2 : 1;
+  [...$("items").children].forEach((row, i) => { row.firstChild.textContent = `${i + first}.`; });
+}
+
+const WORD = { ok: "OK", fix: "Fix", unknown: "Can't tell", kept: "Kept", maybe: "Can be cut", cut: "Cut", missing: "Not found" };
+const card = (level, word, title, notes) => el("div", { className: `card ${level}` },
+  el("span", { className: "tag", textContent: WORD[word] }), title, ...notes.map((n) => el("p", { textContent: n })));
+
+/** The opened text, each line marked, with a bar where the reviewer stops. Drawn when it is first shown. */
+function text(result, need) {
+  const box = el("div", { className: "text" });
+  const copy = el("button", { type: "button", textContent: "Copy the exact kept text" });
+  copy.addEventListener("click", async () => { await navigator.clipboard.writeText(result.kept); copy.textContent = "Copied"; });
+  const all = el("details", {}, el("summary", { textContent: "Show the text, line by line" }), box, copy);
+  all.addEventListener("toggle", () => {
+    if (box.firstChild) return;
+    let past = false;
+    for (const piece of ProofCheck.marked(result, need)) {
+      if (piece.state === "file") {
+        box.append(el("div", { className: "file", textContent: piece.text }));
+        past = false;
+      } else {
+        if (piece.past && !past) box.append(el("div", { className: "stop", textContent: "The reviewer stops here" }));
+        past = piece.past;
+        box.append(el("div", { className: `${piece.state}${piece.hit ? " hit" : ""}` }, el("b", { textContent: WORD[piece.state].toLowerCase() }),
+          el("span", { className: "at", textContent: piece.at.toLocaleString("en-US") }), el("span", { textContent: piece.text.replace(/\n$/, "") })));
+      }
+    }
+  });
+  return all;
+}
+
+let latest = 0;
+async function run() {
+  const turn = latest += 1;
+  const boxes = [...$("items").children];
+  const items = boxes.map((row) => ({ type: row.children[1].value, value: row.children[2].value.trim(), box: row.children[2] }))
+    .filter((i) => i.type !== "url" || i.value);
+  const out = $("out");
+  if (!items.some((i) => i.value)) return out.replaceChildren(card("fix", "fix", "Paste at least one link first.", []));
+  out.replaceChildren(el("p", { textContent: "Opening your links..." }));
+  const result = await ProofCheck.check({ items, via: via(), need: $("need").value.split("\n"), get: ProofCheck.get });
+  if (turn !== latest) return; // a newer check has started
+  out.replaceChildren(el("h2", { textContent: "Result" }), el("p", { className: "verdict", id: "verdict", textContent: result.verdict }));
+  for (const line of result.lines) out.append(card(line.level, line.mark, line.line, [line.note]));
+  out.append(el("h2", { textContent: "Your evidence" }));
+  for (const row of result.rows) {
+    const c = card(row.level, row.level, `${row.place}. ${row.summary ? "Your agent's summary" : `${NAMES[row.type]}${row.value ? `: ${row.value}` : ""}`}`, row.notes);
+    if (row.swap) {
+      const use = el("button", { type: "button", textContent: "Use that link" });
+      use.addEventListener("click", () => { row.box.value = row.swap.link; run(); });
+      c.append(use);
+    }
+    const read = row.swap?.result || (row.result?.state === "read" && row.result);
+    if (read) c.append(text(read, result.lines.map((l) => l.line)));
+    out.append(c);
+  }
+}
+
+document.querySelectorAll("input[name=via]").forEach((r) => r.addEventListener("change", number));
+$("add").addEventListener("click", () => addItem());
+$("form").addEventListener("submit", (event) => { event.preventDefault(); run(); });
+addItem("text");
+addItem("url");
+</script>
+</body>
+</html>

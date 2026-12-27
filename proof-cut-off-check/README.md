@@ -1,0 +1,85 @@
+# Proof cut-off check
+
+**Which lines of your linked proof does Task Node's reviewer get, and which are cut off first?**
+
+Task Node's reviewer looks at two items in each submission or answer. It opens only the ones sent as URL, and keeps the first 6,000 characters of each (30,000 for a gist). A result further down is never read. This page shows you where the cut falls before you submit.
+
+For example, [this guide](https://github.com/kwandoletcher/crypto-rates-notes/blob/8a07e42140c35ba62f0edb78b026d50f7ba1ea95/navcoin-passport/README.md) is 9,114 characters long. Sent as proof, its opening question gets through and its test count does not:
+
+```
+KEPT    Can I lend against this NAVCoin, how much, and until when?
+        First found at character 23 of item 2.
+CUT     43 tests, no network
+        First found at character 7,666 of item 2. That is after the cut. Move it nearer the top, or link something shorter.
+```
+
+## Use the page
+
+1. Open [index.html](index.html), press **Download raw file**, and open the saved file in your browser. There is nothing to install and no account.
+2. Say whether you submit with the website form or a connected agent.
+3. Paste your links in order, then the lines your proof depends on.
+4. Press **Check**. Each line comes back kept, can be cut, cut or not found, with its position. **Show the text** marks the whole text line by line.
+
+If you paste the address of a pull request, issue, comment, run, commit or file page, it reads the public record or raw file behind it and shows what the reviewer gets if you send that instead.
+
+## Use the command
+
+It needs Node 20 or newer and the one file [check.js](check.js).
+
+```
+node check.js agent LINK --need "43 tests passed"
+node check.js website text LINK --need "43 tests passed" --need "58 of 58"
+node check.js agent LINK --show     every line of the text, marked
+node check.js agent LINK --kept     only the exact text the reviewer keeps
+```
+
+For the website form, list your items in order. Items that are not links are written `text`, `file`, `screenshot`, `code` or `commit:LINK`. An agent's written summary always takes the first of the two places, so only its first link is opened.
+
+Exit code: 0 all links open and all lines kept, 1 something to fix, including a line that can be cut, 2 wrong usage, 3 part of it could not be checked.
+
+## "Can be cut"
+
+GitHub sends the same public record (an `api.github.com` link) in different forms: on one line, spaced out, or spaced out with empty lists opened up. The reviewer cannot choose. On 26 December 2026 the same request for one test run got the one-line form (3,986 characters) at 23:51 UTC and a spaced-out one (5,566) a few minutes later.
+
+The longer the form, the sooner the cut. So the text shown is exactly what arrived, and a line in a record is marked:
+
+- **kept** if all three forms keep it,
+- **can be cut** if some lose it,
+- **cut** if all lose it.
+
+Raw files and gists have one form.
+
+## What it cannot tell you
+
+- It reads GitHub's public records, raw files and gists. For any other address it says so and does not guess.
+- It shows what opens now, from your connection. The reviewer opens the link later, from its own address, and GitHub allows 60 signed-out reads an hour from each address.
+- It finds the first place a line appears. If a word or number is only part of a longer one, that does not count: `0 failed` is not found in `10 failed`.
+- It says nothing about whether your work is good or what it will be paid.
+- The rules come from postfiatorg/tasknode at [b254743a](https://github.com/postfiatorg/tasknode/blob/b254743a764a8e971f2f73f6d704350e1243ce0e/server/task-review-evidence.js), read on 2026-12-26. If that code changes, this can be out of date.
+
+This is not made by the Post Fiat team. The page contacts only GitHub, and stores nothing.
+
+## How it is checked
+
+[RAW_PROOF.md](RAW_PROOF.md) holds the printed results. The public run repeats all of this:
+
+| File | What it does |
+|---|---|
+| `test.js` | 28 tests of the rules, the line search and the wording |
+| `compare.js` | Gives this checker and Task Node's own review code the same input: 516 mixes of items, 2,000 made-up files, 1,000 gists, 300 records in all three forms, four saved GitHub answers, and a pull request as it is that day |
+| `browser.js` | Opens `index.html` from disk in Chrome and reads what it shows |
+| `breaks.js` | Breaks 20 rules one at a time and expects a test to fail each time |
+| `proof.js` | Prints `RAW_PROOF.md` from the saved answers in `captures/`, listed in `captures.js` |
+| `build.js` | Puts `check.js` inside `page.html` to make `index.html` |
+
+```
+node --test test.js
+node breaks.js
+node compare.js PATH_TO_TASKNODE
+```
+
+`compare.js` needs a checkout of tasknode at the commit above, with `npm ci --ignore-scripts` run in it. `browser.js` needs `playwright-core` 1.61 and Chrome.
+
+Tasknode issue [#390](https://github.com/postfiatorg/tasknode/issues/390) describes the cut and the two-item rule. My open pull request [#590](https://github.com/postfiatorg/tasknode/pull/590) adds a smaller check to Task Node itself: whether a link opens, and how much of it is read.
+
+Built with AI assistance.
