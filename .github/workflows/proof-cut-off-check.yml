@@ -45,10 +45,15 @@ jobs:
           for want in 'items get opened: 516 of 516' 'a file: 2000 of 2000' 'a gist: 1000 of 1000' 'cut or cut: 13442 of 13442' 'pull request, today): 5 of 5'; do grep -qF "$want the same" same.txt; done
       - name: "Chrome, a file's page: first line kept at 23, '43 tests' cut at 7,666, stop after 6,000"
         run: |
-          node browser.js chrome | tee page.txt
+          node browser.js chrome text | cmp - browser-test/passport-readme.txt
+          node browser.js chrome "$RUNNER_TEMP/chrome-page.png" | tee page.txt
           grep -qF 'until when? First found at character 23 ' page.txt
           grep -qF '"Cut: 43 tests, no network First found at character 7,666 ' page.txt
           grep -qF '"cut 6,001 ' page.txt
+      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4
+        with:
+          name: chrome-page
+          path: ${{ runner.temp }}/chrome-page.png
       - name: "Chrome, a test run's page: a late step can be cut. Pull request 590's page: changed_files cut"
         run: |
           grep -qF '"Can be cut: Commit the proof to evidence/proof-pages-RUN First found' page.txt

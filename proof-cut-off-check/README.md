@@ -67,7 +67,7 @@ This is not made by the Post Fiat team. The page contacts only GitHub, and store
 |---|---|
 | `test.js` | 28 tests of the rules, the line search and the wording |
 | `compare.js` | Gives this checker and Task Node's own review code the same input: 516 mixes of items, 2,000 made-up files, 1,000 gists, 300 records in all three forms, four saved GitHub answers, and a pull request as it is that day |
-| `browser.js` | Opens `index.html` from disk in Chrome and reads what it shows |
+| `browser.js` | Opens `index.html` from disk in Chrome and reads what it shows. One result is saved as [browser-test/passport-readme.txt](browser-test/passport-readme.txt) |
 | `breaks.js` | Breaks 20 rules one at a time and expects a test to fail each time |
 | `proof.js` | Prints `RAW_PROOF.md` from the saved answers in `captures/`, listed in `captures.js` |
 | `build.js` | Puts `check.js` inside `page.html` to make `index.html` |
