@@ -212,9 +212,10 @@ const ProofCheck = (() => {
     const words = line.trim().split(/\s+/).filter(Boolean);
     if (!words.length) return null;
     const gap = "(?:\\s|\\\\[nrt])+";
-    // GitHub's one-line form has no space after ":" and ",".
+    // GitHub's one-line form has no space after ":" and ",". Its other forms do. Either way of typing it is found.
     const join = (list) => list.reduce((all, w, i) => all + (/[:,]$/.test(words[i - 1]) ? `(?:${gap})?` : gap) + w);
-    const plain = join(words.map(escape));
+    const loose = (w) => w.replace(/":(?=.)|,(?=")|\\\{(?=")/g, `$&(?:${gap})?`);
+    const plain = join(words.map((w) => loose(escape(w))));
     const json = join(words.map((w) => escape(JSON.stringify(w).slice(1, -1))));
     const first = words[0], last = words.at(-1);
     const before = (/^[\p{L}\p{N}]/u.test(first) ? "(?<=^|[^\\p{L}\\p{N}]|\\\\[nrt])" : "") + (/^\p{N}/u.test(first) ? "(?<!\\p{N}[.,])" : "");
@@ -272,6 +273,8 @@ const ProofCheck = (() => {
 
   // ---- The whole check ----
 
+  const MOVES = "This link follows a branch, so it changes with your next push. Use the link with the full commit in it.";
+
   /** How much is kept of what arrived, and a fingerprint of the exact kept text. */
   async function amounts(result) {
     const count = (list) => list.reduce((t, x) => t + x.length, 0);
@@ -283,7 +286,7 @@ const ProofCheck = (() => {
     const notes = [`Opens now, from your connection. ${kept < all ? `The reviewer keeps ${n(kept)} characters of it and cuts ${n(all - kept)}.` : `The reviewer keeps all ${n(all)} characters.`}`];
     const [file] = result.files;
     if (file.safe < Math.min(file.reach, file.text.length)) {
-      notes.push("GitHub sends a record like this in shorter and longer forms, and nobody can choose which. This one arrived in one of them. " +
+      notes.push("GitHub sends a record like this in shorter and longer forms, and you cannot choose which. This one arrived in one of them. " +
         `Only the first ${n(file.safe)} characters here are kept in every form.`);
     }
     return notes;
@@ -306,7 +309,7 @@ const ProofCheck = (() => {
         if (row.result.state === "read") {
           row.notes.push(...await amounts(row.result));
           sources.push({ place: row.place, result: row.result });
-          if (moves(row.value)) row.notes.push("This link follows a branch, so it changes with your next push. Use the link with the full commit in it.");
+          if (moves(row.value)) row.notes.push(MOVES);
         } else say(row.result.state === "bad" ? "fix" : "unknown", row.result.why);
       } else if (record(row.value)) {
         // The page itself is not read. The record behind it is opened first and offered only if it can be read.
@@ -316,6 +319,7 @@ const ProofCheck = (() => {
           row.swap = { link, result };
           say("unknown", `This is a github.com page, which this checker does not read. Send what is behind it instead: ${link}`);
           row.notes.push(...await amounts(result));
+          if (moves(link)) row.notes.push(MOVES);
           sources.push({ place: row.place, result, swapped: true });
         } else say(result.state === "bad" ? "fix" : "unknown", result.why);
       } else say("unknown", "This checker reads only GitHub's public records, raw files and gists, so it cannot tell for this link.");

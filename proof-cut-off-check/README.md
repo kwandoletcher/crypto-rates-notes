@@ -2,7 +2,7 @@
 
 **Which lines of your linked proof does Task Node's reviewer get, and which are cut off first?**
 
-Task Node's reviewer looks at two items in each submission or answer. It opens only the ones sent as URL, and keeps the first 6,000 characters of each (30,000 for a gist). A result further down is never read. This page shows you where the cut falls before you submit.
+Task Node's reviewer looks at two items in each submission or answer. It opens only the ones sent as URL, and keeps the first 6,000 characters of each (30,000 for a gist). A result further down is never read. [This page](https://kwandoletcher.github.io/crypto-rates-notes/) shows you where the cut falls before you submit.
 
 For example, [this guide](https://github.com/kwandoletcher/crypto-rates-notes/blob/8a07e42140c35ba62f0edb78b026d50f7ba1ea95/navcoin-passport/README.md) is 9,114 characters long. Sent as proof, its opening question gets through and its test count does not:
 
@@ -19,7 +19,7 @@ In Chrome, given the guide's ordinary GitHub address:
 
 ## Use the page
 
-1. Open [index.html](index.html), press **Download raw file**, and open the saved file in your browser. There is nothing to install and no account.
+1. Open **https://kwandoletcher.github.io/crypto-rates-notes/**. There is nothing to install and no account. To keep your own copy, open [index.html](index.html), press **Download raw file**, and open the saved file in your browser.
 2. Say whether you submit with the website form or a connected agent.
 3. Paste your links in order, then the lines your proof depends on.
 4. Press **Check**. Each line comes back kept, can be cut, cut or not found, with its position. **Show the text** marks the whole text line by line.
@@ -69,12 +69,12 @@ This is not made by the Post Fiat team. The page contacts only GitHub, and store
 
 | File | What it does |
 |---|---|
-| `test.js` | 28 tests of the rules, the line search and the wording |
+| `test.js` | 29 tests of the rules, the line search and the wording |
 | `compare.js` | Gives this checker and Task Node's own review code the same input: 516 mixes of items, 2,000 made-up files, 1,000 gists, 300 records in all three forms, four saved GitHub answers, and a pull request as it is that day |
 | `browser.js` | Opens `index.html` from disk in Chrome and reads what it shows. One result is saved as [browser-test/passport-readme.txt](browser-test/passport-readme.txt) |
 | `breaks.js` | Breaks 20 rules one at a time and expects a test to fail each time |
 | `proof.js` | Prints `RAW_PROOF.md` from the saved answers in `captures/`, listed in `captures.js` |
-| `build.js` | Puts `check.js` inside `page.html` to make `index.html` |
+| `build.js` | Puts `check.js` inside `page.html` to make `index.html`. The web address serves that file, published only after all of the above passes |
 
 ```
 node --test test.js

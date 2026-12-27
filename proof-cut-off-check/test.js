@@ -167,6 +167,13 @@ test("a raw file is never treated as a record", async () => {
   assert.equal((await L.open(RAW, site(text))).kept, text);
 });
 
+test("a piece of a record is found in every form, typed with or without spaces", () => {
+  for (const form of L.forms('{"a":{"merged":false,"n":24},"list":["x","y"]}')) {
+    for (const line of ['"merged":false', '"merged": false', '"merged":false,"n":24', '{"merged":false', '"x","y"']) assert.ok(L.locate(line, form), `${line} in ${form}`);
+    assert.equal(L.locate('"n":2', form), null);
+  }
+});
+
 test("a needed line is found however it is wrapped, and inside a JSON record", async () => {
   const record = JSON.stringify({ merged: false, body: 'It says "done"\nand 3+4 (seven)' });
   const out = await run([url("https://api.github.com/repos/o/r/pulls/1")], site(record, { type: "application/json" }),
@@ -205,6 +212,8 @@ test("a raw link on a branch is flagged, one on a full commit is not", async () 
   const branch = await run([url("https://raw.githubusercontent.com/o/r/main/a.md")], site("x"));
   assert.match(branch.rows[0].notes[1], /next push/);
   assert.equal((await run([url(RAW)], site("x"))).rows[0].notes.length, 1);
+  const page = await run([url("https://github.com/o/r/blob/main/a.md")], site("x"));
+  assert.match(page.rows[0].notes.at(-1), /next push/);
 });
 
 test("a picture, a PDF and an empty file are problems", async () => {

@@ -19,7 +19,7 @@ async function main() {
   const failed = await broken(BREAKS[0]);
   const out = ["# Raw proof: which lines of a linked proof the reviewer gets", "",
     "Printed by `proof.js` from real GitHub answers saved in `captures/`. The public run prints it again and compares it byte for byte.", "",
-    "Use the page: save `index.html`, open it in a browser, paste your links and the lines that matter, press Check.",
+    "Use the page: open https://kwandoletcher.github.io/crypto-rates-notes/ (or a saved copy of `index.html`), paste your links and the lines that matter, press Check.",
     "Use the command: `node check.js agent LINK --need \"a line\"`, or `node check.js website text LINK --need \"a line\"`.", "",
     "## What the command prints, and what Task Node's own reader kept from the same bytes", ""];
   for (const [mode, link, need, ...names] of CASES) {

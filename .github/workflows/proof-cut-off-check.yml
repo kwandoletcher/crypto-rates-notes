@@ -1,4 +1,5 @@
 # The proof cut-off check: its tests, the same input given to Task Node's own review code, and the page in a real browser.
+# When all of that passes on main, the page is published at https://kwandoletcher.github.io/crypto-rates-notes/
 # Each result is its own step, so the public jobs API shows every one.
 name: proof-cut-off-check
 on:
@@ -29,10 +30,10 @@ jobs:
           npm ci --ignore-scripts --no-audit --no-fund
           mkdir "$RUNNER_TEMP/driver" && cd "$RUNNER_TEMP/driver" && npm i --no-audit --no-fund playwright-core@1.61.0
           echo "NODE_PATH=$RUNNER_TEMP/driver/node_modules" >> "$GITHUB_ENV"
-      - name: "28 tests pass with the network cut"
+      - name: "29 tests pass with the network cut"
         run: |
           sudo unshare -n "$(which node)" --test --test-reporter=tap test.js | tee tests.txt
-          grep -qx '# pass 28' tests.txt && grep -qx '# fail 0' tests.txt
+          grep -qx '# pass 29' tests.txt && grep -qx '# fail 0' tests.txt
       - name: "20 of 20 rules, broken one at a time, make a test fail"
         run: node breaks.js | tee breaks.txt; test "$(tail -1 breaks.txt)" = "20 of 20 broken rules noticed"
       - name: "Same as Task Node's reader: 516 item mixes, 2,000 files, 1,000 gists, 13,442 record lines, 5 real answers"
@@ -66,3 +67,31 @@ jobs:
           grep -qF '"Cut: 43 tests, no network First found at character 7,666 ' live.txt
       - name: "RAW_PROOF.md printed again, byte for byte the same"
         run: node proof.js "$RUNNER_TEMP/tasknode" chrome > again.md; cmp again.md RAW_PROOF.md; cat again.md
+  publish:
+    needs: check
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Take the page and nothing else
+        run: mkdir "$RUNNER_TEMP/site" && cp index.html "$RUNNER_TEMP/site/"
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf
+        with:
+          path: ${{ runner.temp }}/site
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
+      - name: The published page is the tested file, byte for byte
+        run: |
+          for try in $(seq 1 12); do
+            curl -fsS -H 'Cache-Control: no-cache' "https://kwandoletcher.github.io/crypto-rates-notes/?run=$GITHUB_RUN_ID-$try" -o live.html && cmp live.html index.html && exit 0
+            sleep 10
+          done
+          exit 1

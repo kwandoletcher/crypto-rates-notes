@@ -2,7 +2,7 @@
 
 Printed by `proof.js` from real GitHub answers saved in `captures/`. The public run prints it again and compares it byte for byte.
 
-Use the page: save `index.html`, open it in a browser, paste your links and the lines that matter, press Check.
+Use the page: open https://kwandoletcher.github.io/crypto-rates-notes/ (or a saved copy of `index.html`), paste your links and the lines that matter, press Check.
 Use the command: `node check.js agent LINK --need "a line"`, or `node check.js website text LINK --need "a line"`.
 
 ## What the command prints, and what Task Node's own reader kept from the same bytes
@@ -37,7 +37,7 @@ OK      1. your summary
         Your summary takes the first of the two places. It counts as your own statement.
 OK      2. url https://api.github.com/repos/kwandoletcher/tasknode/actions/runs/51851649006/jobs
         Opens now, from your connection. The reviewer keeps 6,000 characters of it and cuts 66.
-        GitHub sends a record like this in shorter and longer forms, and nobody can choose which. This one arrived in one of them. Only the first 4,274 characters here are kept in every form.
+        GitHub sends a record like this in shorter and longer forms, and you cannot choose which. This one arrived in one of them. Only the first 4,274 characters here are kept in every form.
         Kept text: 6000 characters, sha256 0b3f6b98b72dc7e4e1738fe62a1b698730e5c3507ae4d17e1f29451eb3f777c7
 ```
 Task Node's reader, test run, short form: kept 6000 characters, sha256 0b3f6b98b72dc7e4e1738fe62a1b698730e5c3507ae4d17e1f29451eb3f777c7. Those lines, in order: in it, in it.
