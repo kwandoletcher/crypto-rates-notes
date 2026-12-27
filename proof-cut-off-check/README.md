@@ -13,6 +13,10 @@ CUT     43 tests, no network
         First found at character 7,666 of item 2. That is after the cut. Move it nearer the top, or link something shorter.
 ```
 
+In Chrome, given the guide's ordinary GitHub address:
+
+![The page in Chrome: one line kept at character 23, one cut at 7,666, and a bar where the reviewer stops](browser-test/passport-readme.png)
+
 ## Use the page
 
 1. Open [index.html](index.html), press **Download raw file**, and open the saved file in your browser. There is nothing to install and no account.
