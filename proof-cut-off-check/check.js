@@ -3,28 +3,30 @@
 /*
  * Proof cut-off check for Task Node contributors. See README.md.
  *
- *   node check.js agent LINK [--need "a line your proof depends on"]... [--show]
+ *   node check.js agent LINK [LINK] [--need "a line your proof depends on"]... [--show]
  *   node check.js website ITEM [ITEM] [--need "..."]... [--show]
  *   node check.js agent LINK --kept        prints the exact text the reviewer keeps, and nothing else
  *
- * An ITEM is a link sent as URL, or one of: text, file, screenshot, code, commit:LINK.
+ * An ITEM is a link sent as URL, or one of: text, file, screenshot, code, commit:LINK, pr:LINK.
  * Exit code: 0 ready, 1 something to fix, 2 wrong usage, 3 could not check.
  *
  * index.html carries this same file. It reads only GitHub's public records, raw files and gists.
  */
 const ProofCheck = (() => {
-  // Read from postfiatorg/tasknode at this commit: server/task-review-core.js, server/task-review-evidence.js
-  // and server/tasknode-terminal-evidence.js.
+  // Read from postfiatorg/tasknode at this commit: server/task-review-core.js, server/task-review-evidence.js,
+  // server/github-evidence.js, server/tasknode-terminal-evidence.js and shared/evidence-limits.js.
   const RULES = {
-    commit: "b254743a764a8e971f2f73f6d704350e1243ce0e",
-    checked: "2026-12-26",
-    items: 2, // items looked at in each submission or answer
+    commit: "9d24f47e98b286b20a1498b22c4819f65fbefe8a",
+    checked: "2026-12-28",
+    items: { website: 2, agent: 3 }, // items in one submission or answer. An agent's summary is one of its 3
     text: 6000, // characters kept from a link
     gist: 30000, // characters kept from a gist
     gistFiles: 50,
     link: 1000, // characters of the link itself
+    description: 2000, // characters kept of a pull request's description or a commit's message
+    checks: 100, // check results asked for
   };
-  const TYPES = ["url", "text", "file", "screenshot", "code", "commit"];
+  const TYPES = ["url", "text", "file", "screenshot", "code", "commit", "pr"];
   const HOSTS = ["api.github.com", "raw.githubusercontent.com", "gist.githubusercontent.com"];
   const n = (x) => x.toLocaleString("en-US");
 
@@ -34,7 +36,17 @@ const ProofCheck = (() => {
   function places(items, via) {
     if (!["website", "agent"].includes(via)) throw new Error("via must be website or agent");
     const all = via === "agent" ? [{ type: "text", value: "", summary: true }, ...items] : items;
-    return all.map((item, i) => ({ ...item, place: i + 1, seen: i < RULES.items, opened: i < RULES.items && item.type === "url" }));
+    return all.map((item, i) => {
+      const seen = i < RULES.items[via], open = seen ? target(item) : "";
+      return { ...item, place: i + 1, seen, open, opened: !!open };
+    });
+  }
+
+  /** The address the reviewer opens for an item, or "". A commit or pr item is opened only for a GitHub commit or pull request. */
+  function target({ type, value = "" }) {
+    if (type === "url") return value.trim();
+    if (type !== "commit" && type !== "pr") return "";
+    return (value.match(/https?:\/\/[^\s)>\]"']+/g) || []).map((l) => l.replace(/[.,;:]+$/, "")).find((l) => github(l)) || "";
   }
 
   // ---- Links ----
@@ -57,6 +69,16 @@ const ProofCheck = (() => {
     const [, id] = parts(link);
     if (hostOf(link) === "gist.github.com") return id ? `https://api.github.com/gists/${encodeURIComponent(id)}` : "";
     return HOSTS.includes(hostOf(link)) ? link.replace(/^http:/i, "https:") : "";
+  }
+
+  /** A GitHub pull request or commit page. The reviewer reads these through GitHub's API: { pull, owner, repo, id } or null. */
+  function github(link) {
+    let url;
+    try { url = new URL(link); } catch { return null; }
+    if (!/^https?:$/.test(url.protocol) || !["github.com", "www.github.com"].includes(url.hostname.toLowerCase())) return null;
+    const [owner, repo, kind, id = ""] = url.pathname.split("/").filter(Boolean);
+    if (kind === "pull" && /^\d{1,9}$/.test(id)) return { pull: true, owner, repo, id };
+    return kind === "commit" && /^[0-9a-f]{7,40}$/i.test(id) ? { pull: false, owner, repo, id: id.toLowerCase() } : null;
   }
 
   /** The public record or raw file behind a GitHub page, or "". */
@@ -121,23 +143,27 @@ const ProofCheck = (() => {
     return { kept, files };
   }
 
-  /**
-   * Open one link and keep what the reviewer keeps. get(url) returns { status, type, text, limited }.
-   * state: "read", "bad" (the reviewer gets nothing useful) or "unknown" (this checker could not tell).
-   */
-  async function open(link, get) {
-    let res;
-    try {
-      res = await get(source(link));
-    } catch {
-      return { state: "unknown", why: "GitHub could not be reached from here. Check your connection and try again." };
-    }
+  /** Why nothing could be read, or null. */
+  function failure(res) {
+    if (!res) return { state: "unknown", why: "GitHub could not be reached from here. Check your connection and try again." };
     if (res.limited) {
       return { state: "unknown", why: "GitHub allows 60 signed-out reads an hour from one address, and yours are used up. Try again later. This says nothing about the link." };
     }
     if (res.status >= 500) return { state: "unknown", why: `GitHub answered with an error of its own (${res.status}). Try again.` };
     if (res.status === 404) return { state: "bad", why: "Not found (404). A private page looks the same to the reviewer." };
-    if (res.status < 200 || res.status > 299) return { state: "bad", why: `GitHub refuses a signed-out reader (${res.status}).` };
+    return res.status < 200 || res.status > 299 ? { state: "bad", why: `GitHub refuses a signed-out reader (${res.status}).` } : null;
+  }
+
+  /**
+   * Open one link and keep what the reviewer keeps. get(url) returns { status, type, text, limited }.
+   * state: "read", "bad" (the reviewer gets nothing useful) or "unknown" (this checker could not tell).
+   */
+  async function open(link, get) {
+    const ref = github(link);
+    if (ref) return openGithub(ref, get);
+    const res = await get(source(link)).catch(() => null);
+    const no = failure(res);
+    if (no) return no;
     if (hostOf(link) === "gist.github.com") {
       let body;
       try { body = JSON.parse(res.text); } catch { return { state: "unknown", why: "GitHub's gist record could not be read. Try again." }; }
@@ -189,6 +215,59 @@ const ProofCheck = (() => {
       else if (quoted && c === "\\") escaped = true;
     }
     return [at, count];
+  }
+
+  /** What Task Node writes down about a pull request or commit, from GitHub's record and check results. */
+  function githubText({ pull, owner, repo, id }, item, checks) {
+    const cut = (v, max) => String(v || "").trim().slice(0, max);
+    const obj = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v : {});
+    const list = (v) => (Array.isArray(v) ? v : []);
+    const base = obj(item.base), detail = obj(item.commit), files = list(item.files), runs = list(checks?.check_runs);
+    const about = pull ? [
+      `GitHub pull request ${owner}/${repo}#${id}, read from GitHub's public API.`,
+      `Title: ${cut(item.title, 300)}`,
+      `Author: ${cut(obj(item.user).login, 120)}`,
+      item.merged ? `Merged on ${item.merged_at} into ${cut(base.ref, 200)} as commit ${cut(item.merge_commit_sha, 40)}.`
+        : `Not merged. State: ${cut(item.state, 40)}${item.draft ? ", draft" : ""}.`,
+      `Default branch: ${cut(obj(base.repo).default_branch, 200)}. Size: ${Number(item.changed_files || 0)} files, +${Number(item.additions || 0)} -${Number(item.deletions || 0)}, ${Number(item.commits || 0)} commits.`,
+    ] : [
+      `GitHub commit ${owner}/${repo}@${cut(item.sha, 40)}, read from GitHub's public API.`,
+      `Author: ${cut(obj(item.author).login || obj(detail.author).name, 120)}. Date: ${cut(obj(detail.committer).date, 40)}.`,
+      `Size: +${Number(obj(item.stats).additions || 0)} -${Number(obj(item.stats).deletions || 0)}.`,
+      `Files: ${files.slice(0, 40).map((f) => cut(f?.filename, 200)).join(", ")}${files.length > 40 ? ` and ${files.length - 40} more` : ""}`,
+    ];
+    const newest = new Map(); // a check that ran again counts once
+    for (const run of runs) {
+      const name = cut(run?.name, 120) || "unnamed", old = newest.get(name);
+      if (!old || Number(run?.id || 0) > Number(old.id || 0)) newest.set(name, run);
+    }
+    const states = [...newest].map(([name, run]) => [name, run.status === "completed" ? cut(run.conclusion, 40) || "unknown" : "still running"]);
+    const running = states.filter(([, s]) => s === "still running").length;
+    const passed = states.filter(([, s]) => ["success", "neutral", "skipped"].includes(s)).length;
+    const more = Number(checks?.total_count || 0) > runs.length ? ` GitHub lists ${checks.total_count} runs, and the first ${runs.length} were read.` : "";
+    const results = !checks ? "Checks: GitHub did not answer, so their results are unknown." : !runs.length ? "Checks: none reported."
+      : `Checks: ${passed} passed, ${states.length - passed - running} did not pass, ${running} still running.${more}\n${states.slice(0, 40).map(([name, s]) => `- ${name}: ${s}`).join("\n")}`;
+    const words = String((pull ? item.body : detail.message) || "").trim();
+    const head = [about.join("\n"), results, words ? `${pull ? "Description" : "Message"}, written by the author:\n` : ""].filter(Boolean).join("\n\n");
+    const kept = (head + words.slice(0, RULES.description)).trim().slice(0, RULES.text);
+    return { state: "read", github: true, pull, running, checked: !!checks, kept,
+      files: [{ name: "", text: (head + words).trim(), kept, safe: kept.length, reach: kept.length, start: 0 }] };
+  }
+
+  async function openGithub(ref, get) {
+    const repo = `https://api.github.com/repos/${encodeURIComponent(ref.owner)}/${encodeURIComponent(ref.repo)}`;
+    let res;
+    try { res = await get(`${repo}/${ref.pull ? "pulls" : "commits"}/${ref.id}`); } catch { res = null; }
+    const no = failure(res);
+    if (no) return no;
+    let item, checks = null;
+    try { item = JSON.parse(res.text); } catch { return { state: "unknown", why: "GitHub's record could not be read. Try again." }; }
+    const sha = String((ref.pull ? item.head?.sha : item.sha) || "").trim().slice(0, 40);
+    try {
+      const answer = await get(`${repo}/commits/${encodeURIComponent(sha)}/check-runs?per_page=${RULES.checks}`);
+      if (answer.status >= 200 && answer.status < 300) checks = JSON.parse(answer.text);
+    } catch { /* the reviewer also goes on without them */ }
+    return githubText(ref, item, checks);
   }
 
   /** Two places in the text that arrived. Up to the first, every form is kept. Past the second, none is. */
@@ -283,7 +362,7 @@ const ProofCheck = (() => {
       const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(result.kept));
       result.sha256 = [...new Uint8Array(hash)].map((b) => b.toString(16).padStart(2, "0")).join("");
     }
-    const notes = [`Opens now, from your connection. ${kept < all ? `The reviewer keeps ${n(kept)} characters of it and cuts ${n(all - kept)}.` : `The reviewer keeps all ${n(all)} characters.`}`];
+    const notes = [`${result.github ? `The reviewer reads this ${result.pull ? "pull request" : "commit"} from GitHub: its ${result.pull ? "title, author, state" : "author, files"} and size, how many checks passed and the first 40 by name, and the first ${n(RULES.description)} characters of its ${result.pull ? "description" : "message"}. Comments and code are not read. ` : ""}Opens now, from your connection. ${kept < all ? `The reviewer keeps ${n(kept)} characters of it and cuts ${n(all - kept)}.` : `The reviewer keeps all ${n(all)} characters.`}`];
     const [file] = result.files;
     if (file.safe < Math.min(file.reach, file.text.length)) {
       notes.push("GitHub sends a record like this in shorter and longer forms, and you cannot choose which. This one arrived in one of them. " +
@@ -298,22 +377,32 @@ const ProofCheck = (() => {
       const row = { ...item, value: (item.value || "").trim(), level: "ok", notes: [] };
       rows.push(row);
       const say = (level, note) => { row.level = level; row.notes.push(note); };
-      if (item.summary) say("ok", "Your summary takes the first of the two places. It counts as your own statement.");
-      else if (!item.seen) say("fix", `Never opened. The reviewer looks at ${RULES.items} items, and this is number ${item.place}${via === "agent" ? " because your summary is number 1" : ""}.`);
-      else if (item.type !== "url") {
-        if (/^https?:\/\//i.test(row.value)) say("fix", `Never opened. The reviewer opens only links sent as URL, and this one is sent as ${item.type}.`);
-        else say("ok", "Nothing to open. It counts as your own statement.");
-      } else if (refusal(row.value)) say("fix", refusal(row.value));
-      else if (source(row.value)) {
-        row.result = await open(row.value, get);
+      if (item.summary) say("ok", "Your summary is item 1. It counts as your own statement, and two more items are read after it.");
+      else if (!item.seen) {
+        say("fix", via === "agent" ? "Too many. An agent can send a summary and two items. With a third, Task Node refuses the submission, or quietly drops one that your summary also contains."
+          : `Too many. The website form takes ${RULES.items.website} items.`);
+      } else if (!item.opened) {
+        if (/^https?:\/\//i.test(row.value)) {
+          say("fix", item.type === "commit" || item.type === "pr"
+            ? `Never opened. A link sent as ${item.type} is opened only if it is a GitHub commit or pull request. Send this one as URL.`
+            : `Never opened. A link sent as ${item.type} is not read. Send it as URL.`);
+        } else say("ok", "Nothing to open. It counts as your own statement.");
+      } else if (refusal(item.open)) say("fix", refusal(item.open));
+      else if (github(item.open) || source(item.open)) {
+        row.result = await open(item.open, get);
         if (row.result.state === "read") {
           row.notes.push(...await amounts(row.result));
           sources.push({ place: row.place, result: row.result });
-          if (moves(row.value)) row.notes.push(MOVES);
+          if (moves(item.open)) row.notes.push(MOVES);
+          if (row.result.github && !row.result.checked) say("unknown", "GitHub did not give this checker the check results. The reviewer may get them, and a long list moves everything below it. Try again later.");
+          if (row.result.running) say("unknown", `${row.result.running} of its checks ${row.result.running > 1 ? "are" : "is"} still running, so what the reviewer reads will change. Look again when they finish.`);
+          if (row.result.github && new URL(item.open).hash && /comments|reviews/.test(record(item.open))) {
+            say("fix", `This link points at a comment, but the reviewer reads the pull request itself. Send the comment's own record: ${record(item.open)}`);
+          }
         } else say(row.result.state === "bad" ? "fix" : "unknown", row.result.why);
-      } else if (record(row.value)) {
+      } else if (record(item.open)) {
         // The page itself is not read. The record behind it is opened first and offered only if it can be read.
-        const link = record(row.value);
+        const link = record(item.open);
         const result = await open(link, get);
         if (result.state === "read") {
           row.swap = { link, result };
@@ -351,7 +440,7 @@ const ProofCheck = (() => {
     return { status: res.status, type: res.headers.get("content-type") || "", text: await res.text(), limited };
   }
 
-  return { RULES, TYPES, places, refusal, source, record, moves, gistText, forms, open, locate, lineIn, marked, check, get };
+  return { RULES, TYPES, places, refusal, source, github, githubText, record, moves, gistText, forms, open, locate, lineIn, marked, check, get };
 })();
 
 // ---- The command ----
@@ -387,7 +476,7 @@ if (typeof module !== "undefined") {
       else if (rest[i] === "--need" && rest[i + 1] !== undefined) need.push(rest[i += 1]);
       else if (rest[i].startsWith("--")) return null;
       else {
-        const typed = /^(text|file|screenshot|code|commit)(?::(.*))?$/s.exec(rest[i]);
+        const typed = /^(text|file|screenshot|code|commit|pr)(?::(.*))?$/s.exec(rest[i]);
         items.push(typed ? { type: typed[1], value: typed[2] || "" } : { type: "url", value: rest[i] });
       }
     }
@@ -401,7 +490,7 @@ if (typeof module !== "undefined") {
     if (!args) {
       console.error('Usage: node check.js agent LINK [--need "a line your proof depends on"] [--show]\n' +
         "       node check.js website text LINK [--need ...] [--show]\n" +
-        "An item is a link sent as URL, or text, file, screenshot, code, commit:LINK. \n" +
+        "An item is a link sent as URL, or text, file, screenshot, code, commit:LINK, pr:LINK. \n" +
         "--show prints the opened text with each line marked. --kept prints only the exact text the reviewer keeps.");
       process.exitCode = 2;
     } else {

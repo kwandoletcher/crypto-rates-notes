@@ -29,27 +29,39 @@ async function compare(path) {
   const said = [];
 
   const { RULES: R } = L;
-  assert.deepEqual([core.URL_EXCERPT_MAX_CHARS, core.GIST_EXCERPT_MAX_CHARS, core.GIST_MAX_FILES], [R.text, R.gist, R.gistFiles]);
+  assert.deepEqual([core.URL_EXCERPT_MAX_CHARS, core.GIST_EXCERPT_MAX_CHARS, core.GIST_MAX_FILES, core.GITHUB_EVIDENCE_CHECKS_MAX], [R.text, R.gist, R.gistFiles, R.checks]);
 
-  // Which items get opened: every mix of up to three types, sent both ways.
+  // Which items get opened, and at which address: every type with every kind of value, alone and in pairs, sent both ways.
   let mixes = 0;
-  const realFetch = globalThis.fetch;
-  const types = { url: "url", text: "text", file: "file", screenshot: "screenshot", code: "code", commit: "github_commit" };
+  const { EVIDENCE_ITEM_LIMIT } = await import(pathToFileURL(join(dir, "shared", "evidence-limits.js")));
+  const { MAX_TASK_EVIDENCE_ITEMS } = await import(pathToFileURL(join(dir, "src/features/tasks/task-evidence-drafts.js")));
+  assert.deepEqual(R.items, { website: MAX_TASK_EVIDENCE_ITEMS, agent: EVIDENCE_ITEM_LIMIT });
+  const types = { url: "url", text: "text", file: "file", screenshot: "screenshot", code: "code", commit: "github_commit", pr: "github_pr" };
+  const values = [RAW, "https://github.com/o/r/pull/7", "https://github.com/o/r/pull/7/files#r1", "Merged: https://github.com/o/r/commit/ABCDEF1.", "(https://www.github.com/o/r/pull/12)",
+    "https://github.com/o/r/pull/new", "https://github.com/o/r/commit/xyz", "abcdef1234567", "", "`https://github.com/o/r/pull/7`", "[https://github.com/o/r/pull/7](https://github.com/o/r/pull/7)",
+    "[PR](https://github.com/o/r/pull/7)", "https://github.com/o/r/pull/7!", "{https://github.com/o/r/pull/7}", "HTTPS://github.com/o/r/pull/7", "<https://github.com/o/r/pull/7>", "https://github.com/o/r/pull/7;,."];
+  const one = L.TYPES.flatMap((type) => values.map((value) => ({ type, value })));
   for (const via of ["website", "agent"]) {
-    for (let n = 1; n <= 3; n += 1) {
-      for (let code = 0; code < 6 ** n; code += 1) {
-        const items = Array.from({ length: n }, (_, i) => ({ type: L.TYPES[Math.floor(code / 6 ** i) % 6], value: `https://1.1.1.1/${i}` }));
-        const opened = [];
-        globalThis.fetch = async (link) => { opened.push(String(link)); return new Response("x"); };
-        const sent = items.map((i) => ({ artifact_type: types[i.type], value: i.value }));
-        await theirs.processedEvidenceFromPayload(via === "agent" ? terminalTaskEvidenceSubmission({ summary: "done", evidence: sent }) : { evidence_items: sent });
-        assert.deepEqual(L.places(items, via).filter((p) => p.opened).map((p) => p.value), opened, JSON.stringify({ via, items }));
-        mixes += 1;
-      }
+    for (const items of [...one.map((a) => [a]), ...one.flatMap((a) => one.map((b) => [a, b]))]) {
+      const opened = [];
+      const sent = items.map((i) => ({ artifact_type: via === "agent" && i.type === "commit" ? "git_commit" : types[i.type], value: i.value }));
+      const payload = via === "agent" ? terminalTaskEvidenceSubmission({ summary: "done", evidence: sent }) : { evidence_items: sent };
+      await theirs.processedEvidenceFromPayload(payload, { fetchExcerpt: async (link) => { opened.push(link); return null; } });
+      assert.deepEqual(L.places(items, via).filter((p) => p.opened).map((p) => p.open), opened, JSON.stringify({ via, items }));
+      mixes += 1;
     }
   }
-  globalThis.fetch = realFetch;
-  said.push(`which items get opened: ${mixes} of ${mixes} the same`);
+  said.push(`which links get opened: ${mixes} of ${mixes} the same`);
+
+  // A link buried in text, with every kind of character around it.
+  const buried = 20000, bits = ["https://github.com/o/r/pull/7", "https://github.com/o/r/commit/abcdef1", "https://", "http://github.com/o/r/pull/8", "HTTPS://github.com/o/r/pull/9", "https://a.example/x",
+    " ", "\n", "`", "(", ")", "[", "]", "<", ">", "{", "}", "'", '"', "!", "?", ".", ",", ";", ":", "#", "/", "é", "a", "7"];
+  const { evidenceItemUrl } = await load("github-evidence.js");
+  for (let i = 0; i < buried; i += 1) {
+    const value = Array.from({ length: 1 + rnd(9) }, () => pick(bits)).join("");
+    assert.equal(L.places([{ type: "pr", value }], "website")[0].open, evidenceItemUrl("github_pr", value), JSON.stringify(value));
+  }
+  said.push(`links found inside text: ${buried} of ${buried} the same`);
 
   for (const link of ["proof.md", "", "ftp://a.example/", "https://u@[2606:4700::1111]/", "https://u:p@[2606:4700::1111]/", "http://localhost/", "http://x.localhost/", RAW]) {
     assert.equal(!L.refusal(link), theirs.isSafeEvidenceUrlLiteral(link).ok, link);
@@ -117,10 +129,38 @@ async function compare(path) {
   const total = seen.kept + seen.maybe + seen.cut;
   said.push(`lines of ${records} records in GitHub's three forms, kept, can be cut or cut: ${total} of ${total} the same`);
 
+  // Pull request and commit pages, with fields missing, null, too long or of the wrong kind.
+  const both = async (link, get) => {
+    const fetchImpl = async (url) => { const a = await get(String(url)); return new Response(a.text, { status: a.status, headers: { "content-type": a.type || "" } }); };
+    return [await theirs.fetchUrlExcerpt(link, { fetchImpl, lookupFn: async () => [{ address: "1.1.1.1" }] }), await L.open(link, get)];
+  };
+  const pages = 1500;
+  const odd = (value) => pick([value, value, value, value, value, null, undefined, "", 7]);
+  const words = () => text(pick([0, 30, 1990 + rnd(20), 5000]));
+  for (let i = 0; i < pages; i += 1) {
+    const checks = pick([0, 0, 1, 3, 45]);
+    const runs = { total_count: odd(checks + pick([0, 0, 60])), check_runs: odd(Array.from({ length: checks }, () => ({ id: odd(rnd(99)), name: odd(text(pick([8, 8, 130]))),
+      status: pick(["completed", "completed", "in_progress", "queued"]), conclusion: pick(["success", "neutral", "skipped", "failure", "cancelled", null]) }))) };
+    const pull = { title: odd(text(pick([20, 320]))), user: odd({ login: "me" }), merged: pick([true, false]), merged_at: "2026-12-28T00:00:00Z", merge_commit_sha: odd("c".repeat(40)), state: odd("open"), draft: pick([true, false]),
+      base: odd({ ref: "main", repo: odd({ default_branch: "main" }) }), changed_files: odd(3), additions: odd(10), deletions: odd(0), commits: odd(1), head: odd({ sha: "abc" }), body: odd(words()) };
+    const commit = { sha: "abc".repeat(13), author: odd({ login: "me" }), commit: odd({ author: odd({ name: "Me" }), committer: odd({ date: "2026-12-28T00:00:00Z" }), message: odd(words()) }),
+      stats: odd({ additions: 1, deletions: 2 }), files: odd(Array.from({ length: pick([0, 2, 60]) }, (_, n) => ({ filename: odd(`dir/${n}-${text(9)}`) }))) };
+    const isPull = i % 2 === 0, bad = i % 12 === 0 ? pick([404, 403, 500]) : 200, noChecks = i % 9 === 0;
+    const get = async (url) => ({ limited: false, type: "application/json", ...(url.includes("/check-runs?")
+      ? { status: noChecks ? 403 : 200, text: JSON.stringify(runs) } : url.startsWith("https://api.github.com/") ? { status: bad, text: JSON.stringify(isPull ? pull : commit) } : { status: 503, text: "" }) });
+    const [them, us] = await both(`https://github.com/o/r/${isPull ? "pull/7" : "commit/ABCDEF1"}`, get);
+    assert.equal(us.state === "read", them.status === "extracted", JSON.stringify([bad, them.status, us.state]));
+    if (us.state === "read") {
+      assert.equal(us.kept, them.excerpt);
+      assert.ok(us.files[0].text.startsWith(us.kept));
+    }
+  }
+  said.push(`what is read from a pull request or commit page: ${pages} of ${pages} the same`);
+
   // Real answers from GitHub, a record in two of its forms.
   const kept = {};
-  for (const { name, link, type, text: body } of saved.answers) {
-    const [them, us] = await read(link, body, 200, type);
+  for (const { name, link, get } of saved.answers) {
+    const [them, us] = await both(link, get);
     assert.equal(us.kept, them.excerpt, name);
     kept[name] = { length: them.excerpt.length, sha256: createHash("sha256").update(them.excerpt).digest("hex"), text: them.excerpt };
   }

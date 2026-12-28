@@ -1,0 +1,25 @@
+{
+  "title": "Evidence form: check what the reviewer can open before you submit",
+  "state": "open",
+  "draft": false,
+  "merged": false,
+  "merged_at": null,
+  "merge_commit_sha": null,
+  "changed_files": 24,
+  "additions": 768,
+  "deletions": 14,
+  "commits": 1,
+  "body": "Contributors find out from their score that the reviewer could not open a link. This adds **Check links** to the evidence form, the same check for connected agents (`tasknode_check_evidence`) and a script. Scoring does not change. Relates to #390.\n\nTest run on my fork: https://github.com/kwandoletcher/tasknode/actions/runs/51824541536\nIts proof file, which opens without signing in: https://raw.githubusercontent.com/kwandoletcher/tasknode/cf4681fd563cf3df8a944d62c80a7ffc83498986/RAW_PROOF.md\n\nLinks read live by that run, in the form:\n\n| What you attach | Today | With this PR |\n|---|---|---|\n| A pull request link under Commit | Nothing is said | \"The reviewer does not open this type of item, so it counts as your own statement. Send the link as a URL item instead.\" A button switches it |\n| A link to a missing page | Nothing is said | \"Page not found (404). A private page looks the same to the reviewer.\" |\n| A long file | Nothing is said | \"The reviewer can open this, but gets only the first 6,000 characters. Keep what matters above that point.\" |\n\nScreenshots: [today](https://raw.githubusercontent.com/kwandoletcher/tasknode/cf4681fd563cf3df8a944d62c80a7ffc83498986/before/1-filled.png), [checked](https://raw.githubusercontent.com/kwandoletcher/tasknode/cf4681fd563cf3df8a944d62c80a7ffc83498986/after/2-checked.png), [fixed](https://raw.githubusercontent.com/kwandoletcher/tasknode/cf4681fd563cf3df8a944d62c80a7ffc83498986/after/3-fixed.png).\n\n## Use it\n\n- **Form:** fill in the links and press Check links. Nothing is submitted.\n- **Connected agent:** call `tasknode_check_evidence` with the summary and evidence you plan to submit.\n- **This branch, today:** `npm ci`, then `node scripts/check-evidence-links.mjs --agent LINK LINK`. `--agent` counts your summary as one of the two items. `commit:LINK` checks a link sent under Commit.\n\n## How it works\n\n- It takes the evidence through the app's own storing step and then the worker's `processedEvidenceFromPayload`, so it follows their rules. In the review files, the only change is an optional argument that the worker does not pass.\n- Links are read in a separate thread, which connects only to public addresses, stops after 20 seconds or 5 MB, and returns no page text. Reaching one of those limits is reported as unknown, never as a bad link.\n- It needs the contributor's own task, open for evidence, and allows 6 checks per 10 minutes. It records nothing.\n\n## Limits\n\n- It shows what opens now, from the web server. The review runs later in another process, so a link can still fail then.\n- GitHub's API allows 60 signed-out reads an hour. If it refuses, the check says so and does not call the link bad.\n- The reward outcome still does not show which link failed, which #390 also asks for.\n- It is written to fit #528. The two are not tested together, and one file conflicts, `task-review-evidence.js`, where #528's lines should be kept. #500 documents the same rules.\n\n## Checks\n\n18 new tests in the run above: blocked, missing, cut-off and never-opened links, time and size limits, both routes, and that no new field reaches the scorer. The whole of `npm run check` passes in a second run on the same commit: https://github.com/kwandoletcher/tasknode/actions/runs/51824541794. In `route-policies.js` I put the `terminal_tasknode_task` entry on one line, unchanged, to stay under the 1,000-line limit.\n\n## Risk and rollback\n\nTwo new routes, no migration. Reverting the commit removes them.\n",
+  "user": {
+    "login": "kwandoletcher"
+  },
+  "base": {
+    "ref": "main",
+    "repo": {
+      "default_branch": "main"
+    }
+  },
+  "head": {
+    "sha": "1f0695666ed19862bc38e9435d39aa0813c796c0"
+  }
+}

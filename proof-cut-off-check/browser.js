@@ -10,7 +10,7 @@ const saved = require("./captures.js");
 const FILE_PAGE = saved.LINKS.file.replace("raw.githubusercontent.com", "github.com").replace("/8a07e4", "/blob/8a07e4");
 const RUN_LINES = ["Tests of the page, and of 10 copies with one check removed each", "Commit the proof to evidence/proof-pages-RUN"];
 const FILE_LINES = ["Can I lend against this NAVCoin, how much, and until when?", "43 tests, no network"];
-const PULL_LINES = ["Contributors find out from their score", '"changed_files": 24'];
+const PULL_LINES = ["Contributors find out from their score", "Not merged. State: open.", "Reverting the commit removes them"];
 
 async function browser(channel = "chrome", option = "") {
   const live = option === "live", picture = option.endsWith(".png") ? option : "";
@@ -53,7 +53,7 @@ async function browser(channel = "chrome", option = "") {
     return shown;
   };
 
-  // The ordinary address of a file, of a test run and, when its record was fetched today, of a pull request.
+  // The ordinary address of a file, of a test run and of a pull request.
   const out = { file: await check(FILE_PAGE, FILE_LINES) };
   if (picture) {
     await page.locator(".stop").evaluate((e) => { e.parentElement.scrollTop = e.offsetTop - e.parentElement.offsetTop - 150; });
@@ -62,7 +62,7 @@ async function browser(channel = "chrome", option = "") {
   if (!live) {
     assert.deepEqual(asked, [saved.LINKS.file], "it reads the raw file behind the page and nothing else");
     out.run = await check("https://github.com/kwandoletcher/tasknode/actions/runs/51851649006", RUN_LINES);
-    if (process.env.PULL_RECORD) out.pull = await check("https://github.com/postfiatorg/tasknode/pull/590", PULL_LINES);
+    out.pull = await check(saved.LINKS.pull, PULL_LINES);
   }
   assert.deepEqual(trouble, []);
   await chrome.close();
@@ -87,7 +87,7 @@ function shownText({ verdict, lines, rows, kept, cut }) {
   return [...out, "", `${kept + cut} lines shown: ${kept} marked kept, ${cut} marked cut.`].join("\n");
 }
 
-module.exports = { browser, FILE_PAGE, RUN_LINES, FILE_LINES };
+module.exports = { browser, FILE_PAGE, RUN_LINES, FILE_LINES, PULL_LINES };
 if (require.main === module) {
   browser(process.argv[2], process.argv[3]).then((out) => {
     console.log(process.argv[3] === "text" ? shownText(out.file) : JSON.stringify(out, (key, value) => (key === "rows" ? undefined : value), 1));

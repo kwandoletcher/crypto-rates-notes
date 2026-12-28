@@ -44,7 +44,7 @@
 <main>
   <h1>Proof cut-off check</h1>
   <p>Paste your proof links and the lines that matter. See which lines Task Node's reviewer gets, and which are cut off first.</p>
-  <p class="soft">Works with GitHub's public records, raw files and gists. For a pull request, issue, run, commit or file page, it reads the public record behind it. Not made by the Post Fiat team, and it does not judge your work. It shows what opens now, from your connection. Your browser reads the links straight from GitHub, and nothing you type is stored.</p>
+  <p class="soft">Works with GitHub's public records, raw files and gists. For a pull request or commit page, it shows the text the reviewer gets from GitHub: state, size, checks and the start of the description. For an issue, run or file page, it reads the public record behind it. Not made by the Post Fiat team, and it does not judge your work. It shows what opens now, from your connection. Your browser reads the links straight from GitHub, and nothing you type is stored.</p>
 
   <form id="form">
     <fieldset>
@@ -71,10 +71,11 @@
 "use strict";
 const $ = (id) => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
-const NAMES = { url: "URL", text: "Text", file: "File", screenshot: "Screenshot", code: "Code", commit: "Commit" };
+const NAMES = { url: "URL", text: "Text", file: "File", screenshot: "Screenshot", code: "Code", commit: "Commit", pr: "Pull request" };
 const { RULES } = ProofCheck;
-$("rules").textContent = `Rules read from postfiatorg/tasknode at commit ${RULES.commit} on ${RULES.checked}: the first ${RULES.items} items count, only URL items are opened, ` +
-  `and ${RULES.text.toLocaleString("en-US")} characters of each are kept (${RULES.gist.toLocaleString("en-US")} for a gist). If their code changes, this page can be out of date.`;
+$("rules").textContent = `Rules read from postfiatorg/tasknode at commit ${RULES.commit} on ${RULES.checked}: the website form takes ${RULES.items.website} items, and an agent can send a summary and ${RULES.items.agent - 1} more. ` +
+  `Links sent as URL are opened, and so are GitHub commits and pull requests sent under those types. ${RULES.text.toLocaleString("en-US")} characters of each are kept (${RULES.gist.toLocaleString("en-US")} for a gist), ` +
+  `with at most ${RULES.description.toLocaleString("en-US")} of a pull request's description. If their code changes, this page can be out of date.`;
 
 const via = () => document.querySelector("input[name=via]:checked").value;
 
@@ -89,10 +90,13 @@ function addItem(type = "url", value = "") {
   number();
 }
 
-/** An agent's summary is always item 1, so its links start at 2. */
+/** An agent's summary is always item 1, so its links start at 2. The website form has no pull request type. */
 function number() {
   const first = via() === "agent" ? 2 : 1;
-  [...$("items").children].forEach((row, i) => { row.firstChild.textContent = `${i + first}.`; });
+  [...$("items").children].forEach((row, i) => {
+    row.firstChild.textContent = `${i + first}.`;
+    row.querySelector("option[value=pr]").hidden = first === 1;
+  });
 }
 
 const WORD = { ok: "OK", fix: "Fix", unknown: "Can't tell", kept: "Kept", maybe: "Can be cut", cut: "Cut", missing: "Not found" };

@@ -15,30 +15,77 @@ let opened = 0;
 const never = async () => { opened += 1; throw new Error("opened"); };
 test.afterEach(() => assert.equal(opened, 0, "a link was opened that must not be"));
 
-test("the website form: the first two items count, and only a URL is opened", async () => {
+test("the website form: two items, and only a link that can be opened is opened", async () => {
   const seen = [];
   const get = async (link) => { seen.push(link); return site("proof")(link); };
   const out = await run([url(RAW), { type: "text", value: "" }, url(`${RAW}?3`)], get);
   assert.deepEqual(seen, [RAW]);
   assert.deepEqual(out.rows.map((r) => r.level), ["ok", "ok", "fix"]);
-  assert.match(out.rows[2].notes[0], /number 3/);
+  assert.match(out.rows[2].notes[0], /takes 2 items/);
   assert.equal(out.level, "fix");
 });
 
-test("a connected agent: the summary is number 1, so a second link is never opened", async () => {
-  const out = await run([url(RAW), url(`${RAW}?2`)], site("proof"), { via: "agent" });
-  assert.deepEqual(out.rows.map((r) => [r.place, r.opened]), [[1, false], [2, true], [3, false]]);
-  assert.equal(out.level, "fix");
-  assert.equal((await run([url(RAW)], site("proof"), { via: "agent" })).level, "ok");
+test("a connected agent: a summary and two more items, and a third is refused", async () => {
+  const two = await run([url(RAW), url(`${RAW}?2`)], site("proof"), { via: "agent" });
+  assert.deepEqual(two.rows.map((r) => [r.place, r.opened]), [[1, false], [2, true], [3, true]]);
+  assert.equal(two.level, "ok");
+  const three = await run([url(RAW), url(`${RAW}?2`), url(`${RAW}?3`)], site("proof"), { via: "agent" });
+  assert.equal(three.level, "fix");
+  assert.match(three.rows[3].notes[0], /refuses the submission, or quietly drops one/);
 });
 
-test("a link sent as Commit, Text or Code is not opened, and the check says how to send it", async () => {
-  for (const type of ["commit", "text", "code"]) {
+test("a link sent as Text or Code, or a commit item that is no commit, is not opened, and the check says how to send it", async () => {
+  for (const type of ["commit", "pr", "text", "code"]) {
     const out = await run([{ type, value: RAW }], never);
     assert.equal(out.rows[0].level, "fix");
-    assert.match(out.rows[0].notes[0], /opens only links sent as URL/);
+    assert.match(out.rows[0].notes[0], /as URL/);
     assert.match(out.verdict, /will not open any link/);
   }
+});
+
+const PULL = "https://github.com/o/r/pull/7";
+const API = "https://api.github.com/repos/o/r";
+/** GitHub's two answers for a pull request: its record and the checks on its newest commit. */
+const hub = (item, checks = { total_count: 0, check_runs: [] }, asked = []) => async (link) => {
+  asked.push(link);
+  return site(JSON.stringify(link.includes("/check-runs") ? checks : item), { type: "application/json" })(link);
+};
+const PR = { title: "Fix it", user: { login: "me" }, state: "open", base: { ref: "main", repo: { default_branch: "main" } }, changed_files: 2, additions: 30, deletions: 4, commits: 1, head: { sha: "abc" } };
+
+test("a pull request page is read as its state, checks and the first 2,000 characters of its description", async () => {
+  const asked = [], body = `43 tests passed\n${"x".repeat(1984)}y\nlate line`;
+  const checks = { total_count: 3, check_runs: [{ id: 1, name: "ci", status: "completed", conclusion: "failure" }, { id: 5, name: "ci", status: "completed", conclusion: "success" }, { id: 2, name: "slow", status: "in_progress" }] };
+  for (const item of [url(PULL), url(`${PULL}/files`), { type: "commit", value: `see ${PULL}.` }, { type: "pr", value: PULL }]) {
+    const out = await run([item], hub({ ...PR, body }, checks, asked), { need: ["43 tests passed", "late line", "ci: success", "Not merged. State: open.", "diff --git"] });
+    assert.deepEqual(out.lines.map((l) => l.mark), ["kept", "cut", "kept", "kept", "unknown"]);
+    assert.match(out.rows[0].result.kept, /^GitHub pull request o\/r#7, read from GitHub's public API\.\nTitle: Fix it\n/);
+    assert.match(out.rows[0].result.kept, /Checks: 1 passed, 0 did not pass, 1 still running\./);
+    assert.ok(out.rows[0].result.kept.endsWith("x"));
+    assert.match(out.rows[0].notes.at(-1), /1 of its checks is still running/);
+    assert.equal(out.rows[0].level, "unknown");
+  }
+  assert.deepEqual(asked.slice(0, 2), [`${API}/pulls/7`, `${API}/commits/abc/check-runs?per_page=100`]);
+});
+
+test("a commit page is read as its files, checks and message", async () => {
+  const item = { sha: "a".repeat(40), author: null, commit: { author: { name: "Me" }, committer: { date: "2026-12-28T00:00:00Z" }, message: "Add proof" }, stats: { additions: 3 }, files: [{ filename: "a.js" }, { filename: "b.js" }] };
+  const out = await run([url("https://github.com/o/r/commit/ABCDEF1")], hub(item), { need: ["Files: a.js, b.js", "Add proof", "Checks: none reported.", "Author: Me"] });
+  assert.equal(out.level, "ok");
+});
+
+test("a pull request that is private, or a used-up allowance, is never called ready", async () => {
+  assert.equal((await run([url(PULL)], site("{}", { status: 404 }))).level, "fix");
+  assert.equal((await run([url(PULL)], site("{}", { status: 403, limited: true }))).level, "unknown");
+  const noChecks = async (link) => (link.includes("/check-runs") ? site("{}", { status: 403 })(link) : hub({ ...PR, body: "43 tests passed" })(link));
+  const out = await run([url(PULL)], noChecks, { need: ["43 tests passed"] });
+  assert.match(out.rows[0].result.kept, /results are unknown/);
+  assert.equal(out.level, "unknown", "a long list of checks could push the line out");
+});
+
+test("a link to a comment on a pull request gives the reviewer the pull request, so it is something to fix", async () => {
+  const out = await run([url(`${PULL}#issuecomment-55`)], hub(PR));
+  assert.equal(out.level, "fix");
+  assert.match(out.rows[0].notes.at(-1), /issues\/comments\/55/);
 });
 
 test("no link at all is never ready", async () => {
@@ -53,7 +100,7 @@ test("links the reviewer never opens", async () => {
 });
 
 test("a site this checker does not read is 'cannot tell', and is not contacted", async () => {
-  for (const link of ["https://example.com/proof", "https://x.com/a/status/1", "https://github.com/o/r", "https://github.com/o/r/tree/main/docs"]) {
+  for (const link of ["https://example.com/proof", "https://x.com/a/status/1", "https://github.com/o/r", "https://github.com/o/r/tree/main/docs", "https://github.com/o/r/pull/new"]) {
     const out = await run([url(link)], never, { need: ["43 tests"] });
     assert.deepEqual([out.level, out.lines[0].mark], ["unknown", "unknown"], link);
   }
@@ -181,12 +228,12 @@ test("a needed line is found however it is wrapped, and inside a JSON record", a
   assert.deepEqual(out.lines.map((l) => l.level), ["ok", "ok", "fix"]);
 });
 
-test("a pull request page is checked through its record, and is never called ready itself", async () => {
+test("a test run's page is checked through its record, and is never called ready itself", async () => {
   const asked = [];
-  const get = async (link) => { asked.push(link); return site('{"body":"43 tests passed"}')(link); };
-  const page = url("https://github.com/o/r/pull/7");
+  const get = async (link) => { asked.push(link); return site('{"name":"43 tests passed"}')(link); };
+  const page = url("https://github.com/o/r/actions/runs/7");
   const out = await run([page], get, { need: ["43 tests passed"] });
-  assert.deepEqual(asked, ["https://api.github.com/repos/o/r/pulls/7"]);
+  assert.deepEqual(asked, [`${API}/actions/runs/7/jobs`]);
   assert.deepEqual([out.level, out.lines[0].mark, out.rows[0].swap.link], ["unknown", "kept", asked[0]]);
   assert.match(out.verdict, /^Send the suggested link instead/);
   assert.equal((await run([page], get, { need: ["44 tests"] })).level, "unknown", "the page may still hold it");
