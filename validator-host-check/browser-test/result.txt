@@ -1,0 +1,80 @@
+Round 37
+
+No seat, wins one: v_5b1ba9b28d
+Move: One nobody else uses, Same country as now
+On its own, this move would have won a seat in round 37.
+  Others on the same provider: 13 -> 0
+  Others in the same country: 2 -> 2
+  Hosting score, out of 100: 61 -> 95
+  Final score, out of 100: 93 -> 97
+  Seat, out of 25: no -> yes, place 2
+  - Others can move too. In round 37, 8 of the 22 visible validators without a seat could each have won one by changing provider alone, and it was the same single seat for all of them.
+  - The same move in round 36: score 88 to 91, no seat.
+  - The same move in round 34: score 89 to 93, seat won.
+  - This replays round 37 with one validator moved and everything else as it was. The next round is scored fresh, and the other scores can change.
+  - Downtime during a move can cost more than the move gains: agreeing with the network is half the score, hosting is a tenth.
+  - Your host is the address the network sees. If a relay stands in front of your validator, the relay's host is the one that counts.
+
+No seat, does not win one: v_b13887e69e
+Move: One nobody else uses, Same country as now
+This move would not have won a seat in round 37.
+  Others on the same provider: 2 -> 0
+  Others in the same country: 10 -> 10
+  Hosting score, out of 100: 69 -> 74
+  Final score, out of 100: 83 -> 83
+  Seat, out of 25: no -> no
+  - The weakest seat had 91. A validator without a seat needs at least 3 points more than the weakest one, unless a seat is empty.
+  - Others can move too. In round 37, 8 of the 22 visible validators without a seat could each have won one by changing provider alone, and it was the same single seat for all of them.
+  - The same move in round 36: score 83 to 83, no seat.
+  - The same move in round 34: score 83 to 84, no seat.
+  - This replays round 37 with one validator moved and everything else as it was. The next round is scored fresh, and the other scores can change.
+  - Downtime during a move can cost more than the move gains: agreeing with the network is half the score, hosting is a tenth.
+  - Your host is the address the network sees. If a relay stands in front of your validator, the relay's host is the one that counts.
+
+Has a seat, loses it: v_82e2a5e8a1
+Move: Hetzner (14 there now), Germany (10 there now)
+This move would have cost it the seat it had in round 37.
+  Others on the same provider: 0 -> 14
+  Others in the same country: 2 -> 10
+  Hosting score, out of 100: 95 -> 38
+  Final score, out of 100: 95 -> 89
+  Seat, out of 25: yes, place 8 -> no
+  - Another validator would have taken the seat.
+  - Others can move too. In round 37, 8 of the 22 visible validators without a seat could each have won one by changing provider alone, and it was the same single seat for all of them.
+  - The same move in round 36: score 95 to 89, seat lost.
+  - The same move in round 34: score 95 to 89, seat lost.
+  - This replays round 37 with one validator moved and everything else as it was. The next round is scored fresh, and the other scores can change.
+  - Downtime during a move can cost more than the move gains: agreeing with the network is half the score, hosting is a tenth.
+  - Your host is the address the network sees. If a relay stands in front of your validator, the relay's host is the one that counts.
+
+No visible host: v_5045111169
+Move: One nobody else uses, One nobody else is in
+Become visible first.
+  - In round 37 the network could not see where this validator is hosted, so it got 20 of 100 for hosting. A move can't be previewed from an unknown start.
+  - The setup guide explains how to become visible, also without showing your own address: postfiat.org/validator-setup (section "Endpoint Visibility and Your Diversity Score").
+
+Caps on the page
+  Round 37: a list of up to 37 of the 58 validators fits. 11 validators had no visible host and are left out.
+  Round 36: a list of up to 36 of the 58 validators fits. 12 validators had no visible host and are left out.
+  Round 34: a list of up to 31 of the 65 validators fits. 21 validators had no visible host and are left out.
+  The caps are a proposal of 1 September 2026 and have not been adopted: at most a fifth of a list on one provider, a third in one country, and at least 4 countries.
+  They say nothing about who runs a validator. Two validators with the same owner count as two here.
+
+Round 36 is loaded. Check your move again.
+
+Round 36, no seat: v_b13887e69e
+Move: One nobody else uses, Same country as now
+This move would not have won a seat in round 36.
+  Others on the same provider: 1 -> 0
+  Others in the same country: 10 -> 10
+  Hosting score, out of 100: 71 -> 74
+  Final score, out of 100: 83 -> 83
+  Seat, out of 25: no -> no
+  - The weakest seat had 92. A validator without a seat needs at least 3 points more than the weakest one, unless a seat is empty.
+  - Others can move too. In round 36, none of the 21 visible validators without a seat could have won one by changing provider alone.
+  - The same move in round 34: score 83 to 84, no seat.
+  - This replays round 36 with one validator moved and everything else as it was. The next round is scored fresh, and the other scores can change.
+  - Downtime during a move can cost more than the move gains: agreeing with the network is half the score, hosting is a tenth.
+  - Your host is the address the network sees. If a relay stands in front of your validator, the relay's host is the one that counts.
+
+Nothing was sent before a newer round was asked for. Then 7 files were read, and no address held a validator key.

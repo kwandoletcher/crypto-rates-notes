@@ -1,0 +1,56 @@
+{
+ "34": {
+  "from": "https://scoring-testnet.postfiat.org/api/scoring/rounds/34/",
+  "bundle": "QmR1o9t73nKoLcDiQUYUv5AT2ZRa5PXTCHwoPidU5Fjkvc",
+  "downloaded": "2026-12-29T04:53Z",
+  "sha256": {
+   "inputs/validator_evidence.json": "b616a625d25cb9ac7724032e8278421e9b166a772800975981ae568f65aeb80b",
+   "outputs/validator_scores.json": "3a9f8f2e30e0c84ff89ba839911c1aef49290acf79fb7e4d8291809e38f3cfd4",
+   "outputs/final_scores.json": "147383c17be2a4745a18fd1af1654994136a1bcfcf51520f82e29bb33b1cfa20",
+   "outputs/selected_unl.json": "7f4bd1f0823c5623f046e8188c77eaecab805fd25608c84eb876772b49dec2f2",
+   "inputs/previous_unl.json": "3892ce285cb117356f9c2d4d639e4c65d983ac72d840d6eb0a8b5caf16acf16c",
+   "runtime/execution_manifest.json": "3c0e2e163b24f90d9db05b13d0ba7220957fdeffbfe474240fd34edf3f4e31b1"
+  },
+  "code": {
+   "scoring_service.services.unl_selector": "cdd65a60565ba5ac340b5be60421f770905fc461cefa770c71465a179c2ff9f2",
+   "scoring_service.services.score_formula": "fd4b430672b85c357e0e0605799aea9a989618ebbb4a87f3bb2a92a0d24935ec",
+   "scoring_service.services.diversity_formula": "97e6b2fbc83d6592564007b4dded0738776d6ea06ee35c7e8859146ba91a30e7"
+  }
+ },
+ "36": {
+  "from": "https://scoring-testnet.postfiat.org/api/scoring/rounds/36/",
+  "bundle": "QmdaTTtartTzVaGdPcaXwGFsyyd6JJUjWt3SAUzcPJHQbE",
+  "downloaded": "2026-12-29T04:53Z",
+  "sha256": {
+   "inputs/validator_evidence.json": "17f74f654fc75b38419189f4c7a9c60d5779bf0d6387aa85b7e97df8d5c518d3",
+   "outputs/validator_scores.json": "ea1844cc2a6077397aff9d91761462ed06008a6b63a803a05922697a347dcc66",
+   "outputs/final_scores.json": "831bbe367342201ccf62045a4efaf8962b61ff7c0048eca1628f131db25d7514",
+   "outputs/selected_unl.json": "b0ae932ab3484c280b18ffda58e2585f615f70f8994702955f7c3483b5ae2a14",
+   "inputs/previous_unl.json": "cd0eaf31ac96764304b9c869943e0f2469085fc74c8415fc8bf10d2c34ae020b",
+   "runtime/execution_manifest.json": "63b8bf2f304ceee7f8a31f1ab768637b5c79170709e6de151de247f54d2fbf94"
+  },
+  "code": {
+   "scoring_service.services.unl_selector": "cdd65a60565ba5ac340b5be60421f770905fc461cefa770c71465a179c2ff9f2",
+   "scoring_service.services.score_formula": "fd4b430672b85c357e0e0605799aea9a989618ebbb4a87f3bb2a92a0d24935ec",
+   "scoring_service.services.diversity_formula": "97e6b2fbc83d6592564007b4dded0738776d6ea06ee35c7e8859146ba91a30e7"
+  }
+ },
+ "37": {
+  "from": "https://scoring-testnet.postfiat.org/api/scoring/rounds/37/",
+  "bundle": "QmfFZjpWGTYPd2f8EyKNqEFMowHDKPigyAAG7vdSUHXEn5",
+  "downloaded": "2026-12-29T04:53Z",
+  "sha256": {
+   "inputs/validator_evidence.json": "a8f80451f715a144efbdbd89daafb81eddc7d47fa8436aa76d07f4b9ef8e355f",
+   "outputs/validator_scores.json": "5697a27661bf4fa5d857de18e7d5c22ecd5af09d29b2d4f65f1c0e1d5ebcb5cc",
+   "outputs/final_scores.json": "f450e4d90317eb7566aa0ca4e21085c36c5c5e664dc10c452634d413d9040411",
+   "outputs/selected_unl.json": "fddee5181324d21496af31d93469bc430fc53deb49da3089ff9fa4881dd0611e",
+   "inputs/previous_unl.json": "fbb8b18cca052794cebff97f4a475e3cea3d12374bba940014b072dcf62b5f72",
+   "runtime/execution_manifest.json": "0502e580e8c44314858fecd50c66dc6f7b0ce56f8628350958bc9dc8d33505f1"
+  },
+  "code": {
+   "scoring_service.services.unl_selector": "cdd65a60565ba5ac340b5be60421f770905fc461cefa770c71465a179c2ff9f2",
+   "scoring_service.services.score_formula": "fd4b430672b85c357e0e0605799aea9a989618ebbb4a87f3bb2a92a0d24935ec",
+   "scoring_service.services.diversity_formula": "97e6b2fbc83d6592564007b4dded0738776d6ea06ee35c7e8859146ba91a30e7"
+  }
+ }
+}

@@ -1,0 +1,81 @@
+# The validator host check: its tests, every single move compared with the Post Fiat team's own code, and the page in a real browser.
+# Then the page is published at https://kwandoletcher.github.io/crypto-rates-notes/validators/ and opened there.
+# One job and one step per result, so the public jobs record shows every one.
+name: validator-host-check
+on:
+  push:
+    branches: [main]
+    paths: ["validator-host-check/**", ".github/workflows/validator-host-check.yml"]
+  workflow_dispatch:
+defaults:
+  run:
+    shell: bash
+    working-directory: validator-host-check
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: https://kwandoletcher.github.io/crypto-rates-notes/validators/
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24.21.0
+      - name: Get the team's code
+        run: |
+          git init -q "$RUNNER_TEMP/team" && cd "$RUNNER_TEMP/team"
+          git fetch -q --depth 1 https://github.com/postfiatorg/dynamic-unl-scoring bac3cb64520ce8e40d98e86a808f7fe5654931cb
+          git checkout -q FETCH_HEAD
+          python3 -m venv "$RUNNER_TEMP/py" && "$RUNNER_TEMP/py/bin/pip" -q install pydantic==2.14.4 pydantic-settings==2.16.4 openai==3.76.1
+          mkdir "$RUNNER_TEMP/driver" && cd "$RUNNER_TEMP/driver" && npm i --no-audit --no-fund playwright-core@1.61.0
+          echo "NODE_PATH=$RUNNER_TEMP/driver/node_modules" >> "$GITHUB_ENV"
+      - name: "37 tests pass with the network cut"
+        run: |
+          sudo unshare -n "$(which node)" --test --test-reporter=tap test.js | tee tests.txt
+          grep -qx '# pass 37' tests.txt && grep -qx '# fail 0' tests.txt
+      - name: "20 of 20 rules, broken one at a time, make a test fail"
+        run: node breaks.js | tee breaks.txt; test "$(tail -1 breaks.txt)" = "20 of 20 broken rules noticed"
+      - name: "Rounds 34, 36, 37 downloaded again: 18 files, 3 saved copies the same"
+        run: node cut.js --check
+      - name: "Team's own code: published scores and lists, and 51,412 of 51,412 moves the same"
+        run: |
+          git -C "$RUNNER_TEMP/team" diff --quiet HEAD
+          "$RUNNER_TEMP/py/bin/python" compare.py "$RUNNER_TEMP/team" | tee "$RUNNER_TEMP/compare.txt"
+          test "$(grep -c "for all .*: yes" "$RUNNER_TEMP/compare.txt")" = 3
+          test "$(sed -nE 's/.*totals: ([0-9]+) of \1 the same\./\1/p' "$RUNNER_TEMP/compare.txt" | awk '{ n += $1 - 2 } END { print n }')" = 51412
+      - name: "Round 37: 8 of 22 located win a seat by provider alone, one seat in all. Round 36: 0 of 21"
+        run: |
+          grep -A1 '^Round 37' "$RUNNER_TEMP/compare.txt" | grep -F 'alone: 8 of 22 visible validators without one, 1 different seat.'
+          grep -A1 '^Round 36' "$RUNNER_TEMP/compare.txt" | grep -F 'alone: 0 of 21 visible validators without one, 0 different seats.'
+          grep -A2 '^Round 37' "$RUNNER_TEMP/compare.txt" | grep -F 'Hetzner in Germany: 13 of 25. To Hetzner in their own country: 2.'
+      - name: "Proposed caps fit 37 of 58 (round 37), 36 of 58 (36), 31 of 65 (34)"
+        run: for want in '37 of 58, 11' '36 of 58, 12' '31 of 65, 21'; do grep -F "caps: $want with" "$RUNNER_TEMP/compare.txt"; done
+      - name: "RAW_PROOF.md and the browser's text made again, the same bytes"
+        run: |
+          node browser.js chrome | cmp - browser-test/result.txt
+          node proof.js "$RUNNER_TEMP/compare.txt" chrome | cmp - RAW_PROOF.md
+      - name: Take both pages
+        run: mkdir -p "$RUNNER_TEMP/site/validators" && cp ../proof-cut-off-check/index.html "$RUNNER_TEMP/site/" && cp index.html "$RUNNER_TEMP/site/validators/"
+      - name: Pack
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf
+        with:
+          path: ${{ runner.temp }}/site
+      - name: Publish
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
+      - name: "Live page: the tested file, and Chrome shows the same text there"
+        run: |
+          live="https://kwandoletcher.github.io/crypto-rates-notes/validators/?run=$GITHUB_RUN_ID"
+          for try in $(seq 1 12); do curl -fsS "$live-$try" -o live.html && cmp live.html index.html && break; test "$try" != 12; sleep 10; done
+          node browser.js chrome "$live-$try" | cmp - browser-test/result.txt

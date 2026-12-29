@@ -87,8 +87,8 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-      - name: Take the page and nothing else
-        run: mkdir "$RUNNER_TEMP/site" && cp index.html "$RUNNER_TEMP/site/"
+      - name: Take both pages and nothing else
+        run: mkdir -p "$RUNNER_TEMP/site/validators" && cp index.html "$RUNNER_TEMP/site/" && cp ../validator-host-check/index.html "$RUNNER_TEMP/site/validators/"
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf
         with:
           path: ${{ runner.temp }}/site

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://gateway.pinata.cloud; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Validator host check</title>
+<style>
+  :root { color-scheme: light dark; --bg: #f6f7f8; --card: #fff; --ink: #16191d; --soft: #59616b; --line: #d9dde2; --ok: #1a7f45; --fix: #b3261e; --unknown: #8a5a00; --go: #1f4fd1; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #111316; --card: #1a1d21; --ink: #eceef1; --soft: #a2abb5; --line: #30353c; --ok: #5fcf8d; --fix: #ff8a80; --unknown: #f0b95a; --go: #8fb0ff; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, sans-serif; }
+  main { max-width: 700px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 26px; margin: 0 0 4px; } h2 { font-size: 17px; margin: 32px 0 8px; }
+  p { margin: 0 0 12px; } .soft { color: var(--soft); font-size: 14px; } a { color: var(--go); }
+  label { font-weight: 600; margin: 16px 0 6px; display: block; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+  input, select { width: 100%; font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; }
+  button { font: inherit; cursor: pointer; border-radius: 6px; border: 1px solid var(--line); background: var(--card); color: inherit; padding: 8px 14px; margin-top: 12px; }
+  button.main { background: var(--go); border-color: var(--go); color: var(--bg); font-weight: 600; }
+  .card { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--soft); border-radius: 6px; padding: 14px 16px; margin-top: 24px; }
+  .ok { border-left-color: var(--ok); } .fix { border-left-color: var(--fix); } .unknown { border-left-color: var(--unknown); }
+  .headline { font-size: 18px; font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; margin: 0 0 12px; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 6px 8px 6px 0; border-bottom: 1px solid var(--line); } th { font-size: 14px; color: var(--soft); font-weight: 600; }
+  ul { margin: 0; padding-left: 20px; } li { margin-bottom: 6px; }
+  details { margin-top: 24px; } summary { cursor: pointer; }
+  @media (max-width: 520px) { .two { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Validator host check</h1>
+  <p>Would another hosting provider win your Post Fiat validator a seat on the trusted list, or cost it one? Paste its key and pick a move.</p>
+
+  <form id="form">
+    <label for="key">Validator master key</label>
+    <input id="key" type="text" placeholder="nH..." autocomplete="off" spellcheck="false">
+    <div class="two">
+      <div><label for="provider">Move to provider</label><select id="provider"></select></div>
+      <div><label for="country">In country</label><select id="country"></select></div>
+    </div>
+    <button class="main" id="go">Check the move</button>
+  </form>
+  <p class="soft" id="using"></p>
+
+  <section id="out" aria-live="polite"></section>
+
+  <h2>Room under the hosting caps proposed for the new chain</h2>
+  <div id="caps"></div>
+
+  <details>
+    <summary>Use a newer round</summary>
+    <p class="soft">Open the round on the <a href="https://explorer.testnet.postfiat.org/unl-scoring" rel="noreferrer">explorer's scoring page</a>, find its audit trail and copy the final bundle's ID. Your browser then reads that round's public files from an IPFS gateway.</p>
+    <label for="cid">Final bundle ID</label>
+    <input id="cid" type="text" placeholder="Qm..." autocomplete="off" spellcheck="false">
+    <button type="button" id="load">Load this round</button>
+    <p class="soft" id="loaded" aria-live="polite"></p>
+  </details>
+
+  <p class="soft" style="margin-top:32px">It replays a finished round with the team's published formula and seat rules. They give every published score and seat of the three saved rounds, and a newer round is only used if they do the same for it. Not made by the Post Fiat team. The rounds are inside this page, so your key is not sent anywhere. <a href="https://github.com/kwandoletcher/crypto-rates-notes/tree/main/validator-host-check">Guide, source and tests</a></p>
+</main>
+<script>
+/*CHECK.JS*/
+</script>
+<script>
+"use strict";
+const SAVED = /*ROUNDS*/[];
+const $ = (id) => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+let round = SAVED[0], extra = [];
+
+/** Text with the setup guide's address as a link. */
+const words = (text) => text.split(HostCheck.GUIDE).flatMap((part, i) => (i ? [el("a", { href: HostCheck.GUIDE, textContent: "postfiat.org/validator-setup", rel: "noreferrer" }), part] : [part]));
+
+function use(next) {
+  round = next;
+  extra = SAVED.filter((r) => r.round < round.round);
+  const opts = HostCheck.options(round);
+  const fill = (field, first) => $(field).replaceChildren(...first.map(([value, textContent]) => el("option", { value, textContent })),
+    ...opts[field].filter((o) => o.value !== null).map((o) => el("option", { value: `=${o.value}`, textContent: `${o.label} (${o.n} there now)` })));
+  fill("provider", [["new", "One nobody else uses"], ["stay", "Stay where it is"]]);
+  fill("country", [["stay", "Same country as now"], ["new", "One nobody else is in"]]);
+  $("using").textContent = `Uses round ${round.round}, finished ${round.finished}: ${round.validators.length} validators, ${round.list.length} seats.`;
+  $("caps").replaceChildren(...HostCheck.capsText([...new Map([round, ...SAVED].map((r) => [r.round, r])).values()]).map((t) => el("p", { textContent: t })));
+  $("out").replaceChildren();
+}
+
+function check() {
+  const key = $("key").value.trim(), pick = (id) => $(id).value.replace(/^=/, "");
+  if (!key) return $("out").replaceChildren(el("div", { className: "card fix" }, el("p", { className: "headline", id: "headline", textContent: "Paste a validator key first." })));
+  const said = HostCheck.explain(round, key, { provider: pick("provider"), country: pick("country") }, extra);
+  const card = el("div", { className: `card ${said.level}` }, el("p", { className: "headline", id: "headline", textContent: said.headline }));
+  if (said.table.length) card.append(el("table", {}, el("tr", {}, ...["", "Now", "After the move"].map((t) => el("th", { textContent: t }))),
+    ...said.table.map((row) => el("tr", {}, ...row.map((t) => el("td", { textContent: t }))))));
+  card.append(el("ul", {}, ...said.notes.map((n) => el("li", {}, ...words(n)))));
+  $("out").replaceChildren(card);
+}
+
+$("form").addEventListener("submit", (event) => { event.preventDefault(); check(); });
+$("load").addEventListener("click", async () => {
+  $("loaded").textContent = "Reading the round...";
+  $("load").disabled = true;
+  try { use(await HostCheck.bundle($("cid").value.trim())); $("loaded").textContent = `Round ${round.round} is loaded. Check your move again.`; } catch (e) { $("loaded").textContent = e.message; }
+  $("load").disabled = false;
+});
+use(round);
+</script>
+</body>
+</html>
