@@ -63,10 +63,11 @@ jobs:
       - name: "Proposed caps fit 37 of 58 (round 37), 36 of 58 (36), 31 of 65 (34)"
         run: |
           for want in '37 of 58, 11' '36 of 58, 12' '31 of 65, 21'; do grep -F "caps: $want with" "$RUNNER_TEMP/compare.txt"; done
-      - name: "RAW_PROOF.md and the browser's text made again, the same bytes"
+      - name: "Raw proof, no-host case and browser text made again: same bytes"
         run: |
           node browser.js chrome | cmp - browser-test/result.txt
           node proof.js "$RUNNER_TEMP/compare.txt" chrome | cmp - RAW_PROOF.md
+          node nohost.js chrome | cmp - NO_VISIBLE_HOST.md
       - name: Take both pages
         run: mkdir -p "$RUNNER_TEMP/site/validators" && cp ../proof-cut-off-check/index.html "$RUNNER_TEMP/site/" && cp index.html "$RUNNER_TEMP/site/validators/"
       - name: Pack

@@ -51,7 +51,7 @@ The caps are a [proposal of 1 September 2026](https://github.com/postfiatorg/pos
 - **The rounds.** `cut.js --check` downloads the published files again and compares them with the saved copies. The copies keep what the rules need and drop domains, IP addresses and written reasons. Two network names that are a person's name are saved as their number. [`rounds/SOURCES.json`](rounds/SOURCES.json) has every address, hash and download time.
 - **The rest.** 37 tests, 20 rules broken on purpose, and a real browser on the file and again on the live page ([what it showed](browser-test/result.txt)).
 
-[`RAW_PROOF.md`](RAW_PROOF.md) follows one validator through all of it.
+[`RAW_PROOF.md`](RAW_PROOF.md) follows one validator through all of it. [`NO_VISIBLE_HOST.md`](NO_VISIBLE_HOST.md) shows what happens for one the network could not see.
 
 ## Limits
 
