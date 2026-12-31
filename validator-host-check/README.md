@@ -6,6 +6,10 @@ Would another hosting provider win your Post Fiat validator a seat on the truste
 
 Every week Post Fiat scores its testnet validators and gives 25 of them a seat. A tenth of the score is hosting: the more validators share your provider and your country, the lower it gets. The [setup guide](https://postfiat.org/validator-setup/) says to pick a provider few others use. This shows what that would change for you, before you pay for a new server.
 
+**Before you move:** the scoring keeps one address for each validator it has seen. Since 8 December 2026 it ignores that validator at any other address ([the team's rule](https://github.com/postfiatorg/dynamic-unl-scoring/blob/main/docs/ScoringOperations.md#known-validator-endpoints)). At a new address, including a new relay's, yours counts as having no visible host: it gets 20 of 100 for hosting and can lose its seat. That lasts until the Post Fiat team clears the old address by hand and another round has run. If no round has ever seen yours, there is no address to clear and this does not apply.
+
+The page and the command leave that time out. They show a move as if the new address were seen at once. A seat lost in between has to be won back.
+
 ## What the last rounds show
 
 | | Round 34 | Round 36 | Round 37 (22 Dec 2026) |

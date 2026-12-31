@@ -33,6 +33,10 @@
 <main>
   <h1>Validator host check</h1>
   <p>Would another hosting provider win your Post Fiat validator a seat on the trusted list, or cost it one? Paste its key and pick a move.</p>
+  <div class="card unknown">
+    <p><strong>Before you move:</strong> Post Fiat's weekly scoring keeps one address for each validator it has seen. Since 8 December 2026 it ignores that validator at any other address. At a new address, including a new relay's, yours counts as having no visible host: it gets 20 of 100 for hosting and can lose its seat. That lasts until the Post Fiat team clears the old address by hand and another round has run. If no round has ever seen yours, there is no address to clear and this does not apply. <a href="https://github.com/postfiatorg/dynamic-unl-scoring/blob/main/docs/ScoringOperations.md#known-validator-endpoints" rel="noreferrer">The team's rule</a></p>
+    <p>The results below leave that time out. They show a move as if the new address were seen at once. A seat lost in between has to be won back.</p>
+  </div>
 
   <form id="form">
     <label for="key">Validator master key</label>
