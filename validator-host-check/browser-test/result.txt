@@ -1,80 +1,257 @@
-Round 37
+Opened
+  Uses round 38 of 2026-12-29, the newest one on the ledger: 57 validators, 25 seats.
+
+BEFORE A MOVE
+
+Has a seat, a provider nobody else uses: v_82e2a5e8a1
+You would lose the seat in the round that does not see you, and win it back in the round after your old address is cleared.
+                               Round 38       Not seen       Address cleared
+  Others on the same provider  0              unknown        0
+  Others in the same country   2              unknown        2
+  Hosting score, out of 100    95             20             95
+  Final score, out of 100      96             89             96
+  Seat, out of 25              yes, place 8   no             yes, place 8
+  - The middle column lasts until the Post Fiat team clears your old address, however many rounds that takes. This page knows no way around it: the team's written steps ask for a round with the new address first.
+  - Others can move too. In round 38, 5 of the 20 visible validators without a seat could each have won one this way by changing provider alone, and only 2 different seats were in reach.
+  - The same move in round 37: 95 points, 88 while not seen, then 95: seat lost, then won back.
+  - The same move in round 36: 95 points, 87 while not seen, then 95: seat lost, then won back.
+  - The same move in round 34: 95 points, 88 while not seen, then 95: seat lost, then won back.
+  - This replays round 38 twice with one validator changed and everyone else as they were. The real rounds are scored fresh, and the other scores can change.
+  - Downtime during a move can cost more than the move gains: agreeing with the network is half the score, hosting is a tenth.
+  - Your host is the address the network sees. If a relay stands in front of your validator, the relay's host is the one that counts.
+  - Never run one validator key on two servers. Stop the old one before the new one starts.
+
+Has a seat, Hetzner in Germany: v_82e2a5e8a1
+You would lose the seat in the round that does not see you, and this move would not win it back.
+                               Round 38       Not seen       Address cleared
+  Others on the same provider  0              unknown        14
+  Others in the same country   2              unknown        9
+  Hosting score, out of 100    95             20             38
+  Final score, out of 100      96             89             90
+  Seat, out of 25              yes, place 8   no             no
+  - The middle column lasts until the Post Fiat team clears your old address, however many rounds that takes. This page knows no way around it: the team's written steps ask for a round with the new address first.
+  - By then the weakest seat has 92. A validator without a seat needs at least 3 points more than the weakest one, unless a seat is empty.
+  - Others can move too. In round 38, 5 of the 20 visible validators without a seat could each have won one this way by changing provider alone, and only 2 different seats were in reach.
+  - The same move in round 37: 95 points, 88 while not seen, then 89: seat lost.
+  - The same move in round 36: 95 points, 87 while not seen, then 89: seat lost.
+  - The same move in round 34: 95 points, 88 while not seen, then 89: seat lost.
+  - This replays round 38 twice with one validator changed and everyone else as they were. The real rounds are scored fresh, and the other scores can change.
+  - Downtime during a move can cost more than the move gains: agreeing with the network is half the score, hosting is a tenth.
+  - Your host is the address the network sees. If a relay stands in front of your validator, the relay's host is the one that counts.
+  - Never run one validator key on two servers. Stop the old one before the new one starts.
+
+Has a seat, a new server at the same place: v_82e2a5e8a1
+You would lose the seat in the round that does not see you, and win it back in the round after your old address is cleared.
+                               Round 38       Not seen       Address cleared
+  Others on the same provider  0              unknown        0
+  Others in the same country   2              unknown        2
+  Hosting score, out of 100    95             20             95
+  Final score, out of 100      96             89             96
+  Seat, out of 25              yes, place 8   no             yes, place 8
+  - The middle column lasts until the Post Fiat team clears your old address, however many rounds that takes. This page knows no way around it: the team's written steps ask for a round with the new address first.
+  - You picked the same provider and country. A new server there has a new address too, so the round is lost all the same.
+  - Others can move too. In round 38, 5 of the 20 visible validators without a seat could each have won one this way by changing provider alone, and only 2 different seats were in reach.
+  - The same move in round 37: 95 points, 88 while not seen, then 95: seat lost, then won back.
+  - The same move in round 36: 95 points, 87 while not seen, then 95: seat lost, then won back.
+  - The same move in round 34: 95 points, 88 while not seen, then 95: seat lost, then won back.
+  - This replays round 38 twice with one validator changed and everyone else as they were. The real rounds are scored fresh, and the other scores can change.
+  - Downtime during a move can cost more than the move gains: agreeing with the network is half the score, hosting is a tenth.
+  - Your host is the address the network sees. If a relay stands in front of your validator, the relay's host is the one that counts.
+  - Never run one validator key on two servers. Stop the old one before the new one starts.
 
 No seat, wins one: v_5b1ba9b28d
-Move: One nobody else uses, Same country as now
-On its own, this move would have won a seat in round 37.
-  Others on the same provider: 13 -> 0
-  Others in the same country: 2 -> 2
-  Hosting score, out of 100: 61 -> 95
-  Final score, out of 100: 93 -> 97
-  Seat, out of 25: no -> yes, place 2
-  - Others can move too. In round 37, 8 of the 22 visible validators without a seat could each have won one by changing provider alone, and it was the same single seat for all of them.
-  - The same move in round 36: score 88 to 91, no seat.
-  - The same move in round 34: score 89 to 93, seat won.
-  - This replays round 37 with one validator moved and everything else as it was. The next round is scored fresh, and the other scores can change.
+You would win a seat in the round after your old address is cleared, not in the one that does not see you.
+                               Round 38       Not seen       Address cleared
+  Others on the same provider  13             unknown        0
+  Others in the same country   2              unknown        2
+  Hosting score, out of 100    59             20             95
+  Final score, out of 100      93             90             97
+  Seat, out of 25              no             no             yes, place 7
+  - The middle column lasts until the Post Fiat team clears your old address, however many rounds that takes. This page knows no way around it: the team's written steps ask for a round with the new address first.
+  - Others can move too. In round 38, 5 of the 20 visible validators without a seat could each have won one this way by changing provider alone, and only 2 different seats were in reach.
+  - The same move in round 37: 93 points, 89 while not seen, then 97: seat won.
+  - The same move in round 36: 88 points, 84 while not seen, then 91: no seat.
+  - The same move in round 34: 89 points, 86 while not seen, then 93: no seat.
+  - This replays round 38 twice with one validator changed and everyone else as they were. The real rounds are scored fresh, and the other scores can change.
   - Downtime during a move can cost more than the move gains: agreeing with the network is half the score, hosting is a tenth.
   - Your host is the address the network sees. If a relay stands in front of your validator, the relay's host is the one that counts.
+  - Never run one validator key on two servers. Stop the old one before the new one starts.
 
 No seat, does not win one: v_b13887e69e
-Move: One nobody else uses, Same country as now
-This move would not have won a seat in round 37.
-  Others on the same provider: 2 -> 0
-  Others in the same country: 10 -> 10
-  Hosting score, out of 100: 69 -> 74
-  Final score, out of 100: 83 -> 83
-  Seat, out of 25: no -> no
-  - The weakest seat had 91. A validator without a seat needs at least 3 points more than the weakest one, unless a seat is empty.
-  - Others can move too. In round 37, 8 of the 22 visible validators without a seat could each have won one by changing provider alone, and it was the same single seat for all of them.
-  - The same move in round 36: score 83 to 83, no seat.
-  - The same move in round 34: score 83 to 84, no seat.
-  - This replays round 37 with one validator moved and everything else as it was. The next round is scored fresh, and the other scores can change.
+This move would not win a seat.
+                               Round 38       Not seen       Address cleared
+  Others on the same provider  2              unknown        0
+  Others in the same country   9              unknown        9
+  Hosting score, out of 100    70             20             76
+  Final score, out of 100      85             80             85
+  Seat, out of 25              no             no             no
+  - The middle column lasts until the Post Fiat team clears your old address, however many rounds that takes. This page knows no way around it: the team's written steps ask for a round with the new address first.
+  - By then the weakest seat has 92. A validator without a seat needs at least 3 points more than the weakest one, unless a seat is empty.
+  - Others can move too. In round 38, 5 of the 20 visible validators without a seat could each have won one this way by changing provider alone, and only 2 different seats were in reach.
+  - The same move in round 37: 83 points, 78 while not seen, then 83: no seat.
+  - The same move in round 36: 83 points, 78 while not seen, then 83: no seat.
+  - The same move in round 34: 83 points, 78 while not seen, then 84: no seat.
+  - This replays round 38 twice with one validator changed and everyone else as they were. The real rounds are scored fresh, and the other scores can change.
   - Downtime during a move can cost more than the move gains: agreeing with the network is half the score, hosting is a tenth.
   - Your host is the address the network sees. If a relay stands in front of your validator, the relay's host is the one that counts.
-
-Has a seat, loses it: v_82e2a5e8a1
-Move: Hetzner (14 there now), Germany (10 there now)
-This move would have cost it the seat it had in round 37.
-  Others on the same provider: 0 -> 14
-  Others in the same country: 2 -> 10
-  Hosting score, out of 100: 95 -> 38
-  Final score, out of 100: 95 -> 89
-  Seat, out of 25: yes, place 8 -> no
-  - Another validator would have taken the seat.
-  - Others can move too. In round 37, 8 of the 22 visible validators without a seat could each have won one by changing provider alone, and it was the same single seat for all of them.
-  - The same move in round 36: score 95 to 89, seat lost.
-  - The same move in round 34: score 95 to 89, seat lost.
-  - This replays round 37 with one validator moved and everything else as it was. The next round is scored fresh, and the other scores can change.
-  - Downtime during a move can cost more than the move gains: agreeing with the network is half the score, hosting is a tenth.
-  - Your host is the address the network sees. If a relay stands in front of your validator, the relay's host is the one that counts.
+  - Never run one validator key on two servers. Stop the old one before the new one starts.
 
 No visible host: v_5045111169
-Move: One nobody else uses, One nobody else is in
 Become visible first.
-  - In round 37 the network could not see where this validator is hosted, so it got 20 of 100 for hosting. A move can't be previewed from an unknown start.
+  - In round 38 the network could not see where this validator is hosted, so it got 20 of 100 for hosting. A move can't be previewed from an unknown start.
   - The setup guide explains how to become visible, also without showing your own address: postfiat.org/validator-setup (section "Endpoint Visibility and Your Diversity Score").
 
-Caps on the page
+No visible host in round 38, but one in an earlier round
+Round 38 did not see this validator, but an earlier round did.
+  - Round 37 saw its host. In round 38 the validator got 20 of 100 for hosting and 87 points, without a seat. A move can't be previewed from an unknown start.
+  - If you moved it, the old address is probably still on file, and becoming visible is not enough. Use the check for after a move: it says which case you are in.
+  - If you did not move it, its server has to answer with its key: postfiat.org/validator-setup (section "Endpoint Visibility and Your Diversity Score"). If it does, tell the Post Fiat team privately.
+
+When to be up, as shown on 31 December 2026 to someone in Tokyo
+  The scoring asks each address once per round. In all 24 rounds from 21 July 2026 to 29 December 2026 it did so on a Tuesday between 16:02 and 16:15 UTC.
+  By that pattern the next one is on Tuesday 5 January 2027. On your clock: Wednesday, 01:02 to 01:15. If that is less than 24 hours away, wait with a move or a planned stop until the round is over.
+  Be up and answering on port 2559 the whole time. No answer then can cost the seat too. This is what happened so far, not a promise: a round can also be started by hand. Never run one validator key on two servers. Stop the old one before the new one starts.
+
+Caps
+  Round 38: a list of up to 35 of the 57 validators fits. 12 validators had no visible host and are left out.
   Round 37: a list of up to 37 of the 58 validators fits. 11 validators had no visible host and are left out.
   Round 36: a list of up to 36 of the 58 validators fits. 12 validators had no visible host and are left out.
   Round 34: a list of up to 31 of the 65 validators fits. 21 validators had no visible host and are left out.
   The caps are a proposal of 1 September 2026 and have not been adopted: at most a fifth of a list on one provider, a third in one country, and at least 4 countries.
   They say nothing about who runs a validator. Two validators with the same owner count as two here.
 
-Round 36 is loaded. Check your move again.
+AFTER A MOVE
 
-Round 36, no seat: v_b13887e69e
-Move: One nobody else uses, Same country as now
-This move would not have won a seat in round 36.
-  Others on the same provider: 1 -> 0
-  Others in the same country: 10 -> 10
-  Hosting score, out of 100: 71 -> 74
-  Final score, out of 100: 83 -> 83
-  Seat, out of 25: no -> no
-  - The weakest seat had 92. A validator without a seat needs at least 3 points more than the weakest one, unless a seat is empty.
-  - Others can move too. In round 36, none of the 21 visible validators without a seat could have won one by changing provider alone.
-  - The same move in round 34: score 83 to 84, no seat.
-  - This replays round 36 with one validator moved and everything else as it was. The next round is scored fresh, and the other scores can change.
-  - Downtime during a move can cost more than the move gains: agreeing with the network is half the score, hosting is a tenth.
-  - Your host is the address the network sees. If a relay stands in front of your validator, the relay's host is the one that counts.
+seen at the new address
+  Seen: round 38 found your validator at the new address.
+  - That is the address you typed as the new one. Check that you did not swap the two.
 
-Nothing was sent before a newer round was asked for. Then 7 files were read, and no address held a validator key.
+seen at the new address, old server still on
+  Seen: round 38 found your validator at the new address.
+  - That is the address you typed as the new one. Check that you did not swap the two.
+  - Another address named your key too. If it is your old server, stop it. If it is not yours, tell the Post Fiat team privately.
+
+seen at the old address
+  Not yet: round 38 still found your validator at the old address.
+  - That is the address you typed as the old one. Check that you did not swap the two.
+  - The scoring did not ask your new address: it was not on the network's list of servers.
+  - Once the old address stops answering, the scoring does not see you until the team clears it. Check again after the first round without the old server.
+
+seen at the old address, both answer
+  Not yet: round 38 still found your validator at the old address.
+  - That is the address you typed as the old one. Check that you did not swap the two.
+  - Your new address named your key too. Never run one validator key on two servers. Stop the old one before the new one starts.
+  - Once the old address stops answering, the scoring does not see you until the team clears it. Check again after the first round without the old server.
+
+seen somewhere else
+  Seen, but not where you say: round 38 found your validator at an address that is neither of the two you typed.
+  - Check both addresses. If they are right, tell the Post Fiat team privately.
+
+moved and not cleared
+  Moved and not cleared: round 38 got an answer from your new address and ignored it, because it has another one on file.
+  - Both things the team's written steps ask for hold in that round, so you can send them the note below.
+  - I found no place that the team names for such notes. The setup guide mentions its validator Discord channel, and the scoring's code (postfiatorg/dynamic-unl-scoring on GitHub) takes issues. Both can be read by others, so leave the addresses out.
+  - Only the Post Fiat team can clear an address. The round after that stores the new one.
+  Note: Validator (the key) has moved to a new server, and round 38 (29 December 2026) left it without an address. That round's files show both things the section "Known Validator Endpoints" of ScoringOperations.md asks for: the old address is gone from the network's list (raw/vhs_topology.json), and only the new address answers with the validator's key (raw/crawl_probes.json). Please delete its row from validator_endpoints, so that the next public round stores the new address. I can send both addresses privately. Thank you.
+
+moved, old address still listed
+  Moved and not cleared: round 38 got an answer from your new address and ignored it, because it has another one on file.
+  - The team's written steps ask for the old address to be gone from the network's list of servers. In that round it was still on it. Stop the old server and check again after the next round.
+  - Only the Post Fiat team can clear an address. The round after that stores the new one.
+
+moved, wrong old address typed
+  Moved and not cleared: round 38 got an answer from your new address and ignored it, because it has another one on file.
+  - The scoring always asks the address on file, and it did not ask the old one you typed. So another one is on file. Check your old address.
+  - Only the Post Fiat team can clear an address. The round after that stores the new one.
+
+both addresses answer
+  Not seen: two addresses answered with your key in round 38.
+  - They include both addresses you typed. Stop the old server, and anything that passes its traffic on, before the next round.
+  - Never run one validator key on two servers. Stop the old one before the new one starts.
+
+the new address and a strange one answer
+  Not seen: two addresses answered with your key in round 38.
+  - Your new address is one of them. If one is not yours, tell the Post Fiat team privately.
+  - Never run one validator key on two servers. Stop the old one before the new one starts.
+
+only a strange address answers
+  Not seen: one address answered with your key in round 38, and it is not the new one you typed.
+  - It is not your old one either. Check both addresses. If they are right, tell the Post Fiat team privately.
+  - The scoring asked your new address, and it did not name your key.
+
+the two addresses typed the wrong way round
+  Not seen: one address answered with your key in round 38, and it is not the new one you typed.
+  - It is the one you typed as the old one, and the scoring has a different one on file. Check that you did not swap the two.
+  - The scoring asked your new address, and it did not name your key.
+
+none answers
+  Not seen: no address answered with your key in round 38.
+  - The scoring asked your new address, and it did not name your key.
+  - How a server shows its key: postfiat.org/validator-setup (section "Endpoint Visibility and Your Diversity Score"). Whether yours does, seen from outside: validatooor's peerport-audit
+  - If a round saw you at the old address before, answering is not enough: the team has to clear the old one too.
+
+none answers, the new one was not asked
+  Not seen: no address answered with your key in round 38.
+  - The scoring did not ask your new address: it was not on the network's list of servers.
+  - How a server shows its key: postfiat.org/validator-setup (section "Endpoint Visibility and Your Diversity Score"). Whether yours does, seen from outside: validatooor's peerport-audit
+  - If a round saw you at the old address before, answering is not enough: the team has to clear the old one too.
+
+Validator M, on the files round 38 published, with the address it had in round 37 and the one that answered
+  Moved and not cleared: round 38 got an answer from your new address and ignored it, because it has another one on file.
+  - Both things the team's written steps ask for hold in that round, so you can send them the note below.
+  - I found no place that the team names for such notes. The setup guide mentions its validator Discord channel, and the scoring's code (postfiatorg/dynamic-unl-scoring on GitHub) takes issues. Both can be read by others, so leave the addresses out.
+  - Only the Post Fiat team can clear an address. The round after that stores the new one.
+  - In round 38 it got 20 of 100 for hosting and 87 points, without a seat.
+  - Round 38 asked the addresses in the minutes before 16:03 UTC on 29 December 2026. It can't know of a move made after that.
+  Note: Validator (key of M) has moved to a new server, and round 38 (29 December 2026) left it without an address. That round's files show both things the section "Known Validator Endpoints" of ScoringOperations.md asks for: the old address is gone from the network's list (raw/vhs_topology.json), and only the new address answers with the validator's key (raw/crawl_probes.json). Please delete its row from validator_endpoints, so that the next public round stores the new address. I can send both addresses privately. Thank you.
+
+WHEN THE NEWEST ROUND CAN'T BE READ
+
+The ledger does not answer
+  I could not read the newest round. The ledger did not answer. This uses round 38 of 2026-12-29: 57 validators, 25 seats.
+  Asked about a move: I could not read the newest round, so I can't say whether the scoring sees you.
+  - The ledger did not answer. This says nothing about your validator.
+  - Only a round the scoring itself named on the ledger can answer this. The saved ones can't, and neither can one loaded by hand.
+
+The ledger can't be reached
+  I could not read the newest round. Could not reach the ledger. This uses round 38 of 2026-12-29: 57 validators, 25 seats.
+  Asked about a move: I could not read the newest round, so I can't say whether the scoring sees you.
+  - Could not reach the ledger. This says nothing about your validator.
+  - Only a round the scoring itself named on the ledger can answer this. The saved ones can't, and neither can one loaded by hand.
+
+The ledger only shows a message someone else sent
+  I could not read the newest round. No round of the scoring is among the newest messages on the ledger. This uses round 38 of 2026-12-29: 57 validators, 25 seats.
+  Asked about a move: I could not read the newest round, so I can't say whether the scoring sees you.
+  - No round of the scoring is among the newest messages on the ledger. This says nothing about your validator.
+  - Only a round the scoring itself named on the ledger can answer this. The saved ones can't, and neither can one loaded by hand.
+
+The file gateway answers 429
+  I could not read the newest round. gateway.pinata.cloud answered 429. Try again in a minute. This uses round 38 of 2026-12-29: 57 validators, 25 seats.
+  Asked about a move: I could not read the newest round, so I can't say whether the scoring sees you.
+  - gateway.pinata.cloud answered 429. Try again in a minute. This says nothing about your validator.
+  - Only a round the scoring itself named on the ledger can answer this. The saved ones can't, and neither can one loaded by hand.
+
+A file is cut short
+  I could not read the newest round. gateway.pinata.cloud sent a file that is cut short or damaged. Try again in a minute. This uses round 38 of 2026-12-29: 57 validators, 25 seats.
+  Asked about a move: I could not read the newest round, so I can't say whether the scoring sees you.
+  - gateway.pinata.cloud sent a file that is cut short or damaged. Try again in a minute. This says nothing about your validator.
+  - Only a round the scoring itself named on the ledger can answer this. The saved ones can't, and neither can one loaded by hand.
+
+The round found hardly any address (made up, like round 35)
+  I could not read the newest round. Round 38 found the address of only 1 of its 57 validators, so its own address check went wrong. This uses round 38 of 2026-12-29: 57 validators, 25 seats.
+  Asked about a move: I could not read the newest round, so I can't say whether the scoring sees you.
+  - Round 38 found the address of only 1 of its 57 validators, so its own address check went wrong. This says nothing about your validator.
+  - Only a round the scoring itself named on the ledger can answer this. The saved ones can't, and neither can one loaded by hand.
+
+A newer round appears on the ledger (made up: round 37's files as round 39)
+  Uses round 39 of 2027-01-05, the newest one on the ledger: 58 validators, 25 seats.
+
+Round 36 loaded by hand, no ledger
+  Uses round 36 of 2026-12-15, loaded by hand: 58 validators, 25 seats.
+  Asked about a move: I could not read the newest round, so I can't say whether the scoring sees you.
+
+Round 38 loaded by hand, no ledger
+  Uses round 38 of 2026-12-29, loaded by hand: 57 validators, 25 seats.
+  Asked about a move: I could not read the newest round, so I can't say whether the scoring sees you.
+
+No question to the ledger or the gateway held a key or an address, in any of these windows, and nothing else was asked.

@@ -1,6 +1,7 @@
-# The validator host check: its tests, every single move compared with the Post Fiat team's own code, and the page in a real browser.
+# The validator move planner: its tests, every listed move and every case after a move compared with the Post Fiat team's own code, and the page in a real browser.
 # Then the page is published at https://kwandoletcher.github.io/crypto-rates-notes/validators/ and opened there.
-# One job and one step per result, so the public jobs record shows every one.
+# One job and one step per result, so the public jobs record shows every one. That record must stay under 6,000 characters, so the code is fetched without a step of its own.
+# Everything up to the last three steps uses published files with saved hashes, so a new weekly round changes nothing in it.
 name: validator-host-check
 on:
   push:
@@ -26,58 +27,84 @@ jobs:
     environment:
       name: github-pages
       url: https://kwandoletcher.github.io/crypto-rates-notes/validators/
+    env:
+      TEAM: ${{ github.workspace }}/../team
+      FILES: ${{ github.workspace }}/../files
+      OUT: ${{ github.workspace }}/../out
+      PY: ${{ github.workspace }}/../py/bin/python
+      NODE_PATH: ${{ github.workspace }}/../driver/node_modules
     steps:
-      - name: Checkout
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - name: Node
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: 24.21.0
-      - name: Get the team's code
+      - name: Get the code
+        working-directory: ${{ github.workspace }}
         run: |
-          git init -q "$RUNNER_TEMP/team" && cd "$RUNNER_TEMP/team"
-          git fetch -q --depth 1 https://github.com/postfiatorg/dynamic-unl-scoring bac3cb64520ce8e40d98e86a808f7fe5654931cb
-          git checkout -q FETCH_HEAD
-          python3 -m venv "$RUNNER_TEMP/py" && "$RUNNER_TEMP/py/bin/pip" -q install pydantic==2.14.4 pydantic-settings==2.16.4 openai==3.76.1
-          mkdir "$RUNNER_TEMP/driver" && cd "$RUNNER_TEMP/driver" && npm i --no-audit --no-fund playwright-core@1.61.0
-          echo "NODE_PATH=$RUNNER_TEMP/driver/node_modules" >> "$GITHUB_ENV"
-      - name: "37 tests pass with the network cut"
+          take() { git init -q "$1" && git -C "$1" fetch -q --depth 1 "$2" "$3" && git -C "$1" checkout -q FETCH_HEAD; }
+          take . "https://github.com/$GITHUB_REPOSITORY" "$GITHUB_SHA"
+          take "$TEAM" https://github.com/postfiatorg/dynamic-unl-scoring bac3cb64520ce8e40d98e86a808f7fe5654931cb
+          python3 -m venv "$TEAM/../py" && "$PY" -m pip -q install httpx==0.29.0 maxminddb==3.3.0 pydantic==2.14.4 pydantic-settings==2.16.4 openai==3.76.1
+          mkdir -p "$OUT" "$TEAM/../driver" && cd "$TEAM/../driver" && npm i --no-audit --no-fund playwright-core@1.61.0
+      - name: "73 of 73 published files as saved. 24 rounds, all Tuesdays, 16:02:57 to 16:14:17 UTC"
         run: |
-          sudo unshare -n "$(which node)" --test --test-reporter=tap test.js | tee tests.txt
-          grep -qx '# pass 37' tests.txt && grep -qx '# fail 0' tests.txt
-      - name: "20 of 20 rules, broken one at a time, make a test fail"
-        run: node breaks.js | tee breaks.txt; test "$(tail -1 breaks.txt)" = "20 of 20 broken rules noticed"
-      - name: "Rounds 34, 36, 37 downloaded again: 18 files, 3 saved copies the same"
-        run: node cut.js --check
-      - name: "Team's own code: published scores and lists, and 51,412 of 51,412 moves the same"
+          node cut.js --check "$FILES" | tee "$OUT/cut.txt"
+          grep -qF 'saved hash: 73 of 73. Saved rounds and times the same: 5 of 5.' "$OUT/cut.txt"
+          grep -qF '24 rounds, 24 on a Tuesday, first start 16:02:57, last freeze 16:14:17 UTC.' "$OUT/cut.txt"
+      - name: "79 tests pass with the network cut"
         run: |
-          git -C "$RUNNER_TEMP/team" diff --quiet HEAD
-          "$RUNNER_TEMP/py/bin/python" compare.py "$RUNNER_TEMP/team" | tee "$RUNNER_TEMP/compare.txt"
-          test "$(grep -c "for all .*: yes" "$RUNNER_TEMP/compare.txt")" = 3
-          test "$(sed -nE 's/.*totals: ([0-9]+) of \1 the same\./\1/p' "$RUNNER_TEMP/compare.txt" | awk '{ n += $1 - 2 } END { print n }')" = 51412
-      - name: "Round 37: 8 of 22 located win a seat by provider alone, one seat in all. Round 36: 0 of 21"
+          sudo unshare -n "$(which node)" --test --test-reporter=tap test.js | tee "$OUT/tests.txt"
+          grep -qx '# pass 79' "$OUT/tests.txt" && grep -qx '# fail 0' "$OUT/tests.txt"
+      - name: "70 of 70 rules and 7 of 7 page rules, broken on purpose, fail a test: BREAKS.txt"
         run: |
-          grep -A1 '^Round 37' "$RUNNER_TEMP/compare.txt" | grep -F 'alone: 8 of 22 visible validators without one, 1 different seat.'
-          grep -A1 '^Round 36' "$RUNNER_TEMP/compare.txt" | grep -F 'alone: 0 of 21 visible validators without one, 0 different seats.'
-          grep -A2 '^Round 37' "$RUNNER_TEMP/compare.txt" | grep -F 'Hetzner in Germany: 13 of 25. To Hetzner in their own country: 2.'
-      - name: "Proposed caps fit 37 of 58 (round 37), 36 of 58 (36), 31 of 65 (34)"
+          node breaks.js | tee "$OUT/breaks.txt"; grep -qx '70 of 70 broken rules noticed' "$OUT/breaks.txt"
+          node breaks.js page chrome "$FILES" | tee -a "$OUT/breaks.txt"; grep -qx '7 of 7 broken page rules noticed' "$OUT/breaks.txt"
+          cmp "$OUT/breaks.txt" BREAKS.txt
+      - name: "8 moves, 7 followed, 5 with a seat; not followed 0 of 5. The 8th: 92, 87 (hosting 20), if seen 95 and a seat"
         run: |
-          for want in '37 of 58, 11' '36 of 58, 12' '31 of 65, 21'; do grep -F "caps: $want with" "$RUNNER_TEMP/compare.txt"; done
-      - name: "Raw proof, no-host case and browser text made again: same bytes"
+          "$PY" history.py "$TEAM" "$FILES" | tee "$OUT/history.txt"
+          grep -qF 'Round 35 is left out: it located 1 of 58 validators.' "$OUT/history.txt"
+          grep -qF 'changed address: 8, each to another provider or country: yes. The scoring followed 7 and missed 1.' "$OUT/history.txt"
+          grep -qF 'Of the 7 followed, 5 held a seat right after the move. Replayed as not followed, 0 of those 5 have one: 85 to 88 points.' "$OUT/history.txt"
+          grep -qF '92 points in round 37, then 87 with hosting 20, seat no.' "$OUT/history.txt"
+          grep -qF 'Seen at its new address: hosting 100, 95 points, seat yes.' "$OUT/history.txt"
+          grep -qF 'They give the published ones for 45 of the 45 validators' "$OUT/history.txt"
+      - name: "Team's formula and seat rule: 67,612 of 67,612 moves the same in both rounds"
         run: |
-          node browser.js chrome | cmp - browser-test/result.txt
-          node proof.js "$RUNNER_TEMP/compare.txt" chrome | cmp - RAW_PROOF.md
-          node nohost.js chrome | cmp - NO_VISIBLE_HOST.md
-      - name: Take both pages
-        run: mkdir -p "$RUNNER_TEMP/site/validators" && cp ../proof-cut-off-check/index.html "$RUNNER_TEMP/site/" && cp index.html "$RUNNER_TEMP/site/validators/"
+          git -C "$TEAM" diff --quiet HEAD
+          "$PY" compare.py "$TEAM" | tee "$OUT/compare.txt"
+          test "$(grep -c "for all .*: yes" "$OUT/compare.txt")" = 4
+          grep -qF 'in both rounds: 67612 of 67612 the same.' "$OUT/compare.txt"
+      - name: "Round 38, one holder not seen: 25 of 25 lose the seat. Back: 24 at an unused provider, 0 at Hetzner Germany"
+        run: |
+          grep -A2 '^Round 38' "$OUT/compare.txt" | grep -F 'not seen: 25 of 25 lose the seat'
+          grep -A2 '^Round 38' "$OUT/compare.txt" | grep -F 'nobody uses in the same country 24 of 25, at the same provider and country 20, at Hetzner in Germany 0.'
+          grep -A4 '^Round 38' "$OUT/compare.txt" | grep -F 'most common host: hetzner in Germany, 8 validators.'
+          grep -A1 '^Round 37' "$OUT/compare.txt" | grep -F 'not seen: 25 of 25 lose the seat'
+          grep -A1 '^Round 36' "$OUT/compare.txt" | grep -F 'not seen: 19 of 25 lose the seat'
+      - name: "Team's address code, rounds 36 to 38: 690 of 690 in the five cases, 173 of 173 as published"
+        run: |
+          "$PY" addresses.py "$TEAM" "$FILES" | tee "$OUT/addresses.txt"
+          for want in 'page: 5 of 5 the same' 'list: 864 of 864 the same' 'finds 58 of 58, 58 of 58, 57 of 57 validators as published, and asks the same addresses: yes' 'files: 230 of 230, 235 of 235, 225 of 225 the same'; do grep -qF "$want" "$OUT/addresses.txt"; done
+      - name: "Browser text and proofs made again: same bytes"
+        run: |
+          node browser.js chrome "$FILES" | cmp - browser-test/result.txt
+          node proof.js "$FILES" "$OUT" | cmp - RAW_PROOF.md
+          node nohost.js | cmp - NO_VISIBLE_HOST.md
+          mkdir -p "$OUT/site/validators" && cp ../proof-cut-off-check/index.html "$OUT/site/" && cp index.html "$OUT/site/validators/"
       - name: Pack
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf
         with:
-          path: ${{ runner.temp }}/site
+          path: ${{ env.OUT }}/site
       - name: Publish
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
-      - name: "Live page: the tested file, and Chrome shows the same text there"
+      - name: "Live page: the tested file, same text in Chrome"
+        id: live
         run: |
           live="https://kwandoletcher.github.io/crypto-rates-notes/validators/?run=$GITHUB_RUN_ID"
           for try in $(seq 1 12); do curl -fsS "$live-$try" -o live.html && cmp live.html index.html && break; test "$try" != 12; sleep 10; done
-          node browser.js chrome "$live-$try" | cmp - browser-test/result.txt
+          node browser.js chrome "$FILES" "$live-$try" | cmp - browser-test/result.txt
+          node live.js chrome "$live-$try" | tee "$OUT/live.txt"
+          echo "said=$(tail -1 "$OUT/live.txt")" >> "$GITHUB_OUTPUT"
+      - name: "Live page, real ledger: ${{ steps.live.outputs.said }}"
+        run: cat "$OUT/live.txt"

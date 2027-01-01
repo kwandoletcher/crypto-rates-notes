@@ -1,76 +1,84 @@
-# Raw proof: one validator, before and after a move
+# Raw proof: the validator move planner
 
 - Page: https://kwandoletcher.github.io/crypto-rates-notes/validators/
-- Source: https://github.com/kwandoletcher/crypto-rates-notes/tree/main/validator-host-check
+- Source: https://github.com/kwandoletcher/crypto-rates-notes/tree/main/validator-host-check (BREAKS.txt there: each rule broken on purpose, and the test that fails)
 - Public runs: https://github.com/kwandoletcher/crypto-rates-notes/actions/workflows/validator-host-check.yml
 
-Printed by `proof.js` and compared byte for byte in the public run. Validators appear as labels: v_ and 10 digits of the key's SHA-256. This one is v_5b1ba9b28d, picked by code: the first by key without a seat in round 37 that a move helps.
+Printed by `proof.js` from the published files and the other scripts' output, and compared byte for byte in the public run. "Validator M" is the one validator of round 38 that moved: no address, and exactly one address named its key. Its key and addresses are left out.
 
-## 1. Its raw round 37 input, from the scoring service
-
-```
-https://scoring-testnet.postfiat.org/api/scoring/rounds/37/
-inputs/validator_evidence.json  sha256 a8f80451f715a144efbdbd89daafb81eddc7d47fa8436aa76d07f4b9ef8e355f
-  {"asn":{"asn":215859,"as_name":"HETZNER-CLOUD4-AS - Hetzner Online GmbH, DE"},"geolocation":{"country":"Singapore"}}
-outputs/validator_scores.json  sha256 5697a27661bf4fa5d857de18e7d5c22ecd5af09d29b2d4f65f1c0e1d5ebcb5cc
-  {"consensus":100,"reliability":100,"software":95,"identity":80}
-```
-
-Read it again without a key: `curl -s https://scoring-testnet.postfiat.org/api/scoring/rounds/37/inputs/validator_evidence.json | sha256sum`
-
-## 2. Its score, before and after
-
-47 of 58 validators had a visible host. Hosting = (country part + provider part) / 46, each part 50*46 - 119 per other validator sharing it, and never under 0.
+## 1. Validator M: what round 38 published, and who says what
 
 ```
-before  provider shared with 13, country with 2: hosting 61. (50*100 + 20*100 + 10*95 + 10*61 + 10*80) / 100, rounded down = 93. Published: 61 and 93
-after   provider shared with 0, country with 2: hosting 95. (50*100 + 20*100 + 10*95 + 10*95 + 10*80) / 100, rounded down = 97
+https://scoring-testnet.postfiat.org/api/scoring/rounds/38/
+raw/crawl_probes.json  sha256 af2286c379a4be98e158e0eb013197dd7570c20af366391cd7143fd324a8840b
+  {"ip":"(its address in round 37)","port":2559,"pubkey_validator":null}
+  {"ip":"(the new one)","port":2559,"pubkey_validator":"(key of M)"}
+raw/vhs_topology.json  sha256 467a370efa84528a22883b8eaec7931c2a279c602c3caba805b17b32c32ba2dc
+  on the list: its address in round 37 no, the new one yes
+inputs/validator_evidence.json  sha256 94334116e0cdf170d6321792cfedd68ba932b61f32f5a0e4568559f6d321ead4
+  {"ip":null,"asn":null,"geolocation":null}
 ```
 
-## 3. The seat rules' output for both
+Again without a key: `curl -s https://scoring-testnet.postfiat.org/api/scoring/rounds/38/raw/crawl_probes.json | sha256sum`
+
+The line of `check.js` that decides, what the page showed in a real browser, and what the team's own code says of the same answers:
 
 ```
-before  25 seats, sha256 of the list af931d01d8fd3934. v_5b1ba9b28d is not on it
-        published list, outputs/selected_unl.json: 25 seats, sha256 af931d01d8fd3934. Same order, same keys: yes
-after   25 seats, sha256 of the list c5a83a1a15545755. In: v_5b1ba9b28d, place 2, with 97. Out: v_8201da2e15, with 91
+243: if (named.length === 1 && named[0] === now) return { state: "moved", ...more, onFile: asked.has(old), listed: listed.has(old) };
+Page: Moved and not cleared: round 38 got an answer from your new address and ignored it, because it has another one on file.
+Page, ready to copy: Validator (key of M) has moved to a new server, and round 38 (29 December 2026) left it without an address. That round's files show both things the section "Known Validator Endpoints" of ScoringOperations.md asks for: the old address is gone from the network's list (raw/vhs_topology.json), and only the new address answers with the validator's key (raw/crawl_probes.json). Please delete its row from validator_endpoints, so that the next public round stores the new address. I can send both addresses privately. Thank you.
+Team's code: not seen, and seen at the new address once its old one is cleared.
 ```
 
-## 4. The team's own code on every possible move
-
-`compare.py` runs postfiatorg/dynamic-unl-scoring at bac3cb64, unedited, against `check.js`:
+## 2. Address cases: postfiatorg/dynamic-unl-scoring at bac3cb64, unedited, against the page
 
 ```
-Formula and selector files with the hash that rounds 34, 36 and 37 name for themselves: 3 of 3.
-Round 37: the team's code gives the published scores and list for all 58: yes. Single moves plus two totals: 18802 of 18802 the same.
-  Won a seat by provider alone: 8 of 22 visible validators without one, 1 different seat. By provider and country: 13, 1 different seat.
-  Lost a seat by moving to Hetzner in Germany: 13 of 25. To Hetzner in their own country: 2. Fits the proposed caps: 37 of 58, 11 with no visible host.
-Round 36: the team's code gives the published scores and list for all 58: yes. Single moves plus two totals: 18402 of 18402 the same.
-  Won a seat by provider alone: 0 of 21 visible validators without one, 0 different seats. By provider and country: 7, 2 different seats.
-  Lost a seat by moving to Hetzner in Germany: 13 of 25. To Hetzner in their own country: 1. Fits the proposed caps: 36 of 58, 12 with no visible host.
-Round 34: the team's code gives the published scores and list for all 65: yes. Single moves plus two totals: 14214 of 14214 the same.
-  Won a seat by provider alone: 10 of 19 visible validators without one, 1 different seat. By provider and country: 13, 1 different seat.
-  Lost a seat by moving to Hetzner in Germany: 11 of 25. To Hetzner in their own country: 4. Fits the proposed caps: 31 of 65, 21 with no visible host.
-Provider families of registered network names: 116291 of 116291 the same.
+before the move. Team: seen at the old one. Page: Not yet: round 38 still found your validator at the old address.
+moved, address not cleared. Team: not seen. Page: Moved and not cleared: round 38 got an answer from your new address and ignored it, because it has another one on file.
+moved, the old address passes traffic on, not cleared. Team: seen at the old one. Page: Not yet: round 38 still found your validator at the old address.
+address cleared, both answer. Team: not seen. Page: Not seen: two addresses answered with your key in round 38.
+address cleared, old one off. Team: seen at the new one. Page: Seen: round 38 found your validator at the new address.
+Five cases of a move, team's address code and page: 5 of 5 the same.
+Every mix of address on file, answers and network list: 864 of 864 the same.
+Rounds 36, 37 and 38 replayed with their own 55, 57, 57 address checks: the team's code finds 58 of 58, 58 of 58, 57 of 57 validators as published, and asks the same addresses: yes.
+Every validator with an address in them, moved in each of the five cases in that round's own files: 230 of 230, 235 of 235, 225 of 225 the same.
 ```
 
-## 5. What a real browser showed for it
+## 3. What a move costs: the team's formula and seat rule against the page
 
 ```
-No seat, wins one: v_5b1ba9b28d
-Move: One nobody else uses, Same country as now
-On its own, this move would have won a seat in round 37.
-  Others on the same provider: 13 -> 0
-  Others in the same country: 2 -> 2
-  Hosting score, out of 100: 61 -> 95
-  Final score, out of 100: 93 -> 97
-  Seat, out of 25: no -> yes, place 2
-...
-Nothing was sent before a newer round was asked for. Then 7 files were read, and no address held a validator key.
+Round 38. One seat holder at a time not seen: 25 of 25 lose the seat, 3 to 8 points lost.
+Seat held once the address is cleared: at a provider nobody uses in the same country 24 of 25, at the same provider and country 20, at Hetzner in Germany 0.
+The most common host: hetzner in Germany, 8 validators.
+Round 37. One seat holder at a time not seen: 25 of 25 lose the seat, 3 to 8 points lost.
+Round 36. One seat holder at a time not seen: 19 of 25 lose the seat, 3 to 8 points lost.
+Every listed move of every validator with an address, in both rounds: 67612 of 67612 the same.
 ```
 
-Command for the same answer: `node check.js $(node proof.js key)`
+## 4. How often it happens: rounds 29 to 38 without 35
 
-## Limits
+```
+Round 35 is left out: it located 1 of 58 validators.
+Validators that changed address: 8, each to another provider or country: yes. The scoring followed 7 and missed 1.
+Of the 7 followed, 5 held a seat right after the move. Replayed as not followed, 0 of those 5 have one: 85 to 88 points.
+The one missed, 'validator M', round 38: 92 points in round 37, then 87 with hosting 20, seat no.
+Seen at its new address: hosting 100, 95 points, seat yes. The weakest published seat has 92. Others at that provider: 0, in that country: 0.
+Provider and country of that address: from the scoring's own files. They give the published ones for 45 of the 45 validators with an address in round 38.
+```
 
-- One validator moves and all others stay. In round 37 the 8 winners all take the same seat, so one seat was in reach, not 8. Validators with no visible host are left out, because the round does not say where they start.
-- The next round is scored fresh. The caps are a proposal of 1 September 2026, not adopted, and say nothing about shared owners.
+## 5. When the scoring asks
+
+```
+Rounds 15 to 38: 24 rounds, 24 on a Tuesday, first start 16:02:57, last freeze 16:14:17 UTC.
+```
+
+## 6. What the page shows when a read fails
+
+```
+The ledger does not answer: "I could not read the newest round. The ledger did not answer. This uses round 38 of 2026-12-29."
+The file gateway answers 429: "I could not read the newest round. gateway.pinata.cloud answered 429. Try again in a minute. This uses round 38 of 2026-12-29."
+A file is cut short: "I could not read the newest round. gateway.pinata.cloud sent a file that is cut short or damaged. Try again in a minute. This uses round 38 of 2026-12-29."
+Asked about a move: I could not read the newest round, so I can't say whether the scoring sees you.
+```
+
+The answer about a move is the same in all three.
