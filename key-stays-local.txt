@@ -1,0 +1,37 @@
+Live page https://kwandoletcher.github.io/crypto-rates-notes/validators/
+  SHA-256 8856b8174924ec4b75e061d5be01f94f727837a8e86a8133b8603027fee6334c
+  Uses round 38 of 2026-12-29, the newest one on the ledger: 57 validators, 25 seats.
+
+While the page opens: 12 requests or messages
+  GET https://gateway.pinata.cloud/ipfs/QmRYp216xYBu4yVLqer4yD9FKwDcUCz92HG9XXQzQ3gbNt/bundle.json | body: none
+  GET https://gateway.pinata.cloud/ipfs/QmRYp216xYBu4yVLqer4yD9FKwDcUCz92HG9XXQzQ3gbNt/inputs/previous_unl.json | body: none
+  GET https://gateway.pinata.cloud/ipfs/QmRYp216xYBu4yVLqer4yD9FKwDcUCz92HG9XXQzQ3gbNt/inputs/validator_evidence.json | body: none
+  GET https://gateway.pinata.cloud/ipfs/QmRYp216xYBu4yVLqer4yD9FKwDcUCz92HG9XXQzQ3gbNt/outputs/final_scores.json | body: none
+  GET https://gateway.pinata.cloud/ipfs/QmRYp216xYBu4yVLqer4yD9FKwDcUCz92HG9XXQzQ3gbNt/outputs/selected_unl.json | body: none
+  GET https://gateway.pinata.cloud/ipfs/QmRYp216xYBu4yVLqer4yD9FKwDcUCz92HG9XXQzQ3gbNt/outputs/validator_scores.json | body: none
+  GET https://gateway.pinata.cloud/ipfs/QmRYp216xYBu4yVLqer4yD9FKwDcUCz92HG9XXQzQ3gbNt/raw/crawl_probes.json | body: none
+  GET https://gateway.pinata.cloud/ipfs/QmRYp216xYBu4yVLqer4yD9FKwDcUCz92HG9XXQzQ3gbNt/raw/vhs_topology.json | body: none
+  GET https://gateway.pinata.cloud/ipfs/QmRYp216xYBu4yVLqer4yD9FKwDcUCz92HG9XXQzQ3gbNt/runtime/execution_manifest.json | body: none
+  GET https://kwandoletcher.github.io/crypto-rates-notes/validators/ | body: none
+  SOCKET MESSAGE | body: {"id":1,"command":"account_tx","account":"rsm4H6JbPGB7o9P5mVQZxhzKBXs2iv88cn","limit":100,"ledger_index_min":-1,"ledger_index_max":-1}
+  SOCKET wss://ws-archive.testnet.postfiat.org/ | body: none
+While preview, a made-up key: 0 requests or messages
+  The page says: No validator with that key was scored in round 38.
+  Found in the page's text: no typed text, 0 of the 57 keys of round 38
+While preview, a published key of round 38: 0 requests or messages
+  The page says: You would lose the seat in the round that does not see you, and win it back in the round after your old address is cleared.
+  Found in the page's text: no typed text, 0 of the 57 keys of round 38
+While after a move, the same key and two typed addresses: 2 requests or messages
+  SOCKET MESSAGE | body: {"id":1,"command":"account_tx","account":"rsm4H6JbPGB7o9P5mVQZxhzKBXs2iv88cn","limit":100,"ledger_index_min":-1,"ledger_index_max":-1}
+  SOCKET wss://ws-archive.testnet.postfiat.org/ | body: none
+  The page says: Seen, but not where you say: round 38 found your validator at an address that is neither of the two you typed.
+  Found in the page's text: no typed text, 0 of the 57 keys of round 38
+
+Requests and messages that hold it, in the address, headers, body or message
+  the made-up key: 0 of 14
+  the published key: 0 of 14
+  the old address: 0 of 14
+  the new address: 0 of 14
+  the 57 keys of round 38: 0 of 14
+
+After it: the page's address is https://kwandoletcher.github.io/crypto-rates-notes/validators/, 0 entries in local storage, 0 in session storage, cookies: none

@@ -1,0 +1,48 @@
+# Opens the live validator page in Chrome, types keys and addresses into it, and records every request the browser makes.
+# It changes nothing. The planner itself is on main, at the commit this branch starts from.
+name: key-stays-local
+on:
+  push:
+    branches: [ci/key-stays-local]
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  record:
+    name: "Live page: what the browser sends when a key is typed"
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
+      - name: Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24.21.0
+      - name: "This commit's one parent is the planner, 5ba6eb12"
+        run: |
+          test "$(git rev-list --parents -n 1 HEAD)" = "$GITHUB_SHA 5ba6eb1230867f13c3bdd24e29adeba9b81d8d92"
+          npm i --no-save --no-audit --no-fund playwright-core@1.61.0
+      - id: record
+        name: Record the live page in Chrome
+        run: |
+          node key-stays-local.js chrome validator-host-check/rounds/38.json > record.txt || { cat record.txt; exit 1; }
+          cat record.txt
+          test "$(sed -n 's/^  SHA-256 //p' record.txt)" = "$(sha256sum < validator-host-check/index.html | cut -c1-64)"
+          {
+            echo "previews=$(grep '^While preview' record.txt | sed 's/^While preview, //' | paste -sd ';' | sed 's/;/; /g')"
+            echo "typed=$(grep -E '^  the .*: [0-9]+ of [0-9]+$' record.txt | sed 's/^  the //' | paste -sd ',' | sed 's/,/, /g')"
+          } >> "$GITHUB_OUTPUT"
+      - name: "Move previews. ${{ steps.record.outputs.previews }}"
+        run: |
+          test "$(grep -c '^While preview.*: 0 requests or messages$' record.txt)" = 2
+          test "$(grep -c "^  Found in the page's text: no typed text, 0 of the 57 keys of round 38$" record.txt)" = 3
+      - name: "Found in any request's address, headers, body or socket message: ${{ steps.record.outputs.typed }}"
+        run: |
+          test "$(grep -cE '^  the .*: 0 of 14$' record.txt)" = 5
+      - name: "The whole record is key-stays-local.txt on this branch, byte for byte"
+        run: cmp key-stays-local.txt record.txt
